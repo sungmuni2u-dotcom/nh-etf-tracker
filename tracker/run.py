@@ -290,6 +290,7 @@ def main(mode: str) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg, mk, uni = settings(), markets(), universe()
     status = read_json(STATUS_FILE)
+    prev_ok = status.get(mode, {}).get("ok", True)
     errors: list[str] = []
     warnings: list[str] = []
     alerts: list[str] = []
@@ -327,7 +328,8 @@ def main(mode: str) -> int:
     write_json(STATUS_FILE, status)
     build_site.build()
 
-    if not ok and cfg["notify"]["data_error"]:
+    # 매시간 도는 글로벌은 실패가 처음 생길 때만 알린다
+    if not ok and cfg["notify"]["data_error"] and (mode != "global" or prev_ok):
         crit = [e for e in errors if "실패" in e and "FRED" not in e] or errors
         alerts.insert(0, f"⚠️ 데이터 갱신 실패 ({mode}): " + "; ".join(crit[:3]))
     notify.send(alerts)

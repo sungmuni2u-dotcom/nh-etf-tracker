@@ -60,9 +60,9 @@ def yahoo(symbols: list[str], period: str = "2y") -> pd.DataFrame:
 
 def fred(series: str) -> pd.Series:
     last = None
-    for attempt in range(3):
+    for attempt in range(2):
         try:
-            r = requests.get(FRED_CSV.format(series), timeout=60,
+            r = requests.get(FRED_CSV.format(series), timeout=20,
                              headers={"User-Agent": "Mozilla/5.0 (nh-etf-tracker)"})
             r.raise_for_status()
             break
