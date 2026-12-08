@@ -191,7 +191,35 @@ function universePage() {
     ${Object.entries(u.by_region || {}).map(([k, v]) => `<div class="kv"><span>${esc(k)}</span><span>${v}개</span></div>`).join("")}
     <p class="muted">업데이트: 농협에서 받은 새 엑셀을 GitHub 저장소의 <b>uploads</b> 폴더에 올리면 자동으로 다시 분류되고, 추가·삭제된 ETF가 알림으로 옵니다.</p>
     <h3>최근 변경</h3>${ch || empty("변경 이력 없음")}</section>
-    <section class="card"><h2>설정 · 기준값</h2><span class="muted">config/settings.yaml 의 숫자를 바꾸면 다음 갱신부터 반영됩니다.</span><pre>${esc(JSON.stringify({ 진입: D.settings.signal, 테마: D.settings.theme, 국면: D.settings.regime }, null, 2))}</pre></section></div>`;
+    <section class="card"><h2>설정 · 기준값</h2><span class="muted">config/settings.yaml 의 숫자를 바꾸면 다음 갱신부터 반영됩니다.</span>${settingsView(D.settings)}</section></div>`;
+}
+
+function settingsView(st) {
+  const s = st.signal, t = st.theme, r = st.regime, w = t.weights;
+  const kv = (a, b) => `<div class="kv"><span>${a}</span><span><b>${b}</b></span></div>`;
+  return `<h3>진입 신호</h3>
+    ${kv(`이격도 (${s.disparity_ma}일선 대비) · 필수`, `${s.disparity_max} 초과 시 진입 금지 (${s.disparity_warn} 이상 주의)`)}
+    ${kv("MACD · 필수", "0선 위")}
+    ${kv("MACD 핵심 ★", `0선 위 눌림 후 MACD선이 시그널선 상향 돌파 (최근 ${s.macd_cross_recent_days}일 이내)`)}
+    ${kv("MACD 기간", `${s.macd_fast} · ${s.macd_slow} · ${s.macd_signal}`)}
+    ${kv(`RSI (${s.rsi_period}일)`, `${s.rsi_min} ~ ${s.rsi_max}`)}
+    ${kv("이동평균선", s.ma_periods.join(" · ") + "일")}
+    ${kv("핵심 진입 신호 조건", `핵심 ★ + 보조 ${s.aux_min_for_core}개 이상`)}
+    ${kv("진입 검토 조건", `보조 ${s.aux_min_for_review}개 이상`)}
+    <h3>테마 자금유입</h3>
+    ${kv("가중치", `거래대금 ${w.value_trend} · 수급 ${w.flow} · 초과수익 ${w.excess_return} · 확산 ${w.breadth}`)}
+    ${kv("거래대금 증가", `20일/60일 평균 ${t.value_ratio_min}배 이상, ${t.value_weeks_min}주 이상 연속`)}
+    ${kv("외국인·기관 순매수", `${t.flow_days}일 누적`)}
+    ${kv("초과수익", `${t.excess_days}일 기준`)}
+    ${kv("종목 확산", `${t.breadth_ma}일선 위 종목 ${t.breadth_min_pct}% 이상`)}
+    ${kv("유입 초기", `4개 기준 중 ${Math.round(t.pass_ratio * 4)}개 이상 통과`)}
+    ${kv("유입 확인", `${t.confirm_days}거래일 이상 지속`)}
+    ${kv("이벤트성", `하루 거래대금 평소의 ${t.event_spike_x}배 급증 후 이어지지 않음`)}
+    <h3>시장 국면</h3>
+    ${kv("환율 경계", `20일 ${r.usdkrw_20d_change_pct}% 이상 상승`)}
+    ${kv("미국 10년 금리 경계", `20일 ${r.us10y_20d_change_bp}bp 이상 상승`)}
+    ${kv("VIX", `${r.vix_low} 이하 안정 · ${r.vix_high} 이상 불안`)}
+    ${kv("판정", `점수 ${r.attack_score} 이상 공격 · ${r.defend_score} 이하 방어`)}`;
 }
 
 const pages = { home, themes: themesPage, signals: signalsPage, global: globalPage, news: newsPage, universe: universePage };
