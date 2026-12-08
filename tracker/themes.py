@@ -40,6 +40,13 @@ def _ret(close: pd.DataFrame, days: int) -> pd.DataFrame:
     return close / close.shift(days) - 1
 
 
+def _theme_price(px: pd.DataFrame) -> pd.Series:
+    px = px.dropna(axis=1, how="all").ffill().bfill()
+    if px.empty:
+        return pd.Series(dtype=float)
+    return (px / px.iloc[0]).mean(axis=1)
+
+
 def theme_series(
     *,
     theme: str,
@@ -172,6 +179,8 @@ def theme_series(
         "value_series": value.iloc[-60:],
         "ok_series": ok,                 # 날마다 기준 통과 여부 (차트의 테마 진입·이탈 표시용, 저장 전 제거)
         "flow_daily": fl.reindex(value.index).iloc[-60:] if (fl is not None and flow_available) else None,
+        # 테마 주가 흐름: 테마 ETF 종가를 각각 첫날 1로 맞춘 뒤 평균 (순매수 누계 그래프와 겹쳐 보기용)
+        "price_daily": _theme_price(etf_close[er_codes].reindex(value.index).iloc[-61:]),
     }
 
 

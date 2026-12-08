@@ -181,6 +181,7 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
         if r:
             r["top_stocks"] = [{"ticker": x, "name": names.get(x, x)} for x in r["top_stocks"]]
             r["value_series"] = {d.strftime("%Y-%m-%d"): float(v) for d, v in r["value_series"].items()}
+            r["price_daily"] = {d.strftime("%Y-%m-%d"): float(v) for d, v in r["price_daily"].dropna().items()}
             if r.get("flow_daily") is not None:
                 r["flow_daily"] = {d.strftime("%Y-%m-%d"): float(v) for d, v in r["flow_daily"].fillna(0).items()}
             results.append(r)

@@ -241,3 +241,70 @@ function drawEtfChart(el, c, n) {
   hit.addEventListener("pointerdown", show);
   hit.addEventListener("pointerleave", hide);
 }
+
+// 테마 화면: 외국인·기관 순매수 누계(억원, 오른쪽 축)와 테마 주가 흐름(%, 왼쪽 축)을 겹쳐 그린다.
+function drawThemeFlow(el, t) {
+  const f = t.flow_cum || [], p = t.price_pct || [], dates = t.flow_dates || [];
+  const len = f.length;
+  if (len < 2) { el.innerHTML = '<div class="empty">순매수 자료가 없습니다.</div>'; return; }
+  const hasP = p.length === len;
+  const W = Math.max(320, el.clientWidth), H = 240, PL = 52, PR = 64, PT = 12, PB = 26;
+  const x = (i) => PL + (i / (len - 1)) * (W - PL - PR);
+  const step = (W - PL - PR) / (len - 1);
+  const rng = (arr) => { let lo = Math.min(0, ...arr), hi = Math.max(0, ...arr); const r = hi - lo || 1; return [lo - r * 0.08, hi + r * 0.08]; };
+  const [flo, fhi] = rng(f), [plo, phi] = hasP ? rng(p) : [0, 1];
+  const fy = (v) => PT + (1 - (v - flo) / (fhi - flo)) * (H - PT - PB);
+  const py = (v) => PT + (1 - (v - plo) / (phi - plo)) * (H - PT - PB);
+  const fcol = f[len - 1] >= 0 ? CH.up : CH.down;
+  const parts = [];
+  // 오른쪽 축(순매수) 눈금 + 격자
+  niceTicks(flo, fhi, 4).forEach((v) => {
+    const yy = fy(v).toFixed(1);
+    parts.push(`<line x1="${PL}" x2="${W - PR}" y1="${yy}" y2="${yy}" stroke="${CH.grid}"/>`);
+    parts.push(`<text x="${W - PR + 8}" y="${+yy + 4}" font-size="11" fill="${fcol}">${fmtN(v)}억</text>`);
+  });
+  if (hasP) niceTicks(plo, phi, 4).forEach((v) => {
+    parts.push(`<text x="${PL - 8}" y="${(py(v) + 4).toFixed(1)}" font-size="11" fill="${CH.ink}" text-anchor="end">${v > 0 ? "+" : ""}${fmtN(v, 1)}%</text>`);
+  });
+  parts.push(`<line x1="${PL}" x2="${W - PR}" y1="${fy(0).toFixed(1)}" y2="${fy(0).toFixed(1)}" stroke="#9AA3B2" stroke-dasharray="3 3"/>`);
+  // 순매수 누계: 0선 기준 면 + 선
+  const fl = f.map((v, i) => `${x(i).toFixed(1)},${fy(v).toFixed(1)}`).join(" ");
+  parts.push(`<polygon points="${x(0).toFixed(1)},${fy(0).toFixed(1)} ${fl} ${x(len - 1).toFixed(1)},${fy(0).toFixed(1)}" fill="${fcol}" opacity=".12"/>`);
+  parts.push(`<polyline points="${fl}" fill="none" stroke="${fcol}" stroke-width="2.2" stroke-linejoin="round"/>`);
+  // 테마 주가
+  if (hasP) parts.push(`<polyline points="${p.map((v, i) => `${x(i).toFixed(1)},${py(v).toFixed(1)}`).join(" ")}" fill="none" stroke="${CH.ink}" stroke-width="2" stroke-linejoin="round"/>`);
+  // 날짜
+  const xt = Math.min(5, Math.floor((W - PL - PR) / 90));
+  if (dates.length === len) for (let k = 0; k <= xt; k++) {
+    const i = Math.round((k / xt) * (len - 1)), ds = dates[i];
+    parts.push(`<text x="${x(i).toFixed(1)}" y="${H - 6}" font-size="11" fill="${CH.sub}" text-anchor="${k === 0 ? "start" : k === xt ? "end" : "middle"}">${ds.slice(5, 7)}.${ds.slice(8, 10)}</text>`);
+  }
+  el.innerHTML = `<div class="chart-wrap" style="position:relative">
+    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t.theme} 순매수 누계와 주가 흐름">${parts.join("")}
+      <line class="xh" x1="0" x2="0" y1="${PT}" y2="${H - PB}" stroke="#191F28" stroke-opacity=".35" stroke-dasharray="3 3" visibility="hidden"/>
+      <circle class="d1" r="4" fill="#fff" stroke="${fcol}" stroke-width="2" visibility="hidden"/>
+      <circle class="d2" r="4" fill="#fff" stroke="${CH.ink}" stroke-width="2" visibility="hidden"/>
+      <rect class="hit" x="${PL}" y="0" width="${W - PL - PR}" height="${H}" fill="transparent"/>
+    </svg><div class="tip" hidden></div></div>`;
+  const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), xh = el.querySelector(".xh"), d1 = el.querySelector(".d1"), d2 = el.querySelector(".d2");
+  const show = (evt) => {
+    const r = svg.getBoundingClientRect();
+    const i = Math.max(0, Math.min(len - 1, Math.round((evt.clientX - r.left - PL) / step)));
+    const cx = x(i);
+    xh.setAttribute("x1", cx); xh.setAttribute("x2", cx); xh.setAttribute("visibility", "visible");
+    d1.setAttribute("cx", cx); d1.setAttribute("cy", fy(f[i])); d1.setAttribute("visibility", "visible");
+    if (hasP) { d2.setAttribute("cx", cx); d2.setAttribute("cy", py(p[i])); d2.setAttribute("visibility", "visible"); }
+    const sg = (v, d) => `${v > 0 ? "+" : ""}${fmtN(v, d)}`;
+    tip.innerHTML = `<b>${dates[i] || ""}</b>
+      <div class="r"><span><i style="background:${fcol}"></i>순매수 누계</span><span class="${f[i] >= 0 ? "up" : "down"}">${sg(f[i], 0)}억</span></div>
+      ${hasP ? `<div class="r"><span><i style="background:#fff"></i>테마 주가</span><span class="${p[i] >= 0 ? "up" : "down"}">${sg(p[i], 2)}%</span></div>` : ""}`;
+    tip.hidden = false;
+    const tw = tip.offsetWidth;
+    tip.style.left = `${cx + 14 + tw > W ? cx - tw - 14 : cx + 14}px`;
+    tip.style.top = `${PT + 4}px`;
+  };
+  const hit = el.querySelector(".hit");
+  hit.addEventListener("pointermove", show);
+  hit.addEventListener("pointerdown", show);
+  hit.addEventListener("pointerleave", () => { tip.hidden = true; [xh, d1, d2].forEach((n) => n.setAttribute("visibility", "hidden")); });
+}

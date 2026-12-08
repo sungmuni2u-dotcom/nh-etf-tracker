@@ -54,8 +54,19 @@ def build() -> dict:
         t["us_lead"] = [u["name"] for u in lead]
         t["spark"] = [round(v / 1e8) for v in list(series.get(t["theme"], {}).values())[-40:]]
         # 외국인·기관 순매수 누계 (최근 N거래일, 억원). 0에서 시작해 날마다 더한다.
-        fd = list((t.pop("flow_daily", None) or {}).values())[-cfg["theme"].get("flow_chart_days", 20):]
+        n = cfg["theme"].get("flow_chart_days", 20)
+        fdd = t.pop("flow_daily", None) or {}
+        fd = list(fdd.values())[-n:]
         t["flow_cum"] = [0] + [round(x / 1e8) for x in __import__("itertools").accumulate(fd)] if fd else None
+        # 같은 기간 테마 주가 흐름(%) : 누계 첫 점(0) = 기간 시작 전날 종가 기준
+        pdd = t.pop("price_daily", None) or {}
+        pdates = list(pdd)[-(len(fd) + 1):] if fd else []
+        if fd and len(pdates) == len(fd) + 1 and pdates[1:] == list(fdd)[-n:]:
+            p0 = pdd[pdates[0]]
+            t["price_pct"] = [round((pdd[d] / p0 - 1) * 100, 2) for d in pdates]
+            t["flow_dates"] = pdates
+        else:
+            t["price_pct"] = t["flow_dates"] = None
     for u in gl.get("us_themes", []):
         u["nh_etfs"] = sum(1 for x in uni if u["theme"] in x["themes"])
 

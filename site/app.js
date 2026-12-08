@@ -305,13 +305,18 @@ function themeDetail(name) {
   $app.innerHTML = `<a href="#themes" class="muted">‹ 테마 자금흐름</a>
   <div class="page-head"><div><h1>${esc(name)}</h1><div class="muted" style="margin-top:4px">${t ? `${statusBadge(t.status)} 점수 ${t.score} · ${t.streak_days}일 연속 · ${esc(t.basis)} 기준${t.n_stocks ? " " + t.n_stocks + "종목" : ""}` : ""}</div></div></div>
   ${t ? `<div class="grid small">${crit.map(([k, ok, v]) => tile(`${k} ${ox(ok)}`, v, `비중 ${w[{ "거래대금 지속": "value_trend", "외국인·기관": "flow", "4주 초과수익": "excess_return", "종목 확산": "breadth" }[k]]}%`)).join("")}</div>
-  <section class="card"><div class="card-head"><h2>외국인·기관 순매수 누계 (${D.settings.theme.flow_chart_days || 20}일)</h2><span class="muted">선이 오른쪽 위로 이어지면 꾸준한 유입</span></div>
-    ${t.flow_cum ? `<div class="wide-spark">${flowSpark(t.flow_cum, 600, 90)}</div><span class="muted">누계 ${eok(t.flow_cum[t.flow_cum.length - 1] * 1e8)}</span>` : empty("이 테마는 순매수 자료가 없습니다.")}
+  <section class="card"><div class="card-head"><h2>외국인·기관 순매수 누계와 테마 주가 (${D.settings.theme.flow_chart_days || 20}일)</h2><span class="muted">두 선이 함께 오르면 자금 유입과 주가가 같은 방향</span></div>
+    ${t.flow_cum ? `<div class="legend"><span><i style="background:${t.flow_cum[t.flow_cum.length - 1] >= 0 ? CH.up : CH.down}"></i>순매수 누계 (억원, 오른쪽 축)</span>${t.price_pct ? `<span><i style="background:${CH.ink}"></i>테마 주가 (기간 시작 대비 %, 왼쪽 축 · 테마 ETF 평균 종가)</span>` : ""}</div>
+    <div id="tflow"></div><span class="muted">누계 ${eok(t.flow_cum[t.flow_cum.length - 1] * 1e8)}${t.price_pct ? ` · 테마 주가 ${pct(t.price_pct[t.price_pct.length - 1], 2)}` : ""}</span>` : empty("이 테마는 순매수 자료가 없습니다.")}
     ${(t.top_stocks || []).length ? `<span class="muted">주요 구성종목: ${t.top_stocks.map((x) => esc(x.name)).join(", ")}</span>` : ""}</section>` : ""}
   <section class="card"><div class="card-head"><h2>이 테마의 농협 ETF ${etfs.length}개</h2><span class="muted">행을 누르면 가격 차트</span></div>
     <div class="tbl"><table><thead><tr><th>ETF</th><th>종가 · 1일</th><th>60일</th><th>판정 · 신호</th><th>이격도${D.settings.signal.disparity_ma}</th><th>RSI</th><th></th></tr></thead>
     <tbody>${rows || `<tr><td colspan="7">${empty("추적 대상 ETF가 없습니다.")}</td></tr>`}</tbody></table></div></section>`;
+  themeData = t;
+  const tf = document.getElementById("tflow");
+  if (tf && t) drawThemeFlow(tf, t);
 }
+let themeData = null;
 
 // ───────── ETF 상세 (가격 차트) ─────────
 let chartDays = 126, chartData = null;
@@ -346,6 +351,8 @@ function etfDetail(code) {
 window.addEventListener("resize", () => {
   const el = document.getElementById("chart");
   if (el && chartData) drawEtfChart(el, chartData, chartDays);
+  const tf = document.getElementById("tflow");
+  if (tf && themeData) drawThemeFlow(tf, themeData);
 });
 document.addEventListener("click", (ev) => {
   const r = ev.target.closest("[data-href]");
