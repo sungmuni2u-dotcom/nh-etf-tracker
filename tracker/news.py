@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+import time
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -24,7 +25,12 @@ KST = timezone(timedelta(hours=9))
 
 def fetch(q: str, lang: str, days: int, limit: int) -> list[dict]:
     url = RSS[lang].format(q=quote(q), d=days)
-    r = requests.get(url, timeout=20, headers={"User-Agent": "Mozilla/5.0 (nh-etf-tracker)"})
+    for attempt in range(3):
+        time.sleep(1.0)  # 요청 간격 (과도한 요청 차단 방지)
+        r = requests.get(url, timeout=20, headers={"User-Agent": "Mozilla/5.0 (nh-etf-tracker)"})
+        if r.status_code != 429:
+            break
+        time.sleep(15 * (attempt + 1))
     r.raise_for_status()
     root = ET.fromstring(r.content)
     items = []
