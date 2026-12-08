@@ -226,7 +226,7 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
         dom["market_value_vs20"] = round(float(tot.iloc[-1] / tot.iloc[-20:].mean() * 100 - 100), 1)
         dom["market_value_spark"] = [round(float(x) / 1e12, 2) for x in tot.iloc[-60:]]
 
-    # 백테스트: 핵심 진입 신호 뒤 수익률
+    # 백테스트: 신호별로 발생 뒤 5·10·20일 수익률
     bt_rows = []
     for u in uni:
         if u["code"] not in etf_close:
@@ -235,21 +235,27 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
         if len(df) < 200:
             continue
         ind = indicators.compute(df, sc)
-        for i in indicators.core_signal_dates(ind, sc):
-            row = {"code": u["code"], "date": ind.index[i].strftime("%Y-%m-%d")}
-            for h in (5, 10, 20):
-                row[f"r{h}"] = float(ind["close"].iloc[i + h] / ind["close"].iloc[i] * 100 - 100) if i + h < len(ind) else None
-            bt_rows.append(row)
+        for key, idxs in indicators.signal_dates(ind, sc).items():
+            for i in idxs:
+                row = {"code": u["code"], "signal": key, "date": ind.index[i].strftime("%Y-%m-%d")}
+                for h in (5, 10, 20):
+                    row[f"r{h}"] = float(ind["close"].iloc[i + h] / ind["close"].iloc[i] * 100 - 100) if i + h < len(ind) else None
+                bt_rows.append(row)
     bt = pd.DataFrame(bt_rows)
-    backtest = {"signals": int(len(bt)), "period_from": etf_close.index[0].strftime("%Y-%m-%d"),
-                "period_to": etf_close.index[-1].strftime("%Y-%m-%d"), "horizons": {}}
-    for h in (5, 10, 20):
-        col = f"r{h}"
-        if not bt.empty and bt[col].notna().any():
-            s = bt[col].dropna()
-            backtest["horizons"][f"{h}일"] = {"n": int(len(s)), "avg": round(float(s.mean()), 2),
-                                             "median": round(float(s.median()), 2),
-                                             "win": round(float((s > 0).mean() * 100), 1)}
+    backtest = {"period_from": etf_close.index[0].strftime("%Y-%m-%d"),
+                "period_to": etf_close.index[-1].strftime("%Y-%m-%d"), "types": []}
+    for key, name in indicators.SIGNAL_NAMES.items():
+        sub = bt[bt["signal"] == key] if not bt.empty else bt
+        item = {"key": key, "name": name, "kind": "이탈" if key in indicators.EXIT else "진입",
+                "signals": int(len(sub)), "horizons": {}}
+        for h in (5, 10, 20):
+            col = f"r{h}"
+            if not sub.empty and sub[col].notna().any():
+                x = sub[col].dropna()
+                item["horizons"][f"{h}일"] = {"n": int(len(x)), "avg": round(float(x.mean()), 2),
+                                             "median": round(float(x.median()), 2),
+                                             "win": round(float((x > 0).mean() * 100), 1)}
+        backtest["types"].append(item)
 
     return {
         "asof": etf_close.index[-1].strftime("%Y-%m-%d"),
@@ -264,10 +270,10 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
 def kr_alerts(prev: dict, cur: dict, cfg: dict) -> list[str]:
     n = cfg["notify"]
     out = []
-    if not prev.get("etfs"):
-        core = sum(1 for e in cur["etfs"] if e["verdict"] == "핵심 진입 신호")
+    if not prev.get("etfs") or not any("signals" in e for e in prev["etfs"]):   # 처음이거나 기준이 바뀐 직후
+        core = sum(1 for e in cur["etfs"] if e["verdict"] == "진입 신호")
         early = sum(1 for t in cur["themes"] if t["status"] in ("유입 초기", "유입 확인"))
-        return [f"✅ 첫 분석 완료 ({cur['asof']}) · 유입 테마 {early}개 · 핵심 진입 신호 {core}개. 다음부터는 바뀐 것만 알립니다."]
+        return [f"✅ 첫 분석 완료 ({cur['asof']}) · 유입 테마 {early}개 · 진입 신호 {core}개. 다음부터는 바뀐 것만 알립니다."]
     prev_etf = {e["code"]: e for e in prev.get("etfs", [])}
     prev_th = {t["theme"]: t["status"] for t in prev.get("themes", [])}
     if n["theme_status"]:
@@ -277,11 +283,16 @@ def kr_alerts(prev: dict, cur: dict, cfg: dict) -> list[str]:
                 out.append(f"📊 테마 [{t['theme']}] {p or '-'} → {t['status']} (점수 {t['score']}, 거래대금 {t['value_ratio']}배)")
     for e in cur["etfs"]:
         p = prev_etf.get(e["code"], {})
-        if n["core_signal"] and e["verdict"] == "핵심 진입 신호" and p.get("verdict") != "핵심 진입 신호":
-            out.append(f"🟦 핵심 진입 신호 | {e['name']} ({e['code']})\n   이격도120 {e['disparity']} · RSI {e['rsi']} · 테마 {e['theme_status'] or '-'}")
-        if n["overheat"] and e.get("disparity") and e["disparity"] > cfg["signal"]["disparity_max"] \
-                and (p.get("disparity") or 0) <= cfg["signal"]["disparity_max"] and p:
-            out.append(f"🟧 과열 진입 | {e['name']} 120일 이격도 {e['disparity']}")
+        new_sig = [x for x in e.get("signals", []) if x not in (p.get("signals") or [])]
+        if not p or not new_sig:
+            continue
+        exits = [x for x in new_sig if x.startswith("③")]
+        entries = [x for x in new_sig if not x.startswith("③")]
+        info = f"이격도100 {e['disparity']} · RSI {e['rsi']} · 테마 {e['theme_status'] or '-'}"
+        if n.get("entry_signal", True) and entries:
+            out.append(f"🟦 진입 신호 | {e['name']} ({e['code']})\n   {' · '.join(entries)}\n   {info}")
+        if n.get("exit_signal", True) and exits:
+            out.append(f"🟥 이탈 신호 | {e['name']} ({e['code']})\n   {' · '.join(exits)}\n   {info}")
     return out
 
 

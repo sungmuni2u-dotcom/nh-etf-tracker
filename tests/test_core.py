@@ -31,38 +31,83 @@ def test_rsi_bounds():
     assert ((r >= 0) & (r <= 100)).all()
 
 
-def test_core_signal_after_pullback_above_zero():
+def test_macd_signal_after_pullback_above_zero():
     ind = I.compute(frame(shallow_pullback()), SIG)
-    assert I.judge(ind.iloc[:248], SIG)["verdict"] != "핵심 진입 신호"
+    ev = I.events(ind, SIG)["macd"]
+    assert list(np.flatnonzero(ev[200:]) + 200) == [248]
     j = I.judge(ind.iloc[:249], SIG)
-    assert j["verdict"] == "핵심 진입 신호"
-    assert j["macd_above_zero"] and j["macd_core_cross"]
-    assert I.core_signal_dates(ind, SIG) == [248]
+    assert j["verdict"] == "진입 신호" and I.ENTRY["macd"] in j["signals"]
+    assert I.ENTRY["macd"] not in I.judge(ind.iloc[:248], SIG)["signals"]
 
 
-def test_pullback_below_zero_is_not_core():
+def test_pullback_below_zero_is_not_macd_signal():
     n, t = 260, np.arange(260)
     p = (100 + 0.08 * t).astype(float)
     p[230:242] -= np.linspace(0, 2.5, 12)
     p[242:] = p[241] + np.cumsum(np.full(n - 242, 0.35))
+    ev = I.events(I.compute(frame(p), SIG), SIG)["macd"]
+    assert not ev[230:].any()
+
+
+def test_disparity_break_from_below_111():
+    p = np.r_[np.full(150, 100.0), 100 * 1.01 ** np.arange(1, 40)]
     ind = I.compute(frame(p), SIG)
-    for end in range(240, n):
-        assert I.judge(ind.iloc[: end + 1], SIG)["verdict"] != "핵심 진입 신호"
+    ev = I.events(ind, SIG)["disparity"]
+    hits = np.flatnonzero(ev)
+    assert len(hits) == 1
+    j = hits[0]
+    assert ind["disparity"].iloc[j] >= 112 > ind["disparity"].iloc[j - 1]
 
 
-def test_disparity_over_110_blocks_entry():
-    t = np.arange(260)
-    p = 100 * np.exp(0.004 * t)          # 가파른 상승 → 120일 이격도 > 110
-    j = I.judge(I.compute(frame(p), SIG), SIG)
-    assert j["disparity"] > 110
-    assert j["verdict"] == "과열·눌림 대기"
+def test_disparity_already_high_is_not_break():
+    # 이미 111 위에서 움직이다가 잠깐 내려온 뒤 다시 112 → 확산 아님
+    p = np.r_[np.full(130, 100.0), 100 * 1.012 ** np.arange(1, 25)]
+    p = np.r_[p, np.full(3, p[-1] * 0.985), p[-1] * 1.01 ** np.arange(1, 6)]
+    ev = I.events(I.compute(frame(p), SIG), SIG)["disparity"]
+    hits = np.flatnonzero(ev)
+    assert len(hits) == 1 and hits[0] < 157       # 첫 확산만 신호
 
 
-def test_macd_below_zero_is_observe():
-    t = np.arange(260)
-    p = 200 - 0.2 * t
-    j = I.judge(I.compute(frame(p), SIG), SIG)
-    assert j["verdict"] == "관찰"
+def _path(steps, start=100.0):
+    return start + np.cumsum(np.r_[0, steps])
+
+
+def test_rsi_bullish_divergence_entry():
+    steps = np.r_[np.tile([0.3, -0.2], 60),            # 평온
+                  np.full(10, -2.0),                     # 급락: RSI 30 아래, 첫 저점
+                  np.tile([1.0, 0.2], 6),                # 반등: RSI 40 위
+                  np.tile([-1.5, 0.45], 10)]             # 완만한 재하락: 주가 저점은 더 낮고 RSI 저점은 높음
+    ind = I.compute(frame(_path(steps)), SIG)
+    ev = I.events(ind, SIG)["rsi_bull_div"]
+    assert ev.any()
+    j = int(np.flatnonzero(ev)[0])
+    assert ind["rsi"].iloc[j] <= 30
+    assert ind["close"].iloc[j] <= ind["close"].iloc[121:131].min()
+    jj = I.judge(ind.iloc[: j + 1], SIG)
+    assert jj["verdict"] == "진입 신호" and I.ENTRY["rsi_bull_div"] in jj["signals"]
+
+
+def test_rsi_bearish_divergence_exit():
+    steps = np.r_[np.tile([0.3, -0.2], 60),
+                  np.full(10, 2.0),                      # 급등: RSI 70 위, 첫 고점
+                  np.tile([-1.0, -0.2], 6),              # 눌림: RSI 60 아래
+                  np.tile([1.5, -0.45], 10)]             # 완만한 재상승: 주가 고점은 더 높고 RSI 고점은 낮음
+    ind = I.compute(frame(_path(steps)), SIG)
+    ev = I.events(ind, SIG)["rsi_bear_div"]
+    assert ev.any()
+    j = int(np.flatnonzero(ev)[0])
+    jj = I.judge(ind.iloc[: j + 1], SIG)
+    assert jj["verdict"] == "이탈 신호" and I.EXIT["rsi_bear_div"] in jj["signals"]
+
+
+def test_rsi_zones_review():
+    down = _path(np.r_[np.tile([0.3, -0.2], 60), np.full(8, -2.0)])
+    j = I.judge(I.compute(frame(down), SIG), SIG)
+    assert j["rsi_zone"] == "과매도" and j["verdict"] in ("매수 검토", "진입 신호")
+    up = _path(np.r_[np.tile([0.3, -0.2], 60), np.full(8, 2.0)])
+    j = I.judge(I.compute(frame(up), SIG), SIG)
+    assert j["rsi_zone"] == "과매수"
+    assert any("매도 검토" in r for r in j["reasons"])
 
 
 def test_weeks_up_counts_consecutive_weeks():
@@ -94,10 +139,9 @@ def test_theme_inflow_detected():
 
 def test_value_up_rule():
     import numpy as np
-    from tracker.indicators import _value_up, _value_down
+    from tracker.indicators import _value_up
     cfg = {"value_short": 5, "value_compare": [10, 20]}
     assert _value_up({"value_ma5": 12, "value_ma10": 11, "value_ma20": 13}, cfg)       # 10일보다 큼
     assert _value_up({"value_ma5": 12, "value_ma10": 13, "value_ma20": 10}, cfg)       # 20일보다 큼
     assert not _value_up({"value_ma5": 9, "value_ma10": 10, "value_ma20": 11}, cfg)
     assert not _value_up({"value_ma5": np.nan, "value_ma10": 10, "value_ma20": 11}, cfg)
-    assert _value_down({"value_ma5": 9, "value_ma10": 10, "value_ma20": 11}, cfg)

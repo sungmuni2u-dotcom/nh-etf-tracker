@@ -18,7 +18,7 @@ function spark(vals, w = 110, h = 28, color = "#3E6FE8") {
 }
 
 const verdictBadge = (v) => {
-  const cls = { "핵심 진입 신호": "b-core", "진입 검토": "b-review", "과열·눌림 대기": "b-hot", "주의(이탈 신호)": "b-hot" }[v] || "";
+  const cls = { "진입 신호": "b-core", "매수 검토": "b-review", "매도 검토": "b-event", "이탈 신호": "b-hot" }[v] || "";
   return `<span class="badge ${cls}">${esc(v)}</span>`;
 };
 const statusBadge = (s) => {
@@ -26,6 +26,7 @@ const statusBadge = (s) => {
   return `<span class="badge ${cls}">${esc(s || "–")}</span>`;
 };
 const ox = (b) => (b === null || b === undefined ? '<span class="no">–</span>' : b ? '<span class="ok">O</span>' : '<span class="no">X</span>');
+const sigBadges = (e) => (e.signals || []).map((x) => `<span class="badge ${x.startsWith("③") ? "b-hot" : "b-in"}">${esc(x)}</span>`).join(" ");
 const empty = (msg) => `<div class="empty">${esc(msg)}</div>`;
 
 function header() {
@@ -47,7 +48,7 @@ function home() {
   const rcls = r.label === "공격" ? "b-attack" : r.label === "방어" ? "b-defend" : "";
   const parts = (r.parts || []).map((p) => `<div class="kv"><span>${esc(p.name)}</span><span>${esc(p.detail)} <b>${p.score > 0 ? "+" : ""}${p.score}</b></span></div>`).join("");
   const rising = (D.rising || []).map((t) => `<div class="kv"><span><b>${esc(t.theme)}</b> ${statusBadge(t.status)}</span><span>거래대금 ${num(t.value_ratio, 2)}배 · ${t.weeks_up}주째 ▲ · 미국 선행 ${t.us_lead && t.us_lead.length ? "O" : "X"}</span></div>`).join("");
-  const picks = (D.picks || []).map((e) => `<div class="kv ${e.verdict === "핵심 진입 신호" ? "hl" : ""}"><span><b>${esc(e.name)}</b> ${verdictBadge(e.verdict)}</span><span>이격도120 ${num(e.disparity)} · RSI ${num(e.rsi)}</span></div>`).join("");
+  const picks = (D.picks || []).map((e) => `<div class="kv ${(e.entry_count || 0) >= 2 ? "hl" : ""}"><span><b>${esc(e.name)}</b> ${sigBadges(e)}</span><span>이격도${D.settings.signal.disparity_ma} ${num(e.disparity)} · RSI ${num(e.rsi)}</span></div>`).join("");
   const dom = D.domestic || {};
   const mac = Object.fromEntries(((D.global || {}).macro || []).map((m) => [m.key, m]));
   const card = (title, val, sub, sp) => `<div class="card"><span class="muted">${title}</span><span style="font-size:18px;font-weight:700">${val}</span>${sp || ""}<span class="muted">${sub}</span></div>`;
@@ -72,7 +73,7 @@ function home() {
     <div class="grid">
       <div class="card key"><span class="muted"><b>① 오늘의 국면</b></span><span class="big"><span class="badge ${rcls}" style="font-size:20px">${esc(r.label || "–")}</span> <span class="muted">점수 ${r.score ?? "–"}</span></span>${parts || empty("지표 수집 전")}<span class="muted">방어 국면이면 ②·③이 좋아도 현금 유지</span></div>
       <div class="card key"><span class="muted"><b>② 새로 떠오르는 테마</b></span>${rising || empty("유입 초기·확인 테마 없음")}<a href="#themes" class="muted">테마 전체 보기</a></div>
-      <div class="card key blue"><span class="muted" style="color:var(--blue)"><b>③ 진입 신호 ETF (농협 매수 가능)</b></span>${picks || empty("테마 조건과 진입 조건을 함께 충족한 ETF 없음")}<span class="muted">필수: 이격도(120) ≤ ${D.settings.signal.disparity_max} · MACD 0선 위</span></div>
+      <div class="card key blue"><span class="muted" style="color:var(--blue)"><b>③ 진입 신호 ETF (농협 매수 가능)</b></span>${picks || empty("테마 조건과 진입 조건을 함께 충족한 ETF 없음")}<span class="muted">진입 ① MACD 눌림 후 돌파 · ② 이격도 확산 · ④ RSI 상승 다이버전스 중 하나 이상 + 테마 자금유입</span></div>
     </div>
   </section>
   <section class="grid small">
@@ -114,31 +115,36 @@ function themesPage() {
 // ───────── 신호 ─────────
 let sigFilter = "전체";
 function signalsPage() {
-  const groups = ["전체", "핵심 진입 신호", "진입 검토", "과열·눌림 대기", "관찰", "국내", "해외"];
+  const groups = ["전체", "진입 신호", "매수 검토", "매도 검토", "이탈 신호", "관찰", "국내", "해외"];
   const rows = (D.etfs || []).filter((e) => sigFilter === "전체" || e.verdict === sigFilter || e.region === sigFilter);
   const body = rows.map((e) => `<tr>
     <td><b>${esc(e.name)}</b><div class="muted">${esc(e.code)} · ${esc(e.region)} · ${e.grade}등급${e.tags ? " · " + esc(e.tags) : ""}</div></td>
-    <td>${verdictBadge(e.verdict)}<div class="muted">${(e.reasons || []).map(esc).join(" · ")}</div></td>
+    <td>${verdictBadge(e.verdict)} ${sigBadges(e)}<div class="muted">${(e.reasons || []).map(esc).join(" · ")}</div></td>
     <td>${(e.themes || []).map(esc).join(", ")}</td><td>${statusBadge(e.theme_status)}</td>
     <td>${num(e.close, 0)} ${pct(e.chg_1d, 2)}</td><td>${spark(e.spark, 90, 24)}</td>
     <td><b>${num(e.disparity)}</b></td>
-    <td>${e.macd_above_zero === undefined ? "–" : ox(e.macd_above_zero)} ${e.macd_core_cross ? '<span class="badge b-core">재돌파</span>' : ""}</td>
-    <td>${esc(e.ma_order || "–")}</td><td>${num(e.rsi)}</td><td>${e.aux ? ox(e.aux.value) : "–"}</td>
+    <td>${e.macd_above_zero === undefined ? "–" : ox(e.macd_above_zero)}</td><td>${num(e.rsi)}${e.rsi_zone ? ` <span class="badge ${e.rsi_zone === "과매수" ? "b-event" : "b-review"}">${esc(e.rsi_zone)}</span>` : ""}</td>
+    <td>${esc(e.ma_order || "–")}</td><td>${e.aux ? ox(e.aux.value) : "–"}</td>
     </tr>`).join("");
   $app.innerHTML = `<section class="card"><h2>진입 신호 · 농협 매매가능 ETF</h2>
-    <div class="muted">필수: 120일 이격도 ≤ ${D.settings.signal.disparity_max} · MACD 0선 위 / 핵심 ★: 0선 위 눌림 후 MACD선이 시그널선 상향 돌파 / 보조: 20·60일선 위, RSI ${D.settings.signal.rsi_min}~${D.settings.signal.rsi_max}, 거래대금 ${D.settings.signal.value_short || 5}일 평균 > ${(D.settings.signal.value_compare || [10, 20]).join("일 또는 ")}일 평균</div>
+    <div class="muted">각 신호를 따로 판단합니다 (최근 ${D.settings.signal.signal_recent_days}거래일 안에 난 신호 표시).<br>
+    진입 ① MACD 0선 위 눌림 후 시그널선 상향 돌파 · ② ${D.settings.signal.disparity_ma}일 이격도 ${D.settings.signal.disparity_base} 아래 → ${D.settings.signal.disparity_break} 이상 확산 · ④ RSI ${D.settings.signal.rsi_oversold} 이하 매수 검토, 상승 다이버전스면 진입<br>
+    이탈 ③ RSI ${D.settings.signal.rsi_overbought} 이상 매도 검토, 하락 다이버전스면 이탈 · 이평·거래대금은 참고</div>
     <div class="filters">${groups.map((g) => `<button class="${g === sigFilter ? "on" : ""}" data-f="${esc(g)}">${esc(g)}</button>`).join("")}</div>
-    <div class="tbl"><table><thead><tr><th>ETF</th><th>판정</th><th>테마</th><th>테마 판정</th><th>종가</th><th>60일</th><th>이격도120 ★</th><th>MACD 0선 ★</th><th>이평</th><th>RSI</th><th>거래대금</th></tr></thead><tbody>${body || `<tr><td colspan="11">${empty("해당 ETF 없음")}</td></tr>`}</tbody></table></div></section>
+    <div class="tbl"><table><thead><tr><th>ETF</th><th>판정</th><th>테마</th><th>테마 판정</th><th>종가</th><th>60일</th><th>이격도${D.settings.signal.disparity_ma}</th><th>MACD 0선</th><th>RSI</th><th>이평(참고)</th><th>거래대금 증가(참고)</th></tr></thead><tbody>${body || `<tr><td colspan="11">${empty("해당 ETF 없음")}</td></tr>`}</tbody></table></div></section>
     ${backtestBlock()}`;
   $app.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => { sigFilter = b.dataset.f; signalsPage(); }));
 }
 
 function backtestBlock() {
   const b = D.backtest || {};
-  const h = b.horizons || {};
-  const rows = Object.entries(h).map(([k, v]) => `<tr><td>${esc(k)} 뒤</td><td>${v.n}</td><td>${pct(v.avg, 2)}</td><td>${pct(v.median, 2)}</td><td>${num(v.win)}%</td></tr>`).join("");
-  return `<section class="card"><h2>핵심 진입 신호 과거 검증</h2><span class="muted">${esc(b.period_from || "")} ~ ${esc(b.period_to || "")} · 농협 매매가능 ETF 전체 · 신호 ${b.signals ?? 0}회 · 과거 결과가 미래를 보장하지 않습니다</span>
-  <div class="tbl"><table><thead><tr><th>기간</th><th>신호 수</th><th>평균 수익률</th><th>중앙값</th><th>상승 확률</th></tr></thead><tbody>${rows || `<tr><td colspan="5">${empty("검증할 데이터가 아직 부족합니다")}</td></tr>`}</tbody></table></div></section>`;
+  const H = ["5일", "10일", "20일"];
+  const rows = (b.types || []).map((t) => `<tr><td><b>${esc(t.name)}</b> <span class="muted">${esc(t.kind)}</span></td><td>${t.signals}</td>${H.map((k) => {
+    const v = (t.horizons || {})[k];
+    return v ? `<td>${pct(v.avg, 2)} <span class="muted">· 상승 ${num(v.win, 0)}%</span></td>` : "<td>–</td>";
+  }).join("")}</tr>`).join("");
+  return `<section class="card"><h2>신호별 과거 검증</h2><span class="muted">${esc(b.period_from || "")} ~ ${esc(b.period_to || "")} · 농협 매매가능 ETF 전체 · 신호가 난 날 종가 기준 이후 평균 수익률과 상승 확률 · 이탈 신호는 수익률이 낮을수록 잘 맞은 것 · 과거 결과가 미래를 보장하지 않습니다</span>
+  <div class="tbl"><table><thead><tr><th>신호</th><th>횟수</th><th>5일 뒤</th><th>10일 뒤</th><th>20일 뒤</th></tr></thead><tbody>${rows || `<tr><td colspan="5">${empty("검증할 데이터가 아직 부족합니다")}</td></tr>`}</tbody></table></div></section>`;
 }
 
 // ───────── 글로벌 ─────────
@@ -197,17 +203,16 @@ function universePage() {
 function settingsView(st) {
   const s = st.signal, t = st.theme, r = st.regime, w = t.weights;
   const kv = (a, b) => `<div class="kv"><span>${a}</span><span><b>${b}</b></span></div>`;
-  return `<h3>진입 신호</h3>
-    ${kv(`이격도 (${s.disparity_ma}일선 대비) · 필수`, `${s.disparity_max} 초과 시 진입 금지 (${s.disparity_warn} 이상 주의)`)}
-    ${kv("MACD · 필수", "0선 위")}
-    ${kv("MACD 핵심 ★", `0선 위 눌림 후 MACD선이 시그널선 상향 돌파 (최근 ${s.macd_cross_recent_days}일 이내)`)}
-    ${kv("MACD 기간", `${s.macd_fast} · ${s.macd_slow} · ${s.macd_signal}`)}
-    ${kv("이동평균선", s.ma_periods.join(" · ") + "일")}
-    ${kv("보조 ① 이동평균", "종가가 20일선과 60일선 위")}
-    ${kv(`보조 ② RSI (${s.rsi_period}일)`, `${s.rsi_min} ~ ${s.rsi_max}`)}
-    ${kv("보조 ③ 거래대금 증가", `최근 ${s.value_short || 5}일 평균 > 최근 ${(s.value_compare || [10, 20]).join("일 또는 ")}일 평균`)}
-    ${kv("핵심 진입 신호 조건", `핵심 ★ + 보조 ${s.aux_min_for_core}개 이상`)}
-    ${kv("진입 검토 조건", `보조 ${s.aux_min_for_review}개 이상`)}
+  return `<h3>진입 · 이탈 신호 (각각 따로 판단)</h3>
+    ${kv("진입 ① MACD", `0선 위에서 눌림(MACD &lt; 시그널) 후 MACD선이 시그널선 상향 돌파 · MACD ${s.macd_fast}·${s.macd_slow}·${s.macd_signal}`)}
+    ${kv(`진입 ② 이격도 (${s.disparity_ma}일)`, `${s.disparity_base_days}일간 ${s.disparity_base} 아래 → ${s.disparity_break} 이상으로 확산`)}
+    ${kv(`이탈 ③ RSI 과매수 (${s.rsi_period}일)`, `${s.rsi_overbought} 이상 매도 검토 · 눌림(${s.rsi_reset_high} 아래) 후 다시 ${s.rsi_overbought} 돌파했지만 RSI 전고점 못 넘고 주가는 전고점 위 → 이탈 신호`)}
+    ${kv(`진입 ④ RSI 과매도 (${s.rsi_period}일)`, `${s.rsi_oversold} 이하 매수 검토 · 반등(${s.rsi_reset_low} 위) 후 다시 ${s.rsi_oversold} 이하인데 RSI 전저점보다 높고 주가는 전저점 아래 → 진입 신호`)}
+    ${kv("다이버전스 비교 기간", `최근 ${s.rsi_div_lookback}거래일 안의 직전 고점·저점`)}
+    ${kv("신호 표시 기간", `최근 ${s.signal_recent_days}거래일 안에 난 신호`)}
+    ${kv("참고 · 이동평균", `종가가 20일선과 60일선 위 (정배열 ${s.ma_periods.join("·")}일)`)}
+    ${kv("참고 · RSI", `${s.rsi_min} ~ ${s.rsi_max}`)}
+    ${kv("참고 · 거래대금 증가", `최근 ${s.value_short || 5}일 평균 > 최근 ${(s.value_compare || [10, 20]).join("일 또는 ")}일 평균`)}
     <h3>테마 자금유입</h3>
     ${kv("가중치", `거래대금 ${w.value_trend} · 수급 ${w.flow} · 초과수익 ${w.excess_return} · 확산 ${w.breadth}`)}
     ${kv("거래대금 증가", `20일/60일 평균 ${t.value_ratio_min}배 이상, ${t.value_weeks_min}주 이상 연속`)}

@@ -1,15 +1,22 @@
-"""기술적 지표와 진입 신호 판정.
+"""기술적 지표와 진입 · 이탈 신호 판정.
 
-진입 기준 (config/settings.yaml 의 signal 항목):
-  필수 1. 120일 이격도 <= 110  (넘으면 과열, 진입 금지)
-  필수 2. MACD 0선 위
-  핵심 ★  0선 위에서 눌림(MACD가 시그널 아래로 내려감) 후 MACD선이 시그널선을 상향 돌파
-  보조    20·60일선 위 / RSI 50~65 / 거래대금 5일 평균 > 10일 또는 20일 평균
+신호는 각각 따로 판단한다 (config/settings.yaml 의 signal 항목).
+  진입 ① MACD    : MACD가 0선 위, 0선 위에서 눌림(MACD < 시그널) 후 MACD선이 시그널선을 상향 돌파
+  진입 ② 이격도  : 100일 이격도가 111 아래에서 움직이다가 112 이상으로 확산
+  진입 ④ RSI 과매도: RSI 30 이하 → 매수 검토
+                    하락 후 다시 30 이하로 내려왔지만 RSI가 전저점보다 높음(주가는 전저점 아래) → 상승 다이버전스 = 진입 신호
+  이탈 ③ RSI 과매수: RSI 70 이상 → 매도 검토
+                    눌림 후 다시 70을 넘었지만 RSI가 전고점을 넘지 못함(주가는 전고점 위) → 하락 다이버전스 = 이탈 신호
+  참고 (판정에 쓰지 않음): 20·60일선 위, RSI 50~65, 거래대금 5일 평균 > 10일 또는 20일 평균
 """
 from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+
+ENTRY = {"macd": "① MACD 눌림 후 돌파", "disparity": "② 이격도 확산", "rsi_bull_div": "④ RSI 상승 다이버전스"}
+EXIT = {"rsi_bear_div": "③ RSI 하락 다이버전스"}
+SIGNAL_NAMES = {**ENTRY, **EXIT}
 
 
 def rsi(close: pd.Series, period: int = 14) -> pd.Series:
@@ -36,13 +43,10 @@ def compute(df: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     """df: index=date, columns 에 close, value(거래대금) 필요."""
     out = df.copy()
     close = out["close"].astype(float)
-    for p in cfg["ma_periods"]:
+    for p in sorted({*cfg["ma_periods"], 20, 60, cfg["disparity_ma"]}):
         out[f"ma{p}"] = close.rolling(p, min_periods=p).mean()
-    dma = cfg["disparity_ma"]
-    if f"ma{dma}" not in out:
-        out[f"ma{dma}"] = close.rolling(dma, min_periods=dma).mean()
     out["disparity20"] = close / out["ma20"] * 100
-    out["disparity"] = close / out[f"ma{dma}"] * 100
+    out["disparity"] = close / out[f"ma{cfg['disparity_ma']}"] * 100
     out["rsi"] = rsi(close, cfg["rsi_period"])
     out = out.join(macd(close, cfg["macd_fast"], cfg["macd_slow"], cfg["macd_signal"]))
     if "value" in out:
@@ -58,117 +62,167 @@ def _value_up(row, cfg) -> bool:
     return any(bool(short > row.get(f"value_ma{n}", np.nan)) for n in cfg.get("value_compare", [10, 20]))
 
 
-def _value_down(row, cfg) -> bool:
-    short = row.get(f"value_ma{cfg.get('value_short', 5)}", np.nan)
-    return all(bool(short < row.get(f"value_ma{n}", np.nan)) for n in cfg.get("value_compare", [10, 20]))
+# ───────────────────────── 신호별 발생일 ─────────────────────────
 
-
-def _macd_core_cross(ind: pd.DataFrame, i: int, cfg: dict) -> bool:
-    """i 번째 날 기준, 0선 위 눌림 후 재돌파가 최근 며칠 안에 있었는지."""
+def _macd_events(ind: pd.DataFrame, cfg: dict) -> np.ndarray:
+    """① 0선 위 눌림 후 시그널 상향 돌파가 일어난 날."""
     m, s = ind["macd"].to_numpy(), ind["macd_signal"].to_numpy()
-    recent = cfg["macd_cross_recent_days"]
     look = cfg["macd_pullback_days"]
-    for j in range(max(1, i - recent + 1), i + 1):
-        crossed_up = m[j - 1] <= s[j - 1] and m[j] > s[j]
-        if not crossed_up or m[j] <= 0:
+    ev = np.zeros(len(m), dtype=bool)
+    for j in range(1, len(m)):
+        if not (m[j - 1] <= s[j - 1] and m[j] > s[j] and m[j] > 0):
             continue
-        start = max(0, j - look)
-        window_m = m[start:j]
-        window_s = s[start:j]
-        if len(window_m) == 0:
-            continue
-        # 눌림: 재돌파 직전 구간에 MACD < 시그널 인 날이 있고, 그 구간 내내 MACD가 0선 위
-        below = window_m < window_s
-        # 눌림 구간 = 재돌파 직전부터 거꾸로 MACD<시그널 이 이어진 날들
         k = j - 1
-        while k >= start and m[k] < s[k]:
+        while k >= max(0, j - look) and m[k] < s[k]:
             k -= 1
         pullback = m[k + 1:j]
-        if below.any() and len(pullback) > 0 and (pullback > 0).all():
-            return True
-    return False
+        # 눌림 구간이 있고, 그 동안 MACD가 계속 0선 위
+        ev[j] = len(pullback) > 0 and bool((pullback > 0).all())
+    return ev
 
+
+def _disparity_events(ind: pd.DataFrame, cfg: dict) -> np.ndarray:
+    """② 이격도가 base 아래에서 움직이다가 break 이상으로 올라선 날."""
+    d = ind["disparity"].to_numpy()
+    base, brk, n = cfg["disparity_base"], cfg["disparity_break"], cfg["disparity_base_days"]
+    near = cfg.get("disparity_approach_days", 3)
+    ev = np.zeros(len(d), dtype=bool)
+    for j in range(n + 1, len(d)):
+        if np.isnan(d[j]) or not (d[j] >= brk and d[j - 1] < brk):
+            continue
+        before = d[j - n:j]
+        if np.isnan(before).any():
+            continue
+        # 직전 며칠은 base~break 사이로 다가와도 되고, 그 전은 base 아래
+        ev[j] = bool((before[:-near] < base).all() and (before[-near:] < brk).all())
+    return ev
+
+
+def _episodes(r: np.ndarray, enter, leave) -> np.ndarray:
+    """과매수/과매도 구간 번호. enter 조건으로 들어가고 leave 조건이 되면 끝난다. 구간 밖은 -1."""
+    lab = np.full(len(r), -1)
+    cur, inside = -1, False
+    for i, x in enumerate(r):
+        if np.isnan(x):
+            inside = False
+            continue
+        if not inside and enter(x):
+            inside, cur = True, cur + 1
+        elif inside and leave(x):
+            inside = False
+        if inside:
+            lab[i] = cur
+    return lab
+
+
+def _divergence_events(ind: pd.DataFrame, cfg: dict, bull: bool) -> np.ndarray:
+    """④ 상승 다이버전스(bull) / ③ 하락 다이버전스.
+
+    상승: RSI 30 이하 구간이 다시 왔을 때, 이번 구간 RSI 저점 > 직전 구간 RSI 저점 이고 주가 저점 <= 직전 주가 저점.
+    하락: RSI 70 이상 구간이 다시 왔을 때, 이번 구간 RSI 고점 < 직전 구간 RSI 고점 이고 주가 고점 >= 직전 주가 고점.
+    직전 구간과 이번 구간 사이에 RSI가 반등(40 위) / 눌림(60 아래)으로 구간이 끊겨 있어야 한다.
+    """
+    r = ind["rsi"].to_numpy()
+    c = ind["close"].to_numpy()
+    lb = cfg["rsi_div_lookback"]
+    if bull:
+        lab = _episodes(r, lambda x: x <= cfg["rsi_oversold"], lambda x: x > cfg["rsi_reset_low"])
+    else:
+        lab = _episodes(r, lambda x: x >= cfg["rsi_overbought"], lambda x: x < cfg["rsi_reset_high"])
+    ev = np.zeros(len(r), dtype=bool)
+    starts = {}
+    for i, e in enumerate(lab):
+        if e >= 0 and e not in starts:
+            starts[e] = i
+    fired = set()
+    for j, e in enumerate(lab):
+        if e < 1 or e in fired or (e - 1) not in starts or starts[e - 1] < j - lb:
+            continue
+        # 이번 구간도 실제로 30 이하(70 이상)인 날에만 판단
+        if bull and not r[j] <= cfg["rsi_oversold"]:
+            continue
+        if not bull and not r[j] >= cfg["rsi_overbought"]:
+            continue
+        prev = lab == e - 1
+        cur = (lab == e) & (np.arange(len(r)) <= j)
+        if bull:
+            ok = r[cur].min() > r[prev].min() and c[cur].min() <= c[prev].min()
+        else:
+            ok = r[cur].max() < r[prev].max() and c[cur].max() >= c[prev].max()
+        if ok:
+            ev[j] = True
+            fired.add(e)   # 한 구간에서 한 번만
+    return ev
+
+
+def events(ind: pd.DataFrame, cfg: dict) -> dict[str, np.ndarray]:
+    return {
+        "macd": _macd_events(ind, cfg),
+        "disparity": _disparity_events(ind, cfg),
+        "rsi_bull_div": _divergence_events(ind, cfg, bull=True),
+        "rsi_bear_div": _divergence_events(ind, cfg, bull=False),
+    }
+
+
+# ───────────────────────── 판정 ─────────────────────────
 
 def judge(ind: pd.DataFrame, cfg: dict) -> dict:
-    """마지막 날 기준 진입 판정."""
+    """마지막 날 기준 판정. 각 신호는 최근 며칠(signal_recent_days) 안에 났으면 켜져 있는 것으로 본다."""
     if len(ind) < cfg["disparity_ma"] or ind["disparity"].isna().iloc[-1]:
-        return {"verdict": "데이터 부족", "level": 0, "reasons": [f"{cfg['disparity_ma']}거래일 이상 시세가 필요"]}
+        return {"verdict": "데이터 부족", "level": 0, "signals": [], "reasons": [f"{cfg['disparity_ma']}거래일 이상 시세가 필요"]}
     last = ind.iloc[-1]
-    i = len(ind) - 1
+    recent = cfg["signal_recent_days"]
+    ev = events(ind, cfg)
+    on = {k: bool(v[-recent:].any()) for k, v in ev.items()}
+    r = float(last["rsi"])
+    oversold = r <= cfg["rsi_oversold"]
+    overbought = r >= cfg["rsi_overbought"]
+
+    entry = [ENTRY[k] for k in ENTRY if on[k]]
+    exits = [EXIT[k] for k in EXIT if on[k]]
     reasons: list[str] = []
-
-    disp = float(last["disparity"])
-    macd_above_zero = bool(last["macd"] > 0)
-    core_cross = _macd_core_cross(ind, i, cfg)
-
-    aux = {
-        "ma": bool(last["close"] > last["ma20"] and last["close"] > last["ma60"]),
-        "rsi": bool(cfg["rsi_min"] <= last["rsi"] <= cfg["rsi_max"]),
-        "value": _value_up(last, cfg),
-    }
-    aux_count = sum(aux.values())
-
-    base = {
-        "close": float(last["close"]),
-        "disparity": round(disp, 1),
-        "disparity20": round(float(last["disparity20"]), 1),
-        "rsi": round(float(last["rsi"]), 1),
-        "macd": round(float(last["macd"]), 4),
-        "macd_signal": round(float(last["macd_signal"]), 4),
-        "macd_above_zero": macd_above_zero,
-        "macd_core_cross": core_cross,
-        "aux": aux,
-        "aux_count": aux_count,
-        "ma_order": "정배열" if last["ma5"] > last["ma20"] > last["ma60"] > last[f"ma{cfg['disparity_ma']}"] else "혼조",
-    }
-
-    if disp > cfg["disparity_max"]:
-        reasons.append(f"120일 이격도 {disp:.1f} > {cfg['disparity_max']} (과열)")
-        return {**base, "verdict": "과열·눌림 대기", "level": 1, "reasons": reasons}
-    if not macd_above_zero:
-        reasons.append("MACD 0선 아래")
-        return {**base, "verdict": "관찰", "level": 0, "reasons": reasons}
-    if core_cross and aux_count >= cfg["aux_min_for_core"]:
-        reasons.append("0선 위 눌림 후 MACD 시그널 상향 돌파")
-        verdict, level = "핵심 진입 신호", 4
-    elif aux_count >= cfg["aux_min_for_review"]:
-        verdict, level = "진입 검토", 3
+    if exits:
+        verdict, level = "이탈 신호", -2
+    elif entry:
+        verdict, level = "진입 신호", 2 + len(entry)       # 신호가 겹칠수록 위로
+    elif oversold:
+        verdict, level = "매수 검토", 2
+    elif overbought:
+        verdict, level = "매도 검토", -1
     else:
         verdict, level = "관찰", 0
-    if disp > cfg["disparity_warn"]:
-        reasons.append(f"120일 이격도 {disp:.1f} (과열 근접)")
+    if overbought:
+        reasons.append(f"RSI {r:.0f} ≥ {cfg['rsi_overbought']} 매도 검토")
+    if oversold:
+        reasons.append(f"RSI {r:.0f} ≤ {cfg['rsi_oversold']} 매수 검토")
 
-    # 이탈 신호: 20일선 이탈, MACD 데드크로스, 거래대금 감소 중 2개 이상
-    prev = ind.iloc[-2]
-    exit_flags = [
-        bool(last["close"] < last["ma20"]),
-        bool(prev["macd"] >= prev["macd_signal"] and last["macd"] < last["macd_signal"]),
-        _value_down(last, cfg),
-    ]
-    caution = sum(exit_flags) >= 2
-    if caution and level < 4:
-        verdict, level = "주의(이탈 신호)", 0
-        reasons.append("20일선 이탈 · MACD 하향 · 거래대금 감소 중 2개 이상")
-    return {**base, "verdict": verdict, "level": level, "reasons": reasons}
+    longest = max(cfg["ma_periods"])
+    ref = {
+        "ma": bool(last["close"] > last["ma20"] and last["close"] > last["ma60"]),
+        "rsi": bool(cfg["rsi_min"] <= r <= cfg["rsi_max"]),
+        "value": _value_up(last, cfg),
+    }
+    return {
+        "close": float(last["close"]),
+        "disparity": round(float(last["disparity"]), 1),
+        "disparity20": round(float(last["disparity20"]), 1),
+        "rsi": round(r, 1),
+        "macd": round(float(last["macd"]), 4),
+        "macd_signal": round(float(last["macd_signal"]), 4),
+        "macd_above_zero": bool(last["macd"] > 0),
+        "on": on,
+        "signals": entry + exits,
+        "entry_count": len(entry),
+        "rsi_zone": "과매수" if overbought else "과매도" if oversold else None,
+        "aux": ref,
+        "ma_order": "정배열" if last["ma5"] > last["ma20"] > last["ma60"] > last[f"ma{longest}"] else "혼조",
+        "verdict": verdict,
+        "level": level,
+        "reasons": reasons,
+    }
 
 
-def core_signal_dates(ind: pd.DataFrame, cfg: dict) -> list[int]:
-    """백테스트용: 핵심 진입 신호가 '처음' 나온 날의 위치 목록."""
-    out = []
-    m, s = ind["macd"].to_numpy(), ind["macd_signal"].to_numpy()
-    for i in range(cfg["disparity_ma"], len(ind)):
-        row = ind.iloc[i]
-        if not (row["disparity"] <= cfg["disparity_max"] and row["macd"] > 0):
-            continue
-        if not (m[i - 1] <= s[i - 1] and m[i] > s[i]):
-            continue
-        if not _macd_core_cross(ind.iloc[: i + 1], i, {**cfg, "macd_cross_recent_days": 1}):
-            continue
-        aux = sum([
-            row["close"] > row["ma20"] and row["close"] > row["ma60"],
-            cfg["rsi_min"] <= row["rsi"] <= cfg["rsi_max"],
-            _value_up(row, cfg),
-        ])
-        if aux >= cfg["aux_min_for_core"]:
-            out.append(i)
-    return out
+def signal_dates(ind: pd.DataFrame, cfg: dict) -> dict[str, list[int]]:
+    """백테스트용: 신호별 발생일 위치."""
+    start = cfg["disparity_ma"]
+    return {k: [int(i) for i in np.flatnonzero(v) if i >= start] for k, v in events(ind, cfg).items()}

@@ -28,24 +28,37 @@ theme:
   event_spike_x: 3.0              # 하루 거래대금이 20일 평균의 이 배수 이상이면 급등일
   min_constituent_weight: 1.0     # 이 비중(%) 이상 구성종목만 테마 종목으로 사용
 
-# ── 진입 신호 ────────────────────────────────────────────────
+# ── 진입 · 이탈 신호 (각각 따로 판단) ─────────────────────────
 signal:
-  disparity_ma: 120               # ★ 필수: 120일 이격도
-  disparity_max: 110              # ★ 필수: 이 값 초과면 진입 금지(과열)
-  disparity_warn: 105             # 이 값 초과면 '과열 근접' 표시
+  signal_recent_days: 3           # 신호가 최근 며칠 안에 났으면 '켜짐'으로 표시
+
+  # 진입 ① MACD: 0선 위, 0선 위에서 눌림(MACD < 시그널) 후 MACD선이 시그널선 상향 돌파
   macd_fast: 12
   macd_slow: 26
   macd_signal: 9
-  macd_pullback_days: 15          # ★ 눌림 판단 기간: 이 기간 안에 0선 위 데드크로스가 있었어야 함
-  macd_cross_recent_days: 3       # 재돌파가 최근 며칠 안에 났으면 '핵심 진입 신호'
+  macd_pullback_days: 15          # 눌림 확인 기간
+
+  # 진입 ② 이격도: 100일 이격도가 111 아래에서 움직이다가 112 이상으로 확산
+  disparity_ma: 100
+  disparity_base: 111
+  disparity_break: 112
+  disparity_base_days: 20         # '111 아래에서 움직임'을 확인하는 기간(거래일)
+  disparity_approach_days: 3      # 돌파 직전 이 기간은 111~112 사이로 다가와도 인정
+
+  # RSI
   rsi_period: 14
+  rsi_overbought: 70              # 이탈 ③: 70 이상 매도 검토
+  rsi_oversold: 30                # 진입 ④: 30 이하 매수 검토
+  rsi_reset_high: 60              # ③ 과매수 후 RSI가 이 아래로 내려와야 '눌림'
+  rsi_reset_low: 40               # ④ 과매도 후 RSI가 이 위로 올라와야 '반등'
+  rsi_div_lookback: 60            # 다이버전스: 직전 고점/저점을 찾는 기간(거래일)
+
+  # 참고 표시 (판정에 쓰지 않음)
   rsi_min: 50
   rsi_max: 65
-  value_short: 5                  # 거래대금 증가: 최근 5거래일 평균이
-  value_compare: [10, 20]         #   최근 10일 또는 20일 평균보다 크면 충족
+  value_short: 5                  # 거래대금: 최근 5거래일 평균이
+  value_compare: [10, 20]         #   최근 10일 또는 20일 평균보다 크면 '증가'
   ma_periods: [5, 20, 60, 120]
-  aux_min_for_core: 2             # 핵심 신호에 필요한 보조조건 개수 (3개 중)
-  aux_min_for_review: 3           # 진입 검토에 필요한 보조조건 개수 (3개 중)
 
 # ── 데이터 수집 ──────────────────────────────────────────────
 data:
@@ -57,7 +70,7 @@ data:
 
 # ── 알림 ────────────────────────────────────────────────────
 notify:
-  core_signal: true               # 핵심 진입 신호 새로 발생
+  entry_signal: true              # 진입 신호(①②④) 새로 발생
   theme_status: true              # 테마가 유입 초기 / 유입 확인 / 이탈로 바뀜
-  overheat: true                  # 120일 이격도 110 돌파
+  exit_signal: true               # 이탈 신호(③ RSI 하락 다이버전스) 새로 발생
   data_error: true                # 데이터 갱신 실패
