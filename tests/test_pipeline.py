@@ -46,6 +46,7 @@ def test_kr_pipeline_end_to_end(tmp_path, monkeypatch):
     monkeypatch.setattr(R, "GL_FILE", hist / "global_latest.json")
     monkeypatch.setattr(R, "STATUS_FILE", hist / "status.json")
     monkeypatch.setattr(B, "SITE_DATA", site)
+    monkeypatch.setattr(R, "SITE_DATA", site)
     monkeypatch.setattr(N, "FILE", hist / "news.json")
     monkeypatch.setattr(K, "business_days", lambda b, n=400, end=None: list(DAYS))
     monkeypatch.setattr(K, "etf_ohlcv", fake_ohlcv)
@@ -63,5 +64,10 @@ def test_kr_pipeline_end_to_end(tmp_path, monkeypatch):
     assert out["themes"] and all("status" in t and "score" in t for t in out["themes"])
     assert out["regime"]["label"] in ("공격", "중립", "방어", "판단 보류")
     assert out["news"]["themes"] and out["news"]["people"]
+    # ETF 상세 차트 파일
+    files = list((site / "etf").glob("*.json"))
+    assert len(files) == len(out["etfs"])
+    ch = json.loads(files[0].read_text(encoding="utf-8"))
+    assert len(ch["dates"]) == len(ch["close"]) == len(ch["rsi"]) > 100
     # 두 번째 실행은 캐시를 이어 쓴다
     assert R.main("kr") == 0

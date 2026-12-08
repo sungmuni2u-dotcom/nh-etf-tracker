@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 from . import build_site, globalmkt, indicators, krx, news, notify, store, themes
-from .config import HISTORY, markets, settings, universe
+from .config import HISTORY, SITE_DATA, markets, settings, universe
 
 log = logging.getLogger("tracker")
 KST = timezone(timedelta(hours=9))
@@ -191,6 +191,7 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
             continue
         ind = indicators.compute(df, sc)
         j = indicators.judge(ind, sc)
+        write_etf_chart(u, ind, sc)
         st = [theme_status.get(t) for t in u["themes"] if t in theme_status]
         etf_rows.append({
             "code": u["code"], "name": u["name"], "region": u["region"], "grade": u["risk_grade"],
@@ -274,6 +275,31 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
         "domestic": dom,
         "backtest": backtest,
     }
+
+
+def write_etf_chart(u: dict, ind: pd.DataFrame, sc: dict, days: int = 250) -> None:
+    """ETF 상세 화면용 차트 데이터 (site/data/etf/코드.json). 최근 1년."""
+    ev = indicators.events(ind, sc)
+    tail = ind.iloc[-days:]
+    off = len(ind) - len(tail)
+
+    def col(name, d=2):
+        if name not in tail:
+            return []
+        return [None if pd.isna(x) else round(float(x), d) for x in tail[name]]
+
+    out = {
+        "code": u["code"], "name": u["name"], "themes": u["themes"],
+        "dates": [d.strftime("%Y-%m-%d") for d in tail.index],
+        "close": col("close", 2), "value": [None if pd.isna(x) else round(float(x) / 1e8, 1) for x in tail["value"]],
+        "ma20": col("ma20"), "ma60": col("ma60"), f"ma{sc['disparity_ma']}": col(f"ma{sc['disparity_ma']}"),
+        "disparity": col("disparity", 1), "rsi": col("rsi", 1), "macd": col("macd", 4), "macd_signal": col("macd_signal", 4),
+        "events": {k: [int(i - off) for i in np.flatnonzero(v) if i >= off] for k, v in ev.items()},
+        "ma_long": sc["disparity_ma"],
+    }
+    path = SITE_DATA / "etf" / f"{u['code']}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 def kr_alerts(prev: dict, cur: dict, cfg: dict) -> list[str]:

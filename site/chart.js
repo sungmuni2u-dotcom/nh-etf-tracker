@@ -1,0 +1,181 @@
+"use strict";
+// ETF 가격 차트 (SVG, 외부 라이브러리 없음)
+// 패널: 가격+이동평균 / 거래대금 / RSI / MACD. 축은 패널마다 하나씩, 가로 축(날짜)은 공유.
+
+const CH = {
+  ink: "#191F28", sub: "#8B95A1", grid: "#EEF0F3", line: "#E5E8EB",
+  ma: ["#257de0", "#f47230", "#00b894"],          // 이동평균 20 · 60 · 장기
+  up: "#F04452", down: "#3182F6", bar: "#C9CED6",
+  rsi: "#257de0", macd: "#257de0", sig: "#f47230",
+};
+
+function niceTicks(min, max, count = 4) {
+  if (!isFinite(min) || !isFinite(max)) return [];
+  if (min === max) { min -= 1; max += 1; }
+  const raw = (max - min) / count;
+  const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw) || raw;
+  const out = [];
+  for (let v = Math.ceil(min / step) * step; v <= max + 1e-9; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+
+const fmtN = (v, d = 0) => (v === null || v === undefined ? "–" : Number(v).toLocaleString("ko-KR", { maximumFractionDigits: d }));
+
+function drawEtfChart(el, c, n) {
+  const N = c.dates.length;
+  const s = Math.max(0, N - n);
+  const sl = (a) => (a || []).slice(s);
+  const d = {
+    dates: sl(c.dates), close: sl(c.close), value: sl(c.value), rsi: sl(c.rsi), macd: sl(c.macd), sig: sl(c.macd_signal),
+    ma: [sl(c.ma20), sl(c.ma60), sl(c["ma" + c.ma_long])], disp: sl(c.disparity),
+  };
+  const len = d.dates.length;
+  if (len < 2) { el.innerHTML = '<div class="empty">차트 자료가 없습니다.</div>'; return; }
+  const ev = {};
+  Object.entries(c.events || {}).forEach(([k, arr]) => arr.forEach((i) => { if (i >= s) (ev[i - s] = ev[i - s] || []).push(k); }));
+
+  const W = Math.max(320, el.clientWidth), PL = 6, PR = 58;
+  const panels = [
+    { key: "price", h: 250, title: "" },
+    { key: "value", h: 56, title: "거래대금 (억원)" },
+    { key: "rsi", h: 84, title: "RSI" },
+    { key: "macd", h: 92, title: "MACD" },
+  ];
+  const GAP = 26, XAX = 22;
+  let y0 = 8;
+  panels.forEach((p) => { p.top = y0 + (p.title ? 14 : 0); y0 = p.top + p.h + GAP; });
+  const H = y0 - GAP + XAX;
+  const x = (i) => PL + (i / (len - 1)) * (W - PL - PR);
+  const step = (W - PL - PR) / (len - 1);
+  const parts = [];
+
+  const scale = (p, lo, hi, pad = 0.06) => {
+    const r = hi - lo || 1;
+    lo -= r * pad; hi += r * pad;
+    p.lo = lo; p.hi = hi;
+    p.y = (v) => p.top + p.h - ((v - lo) / (hi - lo)) * p.h;
+  };
+  const path = (arr, y) => {
+    let out = "", pen = false;
+    arr.forEach((v, i) => {
+      if (v === null || v === undefined) { pen = false; return; }
+      out += `${pen ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`;
+      pen = true;
+    });
+    return out;
+  };
+  const yAxis = (p, ticks, fmt) => ticks.forEach((t) => {
+    const yy = p.y(t);
+    if (yy < p.top - 1 || yy > p.top + p.h + 1) return;
+    parts.push(`<line x1="${PL}" x2="${W - PR}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}" stroke="${CH.grid}"/>`);
+    parts.push(`<text x="${W - PR + 8}" y="${(yy + 4).toFixed(1)}" font-size="11" fill="${CH.sub}">${fmt(t)}</text>`);
+  });
+  const title = (p) => p.title && parts.push(`<text x="${PL}" y="${p.top - 5}" font-size="11.5" font-weight="600" fill="${CH.sub}">${p.title}</text>`);
+
+  // 가격
+  const P = panels[0];
+  const pv = [...d.close, ...d.ma.flat()].filter((v) => v !== null && v !== undefined);
+  scale(P, Math.min(...pv), Math.max(...pv), 0.08);
+  yAxis(P, niceTicks(P.lo, P.hi, 5), (t) => fmtN(t, t < 100 ? 2 : 0));
+  d.ma.forEach((arr, k) => parts.push(`<path d="${path(arr, P.y)}" fill="none" stroke="${CH.ma[k]}" stroke-width="1.5" stroke-linejoin="round"/>`));
+  parts.push(`<path d="${path(d.close, P.y)}" fill="none" stroke="${CH.ink}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`);
+  Object.entries(ev).forEach(([i, ks]) => {
+    i = +i;
+    const v = d.close[i];
+    if (v === null || v === undefined) return;
+    const exit = ks.includes("rsi_bear_div"), entry = ks.some((k) => k !== "rsi_bear_div");
+    const cx = x(i).toFixed(1);
+    if (entry) { const yy = P.y(v) + 10; parts.push(`<path d="M${cx},${yy} l5,9 h-10 z" fill="${CH.up}" stroke="#fff" stroke-width="1.5"/>`); }
+    if (exit) { const yy = P.y(v) - 10; parts.push(`<path d="M${cx},${yy} l5,-9 h-10 z" fill="${CH.down}" stroke="#fff" stroke-width="1.5"/>`); }
+  });
+
+  // 거래대금
+  const V = panels[1];
+  const vv = d.value.filter((v) => v !== null && v !== undefined);
+  scale(V, 0, Math.max(...vv, 1), 0);
+  title(V);
+  yAxis(V, [V.hi], (t) => fmtN(t));
+  const bw = Math.max(1, Math.min(8, step * 0.62));
+  d.value.forEach((v, i) => {
+    if (!v) return;
+    const yy = V.y(v);
+    parts.push(`<rect x="${(x(i) - bw / 2).toFixed(1)}" y="${yy.toFixed(1)}" width="${bw.toFixed(1)}" height="${(V.top + V.h - yy).toFixed(1)}" rx="${bw > 3 ? 1.5 : 0}" fill="${i === len - 1 ? CH.ink : CH.bar}"/>`);
+  });
+
+  // RSI
+  const R = panels[2];
+  scale(R, 0, 100, 0);
+  title(R);
+  parts.push(`<rect x="${PL}" y="${R.y(70)}" width="${W - PL - PR}" height="${R.y(30) - R.y(70)}" fill="#F7F8FA"/>`);
+  [30, 70].forEach((t) => {
+    parts.push(`<line x1="${PL}" x2="${W - PR}" y1="${R.y(t)}" y2="${R.y(t)}" stroke="#B0B8C1" stroke-dasharray="3 3"/>`);
+    parts.push(`<text x="${W - PR + 8}" y="${R.y(t) + 4}" font-size="11" fill="${CH.sub}">${t}</text>`);
+  });
+  parts.push(`<path d="${path(d.rsi, R.y)}" fill="none" stroke="${CH.rsi}" stroke-width="1.6"/>`);
+
+  // MACD
+  const M = panels[3];
+  const mv = [...d.macd, ...d.sig].filter((v) => v !== null && v !== undefined);
+  scale(M, Math.min(0, ...mv), Math.max(0, ...mv), 0.1);
+  title(M);
+  const hw = Math.max(1, Math.min(6, step * 0.55));
+  d.macd.forEach((m, i) => {
+    const g = d.sig[i];
+    if (m === null || g === null) return;
+    const h = m - g, a = M.y(Math.max(0, h)), b = M.y(Math.min(0, h));
+    parts.push(`<rect x="${(x(i) - hw / 2).toFixed(1)}" y="${a.toFixed(1)}" width="${hw.toFixed(1)}" height="${Math.max(0.5, b - a).toFixed(1)}" fill="${h >= 0 ? CH.up : CH.down}" opacity=".28"/>`);
+  });
+  parts.push(`<line x1="${PL}" x2="${W - PR}" y1="${M.y(0)}" y2="${M.y(0)}" stroke="#8B95A1" stroke-width="1"/>`);
+  parts.push(`<text x="${W - PR + 8}" y="${M.y(0) + 4}" font-size="11" fill="${CH.sub}">0</text>`);
+  parts.push(`<path d="${path(d.sig, M.y)}" fill="none" stroke="${CH.sig}" stroke-width="1.5"/>`);
+  parts.push(`<path d="${path(d.macd, M.y)}" fill="none" stroke="${CH.macd}" stroke-width="1.8"/>`);
+
+  // 날짜 축
+  const xt = Math.min(6, Math.floor((W - PL - PR) / 90));
+  for (let k = 0; k <= xt; k++) {
+    const i = Math.round((k / xt) * (len - 1));
+    const ds = d.dates[i];
+    parts.push(`<text x="${x(i).toFixed(1)}" y="${H - 6}" font-size="11" fill="${CH.sub}" text-anchor="${k === 0 ? "start" : k === xt ? "end" : "middle"}">${ds.slice(2, 4)}.${ds.slice(5, 7)}.${ds.slice(8, 10)}</text>`);
+  }
+
+  el.innerHTML = `<div class="chart-wrap" style="position:relative">
+    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${c.name} 가격 차트">${parts.join("")}
+      <line class="xh" x1="0" x2="0" y1="${panels[0].top}" y2="${M.top + M.h}" stroke="#191F28" stroke-opacity=".35" stroke-dasharray="3 3" visibility="hidden"/>
+      <circle class="xd" r="4.5" fill="#fff" stroke="${CH.ink}" stroke-width="2" visibility="hidden"/>
+      <rect class="hit" x="${PL}" y="0" width="${W - PL - PR}" height="${H}" fill="transparent"/>
+    </svg>
+    <div class="tip" hidden></div></div>`;
+
+  const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), xh = el.querySelector(".xh"), xd = el.querySelector(".xd");
+  const name = { macd: "① MACD 눌림 후 돌파", disparity: "② 이격도 확산", rsi_bull_div: "④ RSI 상승 다이버전스", rsi_bear_div: "③ RSI 하락 다이버전스" };
+  const show = (evt) => {
+    const r = svg.getBoundingClientRect();
+    const px = evt.clientX - r.left;
+    const i = Math.max(0, Math.min(len - 1, Math.round((px - PL) / step)));
+    const cx = x(i);
+    xh.setAttribute("x1", cx); xh.setAttribute("x2", cx); xh.setAttribute("visibility", "visible");
+    if (d.close[i] !== null) { xd.setAttribute("cx", cx); xd.setAttribute("cy", P.y(d.close[i])); xd.setAttribute("visibility", "visible"); }
+    const prev = i > 0 ? d.close[i - 1] : null;
+    const chg = prev ? ((d.close[i] / prev - 1) * 100) : null;
+    tip.innerHTML = `<b>${d.dates[i]}</b>
+      <div class="r"><span>종가</span><span><b>${fmtN(d.close[i], 2)}</b> ${chg === null ? "" : `<span class="${chg > 0 ? "up" : chg < 0 ? "down" : ""}">${chg > 0 ? "+" : ""}${chg.toFixed(2)}%</span>`}</span></div>
+      <div class="r"><span><i style="background:${CH.ma[0]}"></i>20일선</span><span>${fmtN(d.ma[0][i], 2)}</span></div>
+      <div class="r"><span><i style="background:${CH.ma[1]}"></i>60일선</span><span>${fmtN(d.ma[1][i], 2)}</span></div>
+      <div class="r"><span><i style="background:${CH.ma[2]}"></i>${c.ma_long}일선</span><span>${fmtN(d.ma[2][i], 2)}</span></div>
+      <div class="r"><span>이격도${c.ma_long}</span><span>${fmtN(d.disp[i], 1)}</span></div>
+      <div class="r"><span>거래대금</span><span>${fmtN(d.value[i], 1)}억</span></div>
+      <div class="r"><span>RSI</span><span>${fmtN(d.rsi[i], 1)}</span></div>
+      <div class="r"><span>MACD / 시그널</span><span>${fmtN(d.macd[i], 2)} / ${fmtN(d.sig[i], 2)}</span></div>
+      ${(ev[i] || []).map((k) => `<div class="r sig"><span>${name[k] || k}</span></div>`).join("")}`;
+    tip.hidden = false;
+    const tw = tip.offsetWidth;
+    tip.style.left = `${cx + 14 + tw > W ? cx - tw - 14 : cx + 14}px`;
+    tip.style.top = `${Math.max(4, Math.min(P.y(d.close[i] ?? 0) - 40, H - tip.offsetHeight - 4))}px`;
+  };
+  const hide = () => { tip.hidden = true; xh.setAttribute("visibility", "hidden"); xd.setAttribute("visibility", "hidden"); };
+  const hit = el.querySelector(".hit");
+  hit.addEventListener("pointermove", show);
+  hit.addEventListener("pointerdown", show);
+  hit.addEventListener("pointerleave", hide);
+}
