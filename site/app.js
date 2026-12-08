@@ -131,20 +131,21 @@ function signalsPage() {
   const groups = ["전체", "진입 신호", "매수 검토", "매도 검토", "이탈 신호", "관찰", "국내", "해외"];
   const rows = (D.etfs || []).filter((e) => sigFilter === "전체" || e.verdict === sigFilter || e.region === sigFilter);
   const body = rows.map((e) => `<tr>
-    <td><b>${esc(e.name)}</b><div class="muted">${esc(e.code)} · ${esc(e.region)} · ${e.grade}등급${e.tags ? " · " + esc(e.tags) : ""}</div></td>
-    <td>${verdictBadge(e.verdict)} ${sigBadges(e)}<div class="muted">${(e.reasons || []).map(esc).join(" · ")}</div></td>
-    <td>${(e.themes || []).map(esc).join(", ")}</td><td>${statusBadge(e.theme_status)}</td>
-    <td>${num(e.close, 0)} ${pct(e.chg_1d, 2)}</td><td>${spark(e.spark, 90, 24)}</td>
+    <td class="wrap"><b>${esc(e.name)}</b><div class="muted">${esc(e.code)} · ${esc(e.region)} · ${e.grade}등급${e.tags ? " · " + esc(e.tags) : ""}</div>
+      <div class="muted">${(e.themes || []).map(esc).join(", ")} ${statusBadge(e.theme_status)}</div></td>
+    <td class="wrap">${verdictBadge(e.verdict)} ${sigBadges(e)}<div class="muted">${(e.reasons || []).map(esc).join(" · ")}</div></td>
+    <td>${num(e.close, 0)} ${pct(e.chg_1d, 2)}<div>${spark(e.spark, 90, 22)}</div></td>
     <td><b>${num(e.disparity)}</b></td>
-    <td>${e.macd_above_zero === undefined ? "–" : ox(e.macd_above_zero)}</td><td>${num(e.rsi)}${e.rsi_zone ? ` <span class="badge ${e.rsi_zone === "과매수" ? "b-event" : "b-review"}">${esc(e.rsi_zone)}</span>` : ""}</td>
-    <td>${esc(e.ma_order || "–")}</td><td>${e.aux ? ox(e.aux.value) : "–"}</td>
+    <td>${e.macd_above_zero === undefined ? "–" : ox(e.macd_above_zero)}</td>
+    <td>${num(e.rsi)}${e.rsi_zone ? `<div><span class="badge ${e.rsi_zone === "과매수" ? "b-event" : "b-review"}">${esc(e.rsi_zone)}</span></div>` : ""}</td>
+    <td>${esc(e.ma_order || "–")}<div class="muted">거래대금 ${e.aux ? ox(e.aux.value) : "–"}</div></td>
     </tr>`).join("");
   $app.innerHTML = `<section class="card"><h2>진입 신호 · 농협 매매가능 ETF</h2>
     <div class="muted">각 신호를 따로 판단합니다 (최근 ${D.settings.signal.signal_recent_days}거래일 안에 난 신호 표시).<br>
     진입 ① MACD 0선 위 눌림 후 시그널선 상향 돌파 · ② ${D.settings.signal.disparity_ma}일 이격도 ${D.settings.signal.disparity_base} 아래 → ${D.settings.signal.disparity_break} 이상 확산 · ④ RSI ${D.settings.signal.rsi_oversold} 이하 매수 검토, 상승 다이버전스면 진입<br>
     이탈 ③ RSI ${D.settings.signal.rsi_overbought} 이상 매도 검토, 하락 다이버전스면 이탈 · 이평·거래대금은 참고</div>
     <div class="filters">${groups.map((g) => `<button class="${g === sigFilter ? "on" : ""}" data-f="${esc(g)}">${esc(g)}</button>`).join("")}</div>
-    <div class="tbl"><table><thead><tr><th>ETF</th><th>판정</th><th>테마</th><th>테마 판정</th><th>종가</th><th>60일</th><th>이격도${D.settings.signal.disparity_ma}</th><th>MACD 0선</th><th>RSI</th><th>이평(참고)</th><th>거래대금 증가(참고)</th></tr></thead><tbody>${body || `<tr><td colspan="11">${empty("해당 ETF 없음")}</td></tr>`}</tbody></table></div></section>
+    <div class="tbl"><table><thead><tr><th>ETF · 테마</th><th>판정 · 신호</th><th>종가 · 60일</th><th>이격도${D.settings.signal.disparity_ma}</th><th>MACD 0선</th><th>RSI</th><th>참고: 이평 · 거래대금 증가</th></tr></thead><tbody>${body || `<tr><td colspan="7">${empty("해당 ETF 없음")}</td></tr>`}</tbody></table></div></section>
     ${backtestBlock()}`;
   $app.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => { sigFilter = b.dataset.f; signalsPage(); }));
 }

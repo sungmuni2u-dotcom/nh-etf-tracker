@@ -10,7 +10,7 @@ a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 .tabs{display:flex;gap:4px;overflow-x:auto;background:#fff;border-bottom:1px solid var(--line);padding:6px 12px;position:sticky;top:0;z-index:5}
 .tabs a{white-space:nowrap;padding:9px 14px;border-radius:8px;color:var(--ink)}
 .tabs a.on{background:var(--blue-bg);color:var(--blue);font-weight:700;text-decoration:none}
-main{max-width:1320px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-direction:column;gap:18px}
+main{max-width:1440px;margin:0 auto;padding:18px 16px 40px;display:flex;flex-direction:column;gap:18px}
 h1{font-size:20px;margin:0}h2{font-size:16px;margin:0}h3{font-size:14px;margin:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .card.key{border:2px solid var(--navy)}.card.key.blue{border-color:var(--blue)}
@@ -29,7 +29,8 @@ h1{font-size:20px;margin:0}h2{font-size:16px;margin:0}h3{font-size:14px;margin:0
 table{border-collapse:collapse;width:100%}
 th{font-size:12px;font-weight:500;color:var(--sub);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:default}
 td{font-size:13px;padding:9px 10px;border-bottom:1px solid #EEF1F5;white-space:nowrap;vertical-align:middle}
-td.wrap{white-space:normal;min-width:260px}
+td.wrap{white-space:normal;min-width:200px}
+td.wrap .badge{margin:2px 0}
 .up{color:#C2272D}.down{color:#1F4FC4}
 .ok{color:var(--blue);font-weight:700}.no{color:#A0A8B4}
 .spark{display:block}
@@ -38,6 +39,6 @@ td.wrap{white-space:normal;min-width:260px}
 .filters button.on{background:var(--blue);border-color:var(--blue);color:#fff}
 .alert{padding:10px 12px;border-radius:8px;background:var(--org-bg);color:#7A3606;font-size:13px}
 .empty{padding:14px;border-radius:8px;background:var(--bg);color:var(--sub);font-size:13px}
-.foot{max-width:1320px;margin:0 auto;padding:0 16px 30px;color:var(--sub);font-size:12px}
+.foot{max-width:1440px;margin:0 auto;padding:0 16px 30px;color:var(--sub);font-size:12px}
 pre{white-space:pre-wrap;font-size:12px;background:var(--bg);padding:12px;border-radius:8px;margin:0}
 @media (max-width:640px){.big{font-size:20px}main{padding:12px 10px 30px}}
