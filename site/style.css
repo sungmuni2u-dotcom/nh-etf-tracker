@@ -131,10 +131,10 @@ pre{white-space:pre-wrap;font-size:12px;background:var(--bg);padding:12px;border
 tr.clickable:hover td{background:#F5F8FF}
 .kv.clickable:hover{background:var(--brand-bg)}
 section.card.clickable:hover{box-shadow:0 0 0 2px var(--brand-bg),var(--shadow)}
-.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .stat{background:var(--card);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px}
 .stat b{font-size:17px}
-@media (max-width:900px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--sub);align-items:center}
 .legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .legend .sep{width:1px;height:12px;background:var(--line)}

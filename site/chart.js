@@ -4,7 +4,8 @@
 
 const CH = {
   ink: "#191F28", sub: "#8B95A1", grid: "#EEF0F3", line: "#E5E8EB",
-  ma: ["#257de0", "#f47230", "#00b894"],          // 이동평균 20 · 60 · 장기
+  ma: ["#257de0", "#f47230", "#00b894"],          // 이동평균 단기(25) · 중기(75) · 장기(100)
+  high: "#6B7684", trap: "rgba(139,149,161,.16)",
   up: "#F04452", down: "#3182F6", bar: "#C9CED6",
   rsi: "#257de0", macd: "#257de0", sig: "#f47230", disp: "#7b5cd6",
 };
@@ -20,7 +21,8 @@ function niceTicks(min, max, count = 4) {
   return out;
 }
 
-const SIG_NAME = { macd: "① MACD 눌림 후 돌파", disparity: "② 이격도 확산", rsi_bull_div: "④ RSI 상승 다이버전스", rsi_bear_div: "③ RSI 하락 다이버전스" };
+const SIG_NAME = { macd: "① MACD 눌림 후 돌파", disparity: "② 이격도 확산", rsi_bull_div: "④ RSI 상승 다이버전스", rsi_bear_div: "③ RSI 하락 다이버전스",
+  high_near: "⑤ 신고가 직전", high_first: "⑥ 첫 250일 신고가" };
 const fmtN = (v, d = 0) => (v === null || v === undefined ? "–" : Number(v).toLocaleString("ko-KR", { maximumFractionDigits: d }));
 
 function drawEtfChart(el, c, n) {
@@ -29,7 +31,8 @@ function drawEtfChart(el, c, n) {
   const sl = (a) => (a || []).slice(s);
   const d = {
     dates: sl(c.dates), open: sl(c.open), high: sl(c.high), low: sl(c.low), close: sl(c.close), value: sl(c.value), rsi: sl(c.rsi), macd: sl(c.macd), sig: sl(c.macd_signal),
-    ma: [sl(c.ma20), sl(c.ma60), sl(c["ma" + c.ma_long])], disp: sl(c.disparity),
+    ma: [...(c.chart_ma || [20, 60]).map((m) => sl(c["ma" + m])), sl(c["ma" + c.ma_long])], disp: sl(c.disparity),
+    high250: sl(c.high250),
   };
   const len = d.dates.length;
   if (len < 2) { el.innerHTML = '<div class="empty">차트 자료가 없습니다.</div>'; return; }
@@ -90,8 +93,17 @@ function drawEtfChart(el, c, n) {
   const Lo = (i) => Math.min(O(i), d.close[i], candle && has(d.low[i]) ? d.low[i] : Infinity);
   const ok = (i) => has(d.close[i]);
   const pv = [...d.ma.flat().filter(has)];
+  // 250일 고점선은 가격 근처(보이는 고가의 +15% 이내)일 때만 눈금 범위에 넣는다. 멀면 위로 잘려 보이지 않는다.
   for (let i = 0; i < len; i++) if (ok(i)) pv.push(Hi(i), Lo(i));
+  { const top = Math.max(...pv) * 1.15; d.high250.forEach((v) => { if (has(v) && v <= top) pv.push(v); }); }
   scale(P, Math.min(...pv), Math.max(...pv), 0.08);
+  // 돌파 실패 구간: 첫 250일 신고가 뒤 며칠 안에 돌파 전 고점 아래로 밀린 구간을 옅은 회색으로
+  (c.traps || []).forEach((t) => {
+    const a = Math.max(0, t.from - s), b = t.to - s;
+    if (b < 0) return;
+    parts.push(`<rect x="${(x(a) - step / 2).toFixed(1)}" y="${P.top}" width="${(x(b) - x(a) + step).toFixed(1)}" height="${P.h}" fill="${CH.trap}"/>`);
+    parts.push(`<text x="${x(a).toFixed(1)}" y="${P.top + 11}" font-size="10.5" fill="${CH.sub}">돌파 실패</text>`);
+  });
   yAxis(P, niceTicks(P.lo, P.hi, 5), (t) => fmtN(t, t < 100 ? 2 : 0));
   if (candle) {
     const cw = Math.max(1, Math.min(9, step * 0.66));
@@ -108,6 +120,7 @@ function drawEtfChart(el, c, n) {
   } else {
     parts.push(`<path d="${path(d.close, P.y)}" fill="none" stroke="${CH.ink}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`);
   }
+  parts.push(`<path d="${path(d.high250.map((v) => (has(v) && v >= P.lo && v <= P.hi ? v : null)), P.y)}" fill="none" stroke="${CH.high}" stroke-width="1.3" stroke-dasharray="2 3"/>`);
   d.ma.forEach((arr, k) => parts.push(`<path d="${path(arr, P.y)}" fill="none" stroke="${CH.ma[k]}" stroke-width="1.5" stroke-linejoin="round" opacity=".9"/>`));
   // 화살표: 진입은 봉 아래에서 위로(적색), 이탈은 봉 위에서 아래로(청색)
   const arrow = (cx, tip, dir, col) => `<path d="M${cx},${tip} l6,${7 * dir} h-3.5 v${8 * dir} h-5 v${-8 * dir} h-3.5 z" fill="${col}" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>`;
@@ -222,9 +235,9 @@ function drawEtfChart(el, c, n) {
       <div class="r"><span>고가</span><span>${fmtN(Hi(i), 2)}</span></div>
       <div class="r"><span>저가</span><span>${fmtN(Lo(i), 2)}</span></div>` : ""}
       <div class="r"><span>종가</span><span><b>${fmtN(d.close[i], 2)}</b> ${chg === null ? "" : `<span class="${chg > 0 ? "up" : chg < 0 ? "down" : ""}">${chg > 0 ? "+" : ""}${chg.toFixed(2)}%</span>`}</span></div>
-      <div class="r"><span><i style="background:${CH.ma[0]}"></i>20일선</span><span>${fmtN(d.ma[0][i], 2)}</span></div>
-      <div class="r"><span><i style="background:${CH.ma[1]}"></i>60일선</span><span>${fmtN(d.ma[1][i], 2)}</span></div>
+      ${(c.chart_ma || [20, 60]).map((m, k) => `<div class="r"><span><i style="background:${CH.ma[k]}"></i>${m}일선</span><span>${fmtN(d.ma[k][i], 2)}</span></div>`).join("")}
       <div class="r"><span><i style="background:${CH.ma[2]}"></i>${c.ma_long}일선</span><span>${fmtN(d.ma[2][i], 2)}</span></div>
+      <div class="r"><span><i style="background:${CH.high}"></i>250일 고점</span><span>${fmtN(d.high250[i], 2)}${has(d.high250[i]) ? ` <span class="faint">(${(d.close[i] / d.high250[i] * 100 - 100).toFixed(1)}%)</span>` : ""}</span></div>
       <div class="r"><span>이격도${c.ma_long}</span><span>${fmtN(d.disp[i], 1)}</span></div>
       <div class="r"><span>거래대금</span><span>${fmtN(d.value[i], 1)}억</span></div>
       <div class="r"><span>RSI</span><span>${fmtN(d.rsi[i], 1)}</span></div>

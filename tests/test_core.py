@@ -146,3 +146,18 @@ def test_value_up_rule():
     assert _value_up({"value_ma5": 12, "value_ma10": 13, "value_ma20": 10}, cfg)       # 20일보다 큼
     assert not _value_up({"value_ma5": 9, "value_ma10": 10, "value_ma20": 11}, cfg)
     assert not _value_up({"value_ma5": np.nan, "value_ma10": 10, "value_ma20": 11}, cfg)
+
+
+def test_high_near_and_first_high():
+    # 고점 120 → 90까지 하락 → 바닥 횡보 → 완만히 상승해 고점에 다가간 뒤 처음 돌파
+    p = np.r_[np.linspace(100, 120, 30), np.linspace(120, 90, 60), np.full(60, 90.0) + np.tile([0.3, -0.3], 30),
+              np.linspace(90, 125, 120)]
+    ind = I.compute(frame(p), SIG)
+    ev = I.events(ind, SIG)
+    near, first = np.flatnonzero(ev["high_near"]), np.flatnonzero(ev["high_first"])
+    assert len(near) and len(first)
+    assert near[0] < first[0]                      # 신고가 직전이 먼저, 그 다음 첫 신고가
+    i = first[0]
+    assert ind["close"].iloc[i] >= 120 and ind["trend_days"].iloc[i] >= SIG["trend_ma_days"]
+    # 첫 돌파 뒤 다음 날들은 25일 안에 신고가가 있었으므로 ⑥이 다시 나지 않는다
+    assert not ev["high_first"][i + 1:i + 1 + SIG["high_quiet_days"]].any()
