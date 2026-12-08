@@ -339,8 +339,8 @@ def write_etf_chart(u: dict, ind: pd.DataFrame, sc: dict, theme_ev: dict | None 
         "disp_level_n": int(ind["disp_level_n"].iloc[-1]), "disp_level_auto": bool(ind["disp_level_auto"].iloc[-1]),
         "rsi_overbought": sc["rsi_overbought"], "rsi_oversold": sc["rsi_oversold"],
         "theme_events": _theme_events(u, tail, theme_ev or {}),
-        "div_lines": [{**d, "rsi": [i - off for i in d["rsi"]], "price": [i - off for i in d["price"]], "at": d["at"] - off}
-                      for d in indicators.divergence_lines(ind, sc) if d["at"] >= off],
+        "div_lines": [{**d, "pt": [i - off for i in d["pt"]], "price": [i - off for i in d["price"]], "at": d["at"] - off}
+                      for d in indicators.swing_divergences(ind, sc) if min(d["price"][0], d["pt"][0]) >= off],
     }
     path = SITE_DATA / "etf" / f"{u['code']}.json"
     path.parent.mkdir(parents=True, exist_ok=True)

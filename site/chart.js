@@ -180,19 +180,25 @@ function drawEtfChart(el, c, n) {
   });
   parts.push(`<path d="${path(d.rsi, R.y)}" fill="none" stroke="${CH.rsi}" stroke-width="1.6"/>`);
 
-  // 다이버전스 추세선: 과매수 구간 하락 다이버전스(청색) · 과매도 구간 상승 다이버전스(적색)
-  // RSI 칸은 RSI 고점(저점)끼리, 가격 칸은 같은 구간의 종가 고점(저점)끼리 잇는다. 화면 밖에서 시작하면 잘라서 보여 준다.
-  const divs = [];
+  // 다이버전스 추세선 (긴 구간): 과매수 하락 다이버전스(청색) · 과매도 상승 다이버전스(적색)
+  // RSI 칸·이격도 칸은 지표 고점(저점)끼리 실선, 가격 칸은 같은 두 날의 종가를 점선으로 잇는다. 화면 밖에서 시작하면 잘라서 보여 준다.
+  const divs = [], priceDone = new Set();
   (c.div_lines || []).forEach((dl) => {
-    const [r1, r2] = dl.rsi.map((i) => i - s), [p1, p2] = dl.price.map((i) => i - s);
-    if (Math.max(r2, p2) < 0) return;
+    const [p1, p2] = dl.price.map((i) => i - s), [q1, q2] = (dl.pt || dl.rsi || dl.price).map((i) => i - s);
+    if (Math.max(p2, q2) < 0) return;
+    if ([p1, p2, q1, q2].some((i) => i + s < 0 || i + s >= N)) return;
     const col = dl.type === "bear" ? CH.down : CH.up;
-    const rv = (i) => c.rsi[i + s], cv = (i) => c.close[i + s];
-    if ([r1, r2, p1, p2].some((i) => i + s < 0 || i + s >= N)) return;
+    const src = dl.ind === "disp" ? c.disparity : c.rsi, Pn = dl.ind === "disp" ? Dp : R;
+    const iv = (i) => src[i + s], cv = (i) => c.close[i + s];
+    if (iv(q1) == null || iv(q2) == null) return;
     const seg = (xa, ya, xb, yb, dash) => `<line x1="${x(xa).toFixed(1)}" y1="${ya.toFixed(1)}" x2="${x(xb).toFixed(1)}" y2="${yb.toFixed(1)}" stroke="${col}" stroke-width="2.2" stroke-linecap="round"${dash ? ' stroke-dasharray="5 4"' : ""}/>`;
     const dot = (xi, yy) => xi >= 0 ? `<circle cx="${x(xi).toFixed(1)}" cy="${yy.toFixed(1)}" r="3.5" fill="${col}" stroke="#fff" stroke-width="1.5"/>` : "";
-    divs.push(seg(r1, R.y(rv(r1)), r2, R.y(rv(r2))), dot(r1, R.y(rv(r1))), dot(r2, R.y(rv(r2))));
-    divs.push(seg(p1, P.y(cv(p1)), p2, P.y(cv(p2)), true), dot(p1, P.y(cv(p1))), dot(p2, P.y(cv(p2))));
+    divs.push(seg(q1, Pn.y(iv(q1)), q2, Pn.y(iv(q2))), dot(q1, Pn.y(iv(q1))), dot(q2, Pn.y(iv(q2))));
+    const key = dl.type + p1 + "-" + p2;
+    if (!priceDone.has(key)) {
+      priceDone.add(key);
+      divs.push(seg(p1, P.y(cv(p1)), p2, P.y(cv(p2)), true), dot(p1, P.y(cv(p1))), dot(p2, P.y(cv(p2))));
+    }
   });
   parts.push(`<defs><clipPath id="plotclip"><rect x="${PL}" y="0" width="${W - PL - PR}" height="${H}"/></clipPath></defs><g clip-path="url(#plotclip)">${divs.join("")}</g>`);
 

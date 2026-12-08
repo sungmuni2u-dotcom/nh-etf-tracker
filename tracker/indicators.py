@@ -229,6 +229,78 @@ def _divergence_events(ind: pd.DataFrame, cfg: dict, bull: bool, lines: list | N
     return ev
 
 
+def _pivots(x: np.ndarray, w: int, high: bool) -> list[int]:
+    out = []
+    for k in range(w, len(x) - w):
+        win = x[k - w:k + w + 1]
+        if np.isnan(win).any():
+            continue
+        v = win.max() if high else win.min()
+        if x[k] == v and (win == v).sum() == 1:
+            out.append(k)
+    return out
+
+
+def swing_divergences(ind: pd.DataFrame, cfg: dict) -> list[dict]:
+    """차트용 다이버전스 추세선 (RSI · 이격도). 긴 구간의 주가 고점·저점끼리 비교한다.
+
+    하락(bear): 과매수에서 생긴 주가 고점 a 이후 lookback 안의 주가 고점 b 가 a 이상(허용오차 포함)인데
+                지표 고점은 a보다 margin 이상 낮다 → a 와 조건을 만족하는 마지막 b 를 잇는다.
+    상승(bull): 과매도에서 생긴 주가 저점 a 이후 주가 저점 b 가 a 이하인데 지표 저점은 margin 이상 높다.
+    지표 값은 주가 고점(저점) 앞뒤 3일 안의 최고(최저) 지표값.
+    """
+    c = ind["close"].to_numpy()
+    w = cfg.get("div_pivot_window", 5)
+    lb = cfg.get("div_lookback", 120)
+    tol = cfg.get("div_price_tol_pct", 1) / 100
+    lvl = ind["disp_level"].to_numpy() if "disp_level" in ind else np.full(len(c), float(cfg["disparity_break"]))
+    specs = {
+        "rsi": (ind["rsi"].to_numpy(), cfg.get("div_rsi_margin", 3),
+                lambda i, v: v >= cfg["rsi_overbought"], lambda i, v: v <= cfg["rsi_oversold"]),
+        "disp": (ind["disparity"].to_numpy(), cfg.get("div_disp_margin", 2),
+                 lambda i, v: v >= lvl[i], lambda i, v: v <= cfg.get("div_disp_low", 90)),
+    }
+    out = []
+    for high in (True, False):
+        piv = _pivots(c, w, high)
+        for name, (x, margin, hot, cold) in specs.items():
+            def ext(k):                       # 주가 고점(저점) 근처 지표의 고점(저점) 위치
+                lo, hi = max(0, k - 3), min(len(x), k + 4)
+                seg = x[lo:hi]
+                if np.isnan(seg).all():
+                    return k
+                return lo + int(np.nanargmax(seg) if high else np.nanargmin(seg))
+            used_until = -1
+            for ai, a in enumerate(piv):
+                if a <= used_until:
+                    continue
+                ia = ext(a)
+                if np.isnan(x[ia]) or not (hot(ia, x[ia]) if high else cold(ia, x[ia])):
+                    continue
+                last = None
+                for b in piv[ai + 1:]:
+                    if b - a > lb:
+                        break
+                    ib = ext(b)
+                    if np.isnan(x[ib]):
+                        continue
+                    if high and c[b] >= c[a] * (1 - tol) and x[ib] <= x[ia] - margin:
+                        last = (b, ib)
+                    if not high and c[b] <= c[a] * (1 + tol) and x[ib] >= x[ia] + margin:
+                        last = (b, ib)
+                    # 지표가 기준점을 넘어서면(하락 다이버전스가 깨지면) 그 뒤는 보지 않는다
+                    if high and x[ib] > x[ia]:
+                        break
+                    if not high and x[ib] < x[ia]:
+                        break
+                if last:
+                    b, ib = last
+                    out.append({"type": "bear" if high else "bull", "ind": name,
+                                "price": [int(a), int(b)], "pt": [int(ia), int(ib)], "at": int(b + w)})
+                    used_until = b
+    return sorted(out, key=lambda d: d["price"][0])
+
+
 def divergence_lines(ind: pd.DataFrame, cfg: dict) -> list[dict]:
     """③·④ 다이버전스가 확인된 구간의 추세선 양 끝 위치 (RSI 와 주가 각각)."""
     out: list[dict] = []
