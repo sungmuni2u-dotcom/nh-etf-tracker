@@ -27,10 +27,13 @@ jobs:
       - name: 새로 올라온 엑셀 찾기
         id: files
         run: |
-          f=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'uploads/*.xlsx' 2>/dev/null | tail -1)
+          f=$(git -c core.quotepath=off diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'uploads/*.xlsx' 2>/dev/null | tail -1)
           echo "file=$f" >> "$GITHUB_OUTPUT"
       - name: 목록 갱신
-        run: python scripts/update_universe.py ${{ steps.files.outputs.file }}
+        env:
+          XLSX: ${{ steps.files.outputs.file }}
+        run: |
+          if [ -n "$XLSX" ]; then python scripts/update_universe.py "$XLSX"; else python scripts/update_universe.py; fi
       - name: 저장
         run: |
           git config user.name "etf-tracker-bot"
