@@ -1,0 +1,13 @@
+{
+ "all": {
+  "time": "2026-12-08 17:10",
+  "ok": false,
+  "errors": [
+   "FRED DEXKOUS 수집 실패: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=30)",
+   "FRED DGS10 수집 실패: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=30)",
+   "FRED DCOILWTICO 수집 실패: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=30)",
+   "FRED VIXCLS 수집 실패: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=30)",
+   "국내 수집 실패: KRX에서 거래일을 받지 못했습니다. 로그인 정보(KRX_ID/KRX_PW)를 확인하세요."
+  ]
+ }
+}
