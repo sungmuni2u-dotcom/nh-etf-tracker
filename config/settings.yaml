@@ -67,6 +67,8 @@ data:
   flow_history_bdays: 80          # 투자자별 순매수 보관 기간(거래일)
   request_sleep_sec: 0.6          # KRX 요청 간격
   universe_stale_days: 90         # 농협 목록이 이 기간보다 오래되면 갱신 알림
+  exclude_codes:                  # 추적에서 뺄 ETF (새 엑셀을 올려도 계속 제외)
+    - "0040S0"                    # HANARO 글로벌피지컬AI액티브: KRX 시세 수신 불가
 
 # ── 알림 ────────────────────────────────────────────────────
 notify:

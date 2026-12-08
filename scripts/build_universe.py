@@ -64,6 +64,15 @@ def themes_for(name: str) -> list[str]:
     return hits or ["기타"]
 
 
+def _exclude() -> set[str]:
+    import yaml
+    cfg = yaml.safe_load((ROOT / "config" / "settings.yaml").read_text(encoding="utf-8"))
+    return set((cfg.get("data") or {}).get("exclude_codes") or [])
+
+
+EXCLUDE = _exclude()
+
+
 def main(xlsx: str, asof: str):
     ws = openpyxl.load_workbook(xlsx, data_only=True).active
     header = [c for c in next(ws.iter_rows(min_row=1, max_row=1, values_only=True))]
@@ -78,7 +87,7 @@ def main(xlsx: str, asof: str):
         cat = str(r[i_cat])
         region = "국내" if cat.startswith("국내_주식") else "해외" if cat.startswith("해외") else "실물자산"
         grade = int(str(r[i_risk])[0])
-        if grade not in (1, 2):
+        if grade not in (1, 2) or code in EXCLUDE:
             continue
         sn = short_name(full)
         rows.append({
