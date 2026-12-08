@@ -90,3 +90,14 @@ def test_theme_inflow_detected():
     assert r["basis"] == "구성종목"
     assert r["criteria"]["value_trend"] and r["criteria"]["flow"]
     assert r["status"] in ("유입 초기", "유입 확인")
+
+
+def test_value_up_rule():
+    import numpy as np
+    from tracker.indicators import _value_up, _value_down
+    cfg = {"value_short": 5, "value_compare": [10, 20]}
+    assert _value_up({"value_ma5": 12, "value_ma10": 11, "value_ma20": 13}, cfg)       # 10일보다 큼
+    assert _value_up({"value_ma5": 12, "value_ma10": 13, "value_ma20": 10}, cfg)       # 20일보다 큼
+    assert not _value_up({"value_ma5": 9, "value_ma10": 10, "value_ma20": 11}, cfg)
+    assert not _value_up({"value_ma5": np.nan, "value_ma10": 10, "value_ma20": 11}, cfg)
+    assert _value_down({"value_ma5": 9, "value_ma10": 10, "value_ma20": 11}, cfg)

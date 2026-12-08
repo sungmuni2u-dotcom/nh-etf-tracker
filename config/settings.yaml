@@ -41,6 +41,8 @@ signal:
   rsi_period: 14
   rsi_min: 50
   rsi_max: 65
+  value_short: 5                  # 거래대금 증가: 최근 5거래일 평균이
+  value_compare: [10, 20]         #   최근 10일 또는 20일 평균보다 크면 충족
   ma_periods: [5, 20, 60, 120]
   aux_min_for_core: 2             # 핵심 신호에 필요한 보조조건 개수 (3개 중)
   aux_min_for_review: 3           # 진입 검토에 필요한 보조조건 개수 (3개 중)

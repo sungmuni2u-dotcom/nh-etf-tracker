@@ -126,7 +126,7 @@ function signalsPage() {
     <td>${esc(e.ma_order || "–")}</td><td>${num(e.rsi)}</td><td>${e.aux ? ox(e.aux.value) : "–"}</td>
     </tr>`).join("");
   $app.innerHTML = `<section class="card"><h2>진입 신호 · 농협 매매가능 ETF</h2>
-    <div class="muted">필수: 120일 이격도 ≤ ${D.settings.signal.disparity_max} · MACD 0선 위 / 핵심 ★: 0선 위 눌림 후 MACD선이 시그널선 상향 돌파 / 보조: 20·60일선 위, RSI ${D.settings.signal.rsi_min}~${D.settings.signal.rsi_max}, 거래대금 증가</div>
+    <div class="muted">필수: 120일 이격도 ≤ ${D.settings.signal.disparity_max} · MACD 0선 위 / 핵심 ★: 0선 위 눌림 후 MACD선이 시그널선 상향 돌파 / 보조: 20·60일선 위, RSI ${D.settings.signal.rsi_min}~${D.settings.signal.rsi_max}, 거래대금 ${D.settings.signal.value_short || 5}일 평균 > ${(D.settings.signal.value_compare || [10, 20]).join("일 또는 ")}일 평균</div>
     <div class="filters">${groups.map((g) => `<button class="${g === sigFilter ? "on" : ""}" data-f="${esc(g)}">${esc(g)}</button>`).join("")}</div>
     <div class="tbl"><table><thead><tr><th>ETF</th><th>판정</th><th>테마</th><th>테마 판정</th><th>종가</th><th>60일</th><th>이격도120 ★</th><th>MACD 0선 ★</th><th>이평</th><th>RSI</th><th>거래대금</th></tr></thead><tbody>${body || `<tr><td colspan="11">${empty("해당 ETF 없음")}</td></tr>`}</tbody></table></div></section>
     ${backtestBlock()}`;
@@ -202,8 +202,10 @@ function settingsView(st) {
     ${kv("MACD · 필수", "0선 위")}
     ${kv("MACD 핵심 ★", `0선 위 눌림 후 MACD선이 시그널선 상향 돌파 (최근 ${s.macd_cross_recent_days}일 이내)`)}
     ${kv("MACD 기간", `${s.macd_fast} · ${s.macd_slow} · ${s.macd_signal}`)}
-    ${kv(`RSI (${s.rsi_period}일)`, `${s.rsi_min} ~ ${s.rsi_max}`)}
     ${kv("이동평균선", s.ma_periods.join(" · ") + "일")}
+    ${kv("보조 ① 이동평균", "종가가 20일선과 60일선 위")}
+    ${kv(`보조 ② RSI (${s.rsi_period}일)`, `${s.rsi_min} ~ ${s.rsi_max}`)}
+    ${kv("보조 ③ 거래대금 증가", `최근 ${s.value_short || 5}일 평균 > 최근 ${(s.value_compare || [10, 20]).join("일 또는 ")}일 평균`)}
     ${kv("핵심 진입 신호 조건", `핵심 ★ + 보조 ${s.aux_min_for_core}개 이상`)}
     ${kv("진입 검토 조건", `보조 ${s.aux_min_for_review}개 이상`)}
     <h3>테마 자금유입</h3>

@@ -4,7 +4,7 @@
   필수 1. 120일 이격도 <= 110  (넘으면 과열, 진입 금지)
   필수 2. MACD 0선 위
   핵심 ★  0선 위에서 눌림(MACD가 시그널 아래로 내려감) 후 MACD선이 시그널선을 상향 돌파
-  보조    20·60일선 위 / RSI 50~65 / 거래대금 20일 평균 > 60일 평균
+  보조    20·60일선 위 / RSI 50~65 / 거래대금 5일 평균 > 10일 또는 20일 평균
 """
 from __future__ import annotations
 
@@ -47,9 +47,20 @@ def compute(df: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     out = out.join(macd(close, cfg["macd_fast"], cfg["macd_slow"], cfg["macd_signal"]))
     if "value" in out:
         v = out["value"].astype(float)
-        out["value_ma20"] = v.rolling(20, min_periods=20).mean()
-        out["value_ma60"] = v.rolling(60, min_periods=60).mean()
+        for n in {cfg.get("value_short", 5), *cfg.get("value_compare", [10, 20]), 20, 60}:
+            out[f"value_ma{n}"] = v.rolling(n, min_periods=n).mean()
     return out
+
+
+def _value_up(row, cfg) -> bool:
+    """최근 N일 거래대금 평균이 비교 기간(10일·20일) 평균 중 하나라도 넘으면 증가."""
+    short = row.get(f"value_ma{cfg.get('value_short', 5)}", np.nan)
+    return any(bool(short > row.get(f"value_ma{n}", np.nan)) for n in cfg.get("value_compare", [10, 20]))
+
+
+def _value_down(row, cfg) -> bool:
+    short = row.get(f"value_ma{cfg.get('value_short', 5)}", np.nan)
+    return all(bool(short < row.get(f"value_ma{n}", np.nan)) for n in cfg.get("value_compare", [10, 20]))
 
 
 def _macd_core_cross(ind: pd.DataFrame, i: int, cfg: dict) -> bool:
@@ -93,7 +104,7 @@ def judge(ind: pd.DataFrame, cfg: dict) -> dict:
     aux = {
         "ma": bool(last["close"] > last["ma20"] and last["close"] > last["ma60"]),
         "rsi": bool(cfg["rsi_min"] <= last["rsi"] <= cfg["rsi_max"]),
-        "value": bool(last.get("value_ma20", np.nan) > last.get("value_ma60", np.nan)),
+        "value": _value_up(last, cfg),
     }
     aux_count = sum(aux.values())
 
@@ -132,7 +143,7 @@ def judge(ind: pd.DataFrame, cfg: dict) -> dict:
     exit_flags = [
         bool(last["close"] < last["ma20"]),
         bool(prev["macd"] >= prev["macd_signal"] and last["macd"] < last["macd_signal"]),
-        bool(last.get("value_ma20", np.nan) < last.get("value_ma60", np.nan)),
+        _value_down(last, cfg),
     ]
     caution = sum(exit_flags) >= 2
     if caution and level < 4:
@@ -156,7 +167,7 @@ def core_signal_dates(ind: pd.DataFrame, cfg: dict) -> list[int]:
         aux = sum([
             row["close"] > row["ma20"] and row["close"] > row["ma60"],
             cfg["rsi_min"] <= row["rsi"] <= cfg["rsi_max"],
-            row.get("value_ma20", np.nan) > row.get("value_ma60", np.nan),
+            _value_up(row, cfg),
         ])
         if aux >= cfg["aux_min_for_core"]:
             out.append(i)
