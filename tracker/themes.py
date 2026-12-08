@@ -1,0 +1,193 @@
+"""테마 자금유입 판정.
+
+테마 = 농협 매매가능 ETF 에 붙은 테마 이름 (data/universe.csv).
+국내 테마는 ETF 구성종목(PDF)의 거래대금 · 외국인/기관 순매수 · 확산으로,
+해외 전용 테마는 해당 ETF 들의 거래대금 · 확산으로 판단한다.
+"""
+from __future__ import annotations
+
+import math
+
+import numpy as np
+import pandas as pd
+
+SKIP_THEMES = {"시장대표지수", "기타"}
+
+
+def weeks_up(value: pd.Series) -> pd.Series:
+    """주간 거래대금이 직전 12주 평균을 넘은 연속 주 수를, 날짜별로 돌려준다."""
+    if value.dropna().empty:
+        return pd.Series(0, index=value.index)
+    wk = value.resample("W-FRI").sum(min_count=1)
+    base = wk.shift(1).rolling(12, min_periods=4).mean()
+    up = (wk > base).astype(int)
+    streak = up.groupby((up != up.shift()).cumsum()).cumsum() * up
+    daily = streak.reindex(value.index, method="ffill")
+    return daily.fillna(0).astype(int)
+
+
+def consecutive_true(flags: pd.Series) -> int:
+    n = 0
+    for v in reversed(flags.tolist()):
+        if v:
+            n += 1
+        else:
+            break
+    return n
+
+
+def _ret(close: pd.DataFrame, days: int) -> pd.DataFrame:
+    return close / close.shift(days) - 1
+
+
+def theme_series(
+    *,
+    theme: str,
+    etfs: list[dict],
+    etf_close: pd.DataFrame,
+    etf_value: pd.DataFrame,
+    pdf: pd.DataFrame,
+    stock_close: pd.DataFrame,
+    stock_value: pd.DataFrame,
+    flow_net: pd.DataFrame,
+    bench_dom: pd.Series,
+    bench_ovs: pd.Series,
+    cfg: dict,
+) -> dict | None:
+    """테마 하나의 지표 시계열과 최신 판정."""
+    t = cfg["theme"]
+    codes = [e["code"] for e in etfs if e["code"] in etf_close.columns]
+    if not codes:
+        return None
+    dom_codes = [e["code"] for e in etfs if e["region"] == "국내" and e["code"] in etf_close.columns]
+
+    stocks: dict[str, float] = {}
+    if dom_codes and not pdf.empty:
+        sub = pdf[pdf["code"].isin(dom_codes) & (pdf["weight"] >= t["min_constituent_weight"])]
+        stocks = (sub.groupby("ticker")["weight"].sum() / len(dom_codes)).to_dict()
+        stocks = {k: v for k, v in stocks.items() if k in stock_close.columns}
+
+    use_stocks = len(stocks) >= 3 and not stock_close.empty
+    idx = stock_close.index if use_stocks else etf_close.index
+
+    if use_stocks:
+        tick = list(stocks)
+        value = stock_value[tick].sum(axis=1, min_count=1)
+        sc = stock_close[tick]
+        ma = sc.rolling(t["breadth_ma"], min_periods=t["breadth_ma"]).mean()
+        breadth = (sc > ma).sum(axis=1) / sc.notna().sum(axis=1).replace(0, np.nan) * 100
+        if not flow_net.empty:
+            fl = flow_net.reindex(index=idx, columns=tick).fillna(0).sum(axis=1)
+            fl_sum = fl.rolling(t["flow_days"], min_periods=5).sum()
+            val_sum = value.rolling(t["flow_days"], min_periods=5).sum()
+            flow = fl_sum / val_sum.replace(0, np.nan) * 100   # 거래대금 대비 순매수 비율(%)
+            flow_5d = fl.rolling(5, min_periods=3).sum()
+            flow_amt = fl_sum
+            flow_available = flow_net.index.nunique() >= 5
+        else:
+            flow = flow_5d = flow_amt = None
+            flow_available = False
+        basis = "구성종목"
+    else:
+        value = etf_value[codes].sum(axis=1, min_count=1)
+        ec = etf_close[codes]
+        ma = ec.rolling(t["breadth_ma"], min_periods=t["breadth_ma"]).mean()
+        breadth = (ec > ma).sum(axis=1) / ec.notna().sum(axis=1).replace(0, np.nan) * 100
+        flow = flow_5d = flow_amt = None
+        flow_available = False
+        basis = "ETF"
+
+    value = value.dropna()
+    if len(value) < 61:
+        return None
+    vr = value.rolling(20).mean() / value.rolling(60).mean()
+    wu = weeks_up(value)
+    value_pass = (vr >= t["value_ratio_min"]) & (wu >= t["value_weeks_min"])
+
+    region_dom = bool(dom_codes)
+    bench = bench_dom if region_dom else bench_ovs
+    er_codes = dom_codes or codes
+    theme_ret = _ret(etf_close[er_codes], t["excess_days"]).mean(axis=1)
+    bench_ret = bench / bench.shift(t["excess_days"]) - 1
+    excess = ((theme_ret - bench_ret) * 100).reindex(value.index)
+    excess_pass = excess > 0
+
+    breadth = breadth.reindex(value.index)
+    breadth_pass = breadth >= t["breadth_min_pct"]
+
+    crit = {"value_trend": value_pass.reindex(value.index).fillna(False),
+            "excess_return": excess_pass.fillna(False),
+            "breadth": breadth_pass.fillna(False)}
+    if flow is not None and flow_available:
+        flow = flow.reindex(value.index)
+        crit["flow"] = (flow > 0).fillna(False) & (flow_5d.reindex(value.index) > 0).fillna(False)
+    passes = sum(c.astype(int) for c in crit.values())
+    need = math.ceil(t["pass_ratio"] * len(crit))
+    ok = passes >= need
+
+    streak = consecutive_true(ok)
+    spike = value / value.rolling(20).mean()
+    recent_spike = bool((spike.iloc[-3:] >= t["event_spike_x"]).any())
+    was_ok_recent = bool(ok.iloc[-21:-1].any())
+
+    if ok.iloc[-1] and streak >= t["confirm_days"]:
+        status = "유입 확인"
+    elif ok.iloc[-1]:
+        status = "유입 초기"
+    elif recent_spike and not value_pass.iloc[-1]:
+        status = "이벤트성"
+    elif was_ok_recent:
+        status = "이탈"
+    else:
+        status = "관찰"
+
+    last = value.index[-1]
+    raw = {
+        "value_trend": float(vr.iloc[-1]),
+        "excess_return": float(excess.iloc[-1]) if pd.notna(excess.iloc[-1]) else None,
+        "breadth": float(breadth.iloc[-1]) if pd.notna(breadth.iloc[-1]) else None,
+        "flow": float(flow.iloc[-1]) if (flow is not None and flow_available and pd.notna(flow.iloc[-1])) else None,
+    }
+    return {
+        "theme": theme,
+        "basis": basis,
+        "region": "국내" if region_dom else "해외",
+        "etf_codes": codes,
+        "n_stocks": len(stocks) if use_stocks else 0,
+        "top_stocks": sorted(stocks, key=stocks.get, reverse=True)[:8] if use_stocks else [],
+        "raw": raw,
+        "value_ratio": round(raw["value_trend"], 2),
+        "weeks_up": int(wu.iloc[-1]),
+        "flow_amt": float(flow_amt.iloc[-1]) if flow_amt is not None and flow_available and pd.notna(flow_amt.iloc[-1]) else None,
+        "excess": None if raw["excess_return"] is None else round(raw["excess_return"], 2),
+        "breadth": None if raw["breadth"] is None else round(raw["breadth"], 1),
+        "criteria": {k: bool(v.iloc[-1]) for k, v in crit.items()},
+        "passes": int(passes.iloc[-1]),
+        "n_criteria": len(crit),
+        "streak_days": streak,
+        "status": status,
+        "spike_today": round(float(spike.iloc[-1]), 2) if pd.notna(spike.iloc[-1]) else None,
+        "asof": last.strftime("%Y-%m-%d"),
+        "value_series": value.iloc[-60:],
+    }
+
+
+def score(results: list[dict], cfg: dict) -> list[dict]:
+    """테마 간 백분위 순위로 0~100 점수. 순매수 자료가 없는 테마는 나머지 항목으로 비중을 다시 나눈다."""
+    w = cfg["theme"]["weights"]
+    keys = list(w)
+    df = pd.DataFrame([{k: r["raw"].get(k) for k in keys} for r in results])
+    pct = df.rank(pct=True)
+    for i, r in enumerate(results):
+        tot = wsum = 0.0
+        for k in keys:
+            v = pct.loc[i, k]
+            if pd.notna(v):
+                tot += v * w[k]
+                wsum += w[k]
+        r["score"] = round(tot / wsum * 100) if wsum else 0
+    order = {"유입 확인": 0, "유입 초기": 1, "관찰": 2, "이벤트성": 3, "이탈": 4}
+    results.sort(key=lambda r: (order.get(r["status"], 9), -r["score"]))
+    for n, r in enumerate(results, 1):
+        r["rank"] = n
+    return results

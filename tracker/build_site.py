@@ -1,0 +1,122 @@
+"""저장된 결과(data/history/*.json)를 합쳐 site/data/latest.json 을 만든다."""
+from __future__ import annotations
+
+import csv
+import json
+from datetime import datetime, timedelta, timezone
+
+from .config import DATA, HISTORY, SITE_DATA, calendar, settings, universe
+
+KST = timezone(timedelta(hours=9))
+EARLY = ("유입 초기", "유입 확인")
+
+
+def _read(p):
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def _after_effect(series: dict[str, float], day: str) -> dict:
+    """뉴스가 나온 날 이후 테마 거래대금 변화 (직전 20거래일 평균 대비 %)."""
+    dates = sorted(series)
+    before = [series[d] for d in dates if d < day][-20:]
+    after = [series[d] for d in dates if d >= day]
+    if len(before) < 5 or not after:
+        return {}
+    base = sum(before) / len(before)
+    out = {"d1": round(after[0] / base * 100 - 100, 1)}
+    if len(after) >= 5:
+        out["w1"] = round(sum(after[:5]) / 5 / base * 100 - 100, 1)
+    return out
+
+
+def build() -> dict:
+    cfg = settings()
+    kr = _read(HISTORY / "kr_latest.json")
+    gl = _read(HISTORY / "global_latest.json")
+    nw = _read(HISTORY / "news.json")
+    status = _read(HISTORY / "status.json")
+    uni = universe()
+    today = datetime.now(KST).strftime("%Y-%m-%d")
+
+    from .regime import judge as regime_judge
+
+    regime = regime_judge(gl, kr.get("domestic", {}), cfg)
+
+    themes = kr.get("themes", [])
+    series = {t["theme"]: t.pop("value_series", {}) for t in themes}
+    us_by_theme: dict[str, list[dict]] = {}
+    for u in gl.get("us_themes", []):
+        us_by_theme.setdefault(u["theme"], []).append(u)
+    for t in themes:
+        lead = [u for u in us_by_theme.get(t["theme"], []) if u["strong"]]
+        t["us_lead"] = [u["name"] for u in lead]
+        t["spark"] = [round(v / 1e8) for v in list(series.get(t["theme"], {}).values())[-40:]]
+    for u in gl.get("us_themes", []):
+        u["nh_etfs"] = sum(1 for x in uni if u["theme"] in x["themes"])
+
+    # 결론 ②: 새로 떠오르는 테마 = 유입 초기 우선, 그다음 유입 확인 중 오래되지 않은 것
+    rising = [t for t in themes if t["status"] == "유입 초기"]
+    rising += [t for t in themes if t["status"] == "유입 확인"]
+    rising = rising[:5]
+
+    # 결론 ③: 진입 신호 ETF (테마 전제조건 충족)
+    etfs = kr.get("etfs", [])
+    for e in etfs:
+        only_broad = all(t in ("시장대표지수", "기타") for t in e["themes"])
+        e["theme_ok"] = (e.get("theme_status") in EARLY) or (only_broad and regime["label"] == "공격")
+    picks = sorted([e for e in etfs if e.get("level", 0) >= 3 and e["theme_ok"]],
+                   key=lambda e: (-e["level"], e.get("disparity") or 999))
+
+    # 뉴스: 테마 거래대금 사후 변화 붙이기
+    news_themes = []
+    for n in nw.get("themes", [])[:200]:
+        n = dict(n)
+        n["after"] = _after_effect(series.get(n["theme"], {}), n["time"][:10])
+        n["nh_etfs"] = sum(1 for x in uni if n["theme"] in x["themes"])
+        news_themes.append(n)
+    people = []
+    for n in nw.get("people", [])[:200]:
+        people.append(dict(n))
+
+    events = [e for e in calendar() if str(e.get("date", "")) >= today]
+    events.sort(key=lambda e: str(e["date"]))
+
+    # 농협 목록 상태
+    asof = max((u["asof"] for u in uni), default="")
+    stale_days = (datetime.strptime(today, "%Y-%m-%d") - datetime.strptime(asof, "%Y-%m-%d")).days if asof else None
+    changes = []
+    p = DATA / "universe_changes.csv"
+    if p.exists():
+        with p.open(encoding="utf-8-sig") as f:
+            changes = [dict(zip(["date", "change", "code", "name"], r)) for r in csv.reader(f)][-30:]
+    counts = {}
+    for u in uni:
+        counts[u["region"]] = counts.get(u["region"], 0) + 1
+
+    out = {
+        "generated": datetime.now(KST).strftime("%Y-%m-%d %H:%M"),
+        "kr_asof": kr.get("asof"), "kr_updated": kr.get("updated"),
+        "global_updated": gl.get("updated"),
+        "status": status,
+        "regime": regime,
+        "rising": [{k: t[k] for k in ("theme", "status", "weeks_up", "streak_days", "value_ratio", "us_lead", "score", "region")} for t in rising],
+        "picks": picks[:8],
+        "domestic": kr.get("domestic", {}),
+        "global": {k: gl.get(k, []) for k in ("indices", "macro", "countries", "us_themes")},
+        "themes": themes,
+        "etfs": sorted(etfs, key=lambda e: (-e.get("level", 0), e.get("disparity") or 999)),
+        "news": {"themes": news_themes, "market": nw.get("market", [])[:40], "people": people},
+        "events": events[:20],
+        "universe": {"asof": asof, "count": len(uni), "by_region": counts, "stale_days": stale_days,
+                     "stale": stale_days is not None and stale_days > cfg["data"]["universe_stale_days"],
+                     "changes": changes},
+        "backtest": kr.get("backtest", {}),
+        "settings": cfg,
+    }
+    SITE_DATA.mkdir(parents=True, exist_ok=True)
+    (SITE_DATA / "latest.json").write_text(json.dumps(out, ensure_ascii=False, default=str), encoding="utf-8")
+    return out
+
+
+if __name__ == "__main__":
+    build()

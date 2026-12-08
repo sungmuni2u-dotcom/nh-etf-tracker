@@ -1,0 +1,78 @@
+# 글로벌 시장 · 매크로 · 뉴스 수집 대상
+
+# 미국 지수와 위험 지표 (Yahoo Finance 기호)
+us_indices:
+  - {key: sp500, name: "S&P500", symbol: "^GSPC"}
+  - {key: ndx, name: "나스닥100", symbol: "^NDX"}
+  - {key: sox, name: "필라델피아 반도체", symbol: "^SOX"}
+  - {key: rut, name: "러셀2000", symbol: "^RUT"}
+  - {key: vix, name: "VIX", symbol: "^VIX"}
+  - {key: dxy, name: "달러인덱스", symbol: "DX-Y.NYB"}
+
+# 매크로 지표: 주 출처와 교차 확인 출처
+macro:
+  - {key: usdkrw, name: "원/달러", unit: "원", yahoo: "KRW=X", fred: "DEXKOUS", tolerance_pct: 1.0}
+  - {key: us10y, name: "미국 10년 금리", unit: "%", yahoo: "^TNX", fred: "DGS10", tolerance_abs: 0.15}
+  - {key: gold, name: "금", unit: "$/oz", yahoo: "GC=F"}
+  - {key: wti, name: "원유(WTI)", unit: "$/bbl", yahoo: "CL=F", fred: "DCOILWTICO", tolerance_pct: 3.0}
+  - {key: vix, name: "VIX", unit: "", yahoo: "^VIX", fred: "VIXCLS", tolerance_pct: 5.0}
+
+# 국가별 흐름
+countries:
+  - {name: "미국", symbol: "^GSPC"}
+  - {name: "한국", symbol: "^KS11"}
+  - {name: "일본", symbol: "^N225"}
+  - {name: "중국·홍콩", symbol: "^HSI"}
+  - {name: "대만", symbol: "^TWII"}
+  - {name: "독일", symbol: "^GDAXI"}
+
+# 미국 테마 ETF → 국내 테마 연결 (선행 신호). theme 은 data/universe.csv 의 테마 이름
+us_themes:
+  benchmark: "SPY"
+  items:
+    - {name: "반도체", symbols: ["SMH", "SOXX"], theme: "반도체"}
+    - {name: "AI 소프트웨어", symbols: ["IGV"], theme: "AI·소프트웨어"}
+    - {name: "로봇·휴머노이드", symbols: ["BOTZ", "ROBO"], theme: "로봇·휴머노이드"}
+    - {name: "원전·우라늄", symbols: ["URA", "NLR"], theme: "원전"}
+    - {name: "전력 인프라", symbols: ["GRID"], theme: "전력설비·인프라"}
+    - {name: "2차전지", symbols: ["LIT"], theme: "2차전지·전기차"}
+    - {name: "방산·항공", symbols: ["ITA"], theme: "방산"}
+    - {name: "우주", symbols: ["UFO"], theme: "우주항공·드론"}
+    - {name: "사이버보안", symbols: ["CIBR"], theme: "보안·양자"}
+    - {name: "양자컴퓨팅", symbols: ["QTUM"], theme: "보안·양자"}
+    - {name: "금융", symbols: ["XLF"], theme: "금융·증권·은행"}
+    - {name: "바이오", symbols: ["XBI"], theme: "바이오·헬스케어"}
+    - {name: "에너지", symbols: ["XLE"], theme: "에너지·원자재"}
+    - {name: "친환경", symbols: ["ICLN"], theme: "친환경·수소"}
+
+# 국내 시장 대표 (벤치마크)
+benchmarks:
+  domestic: "069500"   # KODEX 200
+  overseas: "360750"   # TIGER 미국S&P500
+
+# 뉴스: Google 뉴스 RSS 검색어. 제목과 링크만 보여준다(해석 없음)
+news:
+  days: 7
+  max_per_query: 15
+  theme_queries:
+    반도체: ["반도체 HBM", "삼성전자 SK하이닉스"]
+    AI·소프트웨어: ["AI 데이터센터 투자"]
+    로봇·휴머노이드: ["휴머노이드 로봇", "로봇 ETF"]
+    원전: ["원전 수주", "SMR 원전"]
+    전력설비·인프라: ["전력기기 변압기", "전력망 투자"]
+    2차전지·전기차: ["2차전지 배터리", "전기차 판매"]
+    방산: ["방산 수출"]
+    우주항공·드론: ["우주항공 발사"]
+    조선·해운: ["조선 수주", "해운 운임"]
+    화장품·소비: ["화장품 수출 K뷰티"]
+    금융·증권·은행: ["은행주 밸류업", "증권주"]
+    보안·양자: ["사이버 보안 해킹", "양자컴퓨터"]
+    바이오·헬스케어: ["바이오 기술수출"]
+  market_queries:
+    - {label: "국내 증시", q: "코스피 외국인 순매수", lang: ko}
+    - {label: "해외 증시", q: "stock market Fed rates", lang: en}
+  people:
+    - {name: "트럼프", queries: [{q: "트럼프 발언 관세", lang: ko}, {q: "Trump says tariffs", lang: en}]}
+    - {name: "젠슨 황", queries: [{q: "젠슨 황", lang: ko}, {q: "Jensen Huang says", lang: en}]}
+    - {name: "머스크", queries: [{q: "일론 머스크 테슬라", lang: ko}, {q: "Elon Musk says", lang: en}]}
+    - {name: "파월", queries: [{q: "파월 연준 금리", lang: ko}, {q: "Powell Fed rates", lang: en}]}

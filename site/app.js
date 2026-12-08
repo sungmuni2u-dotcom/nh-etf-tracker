@@ -1,0 +1,203 @@
+"use strict";
+let D = null;
+const $app = document.getElementById("app");
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const num = (v, d = 1) => (v === null || v === undefined || Number.isNaN(v) ? "–" : Number(v).toLocaleString("ko-KR", { maximumFractionDigits: d, minimumFractionDigits: 0 }));
+const pct = (v, d = 1) => (v === null || v === undefined ? "–" : `<span class="${v > 0 ? "up" : v < 0 ? "down" : ""}">${v > 0 ? "+" : ""}${num(v, d)}%</span>`);
+const eok = (won) => (won === null || won === undefined ? "–" : `${won > 0 ? "+" : ""}${num(won / 1e8, 0)}억`);
+const jo = (won) => (won === null || won === undefined ? "–" : `${won > 0 ? "+" : ""}${num(won / 1e12, 2)}조`);
+const safeUrl = (u) => (/^https?:\/\//i.test(u || "") ? esc(u) : "#");
+
+function spark(vals, w = 110, h = 28, color = "#3E6FE8") {
+  const v = (vals || []).filter((x) => x !== null && x !== undefined);
+  if (v.length < 2) return "";
+  const mn = Math.min(...v), mx = Math.max(...v), r = mx - mn || 1;
+  const pts = v.map((x, i) => `${((i / (v.length - 1)) * w).toFixed(1)},${(h - 2 - ((x - mn) / r) * (h - 4)).toFixed(1)}`).join(" ");
+  return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline fill="none" stroke="${color}" stroke-width="1.6" points="${pts}"/></svg>`;
+}
+
+const verdictBadge = (v) => {
+  const cls = { "핵심 진입 신호": "b-core", "진입 검토": "b-review", "과열·눌림 대기": "b-hot", "주의(이탈 신호)": "b-hot" }[v] || "";
+  return `<span class="badge ${cls}">${esc(v)}</span>`;
+};
+const statusBadge = (s) => {
+  const cls = { "유입 확인": "b-core", "유입 초기": "b-in", "이벤트성": "b-event", "이탈": "b-hot" }[s] || "";
+  return `<span class="badge ${cls}">${esc(s || "–")}</span>`;
+};
+const ox = (b) => (b === null || b === undefined ? '<span class="no">–</span>' : b ? '<span class="ok">O</span>' : '<span class="no">X</span>');
+const empty = (msg) => `<div class="empty">${esc(msg)}</div>`;
+
+function header() {
+  const st = D.status || {};
+  const bad = Object.entries(st).filter(([, v]) => v && v.ok === false).map(([k]) => k);
+  const u = D.universe || {};
+  document.getElementById("meta").innerHTML = [
+    `국내 기준 ${esc(D.kr_asof || "수집 전")}`,
+    `국내 갱신 ${esc(D.kr_updated || "–")}`,
+    `글로벌 갱신 ${esc(D.global_updated || "–")}`,
+    `농협 목록 ${esc(u.asof || "–")} (${u.count || 0}개)`,
+    bad.length ? `<span class="bad">갱신 실패: ${esc(bad.join(", "))}</span>` : "",
+  ].filter(Boolean).map((x) => `<span>${x}</span>`).join("");
+}
+
+// ───────── 홈 ─────────
+function home() {
+  const r = D.regime || {};
+  const rcls = r.label === "공격" ? "b-attack" : r.label === "방어" ? "b-defend" : "";
+  const parts = (r.parts || []).map((p) => `<div class="kv"><span>${esc(p.name)}</span><span>${esc(p.detail)} <b>${p.score > 0 ? "+" : ""}${p.score}</b></span></div>`).join("");
+  const rising = (D.rising || []).map((t) => `<div class="kv"><span><b>${esc(t.theme)}</b> ${statusBadge(t.status)}</span><span>거래대금 ${num(t.value_ratio, 2)}배 · ${t.weeks_up}주째 ▲ · 미국 선행 ${t.us_lead && t.us_lead.length ? "O" : "X"}</span></div>`).join("");
+  const picks = (D.picks || []).map((e) => `<div class="kv ${e.verdict === "핵심 진입 신호" ? "hl" : ""}"><span><b>${esc(e.name)}</b> ${verdictBadge(e.verdict)}</span><span>이격도120 ${num(e.disparity)} · RSI ${num(e.rsi)}</span></div>`).join("");
+  const dom = D.domestic || {};
+  const mac = Object.fromEntries(((D.global || {}).macro || []).map((m) => [m.key, m]));
+  const card = (title, val, sub, sp) => `<div class="card"><span class="muted">${title}</span><span style="font-size:18px;font-weight:700">${val}</span>${sp || ""}<span class="muted">${sub}</span></div>`;
+  const mcard = (k, unit) => {
+    const m = mac[k];
+    if (!m) return card(k, "–", "수집 전");
+    return card(esc(m.name), `${num(m.last, 2)} ${esc(unit || m.unit || "")}`, `20일 ${pct(m.chg_20d)} · ${esc(m.source)} ${esc(m.asof)}${m.check ? " · " + esc(m.check) : ""}`, spark(m.spark));
+  };
+  const alerts = [];
+  if (D.universe && D.universe.stale) alerts.push(`농협 매매가능 목록이 ${D.universe.stale_days}일 지났습니다. 새 엑셀을 uploads 폴더에 올려 주세요.`);
+  Object.entries(D.status || {}).forEach(([k, v]) => v && v.ok === false && alerts.push(`${k} 갱신 실패: ${(v.errors || []).slice(0, 2).join(" / ")}`));
+
+  $app.innerHTML = `
+  ${alerts.map((a) => `<div class="alert">${esc(a)}</div>`).join("")}
+  <section class="card" style="background:none;border:none;padding:0">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:baseline"><h1>오늘의 결론</h1><span class="muted">매일 이 3칸만 확인 · 아래는 근거</span></div>
+    <div class="grid">
+      <div class="card key"><span class="muted"><b>① 오늘의 국면</b></span><span class="big"><span class="badge ${rcls}" style="font-size:20px">${esc(r.label || "–")}</span> <span class="muted">점수 ${r.score ?? "–"}</span></span>${parts || empty("지표 수집 전")}<span class="muted">방어 국면이면 ②·③이 좋아도 현금 유지</span></div>
+      <div class="card key"><span class="muted"><b>② 새로 떠오르는 테마</b></span>${rising || empty("유입 초기·확인 테마 없음")}<a href="#themes" class="muted">테마 전체 보기</a></div>
+      <div class="card key blue"><span class="muted" style="color:var(--blue)"><b>③ 진입 신호 ETF (농협 매수 가능)</b></span>${picks || empty("테마 조건과 진입 조건을 함께 충족한 ETF 없음")}<span class="muted">필수: 이격도(120) ≤ ${D.settings.signal.disparity_max} · MACD 0선 위</span></div>
+    </div>
+  </section>
+  <section class="grid small">
+    ${mcard("usdkrw")}${mcard("us10y")}${mcard("vix")}${mcard("gold")}${mcard("wti")}
+    ${card("외국인 20일 누적", jo(dom.foreign_20d), `기관 ${jo(dom.inst_20d)}`, spark(dom.foreign_spark))}
+    ${card("시장 거래대금", dom.market_value ? num(dom.market_value / 1e12, 1) + "조" : "–", `20일 평균 대비 ${pct(dom.market_value_vs20)}`, spark(dom.market_value_spark))}
+    ${card("ADR (20일)", `${num(dom.adr_kospi)} / ${num(dom.adr_kosdaq)}`, "코스피 / 코스닥 · 과열 120 · 침체 75")}
+  </section>
+  ${themeTable((D.themes || []).slice(0, 10), "테마 자금유입 상위 10")}
+  ${usThemeTable()}
+  ${newsBlock(8)}`;
+}
+
+// ───────── 테마 ─────────
+function themeTable(rows, title) {
+  if (!rows.length) return `<section class="card"><h2>${title}</h2>${empty("국내 데이터 수집 전입니다.")}</section>`;
+  const w = D.settings.theme.weights;
+  const body = rows.map((t) => `<tr>
+    <td>${t.rank}</td><td><b>${esc(t.theme)}</b><div class="muted">${esc(t.region)} · ${esc(t.basis)} 기준${t.n_stocks ? " " + t.n_stocks + "종목" : ""}</div></td>
+    <td><b>${t.score}</b></td>
+    <td>${ox(t.criteria.value_trend)} ${num(t.value_ratio, 2)}배 · ${t.weeks_up}주</td>
+    <td>${t.criteria.flow === undefined ? '<span class="no">자료 없음</span>' : ox(t.criteria.flow) + " " + eok(t.flow_amt)}</td>
+    <td>${ox(t.criteria.excess_return)} ${t.excess === null ? "–" : (t.excess > 0 ? "+" : "") + num(t.excess, 1) + "%p"}</td>
+    <td>${ox(t.criteria.breadth)} ${num(t.breadth, 0)}%</td>
+    <td>${t.streak_days}일</td>
+    <td>${(t.us_lead || []).map(esc).join(", ") || "–"}</td>
+    <td>${statusBadge(t.status)}</td>
+    <td>${spark(t.spark, 90, 24)}</td></tr>`).join("");
+  return `<section class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h2>${title}</h2><span class="muted">통과: ${D.settings.theme.pass_ratio * 100}% 이상 · ${D.settings.theme.confirm_days}거래일 이상 이어지면 유입 확인</span></div>
+  <div class="tbl"><table><thead><tr><th>순위</th><th>테마</th><th>점수</th><th>거래대금 지속 (${w.value_trend}%)</th><th>외국인·기관 20일 (${w.flow}%)</th><th>4주 초과수익 (${w.excess_return}%)</th><th>확산 (${w.breadth}%)</th><th>연속</th><th>미국 선행</th><th>판정</th><th>거래대금 추이</th></tr></thead><tbody>${body}</tbody></table></div></section>`;
+}
+
+function themesPage() {
+  $app.innerHTML = themeTable(D.themes || [], "테마 자금흐름 전체") + (D.themes || []).filter((t) => t.top_stocks && t.top_stocks.length).map((t) =>
+    `<section class="card"><h3>${esc(t.theme)} ${statusBadge(t.status)}</h3><span class="muted">주요 구성종목: ${t.top_stocks.map((s) => esc(s.name)).join(", ")}</span>
+     <span class="muted">농협 ETF: ${(D.etfs || []).filter((e) => e.themes.includes(t.theme)).map((e) => esc(e.name)).join(", ")}</span></section>`).join("");
+}
+
+// ───────── 신호 ─────────
+let sigFilter = "전체";
+function signalsPage() {
+  const groups = ["전체", "핵심 진입 신호", "진입 검토", "과열·눌림 대기", "관찰", "국내", "해외"];
+  const rows = (D.etfs || []).filter((e) => sigFilter === "전체" || e.verdict === sigFilter || e.region === sigFilter);
+  const body = rows.map((e) => `<tr>
+    <td><b>${esc(e.name)}</b><div class="muted">${esc(e.code)} · ${esc(e.region)} · ${e.grade}등급${e.tags ? " · " + esc(e.tags) : ""}</div></td>
+    <td>${verdictBadge(e.verdict)}<div class="muted">${(e.reasons || []).map(esc).join(" · ")}</div></td>
+    <td>${(e.themes || []).map(esc).join(", ")}</td><td>${statusBadge(e.theme_status)}</td>
+    <td>${num(e.close, 0)} ${pct(e.chg_1d, 2)}</td><td>${spark(e.spark, 90, 24)}</td>
+    <td><b>${num(e.disparity)}</b></td>
+    <td>${e.macd_above_zero === undefined ? "–" : ox(e.macd_above_zero)} ${e.macd_core_cross ? '<span class="badge b-core">재돌파</span>' : ""}</td>
+    <td>${esc(e.ma_order || "–")}</td><td>${num(e.rsi)}</td><td>${e.aux ? ox(e.aux.value) : "–"}</td>
+    </tr>`).join("");
+  $app.innerHTML = `<section class="card"><h2>진입 신호 · 농협 매매가능 ETF</h2>
+    <div class="muted">필수: 120일 이격도 ≤ ${D.settings.signal.disparity_max} · MACD 0선 위 / 핵심 ★: 0선 위 눌림 후 MACD선이 시그널선 상향 돌파 / 보조: 20·60일선 위, RSI ${D.settings.signal.rsi_min}~${D.settings.signal.rsi_max}, 거래대금 증가</div>
+    <div class="filters">${groups.map((g) => `<button class="${g === sigFilter ? "on" : ""}" data-f="${esc(g)}">${esc(g)}</button>`).join("")}</div>
+    <div class="tbl"><table><thead><tr><th>ETF</th><th>판정</th><th>테마</th><th>테마 판정</th><th>종가</th><th>60일</th><th>이격도120 ★</th><th>MACD 0선 ★</th><th>이평</th><th>RSI</th><th>거래대금</th></tr></thead><tbody>${body || `<tr><td colspan="11">${empty("해당 ETF 없음")}</td></tr>`}</tbody></table></div></section>
+    ${backtestBlock()}`;
+  $app.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => { sigFilter = b.dataset.f; signalsPage(); }));
+}
+
+function backtestBlock() {
+  const b = D.backtest || {};
+  const h = b.horizons || {};
+  const rows = Object.entries(h).map(([k, v]) => `<tr><td>${esc(k)} 뒤</td><td>${v.n}</td><td>${pct(v.avg, 2)}</td><td>${pct(v.median, 2)}</td><td>${num(v.win)}%</td></tr>`).join("");
+  return `<section class="card"><h2>핵심 진입 신호 과거 검증</h2><span class="muted">${esc(b.period_from || "")} ~ ${esc(b.period_to || "")} · 농협 매매가능 ETF 전체 · 신호 ${b.signals ?? 0}회 · 과거 결과가 미래를 보장하지 않습니다</span>
+  <div class="tbl"><table><thead><tr><th>기간</th><th>신호 수</th><th>평균 수익률</th><th>중앙값</th><th>상승 확률</th></tr></thead><tbody>${rows || `<tr><td colspan="5">${empty("검증할 데이터가 아직 부족합니다")}</td></tr>`}</tbody></table></div></section>`;
+}
+
+// ───────── 글로벌 ─────────
+function usThemeTable() {
+  const rows = ((D.global || {}).us_themes || []).map((u) => `<tr><td><b>${esc(u.name)}</b><div class="muted">${u.symbols.map(esc).join(", ")}</div></td>
+    <td>${pct(u.excess_20d)}p</td><td>${num(u.value_ratio, 2)}배 · ${u.weeks_up}주</td><td>${u.streak_days}일</td><td>${esc(u.theme)}</td><td>${u.nh_etfs}개</td><td>${u.strong ? '<span class="badge b-in">강세</span>' : '<span class="badge">–</span>'}</td></tr>`).join("");
+  return `<section class="card"><h2>미국 테마 강도 → 국내 연결</h2><span class="muted">미국 테마 ETF의 S&amp;P500 대비 4주 초과수익과 거래대금 추세. 미국에서 먼저 강해진 테마는 국내 선행 신호로 봅니다.</span>
+  <div class="tbl"><table><thead><tr><th>미국 테마</th><th>4주 초과수익</th><th>거래대금 추세</th><th>연속</th><th>국내 연결 테마</th><th>농협 ETF</th><th>판정</th></tr></thead><tbody>${rows || `<tr><td colspan="7">${empty("글로벌 데이터 수집 전")}</td></tr>`}</tbody></table></div></section>`;
+}
+
+function globalPage() {
+  const g = D.global || {};
+  const box = (x, extra = "") => `<div class="card"><span class="muted">${esc(x.name)}</span><span style="font-size:18px;font-weight:700">${num(x.last, 2)}</span>${spark(x.spark)}<span class="muted">1일 ${pct(x.chg_1d, 2)} · 20일 ${pct(x.chg_20d)} · 20일선 ${x.above_ma20 ? "위" : "아래"}${extra}</span><span class="muted">${esc(x.asof || "")}</span></div>`;
+  const macro = (g.macro || []).map((m) => box(m, ` · ${esc(m.source)}${m.fred_last !== undefined ? ` / FRED ${num(m.fred_last, 2)} (${esc(m.fred_asof)})` : ""}${m.check ? ` · <b>${esc(m.check)}</b>` : ""}`)).join("");
+  const countries = (g.countries || []).map((c) => `<div class="kv"><span>${esc(c.name)}</span><span>20일 ${pct(c.chg_20d)} · 1일 ${pct(c.chg_1d, 2)}</span></div>`).join("");
+  $app.innerHTML = `<section><h2 style="margin-bottom:10px">미국 지수 · 위험 지표</h2><div class="grid small">${(g.indices || []).map((x) => box(x)).join("") || empty("수집 전")}</div></section>
+  <section><h2 style="margin-bottom:10px">매크로 (금리 · 환율 · 금 · 원유 · VIX)</h2><div class="grid small">${macro || empty("수집 전")}</div><p class="muted">Yahoo 값을 FRED(공식) 값과 교차 확인합니다. 차이가 크면 '확인 필요'로 표시합니다. FRED 원유·금리는 하루~며칠 늦게 반영됩니다.</p></section>
+  <div class="row">${usThemeTable()}<section class="card"><h2>국가별 흐름</h2>${countries || empty("수집 전")}</section></div>`;
+}
+
+// ───────── 뉴스 ─────────
+function newsBlock(limit) {
+  const n = D.news || {};
+  const rows = (n.themes || []).slice(0, limit).map((x) => `<tr><td>${esc(x.time)}</td><td>${esc(x.theme)}</td><td class="wrap"><a href="${safeUrl(x.link)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a> <span class="muted">${esc(x.source)}</span></td><td>${x.nh_etfs}개</td><td>${x.after && x.after.d1 !== undefined ? pct(x.after.d1) : "–"} / ${x.after && x.after.w1 !== undefined ? pct(x.after.w1) : "–"}</td></tr>`).join("");
+  return `<section class="card"><h2>돈의 흐름 관련 뉴스</h2><span class="muted">테마 키워드 기준 · 제목과 링크만 · 오른쪽은 뉴스 뒤 테마 거래대금 변화(직전 20일 평균 대비, 당일 / 5일 평균)</span>
+  <div class="tbl"><table><thead><tr><th>시각</th><th>테마</th><th>제목 (출처)</th><th>농협 ETF</th><th>거래대금 1일 / 1주</th></tr></thead><tbody>${rows || `<tr><td colspan="5">${empty("뉴스 수집 전")}</td></tr>`}</tbody></table></div></section>`;
+}
+
+let person = "전체";
+function newsPage() {
+  const n = D.news || {};
+  const people = ["전체", ...new Set((n.people || []).map((p) => p.person))];
+  const plist = (n.people || []).filter((p) => person === "전체" || p.person === person).slice(0, 60).map((p) =>
+    `<div class="kv"><span class="wrap"><b>${esc(p.person)}</b> · <a href="${safeUrl(p.link)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a> <span class="muted">${esc(p.source)}</span></span><span class="muted">${esc(p.time)}</span></div>`).join("");
+  const market = (n.market || []).slice(0, 20).map((p) => `<div class="kv"><span><span class="badge">${esc(p.label)}</span> <a href="${safeUrl(p.link)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a> <span class="muted">${esc(p.source)}</span></span><span class="muted">${esc(p.time)}</span></div>`).join("");
+  const ev = (D.events || []).map((e) => `<div class="kv"><span>${esc(e.date)} ${esc(e.title)}</span><span class="muted">${esc(e.region || "")}</span></div>`).join("");
+  $app.innerHTML = `${newsBlock(80)}
+  <div class="row"><section class="card"><h2>주요 인사 발언 (보도 제목)</h2><span class="muted">해석 없이 보도 제목과 출처만 보여줍니다.</span>
+  <div class="filters">${people.map((g) => `<button class="${g === person ? "on" : ""}" data-p="${esc(g)}">${esc(g)}</button>`).join("")}</div>${plist || empty("수집 전")}</section>
+  <section class="card"><h2>시장 뉴스</h2>${market || empty("수집 전")}<h2>주요 일정</h2>${ev || empty("config/calendar.yaml 에 일정을 적으면 여기에 나옵니다.")}</section></div>`;
+  $app.querySelectorAll("[data-p]").forEach((b) => b.addEventListener("click", () => { person = b.dataset.p; newsPage(); }));
+}
+
+// ───────── 목록 · 설정 ─────────
+function universePage() {
+  const u = D.universe || {};
+  const ch = (u.changes || []).slice().reverse().map((c) => `<div class="kv"><span>${esc(c.date)} <b>${esc(c.change)}</b> ${esc(c.name)} (${esc(c.code)})</span></div>`).join("");
+  $app.innerHTML = `<div class="row"><section class="card"><h2>농협 매매가능 ETF 목록</h2>
+    <div class="kv"><span>기준일</span><span>${esc(u.asof)}${u.stale ? " · 갱신 필요" : ""}</span></div>
+    ${Object.entries(u.by_region || {}).map(([k, v]) => `<div class="kv"><span>${esc(k)}</span><span>${v}개</span></div>`).join("")}
+    <p class="muted">업데이트: 농협에서 받은 새 엑셀을 GitHub 저장소의 <b>uploads</b> 폴더에 올리면 자동으로 다시 분류되고, 추가·삭제된 ETF가 알림으로 옵니다.</p>
+    <h3>최근 변경</h3>${ch || empty("변경 이력 없음")}</section>
+    <section class="card"><h2>설정 · 기준값</h2><span class="muted">config/settings.yaml 의 숫자를 바꾸면 다음 갱신부터 반영됩니다.</span><pre>${esc(JSON.stringify({ 진입: D.settings.signal, 테마: D.settings.theme, 국면: D.settings.regime }, null, 2))}</pre></section></div>`;
+}
+
+const pages = { home, themes: themesPage, signals: signalsPage, global: globalPage, news: newsPage, universe: universePage };
+function route() {
+  const k = (location.hash || "#home").slice(1);
+  document.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + k));
+  (pages[k] || home)();
+  window.scrollTo(0, 0);
+}
+
+fetch("data/latest.json", { cache: "no-store" })
+  .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then((d) => { D = d; header(); route(); window.addEventListener("hashchange", route); })
+  .catch(() => { $app.innerHTML = empty("아직 데이터가 없습니다. 첫 자동 갱신이 끝나면 표시됩니다."); document.getElementById("meta").textContent = "데이터 없음"; });

@@ -1,0 +1,333 @@
+"""실행 진입점.
+
+  python -m tracker.run kr       # 국내: KRX 수집 + 테마/신호 분석 (매일 저녁)
+  python -m tracker.run global   # 글로벌: 미국·매크로·뉴스 (매일 아침)
+  python -m tracker.run site     # 저장된 결과로 대시보드 데이터만 다시 만들기
+"""
+from __future__ import annotations
+
+import json
+import logging
+import sys
+from datetime import date, datetime, timedelta, timezone
+
+import numpy as np
+import pandas as pd
+
+from . import build_site, globalmkt, indicators, krx, news, notify, store, themes
+from .config import HISTORY, markets, settings, universe
+
+log = logging.getLogger("tracker")
+KST = timezone(timedelta(hours=9))
+KR_FILE = HISTORY / "kr_latest.json"
+GL_FILE = HISTORY / "global_latest.json"
+STATUS_FILE = HISTORY / "status.json"
+
+
+def now_kst() -> str:
+    return datetime.now(KST).strftime("%Y-%m-%d %H:%M")
+
+
+def read_json(p):
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def write_json(p, obj):
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(obj, ensure_ascii=False, indent=1, default=_json_default), encoding="utf-8")
+
+
+def _json_default(o):
+    if isinstance(o, (np.integer,)):
+        return int(o)
+    if isinstance(o, (np.floating,)):
+        return None if np.isnan(o) else float(o)
+    if isinstance(o, (np.bool_,)):
+        return bool(o)
+    if isinstance(o, (pd.Timestamp, date)):
+        return o.strftime("%Y-%m-%d")
+    raise TypeError(type(o))
+
+
+# ───────────────────────── 국내 수집 ─────────────────────────
+def collect_kr(cfg, mk, uni, errors):
+    sleep = lambda: krx._sleep(cfg)  # noqa: E731
+    bench = mk["benchmarks"]["domestic"]
+    bdays = krx.business_days(bench, 400)
+    latest = bdays[-1]
+    log.info("최근 거래일 %s", latest.date())
+
+    # ETF 시세
+    prices = store.load("etf_prices")
+    last_by_code = prices.groupby("code")["date"].max().to_dict() if not prices.empty else {}
+    hist_start = latest - pd.Timedelta(days=cfg["data"]["etf_history_days"])
+    codes = sorted({u["code"] for u in uni} | {bench, mk["benchmarks"]["overseas"]})
+    new = []
+    for code in codes:
+        start = last_by_code.get(code)
+        start = (start - pd.Timedelta(days=7)) if start is not None else hist_start
+        try:
+            df = krx.etf_ohlcv(code, start, latest)
+            if df.empty:
+                errors.append(f"ETF 시세 없음: {code}")
+            new.append(df)
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"ETF 시세 수집 실패 {code}: {e}")
+        sleep()
+    prices = store.upsert("etf_prices", pd.concat(new, ignore_index=True) if new else pd.DataFrame(),
+                          ["date", "code"])
+    prices = prices[prices["date"] >= hist_start]
+    store.save("etf_prices", prices)
+
+    # 구성종목 (국내 ETF)
+    pdf_rows = []
+    for u in uni:
+        if u["region"] != "국내":
+            continue
+        try:
+            pdf_rows.append(krx.etf_pdf(u["code"], latest))
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"구성종목 수집 실패 {u['code']}: {e}")
+        sleep()
+    pdf = pd.concat(pdf_rows, ignore_index=True) if pdf_rows else pd.DataFrame()
+    if not pdf.empty:
+        pdf.insert(0, "date", latest)
+        store.save("pdf", pdf)
+    else:
+        pdf = store.load("pdf")
+
+    # 전 종목 시세 (확산 · ADR · 거래대금)
+    n = cfg["data"]["stock_history_bdays"]
+    stocks = store.load("stocks")
+    have = set(stocks["date"]) if not stocks.empty else set()
+    need = [d for d in bdays[-n:] if d not in have] + ([latest] if latest in have else [])
+    rows = []
+    for d in need:
+        for m in ("KOSPI", "KOSDAQ"):
+            try:
+                rows.append(krx.market_day(d, m))
+            except Exception as e:  # noqa: BLE001
+                errors.append(f"종목 시세 수집 실패 {d.date()} {m}: {e}")
+            sleep()
+    stocks = store.upsert("stocks", pd.concat(rows, ignore_index=True) if rows else pd.DataFrame(),
+                          ["date", "ticker"], keep_dates=n)
+
+    # 외국인 · 기관 순매수
+    n = cfg["data"]["flow_history_bdays"]
+    flows = store.load("flows")
+    have = set(flows["date"]) if not flows.empty else set()
+    need = [d for d in bdays[-n:] if d not in have] + ([latest] if latest in have else [])
+    rows = []
+    for d in need:
+        for m in ("KOSPI", "KOSDAQ"):
+            try:
+                rows.append(krx.flows_day(d, m))
+            except Exception as e:  # noqa: BLE001
+                errors.append(f"순매수 수집 실패 {d.date()} {m}: {e}")
+            sleep()
+    flows = store.upsert("flows", pd.concat(rows, ignore_index=True) if rows else pd.DataFrame(),
+                         ["date", "ticker"], keep_dates=n)
+    return prices, pdf, stocks, flows
+
+
+# ───────────────────────── 국내 분석 ─────────────────────────
+def _spark(s: pd.Series, n=60):
+    return [round(float(x), 2) for x in s.dropna().iloc[-n:]]
+
+
+def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
+    etf_close = prices.pivot_table(index="date", columns="code", values="close").sort_index()
+    etf_value = prices.pivot_table(index="date", columns="code", values="value").sort_index()
+    if not stocks.empty:
+        stock_close = stocks.pivot_table(index="date", columns="ticker", values="close").sort_index()
+        stock_value = stocks.pivot_table(index="date", columns="ticker", values="value").sort_index()
+    else:
+        stock_close = stock_value = pd.DataFrame()
+    if not flows.empty:
+        f = flows.assign(net=flows["foreign"] + flows["inst"])
+        flow_net = f.pivot_table(index="date", columns="ticker", values="net").sort_index()
+    else:
+        flow_net = pd.DataFrame()
+    names = {}
+    if not flows.empty and "name" in flows:
+        names = flows.dropna(subset=["name"]).drop_duplicates("ticker", keep="last").set_index("ticker")["name"].to_dict()
+
+    bench_dom = etf_close[mk["benchmarks"]["domestic"]]
+    bench_ovs = etf_close[mk["benchmarks"]["overseas"]]
+
+    # 테마
+    by_theme: dict[str, list[dict]] = {}
+    for u in uni:
+        for t in u["themes"]:
+            by_theme.setdefault(t, []).append(u)
+    results = []
+    for t, etfs in by_theme.items():
+        if t in themes.SKIP_THEMES:
+            continue
+        try:
+            r = themes.theme_series(theme=t, etfs=etfs, etf_close=etf_close, etf_value=etf_value, pdf=pdf,
+                                    stock_close=stock_close, stock_value=stock_value, flow_net=flow_net,
+                                    bench_dom=bench_dom, bench_ovs=bench_ovs, cfg=cfg)
+        except Exception as e:  # noqa: BLE001
+            log.exception("테마 계산 실패 %s", t)
+            r = None
+        if r:
+            r["top_stocks"] = [{"ticker": x, "name": names.get(x, x)} for x in r["top_stocks"]]
+            r["value_series"] = {d.strftime("%Y-%m-%d"): float(v) for d, v in r["value_series"].items()}
+            results.append(r)
+    results = themes.score(results, cfg)
+    theme_status = {r["theme"]: r["status"] for r in results}
+
+    # ETF 신호
+    sc = cfg["signal"]
+    etf_rows = []
+    for u in uni:
+        if u["code"] not in etf_close:
+            continue
+        df = pd.DataFrame({"close": etf_close[u["code"]], "value": etf_value[u["code"]]}).dropna()
+        if df.empty:
+            continue
+        ind = indicators.compute(df, sc)
+        j = indicators.judge(ind, sc)
+        st = [theme_status.get(t) for t in u["themes"] if t in theme_status]
+        etf_rows.append({
+            "code": u["code"], "name": u["name"], "region": u["region"], "grade": u["risk_grade"],
+            "themes": u["themes"], "tags": u["tags"],
+            "theme_status": next((s for s in ("유입 확인", "유입 초기") if s in st), st[0] if st else None),
+            "chg_1d": round(float(df["close"].iloc[-1] / df["close"].iloc[-2] * 100 - 100), 2) if len(df) > 1 else None,
+            "spark": _spark(df["close"]),
+            "asof": df.index[-1].strftime("%Y-%m-%d"),
+            **{k: v for k, v in j.items()},
+        })
+
+    # 국내 시장 요약
+    dom = {}
+    b = indicators.compute(pd.DataFrame({"close": bench_dom, "value": etf_value[mk["benchmarks"]["domestic"]]}).dropna(), sc)
+    dom["benchmark"] = {"name": "KODEX 200", "last": float(b["close"].iloc[-1]),
+                        "above_ma60": bool(b["close"].iloc[-1] > b["ma60"].iloc[-1]),
+                        "chg_20d": round(float(b["close"].iloc[-1] / b["close"].iloc[-21] * 100 - 100), 2),
+                        "spark": _spark(b["close"])}
+    if not flows.empty:
+        daily = flows.groupby("date")[["foreign", "inst"]].sum().sort_index()
+        dom["foreign_20d"] = float(daily["foreign"].iloc[-20:].sum())
+        dom["inst_20d"] = float(daily["inst"].iloc[-20:].sum())
+        dom["foreign_spark"] = [round(float(x) / 1e8) for x in daily["foreign"].rolling(20, min_periods=1).sum().iloc[-60:]]
+    if not stocks.empty:
+        g = stocks.groupby(["date", "market"])
+        br = pd.DataFrame({"up": g["chg"].apply(lambda s: (s > 0).sum()),
+                           "down": g["chg"].apply(lambda s: (s < 0).sum()),
+                           "value": g["value"].sum()}).reset_index()
+        for m in ("KOSPI", "KOSDAQ"):
+            x = br[br["market"] == m].sort_values("date")
+            if len(x) >= 20:
+                dom[f"adr_{m.lower()}"] = round(float(x["up"].iloc[-20:].sum() / max(1, x["down"].iloc[-20:].sum()) * 100), 1)
+        tot = br.groupby("date")["value"].sum().sort_index()
+        dom["market_value"] = float(tot.iloc[-1])
+        dom["market_value_vs20"] = round(float(tot.iloc[-1] / tot.iloc[-20:].mean() * 100 - 100), 1)
+        dom["market_value_spark"] = [round(float(x) / 1e12, 2) for x in tot.iloc[-60:]]
+
+    # 백테스트: 핵심 진입 신호 뒤 수익률
+    bt_rows = []
+    for u in uni:
+        if u["code"] not in etf_close:
+            continue
+        df = pd.DataFrame({"close": etf_close[u["code"]], "value": etf_value[u["code"]]}).dropna()
+        if len(df) < 200:
+            continue
+        ind = indicators.compute(df, sc)
+        for i in indicators.core_signal_dates(ind, sc):
+            row = {"code": u["code"], "date": ind.index[i].strftime("%Y-%m-%d")}
+            for h in (5, 10, 20):
+                row[f"r{h}"] = float(ind["close"].iloc[i + h] / ind["close"].iloc[i] * 100 - 100) if i + h < len(ind) else None
+            bt_rows.append(row)
+    bt = pd.DataFrame(bt_rows)
+    backtest = {"signals": int(len(bt)), "period_from": etf_close.index[0].strftime("%Y-%m-%d"),
+                "period_to": etf_close.index[-1].strftime("%Y-%m-%d"), "horizons": {}}
+    for h in (5, 10, 20):
+        col = f"r{h}"
+        if not bt.empty and bt[col].notna().any():
+            s = bt[col].dropna()
+            backtest["horizons"][f"{h}일"] = {"n": int(len(s)), "avg": round(float(s.mean()), 2),
+                                             "median": round(float(s.median()), 2),
+                                             "win": round(float((s > 0).mean() * 100), 1)}
+
+    return {
+        "asof": etf_close.index[-1].strftime("%Y-%m-%d"),
+        "updated": now_kst(),
+        "themes": results,
+        "etfs": etf_rows,
+        "domestic": dom,
+        "backtest": backtest,
+    }
+
+
+def kr_alerts(prev: dict, cur: dict, cfg: dict) -> list[str]:
+    n = cfg["notify"]
+    out = []
+    if not prev.get("etfs"):
+        core = sum(1 for e in cur["etfs"] if e["verdict"] == "핵심 진입 신호")
+        early = sum(1 for t in cur["themes"] if t["status"] in ("유입 초기", "유입 확인"))
+        return [f"✅ 첫 분석 완료 ({cur['asof']}) · 유입 테마 {early}개 · 핵심 진입 신호 {core}개. 다음부터는 바뀐 것만 알립니다."]
+    prev_etf = {e["code"]: e for e in prev.get("etfs", [])}
+    prev_th = {t["theme"]: t["status"] for t in prev.get("themes", [])}
+    if n["theme_status"]:
+        for t in cur["themes"]:
+            p = prev_th.get(t["theme"])
+            if t["status"] != p and t["status"] in ("유입 초기", "유입 확인", "이탈"):
+                out.append(f"📊 테마 [{t['theme']}] {p or '-'} → {t['status']} (점수 {t['score']}, 거래대금 {t['value_ratio']}배)")
+    for e in cur["etfs"]:
+        p = prev_etf.get(e["code"], {})
+        if n["core_signal"] and e["verdict"] == "핵심 진입 신호" and p.get("verdict") != "핵심 진입 신호":
+            out.append(f"🟦 핵심 진입 신호 | {e['name']} ({e['code']})\n   이격도120 {e['disparity']} · RSI {e['rsi']} · 테마 {e['theme_status'] or '-'}")
+        if n["overheat"] and e.get("disparity") and e["disparity"] > cfg["signal"]["disparity_max"] \
+                and (p.get("disparity") or 0) <= cfg["signal"]["disparity_max"] and p:
+            out.append(f"🟧 과열 진입 | {e['name']} 120일 이격도 {e['disparity']}")
+    return out
+
+
+# ───────────────────────── 실행 ─────────────────────────
+def main(mode: str) -> int:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    cfg, mk, uni = settings(), markets(), universe()
+    status = read_json(STATUS_FILE)
+    errors: list[str] = []
+    alerts: list[str] = []
+    ok = True
+
+    if mode in ("global", "all"):
+        try:
+            g = globalmkt.collect(mk, cfg, errors)
+            g["updated"] = now_kst()
+            write_json(GL_FILE, g)
+        except Exception as e:  # noqa: BLE001
+            log.exception("글로벌 수집 실패")
+            errors.append(f"글로벌 수집 실패: {e}")
+            ok = False
+        news.collect(mk, errors)
+
+    if mode in ("kr", "all"):
+        try:
+            prev = read_json(KR_FILE)
+            data = collect_kr(cfg, mk, uni, errors)
+            cur = analyze_kr(cfg, mk, uni, *data, read_json(GL_FILE))
+            alerts += kr_alerts(prev, cur, cfg)
+            write_json(KR_FILE, cur)
+        except Exception as e:  # noqa: BLE001
+            log.exception("국내 수집 실패")
+            errors.append(f"국내 수집 실패: {e}")
+            ok = False
+        if mode == "kr":
+            news.collect(mk, errors)
+
+    status[mode] = {"time": now_kst(), "ok": ok, "errors": errors[:50]}
+    write_json(STATUS_FILE, status)
+    build_site.build()
+
+    if not ok and cfg["notify"]["data_error"]:
+        alerts.insert(0, f"⚠️ 데이터 갱신 실패 ({mode}): " + "; ".join(errors[:3]))
+    notify.send(alerts)
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else "all"))
