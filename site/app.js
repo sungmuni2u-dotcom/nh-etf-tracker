@@ -82,7 +82,7 @@ function home() {
   $app.innerHTML = `
   ${alerts.map((a) => `<div class="alert">${esc(a)}</div>`).join("")}
   <section class="card" style="background:none;border:none;padding:0">
-    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:baseline"><h1>오늘의 결론</h1><span class="muted">매일 이 3칸만 확인 · 아래는 근거</span></div>
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:baseline"><h1>오늘의 ETF</h1><span class="muted">매일 이 3칸만 확인 · 아래는 근거</span></div>
     <div class="grid">
       <div class="card key"><span class="muted"><b>① 오늘의 국면</b></span><span class="big"><span class="badge ${rcls}" style="font-size:20px">${esc(r.label || "–")}</span> <span class="muted">점수 ${r.score ?? "–"}</span></span>${parts || empty("지표 수집 전")}<span class="muted">방어 국면이면 ②·③이 좋아도 현금 유지</span></div>
       <div class="card key"><span class="muted"><b>② 새로 떠오르는 테마</b></span>${rising || empty("유입 초기·확인 테마 없음")}<a href="#themes" class="muted">테마 전체 보기</a></div>

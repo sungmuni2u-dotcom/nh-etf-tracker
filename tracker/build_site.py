@@ -120,7 +120,6 @@ def build() -> dict:
     }
     SITE_DATA.mkdir(parents=True, exist_ok=True)
     (SITE_DATA / "latest.json").write_text(json.dumps(out, ensure_ascii=False, default=str), encoding="utf-8")
-    bust_cache()
     return out
 
 

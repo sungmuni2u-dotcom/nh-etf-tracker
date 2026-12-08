@@ -63,6 +63,9 @@ jobs:
           git diff --cached --quiet || git commit -m "데이터 갱신 (${{ steps.mode.outputs.mode }}) $(date +'%Y-%m-%d %H:%M')"
           git pull --rebase origin ${{ github.ref_name }} && git push
 
+      - name: 화면 파일 버전 표시 (배포용, 커밋하지 않음)
+        run: python -c "from tracker.build_site import bust_cache; bust_cache()"
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
