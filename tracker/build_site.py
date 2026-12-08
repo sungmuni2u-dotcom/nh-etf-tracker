@@ -7,7 +7,7 @@ import json
 import re
 from datetime import datetime, timedelta, timezone
 
-from .config import DATA, HISTORY, SITE_DATA, calendar, settings, universe
+from .config import DATA, HISTORY, SITE_DATA, calendar, markets, settings, universe
 
 KST = timezone(timedelta(hours=9))
 EARLY = ("유입 초기", "유입 확인")
@@ -97,15 +97,37 @@ def build() -> dict:
                    key=lambda e: (-e["level"], e.get("disparity") or 999))
 
     # 뉴스: 테마 거래대금 사후 변화 붙이기
+    # 테마별 키워드: 테마 이름 조각 + 뉴스 검색어 + 주요 구성종목 이름. 발언·시장 뉴스 제목에 들어 있으면 그 테마에 연결
+    stop = {"투자", "수출", "수주", "판매", "발사", "운임", "기술수출", "ETF", "밸류업", "소비", "인프라", "헬스케어", "소프트웨어", "기타"}
+    queries = (markets().get("news") or {}).get("theme_queries", {})
+    kw = {}
+    for t in themes:
+        words = set(t["theme"].split("·")) | {w for q in queries.get(t["theme"], []) for w in q.split()}
+        words |= {x["name"] for x in (t.get("top_stocks") or [])[:6]}
+        kw[t["theme"]] = sorted(w for w in words if len(w) >= 2 and w not in stop)
+
+    def tag(n):
+        title = n.get("title", "")
+        hits = {th: [w for w in ws if w in title] for th, ws in kw.items()}
+        n["themes"] = {th: h[0] for th, h in hits.items() if h}
+        return n
+
+    # 테마 뉴스는 테마마다 최근 25건까지 (한 테마가 전체를 차지하지 않게)
+    per, picked = {}, []
+    for n in nw.get("themes", []):
+        if per.get(n["theme"], 0) < 25:
+            per[n["theme"]] = per.get(n["theme"], 0) + 1
+            picked.append(n)
     news_themes = []
-    for n in nw.get("themes", [])[:200]:
+    for n in picked:
         n = dict(n)
         n["after"] = _after_effect(series.get(n["theme"], {}), n["time"][:10])
         n["nh_etfs"] = sum(1 for x in uni if n["theme"] in x["themes"])
         news_themes.append(n)
     people = []
     for n in nw.get("people", [])[:200]:
-        people.append(dict(n))
+        people.append(tag(dict(n)))
+    market_news = [tag(dict(n)) for n in nw.get("market", [])[:60]]
 
     events = [e for e in calendar() if str(e.get("date", "")) >= today]
     events.sort(key=lambda e: str(e["date"]))
@@ -134,7 +156,7 @@ def build() -> dict:
         "global": {k: gl.get(k, []) for k in ("indices", "macro", "countries", "us_themes")},
         "themes": themes,
         "etfs": sorted(etfs, key=lambda e: (-e.get("level", 0), e.get("disparity") or 999)),
-        "news": {"themes": news_themes, "market": nw.get("market", [])[:40], "people": people},
+        "news": {"themes": news_themes, "market": market_news, "people": people, "theme_kw": kw},
         "events": events[:20],
         "universe": {"asof": asof, "count": len(uni), "by_region": counts, "stale_days": stale_days,
                      "stale": stale_days is not None and stale_days > cfg["data"]["universe_stale_days"],

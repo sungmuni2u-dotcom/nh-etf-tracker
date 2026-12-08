@@ -343,15 +343,27 @@ function themeDetail(name) {
     ${(t.top_stocks || []).length ? `<span class="muted">주요 구성종목: ${t.top_stocks.map((x) => esc(x.name)).join(", ")}</span>` : ""}</section>` : ""}
   <section class="card"><div class="card-head"><h2>이 테마의 농협 ETF ${etfs.length}개</h2><span class="muted">행을 누르면 가격 차트</span></div>
     <div class="tbl"><table><thead><tr><th>ETF</th><th>종가 · 1일</th><th>60일</th><th>판정 · 신호</th><th>이격도${D.settings.signal.disparity_ma}</th><th>RSI</th><th></th></tr></thead>
-    <tbody>${rows || `<tr><td colspan="7">${empty("추적 대상 ETF가 없습니다.")}</td></tr>`}</tbody></table></div></section>`;
+    <tbody>${rows || `<tr><td colspan="7">${empty("추적 대상 ETF가 없습니다.")}</td></tr>`}</tbody></table></div></section>
+  ${themeNews(name)}`;
   themeData = t;
-  const zc = document.getElementById("zchart");
-  const zk = document.getElementById("zoom")?.dataset.k;
-  if (zc && ZOOM[zk]) drawZoom(zc, ZOOM[zk], zoomDays);
   const tf = document.getElementById("tflow");
   if (tf && t) drawThemeFlow(tf, t);
 }
 let themeData = null;
+
+// 테마 상세 하단: 이 테마 뉴스 + 주요 인사 발언·시장 뉴스 중 이 테마 키워드가 제목에 든 것 (해석 없이 제목·출처·링크)
+function themeNews(name) {
+  const n = D.news || {};
+  const link = (x) => `<a href="${safeUrl(x.link)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a> <span class="muted">${esc(x.source)}</span>`;
+  const tn = (n.themes || []).filter((x) => x.theme === name).slice(0, 15).map((x) =>
+    `<div class="kv"><span class="wrap">${link(x)}</span><span class="muted" style="white-space:nowrap">${esc(x.time.slice(5))}${x.after && x.after.d1 !== undefined ? `<br>거래대금 1일 ${pct(x.after.d1)}` : ""}</span></div>`).join("");
+  const rel = [...(n.people || []).map((x) => ({ ...x, tagLbl: x.person, cls: "b-in" })), ...(n.market || []).map((x) => ({ ...x, tagLbl: x.label || "시장", cls: "" }))]
+    .filter((x) => x.themes && x.themes[name]).sort((a, b) => (b.time > a.time ? 1 : -1)).slice(0, 15).map((x) =>
+      `<div class="kv"><span class="wrap"><span class="badge ${x.cls}">${esc(x.tagLbl)}</span> ${link(x)} <span class="faint">· '${esc(x.themes[name])}'</span></span><span class="muted" style="white-space:nowrap">${esc(x.time.slice(5))}</span></div>`).join("");
+  const kws = ((n.theme_kw || {})[name] || []).slice(0, 12).map(esc).join(", ");
+  return `<div class="row"><section class="card"><h2>테마 관련 뉴스</h2><span class="muted">최근 14일 · 최신순. 해석 없이 보도 제목과 출처만 보여줍니다.</span>${tn || empty("최근 14일 이 테마 뉴스가 없습니다.")}</section>
+  <section class="card"><h2>주요 인사 발언 · 시장 뉴스</h2><span class="muted">제목에 이 테마 키워드가 든 것만 추렸습니다${kws ? ` (키워드: ${kws})` : ""}.</span>${rel || empty("최근 14일 이 테마와 연결된 발언·시장 뉴스가 없습니다.")}</section></div>`;
+}
 
 // ───────── ETF 상세 (가격 차트) ─────────
 let chartDays = 126, chartData = null;
