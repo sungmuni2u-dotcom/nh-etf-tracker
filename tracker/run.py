@@ -174,14 +174,15 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
         try:
             r = themes.theme_series(theme=t, etfs=etfs, etf_close=etf_close, etf_value=etf_value, pdf=pdf,
                                     stock_close=stock_close, stock_value=stock_value, flow_net=flow_net,
-                                    bench_dom=bench_dom, bench_ovs=bench_ovs, cfg=cfg)
+                                    bench_dom=bench_dom, bench_ovs=bench_ovs, cfg=cfg, etf_ohlc=ohlc)
         except Exception as e:  # noqa: BLE001
             log.exception("테마 계산 실패 %s", t)
             r = None
         if r:
             r["top_stocks"] = [{"ticker": x, "name": names.get(x, x)} for x in r["top_stocks"]]
             r["value_series"] = {d.strftime("%Y-%m-%d"): float(v) for d, v in r["value_series"].items()}
-            r["price_daily"] = {d.strftime("%Y-%m-%d"): float(v) for d, v in r["price_daily"].dropna().items()}
+            r["price_daily"] = {d.strftime("%Y-%m-%d"): [round(float(x), 6) for x in row]
+                                for d, row in r["price_daily"][["o", "h", "l", "c"]].dropna().iterrows()}
             if r.get("flow_daily") is not None:
                 r["flow_daily"] = {d.strftime("%Y-%m-%d"): float(v) for d, v in r["flow_daily"].fillna(0).items()}
             results.append(r)
@@ -328,6 +329,7 @@ def write_etf_chart(u: dict, ind: pd.DataFrame, sc: dict, theme_ev: dict | None 
         "close": col("close", 2), "value": [None if pd.isna(x) else round(float(x) / 1e8, 1) for x in tail["value"]],
         **{f"ma{m}": col(f"ma{m}") for m in [*sc.get("chart_ma", [20, 60]), sc["disparity_ma"]]},
         "chart_ma": sc.get("chart_ma", [20, 60]), "high250": col("high250"),
+        "high_runs": [{"from": max(0, r["from"] - off), "to": r["to"] - off} for r in indicators.high_runs(ind, sc) if r["to"] >= off],
         "traps": [{**t, "from": t["from"] - off, "to": t["to"] - off} for t in indicators.high_traps(ind, sc) if t["to"] >= off],
         "disparity": col("disparity", 1), "rsi": col("rsi", 1), "macd": col("macd", 4), "macd_signal": col("macd_signal", 4),
         "events": {k: [int(i - off) for i in np.flatnonzero(v) if i >= off] for k, v in ev.items()},

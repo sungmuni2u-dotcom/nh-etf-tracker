@@ -5,7 +5,7 @@
 const CH = {
   ink: "#191F28", sub: "#8B95A1", grid: "#EEF0F3", line: "#E5E8EB",
   ma: ["#257de0", "#f47230", "#00b894"],          // 이동평균 단기(25) · 중기(75) · 장기(100)
-  high: "#6B7684", trap: "rgba(139,149,161,.16)",
+  high: "#6B7684", trap: "rgba(139,149,161,.16)", run: "rgba(240,68,82,.09)",
   up: "#F04452", down: "#3182F6", bar: "#C9CED6",
   rsi: "#257de0", macd: "#257de0", sig: "#f47230", disp: "#7b5cd6",
 };
@@ -97,12 +97,14 @@ function drawEtfChart(el, c, n) {
   for (let i = 0; i < len; i++) if (ok(i)) pv.push(Hi(i), Lo(i));
   { const top = Math.max(...pv) * 1.15; d.high250.forEach((v) => { if (has(v) && v <= top) pv.push(v); }); }
   scale(P, Math.min(...pv), Math.max(...pv), 0.08);
+  // 250일 신고가 돌파 구간: 옅은 빨강 띠 (가격 칸부터 MACD 칸까지 세로로). 띠는 아래에서 모든 칸을 그린 뒤 맨 뒤에 깔도록 따로 모은다.
+  const runBands = (c.high_runs || []).map((r) => [Math.max(0, r.from - s), r.to - s]).filter(([, b]) => b >= 0);
   // 돌파 실패 구간: 첫 250일 신고가 뒤 며칠 안에 돌파 전 고점 아래로 밀린 구간을 옅은 회색으로
   (c.traps || []).forEach((t) => {
     const a = Math.max(0, t.from - s), b = t.to - s;
     if (b < 0) return;
     parts.push(`<rect x="${(x(a) - step / 2).toFixed(1)}" y="${P.top}" width="${(x(b) - x(a) + step).toFixed(1)}" height="${P.h}" fill="${CH.trap}"/>`);
-    parts.push(`<text x="${x(a).toFixed(1)}" y="${P.top + 11}" font-size="10.5" fill="${CH.sub}">돌파 실패</text>`);
+    parts.push(`<text x="${x(a).toFixed(1)}" y="${P.top + 24}" font-size="10.5" fill="${CH.sub}">돌파 실패</text>`);
   });
   yAxis(P, niceTicks(P.lo, P.hi, 5), (t) => fmtN(t, t < 100 ? 2 : 0));
   if (candle) {
@@ -219,8 +221,10 @@ function drawEtfChart(el, c, n) {
     parts.push(`<text x="${x(i).toFixed(1)}" y="${H - 6}" font-size="11" fill="${CH.sub}" text-anchor="${k === 0 ? "start" : k === xt ? "end" : "middle"}">${ds.slice(2, 4)}.${ds.slice(5, 7)}.${ds.slice(8, 10)}</text>`);
   }
 
+  const bandSvg = runBands.map(([a, b]) => `<rect x="${(x(a) - step / 2).toFixed(1)}" y="${panels[0].top}" width="${(x(b) - x(a) + step).toFixed(1)}" height="${(M.top + M.h - panels[0].top).toFixed(1)}" fill="${CH.run}"/>`
+    + `<text x="${(x(a) + 2).toFixed(1)}" y="${panels[0].top + 11}" font-size="10.5" font-weight="700" fill="${CH.up}">250일 신고가</text>`).join("");
   el.innerHTML = `<div class="chart-wrap" style="position:relative">
-    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${c.name} 가격 차트">${parts.join("")}
+    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${c.name} 가격 차트">${bandSvg}${parts.join("")}
       <line class="xh" x1="0" x2="0" y1="${panels[0].top}" y2="${M.top + M.h}" stroke="#191F28" stroke-opacity=".35" stroke-dasharray="3 3" visibility="hidden"/>
       <rect class="hit" x="${PL}" y="0" width="${W - PL - PR}" height="${H}" fill="transparent"/>
     </svg>
@@ -260,62 +264,80 @@ function drawEtfChart(el, c, n) {
   hit.addEventListener("pointerleave", hide);
 }
 
-// 테마 화면: 외국인·기관 순매수 누계(억원, 오른쪽 축)와 테마 주가 흐름(%, 왼쪽 축)을 겹쳐 그린다.
+// 테마 화면: 외국인·기관 순매수 누계(억원, 오른쪽 축)와 그 20일 이동평균, 테마 주가 봉(%, 왼쪽 축)을 겹쳐 그린다.
+// 봉은 적색 상승 · 청색 하락이라, 순매수 누계는 보라색, 이동평균은 주황 점선으로 구분한다.
+const TF = { flow: "#7b5cd6", flowFill: "rgba(123,92,214,.10)", ma: "#f47230" };
 function drawThemeFlow(el, t) {
-  const f = t.flow_cum || [], p = t.price_pct || [], dates = t.flow_dates || [];
+  const f = t.flow_cum || [], fm = t.flow_cum_ma || [], dates = t.flow_dates || [];
+  const ohlc = t.price_ohlc || (t.price_pct || []).map((v) => [v, v, v, v]);
   const len = f.length;
   if (len < 2) { el.innerHTML = '<div class="empty">순매수 자료가 없습니다.</div>'; return; }
-  const hasP = p.length === len;
-  const W = Math.max(320, el.clientWidth), H = 240, PL = 52, PR = 64, PT = 12, PB = 26;
+  const hasP = ohlc.length === len, hasM = fm.length === len;
+  const W = Math.max(320, el.clientWidth), H = 260, PL = 52, PR = 64, PT = 12, PB = 26;
   const x = (i) => PL + (i / (len - 1)) * (W - PL - PR);
   const step = (W - PL - PR) / (len - 1);
-  const rng = (arr) => { let lo = Math.min(0, ...arr), hi = Math.max(0, ...arr); const r = hi - lo || 1; return [lo - r * 0.08, hi + r * 0.08]; };
-  const [flo, fhi] = rng(f), [plo, phi] = hasP ? rng(p) : [0, 1];
+  const ok = (v) => v !== null && v !== undefined;
+  const rng = (arr) => { arr = arr.filter(ok); let lo = Math.min(0, ...arr), hi = Math.max(0, ...arr); const r = hi - lo || 1; return [lo - r * 0.08, hi + r * 0.08]; };
+  const [flo, fhi] = rng([...f, ...(hasM ? fm : [])]), [plo, phi] = hasP ? rng(ohlc.flat()) : [0, 1];
   const fy = (v) => PT + (1 - (v - flo) / (fhi - flo)) * (H - PT - PB);
   const py = (v) => PT + (1 - (v - plo) / (phi - plo)) * (H - PT - PB);
-  const fcol = f[len - 1] >= 0 ? CH.up : CH.down;
   const parts = [];
-  // 오른쪽 축(순매수) 눈금 + 격자
   niceTicks(flo, fhi, 4).forEach((v) => {
     const yy = fy(v).toFixed(1);
     parts.push(`<line x1="${PL}" x2="${W - PR}" y1="${yy}" y2="${yy}" stroke="${CH.grid}"/>`);
-    parts.push(`<text x="${W - PR + 8}" y="${+yy + 4}" font-size="11" fill="${fcol}">${fmtN(v)}억</text>`);
+    parts.push(`<text x="${W - PR + 8}" y="${+yy + 4}" font-size="11" fill="${TF.flow}">${fmtN(v)}억</text>`);
   });
   if (hasP) niceTicks(plo, phi, 4).forEach((v) => {
     parts.push(`<text x="${PL - 8}" y="${(py(v) + 4).toFixed(1)}" font-size="11" fill="${CH.ink}" text-anchor="end">${v > 0 ? "+" : ""}${fmtN(v, 1)}%</text>`);
   });
   parts.push(`<line x1="${PL}" x2="${W - PR}" y1="${fy(0).toFixed(1)}" y2="${fy(0).toFixed(1)}" stroke="#9AA3B2" stroke-dasharray="3 3"/>`);
-  // 순매수 누계: 0선 기준 면 + 선
+  // 순매수 누계(면 + 선)
   const fl = f.map((v, i) => `${x(i).toFixed(1)},${fy(v).toFixed(1)}`).join(" ");
-  parts.push(`<polygon points="${x(0).toFixed(1)},${fy(0).toFixed(1)} ${fl} ${x(len - 1).toFixed(1)},${fy(0).toFixed(1)}" fill="${fcol}" opacity=".12"/>`);
-  parts.push(`<polyline points="${fl}" fill="none" stroke="${fcol}" stroke-width="2.2" stroke-linejoin="round"/>`);
-  // 테마 주가
-  if (hasP) parts.push(`<polyline points="${p.map((v, i) => `${x(i).toFixed(1)},${py(v).toFixed(1)}`).join(" ")}" fill="none" stroke="${CH.ink}" stroke-width="2" stroke-linejoin="round"/>`);
-  // 날짜
+  parts.push(`<polygon points="${x(0).toFixed(1)},${fy(0).toFixed(1)} ${fl} ${x(len - 1).toFixed(1)},${fy(0).toFixed(1)}" fill="${TF.flowFill}"/>`);
+  // 테마 주가 봉
+  if (hasP) {
+    const cw = Math.max(1.5, Math.min(9, step * 0.62));
+    ohlc.forEach(([o, h, l, c], i) => {
+      const prev = i > 0 ? ohlc[i - 1][3] : o;
+      const col = c > o || (c === o && c >= prev) ? CH.up : CH.down;
+      const cx = x(i);
+      parts.push(`<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${py(h).toFixed(1)}" y2="${py(l).toFixed(1)}" stroke="${col}" stroke-width="1"/>`);
+      const a = py(Math.max(o, c)), b = py(Math.min(o, c));
+      parts.push(`<rect x="${(cx - cw / 2).toFixed(1)}" y="${a.toFixed(1)}" width="${cw.toFixed(1)}" height="${Math.max(1, b - a).toFixed(1)}" fill="${col}"/>`);
+    });
+  }
+  parts.push(`<polyline points="${fl}" fill="none" stroke="${TF.flow}" stroke-width="2.2" stroke-linejoin="round"/>`);
+  if (hasM) {
+    let dm = "", pen = false;
+    fm.forEach((v, i) => { if (!ok(v)) { pen = false; return; } dm += `${pen ? "L" : "M"}${x(i).toFixed(1)},${fy(v).toFixed(1)}`; pen = true; });
+    parts.push(`<path d="${dm}" fill="none" stroke="${TF.ma}" stroke-width="1.8" stroke-dasharray="5 3"/>`);
+  }
   const xt = Math.min(5, Math.floor((W - PL - PR) / 90));
   if (dates.length === len) for (let k = 0; k <= xt; k++) {
     const i = Math.round((k / xt) * (len - 1)), ds = dates[i];
     parts.push(`<text x="${x(i).toFixed(1)}" y="${H - 6}" font-size="11" fill="${CH.sub}" text-anchor="${k === 0 ? "start" : k === xt ? "end" : "middle"}">${ds.slice(5, 7)}.${ds.slice(8, 10)}</text>`);
   }
   el.innerHTML = `<div class="chart-wrap" style="position:relative">
-    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t.theme} 순매수 누계와 주가 흐름">${parts.join("")}
+    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t.theme} 순매수 누계와 테마 주가">${parts.join("")}
       <line class="xh" x1="0" x2="0" y1="${PT}" y2="${H - PB}" stroke="#191F28" stroke-opacity=".35" stroke-dasharray="3 3" visibility="hidden"/>
-      <circle class="d1" r="4" fill="#fff" stroke="${fcol}" stroke-width="2" visibility="hidden"/>
-      <circle class="d2" r="4" fill="#fff" stroke="${CH.ink}" stroke-width="2" visibility="hidden"/>
+      <circle class="d1" r="4" fill="#fff" stroke="${TF.flow}" stroke-width="2" visibility="hidden"/>
       <rect class="hit" x="${PL}" y="0" width="${W - PL - PR}" height="${H}" fill="transparent"/>
     </svg><div class="tip" hidden></div></div>`;
-  const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), xh = el.querySelector(".xh"), d1 = el.querySelector(".d1"), d2 = el.querySelector(".d2");
+  const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), xh = el.querySelector(".xh"), d1 = el.querySelector(".d1");
+  const sg = (v, d) => (ok(v) ? `${v > 0 ? "+" : ""}${fmtN(v, d)}` : "–");
+  const cls = (v) => (v > 0 ? "up" : v < 0 ? "down" : "");
   const show = (evt) => {
     const r = svg.getBoundingClientRect();
     const i = Math.max(0, Math.min(len - 1, Math.round((evt.clientX - r.left - PL) / step)));
     const cx = x(i);
     xh.setAttribute("x1", cx); xh.setAttribute("x2", cx); xh.setAttribute("visibility", "visible");
     d1.setAttribute("cx", cx); d1.setAttribute("cy", fy(f[i])); d1.setAttribute("visibility", "visible");
-    if (hasP) { d2.setAttribute("cx", cx); d2.setAttribute("cy", py(p[i])); d2.setAttribute("visibility", "visible"); }
-    const sg = (v, d) => `${v > 0 ? "+" : ""}${fmtN(v, d)}`;
+    const p = hasP ? ohlc[i] : null;
     tip.innerHTML = `<b>${dates[i] || ""}</b>
-      <div class="r"><span><i style="background:${fcol}"></i>순매수 누계</span><span class="${f[i] >= 0 ? "up" : "down"}">${sg(f[i], 0)}억</span></div>
-      ${hasP ? `<div class="r"><span><i style="background:#fff"></i>테마 주가</span><span class="${p[i] >= 0 ? "up" : "down"}">${sg(p[i], 2)}%</span></div>` : ""}`;
+      <div class="r"><span><i style="background:${TF.flow}"></i>순매수 누계</span><span class="${cls(f[i])}">${sg(f[i], 0)}억</span></div>
+      ${hasM ? `<div class="r"><span><i style="background:${TF.ma}"></i>누계 ${t.flow_ma_days || 20}일 평균</span><span>${sg(fm[i], 0)}억</span></div>` : ""}
+      ${p ? `<div class="r"><span>테마 시가 · 종가</span><span>${sg(p[0], 2)}% · <span class="${cls(p[3])}">${sg(p[3], 2)}%</span></span></div>
+      <div class="r"><span>테마 고가 · 저가</span><span>${sg(p[1], 2)}% · ${sg(p[2], 2)}%</span></div>` : ""}`;
     tip.hidden = false;
     const tw = tip.offsetWidth;
     tip.style.left = `${cx + 14 + tw > W ? cx - tw - 14 : cx + 14}px`;
@@ -324,5 +346,5 @@ function drawThemeFlow(el, t) {
   const hit = el.querySelector(".hit");
   hit.addEventListener("pointermove", show);
   hit.addEventListener("pointerdown", show);
-  hit.addEventListener("pointerleave", () => { tip.hidden = true; [xh, d1, d2].forEach((n) => n.setAttribute("visibility", "hidden")); });
+  hit.addEventListener("pointerleave", () => { tip.hidden = true; [xh, d1].forEach((n) => n.setAttribute("visibility", "hidden")); });
 }

@@ -40,11 +40,25 @@ def _ret(close: pd.DataFrame, days: int) -> pd.DataFrame:
     return close / close.shift(days) - 1
 
 
-def _theme_price(px: pd.DataFrame) -> pd.Series:
-    px = px.dropna(axis=1, how="all").ffill().bfill()
-    if px.empty:
-        return pd.Series(dtype=float)
-    return (px / px.iloc[0]).mean(axis=1)
+def _theme_price(close: pd.DataFrame, ohlc: dict | None = None) -> pd.DataFrame:
+    """테마 주가 봉: ETF마다 첫날 종가를 1로 맞춘 시가·고가·저가·종가를 ETF끼리 평균 (o, h, l, c)."""
+    close = close.dropna(axis=1, how="all").ffill().bfill()
+    if close.empty:
+        return pd.DataFrame(columns=["o", "h", "l", "c"])
+    base = close.iloc[0]
+    out = {"c": (close / base).mean(axis=1)}
+    for k, src in (("o", "open"), ("h", "high"), ("l", "low")):
+        tbl = (ohlc or {}).get(src)
+        if tbl is None:
+            out[k] = out["c"]
+            continue
+        x = tbl.reindex(index=close.index, columns=close.columns)
+        x = x.where(x > 0).fillna(close)                # 거래 없던 날(0)·빈 값은 종가로
+        out[k] = (x / base).mean(axis=1)
+    df = pd.DataFrame(out)
+    df["h"] = df[["o", "h", "l", "c"]].max(axis=1)
+    df["l"] = df[["o", "h", "l", "c"]].min(axis=1)
+    return df
 
 
 def theme_series(
@@ -60,6 +74,7 @@ def theme_series(
     bench_dom: pd.Series,
     bench_ovs: pd.Series,
     cfg: dict,
+    etf_ohlc: dict | None = None,
 ) -> dict | None:
     """테마 하나의 지표 시계열과 최신 판정."""
     t = cfg["theme"]
@@ -178,9 +193,10 @@ def theme_series(
         "asof": last.strftime("%Y-%m-%d"),
         "value_series": value.iloc[-60:],
         "ok_series": ok,                 # 날마다 기준 통과 여부 (차트의 테마 진입·이탈 표시용, 저장 전 제거)
-        "flow_daily": fl.reindex(value.index).iloc[-60:] if (fl is not None and flow_available) else None,
+        # 그래프 기간 + 20일 (순매수 누계의 20일 이동평균을 첫날부터 그리기 위해)
+        "flow_daily": fl.reindex(value.index).iloc[-(t.get("flow_chart_days", 20) + 20):] if (fl is not None and flow_available) else None,
         # 테마 주가 흐름: 테마 ETF 종가를 각각 첫날 1로 맞춘 뒤 평균 (순매수 누계 그래프와 겹쳐 보기용)
-        "price_daily": _theme_price(etf_close[er_codes].reindex(value.index).iloc[-61:]),
+        "price_daily": _theme_price(etf_close[er_codes].reindex(value.index).iloc[-(t.get("flow_chart_days", 20) + 1):], etf_ohlc),
     }
 
 

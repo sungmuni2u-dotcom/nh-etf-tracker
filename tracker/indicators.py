@@ -262,6 +262,23 @@ def _high_first_events(ind: pd.DataFrame, cfg: dict) -> np.ndarray:
     return (is_new & ~recent & trend).to_numpy()
 
 
+def high_runs(ind: pd.DataFrame, cfg: dict) -> list[dict]:
+    """250일 신고가 돌파 구간: 첫 신고가(최근 25일간 신고가 없던 뒤)부터, 25일 안에 이어진 신고가 갱신이 끝나는 날까지."""
+    is_new, recent, near, trend = _high_flags(ind, cfg)
+    new = np.flatnonzero(is_new.to_numpy())
+    q = cfg.get("high_quiet_days", 25)
+    out, start, last = [], None, None
+    for i in new:
+        if start is None or i - last > q:
+            if start is not None:
+                out.append({"from": int(start), "to": int(last)})
+            start = i
+        last = i
+    if start is not None:
+        out.append({"from": int(start), "to": int(last)})
+    return out
+
+
 def high_traps(ind: pd.DataFrame, cfg: dict) -> list[dict]:
     """첫 250일 신고가 뒤 high_trap_days 안에 돌파 전 고점의 -near% 아래로 밀린 경우 (차트 표시용)."""
     is_new, recent, near, trend = _high_flags(ind, cfg)
