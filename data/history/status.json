@@ -6,11 +6,10 @@
   "warnings": []
  },
  "kr": {
-  "time": "2026-12-08 20:31",
+  "time": "2026-12-08 20:48",
   "ok": true,
   "errors": [
-   "ETF 시세 없음: 0040S0",
-   "발언 수집 실패(젠슨 황): 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%EC%A0%A0%EC%8A%A8%20%ED%99%A9+when:7d&hl=ko&gl=KR&ceid=KR:ko"
+   "ETF 시세 없음: 0040S0"
   ],
   "warnings": []
  }

@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-08",
- "updated": "2026-12-08 20:30",
+ "updated": "2026-12-08 20:47",
  "themes": [
   {
    "theme": "보안·양자",
@@ -2504,25 +2504,30 @@
    ],
    "asof": "2026-12-08",
    "close": 12060.0,
-   "disparity": 88.4,
+   "disparity": 91.6,
    "disparity20": 104.9,
    "rsi": 51.8,
    "macd": -34.5344,
    "macd_signal": -193.3012,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": false
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "395290",
@@ -2599,26 +2604,30 @@
    ],
    "asof": "2026-12-08",
    "close": 5550.0,
-   "disparity": 107.2,
+   "disparity": 108.9,
    "disparity20": 99.4,
    "rsi": 51.1,
    "macd": 207.5634,
    "macd_signal": 239.556,
    "macd_above_zero": true,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": false
    },
-   "aux_count": 1,
    "ma_order": "혼조",
-   "verdict": "주의(이탈 신호)",
+   "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "120일 이격도 107.2 (과열 근접)",
-    "20일선 이탈 · MACD 하향 · 거래대금 감소 중 2개 이상"
-   ]
+   "reasons": []
   },
   {
    "code": "395280",
@@ -2695,25 +2704,30 @@
    ],
    "asof": "2026-12-08",
    "close": 3175.0,
-   "disparity": 92.5,
+   "disparity": 93.9,
    "disparity20": 101.7,
    "rsi": 50.3,
    "macd": -21.4382,
    "macd_signal": -35.5808,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": false
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "395270",
@@ -2790,25 +2804,30 @@
    ],
    "asof": "2026-12-08",
    "close": 40875.0,
-   "disparity": 75.0,
+   "disparity": 81.3,
    "disparity20": 104.1,
    "rsi": 48.9,
    "macd": -959.9866,
    "macd_signal": -1823.7704,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "441540",
@@ -2885,25 +2904,30 @@
    ],
    "asof": "2026-12-08",
    "close": 21280.0,
-   "disparity": 85.0,
+   "disparity": 87.8,
    "disparity20": 107.1,
    "rsi": 55.8,
    "macd": -124.1896,
    "macd_signal": -483.9899,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "381560",
@@ -2981,25 +3005,30 @@
    ],
    "asof": "2026-12-08",
    "close": 14290.0,
-   "disparity": 86.1,
+   "disparity": 89.3,
    "disparity20": 107.0,
    "rsi": 53.6,
    "macd": -167.3833,
    "macd_signal": -405.157,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "381570",
@@ -3077,25 +3106,30 @@
    ],
    "asof": "2026-12-08",
    "close": 8440.0,
-   "disparity": 88.3,
+   "disparity": 90.3,
    "disparity20": 106.9,
    "rsi": 53.3,
    "macd": -124.4656,
    "macd_signal": -278.5707,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "434730",
@@ -3172,25 +3206,30 @@
    ],
    "asof": "2026-12-08",
    "close": 41460.0,
-   "disparity": 79.1,
+   "disparity": 83.3,
    "disparity20": 112.3,
    "rsi": 54.8,
    "macd": -91.8562,
    "macd_signal": -1436.1595,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "498400",
@@ -3267,25 +3306,30 @@
    ],
    "asof": "2026-12-08",
    "close": 15015.0,
-   "disparity": 77.1,
+   "disparity": 82.3,
    "disparity20": 103.1,
    "rsi": 48.8,
    "macd": -340.3828,
    "macd_signal": -581.119,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "305720",
@@ -3362,25 +3406,30 @@
    ],
    "asof": "2026-12-08",
    "close": 13090.0,
-   "disparity": 93.7,
+   "disparity": 95.2,
    "disparity20": 107.0,
    "rsi": 54.0,
    "macd": -194.5976,
    "macd_signal": -368.7438,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "395160",
@@ -3458,25 +3507,30 @@
    ],
    "asof": "2026-12-08",
    "close": 28810.0,
-   "disparity": 75.0,
+   "disparity": 81.6,
    "disparity20": 104.6,
    "rsi": 49.3,
    "macd": -635.7142,
    "macd_signal": -1258.846,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "091160",
@@ -3553,25 +3607,30 @@
    ],
    "asof": "2026-12-08",
    "close": 92000.0,
-   "disparity": 74.4,
+   "disparity": 79.4,
    "disparity20": 101.0,
    "rsi": 46.7,
    "macd": -3332.473,
    "macd_signal": -5028.2283,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "091170",
@@ -3648,25 +3707,30 @@
    ],
    "asof": "2026-12-08",
    "close": 14900.0,
-   "disparity": 96.6,
+   "disparity": 96.5,
    "disparity20": 103.1,
    "rsi": 58.4,
    "macd": -24.9265,
    "macd_signal": -104.6642,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "102970",
@@ -3743,22 +3807,29 @@
    ],
    "asof": "2026-12-08",
    "close": 15570.0,
-   "disparity": 87.8,
+   "disparity": 92.6,
    "disparity20": 110.6,
    "rsi": 58.1,
    "macd": 258.3236,
    "macd_signal": -42.2005,
    "macd_above_zero": true,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": true,
     "rsi": true,
     "value": true
    },
-   "aux_count": 3,
    "ma_order": "혼조",
-   "verdict": "진입 검토",
-   "level": 3,
+   "verdict": "관찰",
+   "level": 0,
    "reasons": []
   },
   {
@@ -3836,25 +3907,30 @@
    ],
    "asof": "2026-12-08",
    "close": 11925.0,
-   "disparity": 88.3,
+   "disparity": 91.5,
    "disparity20": 104.9,
    "rsi": 51.8,
    "macd": -36.3445,
    "macd_signal": -192.3428,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": false
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "421320",
@@ -3931,22 +4007,29 @@
    ],
    "asof": "2026-12-08",
    "close": 25435.0,
-   "disparity": 97.3,
+   "disparity": 100.9,
    "disparity20": 112.9,
    "rsi": 58.9,
    "macd": 892.0799,
    "macd_signal": 336.4989,
    "macd_above_zero": true,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": true,
     "rsi": true,
     "value": true
    },
-   "aux_count": 3,
    "ma_order": "혼조",
-   "verdict": "진입 검토",
-   "level": 3,
+   "verdict": "관찰",
+   "level": 0,
    "reasons": []
   },
   {
@@ -4024,25 +4107,30 @@
    ],
    "asof": "2026-12-08",
    "close": 19235.0,
-   "disparity": 72.5,
+   "disparity": 78.0,
    "disparity20": 100.8,
    "rsi": 46.4,
    "macd": -755.1916,
    "macd_signal": -1131.7932,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "227550",
@@ -4119,19 +4207,26 @@
    ],
    "asof": "2026-12-08",
    "close": 10280.0,
-   "disparity": 90.6,
+   "disparity": 92.7,
    "disparity20": 108.4,
    "rsi": 56.5,
    "macd": 16.8997,
    "macd_signal": -175.6387,
    "macd_above_zero": true,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
@@ -4212,25 +4307,30 @@
    ],
    "asof": "2026-12-08",
    "close": 102105.0,
-   "disparity": 77.6,
+   "disparity": 83.9,
    "disparity20": 105.9,
    "rsi": 50.6,
    "macd": -1692.4076,
    "macd_signal": -3911.0228,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": false
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "364980",
@@ -4307,25 +4407,30 @@
    ],
    "asof": "2026-12-08",
    "close": 9045.0,
-   "disparity": 93.9,
+   "disparity": 94.6,
    "disparity20": 106.5,
    "rsi": 53.6,
    "macd": -154.4228,
    "macd_signal": -272.164,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "305540",
@@ -4402,25 +4507,30 @@
    ],
    "asof": "2026-12-08",
    "close": 16395.0,
-   "disparity": 93.0,
+   "disparity": 94.2,
    "disparity20": 106.8,
    "rsi": 53.7,
    "macd": -286.9538,
    "macd_signal": -513.6583,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "091230",
@@ -4497,25 +4607,30 @@
    ],
    "asof": "2026-12-08",
    "close": 96950.0,
-   "disparity": 74.4,
+   "disparity": 79.3,
    "disparity20": 101.0,
    "rsi": 46.7,
    "macd": -3561.5509,
    "macd_signal": -5353.9823,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "396500",
@@ -4592,25 +4707,30 @@
    ],
    "asof": "2026-12-08",
    "close": 26600.0,
-   "disparity": 76.2,
+   "disparity": 82.3,
    "disparity20": 102.8,
    "rsi": 48.5,
    "macd": -637.2989,
    "macd_signal": -1129.3086,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "232080",
@@ -4687,25 +4807,30 @@
    ],
    "asof": "2026-12-08",
    "close": 12160.0,
-   "disparity": 88.4,
+   "disparity": 91.5,
    "disparity20": 104.9,
    "rsi": 51.8,
    "macd": -35.0265,
    "macd_signal": -195.691,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": false
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "228790",
@@ -4782,19 +4907,26 @@
    ],
    "asof": "2026-12-08",
    "close": 3820.0,
-   "disparity": 97.3,
+   "disparity": 95.5,
    "disparity20": 102.9,
    "rsi": 52.4,
    "macd": 68.2769,
    "macd_signal": 42.093,
    "macd_above_zero": true,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
@@ -4876,25 +5008,30 @@
    ],
    "asof": "2026-12-08",
    "close": 42680.0,
-   "disparity": 76.2,
+   "disparity": 81.2,
    "disparity20": 102.1,
    "rsi": 47.8,
    "macd": -1299.6205,
    "macd_signal": -2081.4117,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "105190",
@@ -4971,25 +5108,30 @@
    ],
    "asof": "2026-12-08",
    "close": 83465.0,
-   "disparity": 80.6,
+   "disparity": 85.5,
    "disparity20": 103.8,
    "rsi": 50.2,
    "macd": -1363.9992,
    "macd_signal": -2676.3967,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "293180",
@@ -5066,25 +5208,30 @@
    ],
    "asof": "2026-12-08",
    "close": 83670.0,
-   "disparity": 80.7,
+   "disparity": 85.6,
    "disparity20": 103.7,
    "rsi": 50.1,
    "macd": -1347.202,
    "macd_signal": -2655.4395,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "407310",
@@ -5161,25 +5308,30 @@
    ],
    "asof": "2026-12-08",
    "close": 12405.0,
-   "disparity": 79.0,
+   "disparity": 83.0,
    "disparity20": 103.6,
    "rsi": 49.1,
    "macd": -250.7343,
    "macd_signal": -443.3933,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "332930",
@@ -5256,25 +5408,30 @@
    ],
    "asof": "2026-12-08",
    "close": 109460.0,
-   "disparity": 80.8,
+   "disparity": 85.6,
    "disparity20": 103.7,
    "rsi": 50.1,
    "macd": -1744.1802,
    "macd_signal": -3458.5839,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "454320",
@@ -5351,25 +5508,30 @@
    ],
    "asof": "2026-12-08",
    "close": 31395.0,
-   "disparity": 82.7,
+   "disparity": 85.8,
    "disparity20": 111.1,
    "rsi": 55.5,
    "macd": -76.8473,
    "macd_signal": -942.4306,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "438900",
@@ -5446,25 +5608,30 @@
    ],
    "asof": "2026-12-08",
    "close": 10730.0,
-   "disparity": 98.6,
+   "disparity": 98.1,
    "disparity20": 101.7,
    "rsi": 54.3,
    "macd": -13.9622,
    "macd_signal": -46.9115,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": true,
     "rsi": true,
     "value": false
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "407300",
@@ -5541,25 +5708,30 @@
    ],
    "asof": "2026-12-08",
    "close": 8560.0,
-   "disparity": 84.8,
+   "disparity": 88.6,
    "disparity20": 105.1,
    "rsi": 54.2,
    "macd": -123.3807,
    "macd_signal": -224.2599,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": false
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "479850",
@@ -5636,19 +5808,26 @@
    ],
    "asof": "2026-12-08",
    "close": 16090.0,
-   "disparity": 96.8,
+   "disparity": 95.7,
    "disparity20": 103.3,
    "rsi": 54.0,
    "macd": 281.1289,
    "macd_signal": 174.1066,
    "macd_above_zero": true,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": false
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
@@ -5729,25 +5908,30 @@
    ],
    "asof": "2026-12-08",
    "close": 36625.0,
-   "disparity": 79.7,
+   "disparity": 84.6,
    "disparity20": 103.1,
    "rsi": 49.2,
    "macd": -666.3058,
    "macd_signal": -1238.2822,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "322400",
@@ -5824,25 +6008,30 @@
    ],
    "asof": "2026-12-08",
    "close": 8915.0,
-   "disparity": 91.3,
+   "disparity": 93.1,
    "disparity20": 102.9,
    "rsi": 53.8,
    "macd": -19.3055,
    "macd_signal": -72.6837,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "314700",
@@ -5919,19 +6108,26 @@
    ],
    "asof": "2026-12-08",
    "close": 10355.0,
-   "disparity": 99.3,
+   "disparity": 100.5,
    "disparity20": 108.7,
    "rsi": 65.3,
    "macd": 16.6859,
    "macd_signal": -113.48,
    "macd_above_zero": true,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": true,
     "rsi": false,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
@@ -6013,22 +6209,29 @@
    ],
    "asof": "2026-12-08",
    "close": 10565.0,
-   "disparity": 87.2,
+   "disparity": 91.9,
    "disparity20": 110.5,
    "rsi": 58.3,
    "macd": 166.4886,
    "macd_signal": -37.3986,
    "macd_above_zero": true,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": true,
     "rsi": true,
     "value": true
    },
-   "aux_count": 3,
    "ma_order": "혼조",
-   "verdict": "진입 검토",
-   "level": 3,
+   "verdict": "관찰",
+   "level": 0,
    "reasons": []
   },
   {
@@ -6106,25 +6309,30 @@
    ],
    "asof": "2026-12-08",
    "close": 18875.0,
-   "disparity": 81.7,
+   "disparity": 86.1,
    "disparity20": 103.5,
    "rsi": 50.0,
    "macd": -273.7217,
    "macd_signal": -560.1806,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "069500",
@@ -6201,25 +6409,30 @@
    ],
    "asof": "2026-12-08",
    "close": 83250.0,
-   "disparity": 80.6,
+   "disparity": 85.5,
    "disparity20": 103.8,
    "rsi": 50.1,
    "macd": -1363.5421,
    "macd_signal": -2675.5899,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "226980",
@@ -6296,25 +6509,30 @@
    ],
    "asof": "2026-12-08",
    "close": 19480.0,
-   "disparity": 90.8,
+   "disparity": 92.9,
    "disparity20": 106.6,
    "rsi": 56.6,
    "macd": -94.7812,
    "macd_signal": -388.7644,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "471990",
@@ -6392,25 +6610,30 @@
    ],
    "asof": "2026-12-08",
    "close": 18905.0,
-   "disparity": 81.1,
+   "disparity": 83.6,
    "disparity20": 100.8,
    "rsi": 47.6,
    "macd": -680.5084,
    "macd_signal": -1014.1494,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "487240",
@@ -6488,19 +6711,26 @@
    ],
    "asof": "2026-12-08",
    "close": 27925.0,
-   "disparity": 85.7,
+   "disparity": 90.6,
    "disparity20": 118.8,
    "rsi": 58.5,
    "macd": 523.5525,
    "macd_signal": -529.518,
    "macd_above_zero": true,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
@@ -6581,25 +6811,30 @@
    ],
    "asof": "2026-12-08",
    "close": 6085.0,
-   "disparity": 96.5,
+   "disparity": 97.6,
    "disparity20": 108.5,
    "rsi": 57.9,
    "macd": -12.1212,
    "macd_signal": -118.3395,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "445290",
@@ -6676,22 +6911,29 @@
    ],
    "asof": "2026-12-08",
    "close": 28030.0,
-   "disparity": 95.2,
+   "disparity": 98.6,
    "disparity20": 108.2,
    "rsi": 56.7,
    "macd": 536.1894,
    "macd_signal": 178.0072,
    "macd_above_zero": true,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": true,
     "rsi": true,
     "value": true
    },
-   "aux_count": 3,
    "ma_order": "혼조",
-   "verdict": "진입 검토",
-   "level": 3,
+   "verdict": "관찰",
+   "level": 0,
    "reasons": []
   },
   {
@@ -6769,25 +7011,30 @@
    ],
    "asof": "2026-12-08",
    "close": 21530.0,
-   "disparity": 86.0,
+   "disparity": 90.1,
    "disparity20": 105.8,
    "rsi": 52.6,
    "macd": -263.7549,
    "macd_signal": -628.6606,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": false
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "091180",
@@ -6864,25 +7111,30 @@
    ],
    "asof": "2026-12-08",
    "close": 22595.0,
-   "disparity": 84.8,
+   "disparity": 88.4,
    "disparity20": 103.3,
    "rsi": 52.1,
    "macd": -179.5298,
    "macd_signal": -375.7901,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": false
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "0153K0",
@@ -6959,25 +7211,30 @@
    ],
    "asof": "2026-12-08",
    "close": 11015.0,
-   "disparity": 94.1,
+   "disparity": 94.4,
    "disparity20": 102.5,
    "rsi": 55.0,
    "macd": -121.0979,
    "macd_signal": -184.122,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "211900",
@@ -7054,25 +7311,30 @@
    ],
    "asof": "2026-12-08",
    "close": 25620.0,
-   "disparity": 94.8,
+   "disparity": 95.9,
    "disparity20": 105.1,
    "rsi": 58.9,
    "macd": -62.8398,
    "macd_signal": -295.4918,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "0115E0",
@@ -7149,25 +7411,30 @@
    ],
    "asof": "2026-12-08",
    "close": 12215.0,
-   "disparity": 91.2,
+   "disparity": 93.1,
    "disparity20": 107.6,
    "rsi": 56.0,
    "macd": -59.4266,
    "macd_signal": -280.7663,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "226490",
@@ -7244,25 +7511,30 @@
    ],
    "asof": "2026-12-08",
    "close": 55090.0,
-   "disparity": 82.2,
+   "disparity": 86.8,
    "disparity20": 104.3,
    "rsi": 51.1,
    "macd": -783.0091,
    "macd_signal": -1634.6583,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": false
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "278530",
@@ -7339,25 +7611,30 @@
    ],
    "asof": "2026-12-08",
    "close": 30205.0,
-   "disparity": 80.7,
+   "disparity": 85.6,
    "disparity20": 103.7,
    "rsi": 50.1,
    "macd": -489.7252,
    "macd_signal": -962.1664,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "315930",
@@ -7434,25 +7711,30 @@
    ],
    "asof": "2026-12-08",
    "close": 62480.0,
-   "disparity": 81.7,
+   "disparity": 85.9,
    "disparity20": 102.7,
    "rsi": 49.9,
    "macd": -982.6181,
    "macd_signal": -1745.3807,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "0074K0",
@@ -7529,25 +7811,30 @@
    ],
    "asof": "2026-12-08",
    "close": 13140.0,
-   "disparity": 81.8,
+   "disparity": 86.2,
    "disparity20": 106.0,
    "rsi": 51.6,
    "macd": -100.2041,
    "macd_signal": -359.8271,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "462900",
@@ -7624,22 +7911,29 @@
    ],
    "asof": "2026-12-08",
    "close": 12490.0,
-   "disparity": 94.3,
+   "disparity": 98.5,
    "disparity20": 108.0,
    "rsi": 59.3,
    "macd": 306.8353,
    "macd_signal": 157.8144,
    "macd_above_zero": true,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": true,
     "rsi": true,
     "value": true
    },
-   "aux_count": 3,
    "ma_order": "혼조",
-   "verdict": "진입 검토",
-   "level": 3,
+   "verdict": "관찰",
+   "level": 0,
    "reasons": []
   },
   {
@@ -7717,25 +8011,30 @@
    ],
    "asof": "2026-12-08",
    "close": 24265.0,
-   "disparity": 81.2,
+   "disparity": 86.2,
    "disparity20": 103.0,
    "rsi": 49.7,
    "macd": -340.5641,
    "macd_signal": -682.6259,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "0163Y0",
@@ -7812,25 +8111,30 @@
    ],
    "asof": "2026-12-08",
    "close": 7760.0,
-   "disparity": 86.3,
+   "disparity": 89.3,
    "disparity20": 101.1,
    "rsi": 48.2,
    "macd": -129.7052,
    "macd_signal": -225.8624,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "449450",
@@ -7907,25 +8211,30 @@
    ],
    "asof": "2026-12-08",
    "close": 35100.0,
-   "disparity": 73.2,
+   "disparity": 77.6,
    "disparity20": 107.9,
    "rsi": 52.1,
    "macd": -402.4292,
    "macd_signal": -1340.9056,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": false
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "0090B0",
@@ -8002,19 +8311,26 @@
    ],
    "asof": "2026-12-08",
    "close": 5835.0,
-   "disparity": 87.0,
+   "disparity": 91.5,
    "disparity20": 105.9,
    "rsi": 53.5,
    "macd": 26.0235,
    "macd_signal": -63.8114,
    "macd_above_zero": true,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
@@ -8095,25 +8411,30 @@
    ],
    "asof": "2026-12-08",
    "close": 7975.0,
-   "disparity": 76.4,
+   "disparity": 81.4,
    "disparity20": 103.0,
    "rsi": 48.5,
    "macd": -203.1135,
    "macd_signal": -357.4023,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "161510",
@@ -8190,25 +8511,30 @@
    ],
    "asof": "2026-12-08",
    "close": 22470.0,
-   "disparity": 93.8,
+   "disparity": 94.6,
    "disparity20": 104.5,
    "rsi": 58.7,
    "macd": -125.0464,
    "macd_signal": -332.6638,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "367770",
@@ -8285,25 +8611,30 @@
    ],
    "asof": "2026-12-08",
    "close": 16560.0,
-   "disparity": 80.5,
+   "disparity": 84.1,
    "disparity20": 107.8,
    "rsi": 53.3,
    "macd": -153.874,
    "macd_signal": -519.5488,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "326240",
@@ -8380,25 +8711,30 @@
    ],
    "asof": "2026-12-08",
    "close": 33610.0,
-   "disparity": 80.7,
+   "disparity": 85.3,
    "disparity20": 103.4,
    "rsi": 49.3,
    "macd": -703.7558,
    "macd_signal": -1257.2101,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "388280",
@@ -8475,19 +8811,26 @@
    ],
    "asof": "2026-12-08",
    "close": 6960.0,
-   "disparity": 96.4,
+   "disparity": 99.6,
    "disparity20": 101.6,
    "rsi": 54.8,
    "macd": 40.5029,
    "macd_signal": 46.1521,
    "macd_above_zero": true,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": true,
     "rsi": true,
     "value": false
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
@@ -8568,25 +8911,30 @@
    ],
    "asof": "2026-12-08",
    "close": 61225.0,
-   "disparity": 82.1,
+   "disparity": 86.9,
    "disparity20": 103.6,
    "rsi": 50.9,
    "macd": -817.0928,
    "macd_signal": -1637.9046,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "0151P0",
@@ -8663,25 +9011,30 @@
    ],
    "asof": "2026-12-08",
    "close": 9850.0,
-   "disparity": 71.0,
+   "disparity": 76.7,
    "disparity20": 102.8,
    "rsi": 47.2,
    "macd": -323.7212,
    "macd_signal": -524.9219,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "0190C0",
@@ -8760,19 +9113,26 @@
    ],
    "asof": "2026-12-08",
    "close": 6590.0,
-   "disparity": 83.5,
+   "disparity": 88.9,
    "disparity20": 106.2,
    "rsi": 53.9,
    "macd": 32.985,
    "macd_signal": -61.2362,
    "macd_above_zero": true,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
@@ -8853,25 +9213,30 @@
    ],
    "asof": "2026-12-08",
    "close": 83440.0,
-   "disparity": 80.2,
+   "disparity": 85.1,
    "disparity20": 103.7,
    "rsi": 50.0,
    "macd": -1418.8032,
    "macd_signal": -2742.9911,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "495050",
@@ -8948,25 +9313,30 @@
    ],
    "asof": "2026-12-08",
    "close": 25390.0,
-   "disparity": 82.5,
+   "disparity": 86.9,
    "disparity20": 103.5,
    "rsi": 50.7,
    "macd": -270.6715,
    "macd_signal": -623.0503,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": false
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "0167A0",
@@ -9044,25 +9414,30 @@
    ],
    "asof": "2026-12-08",
    "close": 12805.0,
-   "disparity": 74.3,
+   "disparity": 81.3,
    "disparity20": 104.3,
    "rsi": 49.1,
    "macd": -331.0355,
    "macd_signal": -609.2948,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "455850",
@@ -9140,25 +9515,30 @@
    ],
    "asof": "2026-12-08",
    "close": 18820.0,
-   "disparity": 79.6,
+   "disparity": 82.6,
    "disparity20": 101.2,
    "rsi": 47.5,
    "macd": -660.2422,
    "macd_signal": -998.2542,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "466920",
@@ -9235,25 +9615,30 @@
    ],
    "asof": "2026-12-08",
    "close": 18710.0,
-   "disparity": 73.4,
+   "disparity": 77.8,
    "disparity20": 106.1,
    "rsi": 51.8,
    "macd": -425.6069,
    "macd_signal": -810.0617,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "102110",
@@ -9330,25 +9715,30 @@
    ],
    "asof": "2026-12-08",
    "close": 82985.0,
-   "disparity": 80.2,
+   "disparity": 85.1,
    "disparity20": 103.7,
    "rsi": 50.0,
    "macd": -1409.623,
    "macd_signal": -2733.3216,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "139220",
@@ -9425,22 +9815,29 @@
    ],
    "asof": "2026-12-08",
    "close": 7130.0,
-   "disparity": 97.7,
+   "disparity": 100.0,
    "disparity20": 110.0,
    "rsi": 59.2,
    "macd": 1.0961,
    "macd_signal": -127.9715,
    "macd_above_zero": true,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": true,
     "rsi": true,
     "value": true
    },
-   "aux_count": 3,
    "ma_order": "혼조",
-   "verdict": "진입 검토",
-   "level": 3,
+   "verdict": "관찰",
+   "level": 0,
    "reasons": []
   },
   {
@@ -9518,25 +9915,30 @@
    ],
    "asof": "2026-12-08",
    "close": 4445.0,
-   "disparity": 95.8,
+   "disparity": 98.6,
    "disparity20": 109.1,
    "rsi": 56.3,
    "macd": -7.2941,
    "macd_signal": -68.9034,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": true,
     "rsi": true,
     "value": true
    },
-   "aux_count": 3,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "400970",
@@ -9613,25 +10015,30 @@
    ],
    "asof": "2026-12-08",
    "close": 6580.0,
-   "disparity": 89.8,
+   "disparity": 92.8,
    "disparity20": 101.0,
    "rsi": 49.3,
    "macd": -4.3754,
    "macd_signal": -27.2828,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "417630",
@@ -9708,25 +10115,30 @@
    ],
    "asof": "2026-12-08",
    "close": 15565.0,
-   "disparity": 86.5,
+   "disparity": 89.3,
    "disparity20": 105.5,
    "rsi": 53.9,
    "macd": -99.2289,
    "macd_signal": -334.1393,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": false
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "138530",
@@ -9803,25 +10215,30 @@
    ],
    "asof": "2026-12-08",
    "close": 10965.0,
-   "disparity": 95.6,
+   "disparity": 96.9,
    "disparity20": 109.3,
    "rsi": 60.8,
    "macd": -6.5079,
    "macd_signal": -179.4509,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": true,
     "rsi": true,
     "value": true
    },
-   "aux_count": 3,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "310970",
@@ -9898,25 +10315,30 @@
    ],
    "asof": "2026-12-08",
    "close": 36725.0,
-   "disparity": 79.5,
+   "disparity": 84.5,
    "disparity20": 103.0,
    "rsi": 49.1,
    "macd": -672.1503,
    "macd_signal": -1254.6488,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "228800",
@@ -9993,25 +10415,30 @@
    ],
    "asof": "2026-12-08",
    "close": 2560.0,
-   "disparity": 97.7,
+   "disparity": 99.3,
    "disparity20": 99.2,
    "rsi": 49.8,
    "macd": 1.7179,
    "macd_signal": 8.489,
    "macd_above_zero": true,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
-   "verdict": "주의(이탈 신호)",
+   "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "20일선 이탈 · MACD 하향 · 거래대금 감소 중 2개 이상"
-   ]
+   "reasons": []
   },
   {
    "code": "466940",
@@ -10089,25 +10516,30 @@
    ],
    "asof": "2026-12-08",
    "close": 23915.0,
-   "disparity": 94.8,
+   "disparity": 95.0,
    "disparity20": 103.1,
    "rsi": 56.4,
    "macd": -111.914,
    "macd_signal": -255.0493,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "307520",
@@ -10184,22 +10616,29 @@
    ],
    "asof": "2026-12-08",
    "close": 20200.0,
-   "disparity": 97.6,
+   "disparity": 99.8,
    "disparity20": 109.0,
    "rsi": 60.0,
    "macd": 318.6965,
    "macd_signal": 18.334,
    "macd_above_zero": true,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": true,
     "rsi": true,
     "value": true
    },
-   "aux_count": 3,
    "ma_order": "혼조",
-   "verdict": "진입 검토",
-   "level": 3,
+   "verdict": "관찰",
+   "level": 0,
    "reasons": []
   },
   {
@@ -10277,25 +10716,30 @@
    ],
    "asof": "2026-12-08",
    "close": 28130.0,
-   "disparity": 78.2,
+   "disparity": 83.1,
    "disparity20": 104.7,
    "rsi": 50.3,
    "macd": -546.7129,
    "macd_signal": -1064.3122,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "0052D0",
@@ -10372,25 +10816,30 @@
    ],
    "asof": "2026-12-08",
    "close": 14450.0,
-   "disparity": 96.7,
+   "disparity": 97.4,
    "disparity20": 105.8,
    "rsi": 60.7,
    "macd": -39.1818,
    "macd_signal": -177.4559,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": true,
     "rsi": true,
     "value": false
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "411060",
@@ -10467,25 +10916,30 @@
    ],
    "asof": "2026-12-08",
    "close": 22495.0,
-   "disparity": 87.2,
+   "disparity": 88.6,
    "disparity20": 101.2,
    "rsi": 48.3,
    "macd": -577.2319,
    "macd_signal": -719.0239,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "446770",
@@ -10562,25 +11016,30 @@
    ],
    "asof": "2026-12-08",
    "close": 54560.0,
-   "disparity": 71.7,
+   "disparity": 75.7,
    "disparity20": 94.8,
    "rsi": 37.7,
    "macd": -2954.4007,
    "macd_signal": -3290.0525,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "411420",
@@ -10657,25 +11116,30 @@
    ],
    "asof": "2026-12-08",
    "close": 21535.0,
-   "disparity": 83.0,
+   "disparity": 85.1,
    "disparity20": 98.4,
    "rsi": 42.5,
    "macd": -589.1441,
    "macd_signal": -732.102,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "390390",
@@ -10752,25 +11216,30 @@
    ],
    "asof": "2026-12-08",
    "close": 38745.0,
-   "disparity": 73.2,
+   "disparity": 76.7,
    "disparity20": 94.3,
    "rsi": 38.0,
    "macd": -1999.2769,
    "macd_signal": -2197.5547,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "314250",
@@ -10847,25 +11316,30 @@
    ],
    "asof": "2026-12-08",
    "close": 54915.0,
-   "disparity": 91.7,
+   "disparity": 91.1,
    "disparity20": 98.7,
    "rsi": 43.3,
    "macd": -1136.178,
    "macd_signal": -1357.9261,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "390400",
@@ -10942,25 +11416,30 @@
    ],
    "asof": "2026-12-08",
    "close": 5345.0,
-   "disparity": 77.0,
+   "disparity": 80.6,
    "disparity20": 95.9,
    "rsi": 35.6,
    "macd": -148.1883,
    "macd_signal": -168.8849,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "372330",
@@ -11037,25 +11516,30 @@
    ],
    "asof": "2026-12-08",
    "close": 5100.0,
-   "disparity": 77.5,
+   "disparity": 80.0,
    "disparity20": 97.0,
    "rsi": 38.9,
    "macd": -187.3282,
    "macd_signal": -195.9048,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "442580",
@@ -11132,25 +11616,30 @@
    ],
    "asof": "2026-12-08",
    "close": 68905.0,
-   "disparity": 70.6,
+   "disparity": 76.1,
    "disparity20": 99.7,
    "rsi": 44.7,
    "macd": -3022.16,
    "macd_signal": -4204.6986,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "442320",
@@ -11227,25 +11716,30 @@
    ],
    "asof": "2026-12-08",
    "close": 25660.0,
-   "disparity": 76.5,
+   "disparity": 80.0,
    "disparity20": 100.7,
    "rsi": 46.4,
    "macd": -610.2257,
    "macd_signal": -1012.4489,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "423170",
@@ -11323,25 +11817,30 @@
    ],
    "asof": "2026-12-08",
    "close": 41920.0,
-   "disparity": 74.9,
+   "disparity": 79.3,
    "disparity20": 98.3,
    "rsi": 43.5,
    "macd": -1551.4064,
    "macd_signal": -2038.7058,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "381180",
@@ -11418,25 +11917,30 @@
    ],
    "asof": "2026-12-08",
    "close": 31540.0,
-   "disparity": 74.2,
+   "disparity": 78.3,
    "disparity20": 95.7,
    "rsi": 41.0,
    "macd": -1351.4597,
    "macd_signal": -1571.6094,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "371460",
@@ -11513,25 +12017,30 @@
    ],
    "asof": "2026-12-08",
    "close": 7555.0,
-   "disparity": 76.3,
+   "disparity": 80.6,
    "disparity20": 94.5,
    "rsi": 34.5,
    "macd": -247.3728,
    "macd_signal": -222.1337,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "407830",
@@ -11608,25 +12117,30 @@
    ],
    "asof": "2026-12-08",
    "close": 12005.0,
-   "disparity": 84.2,
+   "disparity": 87.2,
    "disparity20": 96.5,
    "rsi": 37.8,
    "macd": -243.819,
    "macd_signal": -292.0972,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "0131V0",
@@ -11704,25 +12218,30 @@
    ],
    "asof": "2026-12-08",
    "close": 8705.0,
-   "disparity": 80.3,
+   "disparity": 83.5,
    "disparity20": 96.7,
    "rsi": 41.7,
    "macd": -238.4481,
    "macd_signal": -283.2985,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "435040",
@@ -11799,25 +12318,30 @@
    ],
    "asof": "2026-12-08",
    "close": 17810.0,
-   "disparity": 92.2,
+   "disparity": 93.5,
    "disparity20": 96.6,
    "rsi": 35.6,
    "macd": -214.1209,
    "macd_signal": -155.8655,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "309230",
@@ -11894,25 +12418,30 @@
    ],
    "asof": "2026-12-08",
    "close": 30025.0,
-   "disparity": 97.4,
+   "disparity": 98.1,
    "disparity20": 98.5,
    "rsi": 45.2,
    "macd": -42.8217,
    "macd_signal": 46.3072,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "465580",
@@ -11989,25 +12518,30 @@
    ],
    "asof": "2026-12-08",
    "close": 21080.0,
-   "disparity": 88.3,
+   "disparity": 89.1,
    "disparity20": 96.5,
    "rsi": 38.7,
    "macd": -501.5357,
    "macd_signal": -476.9526,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "0180V0",
@@ -12085,25 +12619,30 @@
    ],
    "asof": "2026-12-08",
    "close": 6195.0,
-   "disparity": 78.3,
+   "disparity": 84.1,
    "disparity20": 97.2,
    "rsi": 45.8,
    "macd": -135.3374,
    "macd_signal": -176.3722,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "391600",
@@ -12180,25 +12719,30 @@
    ],
    "asof": "2026-12-08",
    "close": 8950.0,
-   "disparity": 85.3,
+   "disparity": 89.0,
    "disparity20": 99.2,
    "rsi": 44.9,
    "macd": -110.9906,
    "macd_signal": -147.093,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "469160",
@@ -12275,25 +12819,30 @@
    ],
    "asof": "2026-12-08",
    "close": 19220.0,
-   "disparity": 77.0,
+   "disparity": 82.3,
    "disparity20": 103.4,
    "rsi": 49.0,
    "macd": -506.5792,
    "macd_signal": -815.8377,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "360200",
@@ -12370,25 +12919,30 @@
    ],
    "asof": "2026-12-08",
    "close": 23995.0,
-   "disparity": 90.5,
+   "disparity": 92.0,
    "disparity20": 97.9,
    "rsi": 36.7,
    "macd": -334.3268,
    "macd_signal": -339.97,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "367380",
@@ -12465,25 +13019,30 @@
    ],
    "asof": "2026-12-08",
    "close": 26800.0,
-   "disparity": 86.8,
+   "disparity": 88.9,
    "disparity20": 97.8,
    "rsi": 40.0,
    "macd": -538.0667,
    "macd_signal": -605.8066,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "473640",
@@ -12560,25 +13119,30 @@
    ],
    "asof": "2026-12-08",
    "close": 28475.0,
-   "disparity": 92.3,
+   "disparity": 92.6,
    "disparity20": 104.5,
    "rsi": 53.3,
    "macd": -421.3927,
    "macd_signal": -755.629,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "354350",
@@ -12655,25 +13219,30 @@
    ],
    "asof": "2026-12-08",
    "close": 17865.0,
-   "disparity": 92.2,
+   "disparity": 94.7,
    "disparity20": 97.9,
    "rsi": 41.8,
    "macd": -47.2651,
    "macd_signal": -14.5886,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "461340",
@@ -12750,25 +13319,30 @@
    ],
    "asof": "2026-12-08",
    "close": 34500.0,
-   "disparity": 82.4,
+   "disparity": 85.2,
    "disparity20": 98.7,
    "rsi": 43.4,
    "macd": -941.446,
    "macd_signal": -1206.5609,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "432840",
@@ -12845,25 +13419,30 @@
    ],
    "asof": "2026-12-08",
    "close": 17840.0,
-   "disparity": 90.6,
+   "disparity": 92.1,
    "disparity20": 98.0,
    "rsi": 37.3,
    "macd": -250.368,
    "macd_signal": -253.2901,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "411860",
@@ -12940,25 +13519,30 @@
    ],
    "asof": "2026-12-08",
    "close": 15175.0,
-   "disparity": 90.9,
+   "disparity": 92.7,
    "disparity20": 98.6,
    "rsi": 43.6,
    "macd": -217.5467,
    "macd_signal": -210.48,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "498270",
@@ -13035,25 +13619,30 @@
    ],
    "asof": "2026-12-08",
    "close": 12140.0,
-   "disparity": 85.6,
+   "disparity": 89.7,
    "disparity20": 108.7,
    "rsi": 57.1,
    "macd": -93.0814,
    "macd_signal": -371.6649,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "0097L0",
@@ -13131,25 +13720,30 @@
    ],
    "asof": "2026-12-08",
    "close": 11050.0,
-   "disparity": 90.1,
+   "disparity": 91.4,
    "disparity20": 101.7,
    "rsi": 49.5,
    "macd": -185.8223,
    "macd_signal": -263.8613,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "476070",
@@ -13226,25 +13820,32 @@
    ],
    "asof": "2026-12-08",
    "close": 11230.0,
-   "disparity": 100.8,
+   "disparity": 102.4,
    "disparity20": 101.3,
    "rsi": 58.1,
    "macd": 126.4057,
    "macd_signal": 126.0095,
    "macd_above_zero": true,
-   "macd_core_cross": true,
+   "on": {
+    "macd": true,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [
+    "① MACD 눌림 후 돌파"
+   ],
+   "entry_count": 1,
+   "rsi_zone": null,
    "aux": {
     "ma": true,
     "rsi": true,
     "value": true
    },
-   "aux_count": 3,
    "ma_order": "혼조",
-   "verdict": "핵심 진입 신호",
-   "level": 4,
-   "reasons": [
-    "0선 위 눌림 후 MACD 시그널 상향 돌파"
-   ]
+   "verdict": "진입 신호",
+   "level": 3,
+   "reasons": []
   },
   {
    "code": "487950",
@@ -13322,25 +13923,30 @@
    ],
    "asof": "2026-12-08",
    "close": 10000.0,
-   "disparity": 78.8,
+   "disparity": 81.1,
    "disparity20": 96.9,
    "rsi": 38.5,
    "macd": -432.7272,
    "macd_signal": -489.5684,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "0173Y0",
@@ -13417,25 +14023,30 @@
    ],
    "asof": "2026-12-08",
    "close": 7490.0,
-   "disparity": 70.3,
+   "disparity": 75.1,
    "disparity20": 103.1,
    "rsi": 48.0,
    "macd": -301.8155,
    "macd_signal": -470.8739,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "487230",
@@ -13513,25 +14124,30 @@
    ],
    "asof": "2026-12-08",
    "close": 14160.0,
-   "disparity": 72.4,
+   "disparity": 77.7,
    "disparity20": 99.8,
    "rsi": 45.6,
    "macd": -358.48,
    "macd_signal": -591.1691,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "379800",
@@ -13608,25 +14224,30 @@
    ],
    "asof": "2026-12-08",
    "close": 21520.0,
-   "disparity": 90.3,
+   "disparity": 91.8,
    "disparity20": 97.9,
    "rsi": 36.8,
    "macd": -306.0588,
    "macd_signal": -314.5054,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "218420",
@@ -13703,25 +14324,30 @@
    ],
    "asof": "2026-12-08",
    "close": 19145.0,
-   "disparity": 96.1,
+   "disparity": 95.4,
    "disparity20": 99.1,
    "rsi": 42.9,
    "macd": -254.4964,
    "macd_signal": -314.1917,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "379810",
@@ -13798,25 +14424,30 @@
    ],
    "asof": "2026-12-08",
    "close": 23275.0,
-   "disparity": 86.6,
+   "disparity": 88.8,
    "disparity20": 97.8,
    "rsi": 39.8,
    "macd": -471.5975,
    "macd_signal": -531.1184,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "449190",
@@ -13893,25 +14524,30 @@
    ],
    "asof": "2026-12-08",
    "close": 19995.0,
-   "disparity": 91.5,
+   "disparity": 92.0,
    "disparity20": 98.6,
    "rsi": 42.7,
    "macd": -326.1396,
    "macd_signal": -402.5818,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "0144M0",
@@ -13988,25 +14624,30 @@
    ],
    "asof": "2026-12-08",
    "close": 4430.0,
-   "disparity": 65.7,
+   "disparity": 69.7,
    "disparity20": 93.2,
    "rsi": 36.6,
    "macd": -269.8265,
    "macd_signal": -303.0533,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "0167Z0",
@@ -14083,25 +14724,30 @@
    ],
    "asof": "2026-12-08",
    "close": 5400.0,
-   "disparity": 70.9,
+   "disparity": 77.4,
    "disparity20": 96.7,
    "rsi": 44.3,
    "macd": -171.7814,
    "macd_signal": -228.7087,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "0038A0",
@@ -14178,25 +14824,30 @@
    ],
    "asof": "2026-12-08",
    "close": 12250.0,
-   "disparity": 80.9,
+   "disparity": 84.2,
    "disparity20": 95.7,
    "rsi": 37.3,
    "macd": -323.255,
    "macd_signal": -361.5826,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "101280",
@@ -14273,25 +14924,30 @@
    ],
    "asof": "2026-12-08",
    "close": 27350.0,
-   "disparity": 91.0,
+   "disparity": 92.3,
    "disparity20": 99.6,
    "rsi": 44.6,
    "macd": -300.2888,
    "macd_signal": -408.6065,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "471040",
@@ -14369,25 +15025,30 @@
    ],
    "asof": "2026-12-08",
    "close": 20395.0,
-   "disparity": 72.2,
+   "disparity": 77.3,
    "disparity20": 100.3,
    "rsi": 43.4,
    "macd": -861.9327,
    "macd_signal": -1203.2386,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "0020H0",
@@ -14464,25 +15125,30 @@
    ],
    "asof": "2026-12-08",
    "close": 15580.0,
-   "disparity": 73.9,
+   "disparity": 79.8,
    "disparity20": 107.3,
    "rsi": 51.9,
    "macd": -367.3128,
    "macd_signal": -801.2274,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": true,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "0015B0",
@@ -14559,25 +15225,30 @@
    ],
    "asof": "2026-12-08",
    "close": 13465.0,
-   "disparity": 72.4,
+   "disparity": 77.2,
    "disparity20": 99.4,
    "rsi": 41.0,
    "macd": -631.5085,
    "macd_signal": -832.8514,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "496770",
@@ -14654,22 +15325,29 @@
    ],
    "asof": "2026-12-08",
    "close": 16170.0,
-   "disparity": 94.9,
+   "disparity": 96.3,
    "disparity20": 103.5,
    "rsi": 57.6,
    "macd": 75.761,
    "macd_signal": -49.8625,
    "macd_above_zero": true,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": true,
     "rsi": true,
     "value": true
    },
-   "aux_count": 3,
    "ma_order": "혼조",
-   "verdict": "진입 검토",
-   "level": 3,
+   "verdict": "관찰",
+   "level": 0,
    "reasons": []
   },
   {
@@ -14747,25 +15425,30 @@
    ],
    "asof": "2026-12-08",
    "close": 20750.0,
-   "disparity": 90.6,
+   "disparity": 92.1,
    "disparity20": 97.9,
    "rsi": 36.9,
    "macd": -284.6189,
    "macd_signal": -288.5185,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "368590",
@@ -14842,25 +15525,30 @@
    ],
    "asof": "2026-12-08",
    "close": 25985.0,
-   "disparity": 86.8,
+   "disparity": 88.9,
    "disparity20": 97.8,
    "rsi": 39.8,
    "macd": -522.0187,
    "macd_signal": -586.0096,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "0036R0",
@@ -14937,25 +15625,30 @@
    ],
    "asof": "2026-12-08",
    "close": 16540.0,
-   "disparity": 84.6,
+   "disparity": 87.4,
    "disparity20": 96.3,
    "rsi": 37.1,
    "macd": -410.7199,
    "macd_signal": -432.2877,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "481180",
@@ -15032,25 +15725,30 @@
    ],
    "asof": "2026-12-08",
    "close": 14300.0,
-   "disparity": 92.8,
+   "disparity": 92.3,
    "disparity20": 101.4,
    "rsi": 48.1,
    "macd": -188.8888,
    "macd_signal": -334.0178,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "399110",
@@ -15127,25 +15825,30 @@
    ],
    "asof": "2026-12-08",
    "close": 18160.0,
-   "disparity": 87.8,
+   "disparity": 89.3,
    "disparity20": 97.2,
    "rsi": 32.2,
    "macd": -355.6533,
    "macd_signal": -365.2582,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "493420",
@@ -15222,25 +15925,30 @@
    ],
    "asof": "2026-12-08",
    "close": 12525.0,
-   "disparity": 98.3,
+   "disparity": 99.0,
    "disparity20": 99.3,
    "rsi": 46.6,
    "macd": -9.4211,
    "macd_signal": 3.4632,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "0051G0",
@@ -15317,25 +16025,30 @@
    ],
    "asof": "2026-12-08",
    "close": 8660.0,
-   "disparity": 70.3,
+   "disparity": 73.9,
    "disparity20": 95.6,
    "rsi": 39.0,
    "macd": -366.1164,
    "macd_signal": -441.971,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "429980",
@@ -15412,25 +16125,30 @@
    ],
    "asof": "2026-12-08",
    "close": 13140.0,
-   "disparity": 78.6,
+   "disparity": 82.2,
    "disparity20": 96.6,
    "rsi": 38.3,
    "macd": -391.4693,
    "macd_signal": -467.7904,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "464310",
@@ -15508,25 +16226,30 @@
    ],
    "asof": "2026-12-08",
    "close": 11190.0,
-   "disparity": 82.7,
+   "disparity": 85.9,
    "disparity20": 99.6,
    "rsi": 44.0,
    "macd": -214.6061,
    "macd_signal": -278.7046,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "418670",
@@ -15604,25 +16327,30 @@
    ],
    "asof": "2026-12-08",
    "close": 22425.0,
-   "disparity": 123.1,
+   "disparity": 121.4,
    "disparity20": 114.4,
    "rsi": 66.9,
    "macd": 875.0183,
    "macd_signal": 455.7778,
    "macd_above_zero": true,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": true,
     "rsi": false,
     "value": true
    },
-   "aux_count": 2,
    "ma_order": "정배열",
-   "verdict": "과열·눌림 대기",
-   "level": 1,
-   "reasons": [
-    "120일 이격도 123.1 > 110 (과열)"
-   ]
+   "verdict": "관찰",
+   "level": 0,
+   "reasons": []
   },
   {
    "code": "203780",
@@ -15699,19 +16427,26 @@
    ],
    "asof": "2026-12-08",
    "close": 36760.0,
-   "disparity": 104.8,
+   "disparity": 105.2,
    "disparity20": 103.8,
    "rsi": 58.4,
    "macd": 575.0896,
    "macd_signal": 396.858,
    "macd_above_zero": true,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": true,
     "rsi": true,
     "value": false
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
@@ -15792,25 +16527,30 @@
    ],
    "asof": "2026-12-08",
    "close": 23740.0,
-   "disparity": 90.5,
+   "disparity": 92.0,
    "disparity20": 97.9,
    "rsi": 36.9,
    "macd": -331.2066,
    "macd_signal": -337.3158,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "488500",
@@ -15887,25 +16627,30 @@
    ],
    "asof": "2026-12-08",
    "close": 12100.0,
-   "disparity": 95.2,
+   "disparity": 96.7,
    "disparity20": 99.3,
    "rsi": 45.6,
    "macd": -38.5898,
    "macd_signal": -33.5752,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "133690",
@@ -15982,25 +16727,30 @@
    ],
    "asof": "2026-12-08",
    "close": 155795.0,
-   "disparity": 86.7,
+   "disparity": 88.9,
    "disparity20": 97.8,
    "rsi": 39.7,
    "macd": -3139.5615,
    "macd_signal": -3525.7601,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "494840",
@@ -16077,19 +16827,26 @@
    ],
    "asof": "2026-12-08",
    "close": 12225.0,
-   "disparity": 95.9,
+   "disparity": 97.5,
    "disparity20": 101.2,
    "rsi": 53.4,
    "macd": 77.2177,
    "macd_signal": 37.2091,
    "macd_above_zero": true,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": true,
     "rsi": true,
     "value": false
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
@@ -16170,25 +16927,30 @@
    ],
    "asof": "2026-12-08",
    "close": 14765.0,
-   "disparity": 98.2,
+   "disparity": 99.0,
    "disparity20": 99.2,
    "rsi": 46.1,
    "macd": -15.8357,
    "macd_signal": 3.7021,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "0183J0",
@@ -16266,25 +17028,30 @@
    ],
    "asof": "2026-12-08",
    "close": 5580.0,
-   "disparity": 74.0,
+   "disparity": 79.9,
    "disparity20": 96.8,
    "rsi": 44.6,
    "macd": -168.7655,
    "macd_signal": -218.877,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "381170",
@@ -16361,25 +17128,30 @@
    ],
    "asof": "2026-12-08",
    "close": 26135.0,
-   "disparity": 85.6,
+   "disparity": 86.8,
    "disparity20": 95.7,
    "rsi": 36.4,
    "macd": -745.9604,
    "macd_signal": -725.556,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "497570",
@@ -16457,25 +17229,30 @@
    ],
    "asof": "2026-12-08",
    "close": 15620.0,
-   "disparity": 73.2,
+   "disparity": 76.5,
    "disparity20": 93.4,
    "rsi": 37.4,
    "macd": -836.2199,
    "macd_signal": -886.8913,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "479730",
@@ -16552,19 +17329,26 @@
    ],
    "asof": "2026-12-08",
    "close": 10170.0,
-   "disparity": 102.5,
+   "disparity": 103.9,
    "disparity20": 101.3,
    "rsi": 59.4,
    "macd": 136.875,
    "macd_signal": 183.0334,
    "macd_above_zero": true,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": true,
     "rsi": true,
     "value": false
    },
-   "aux_count": 2,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
@@ -16645,25 +17429,30 @@
    ],
    "asof": "2026-12-08",
    "close": 29815.0,
-   "disparity": 86.5,
+   "disparity": 89.2,
    "disparity20": 99.5,
    "rsi": 44.2,
    "macd": -528.4828,
    "macd_signal": -667.0721,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "192090",
@@ -16740,25 +17529,30 @@
    ],
    "asof": "2026-12-08",
    "close": 10520.0,
-   "disparity": 86.0,
+   "disparity": 89.4,
    "disparity20": 99.1,
    "rsi": 42.6,
    "macd": -90.8655,
    "macd_signal": -101.2689,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "396510",
@@ -16836,25 +17630,30 @@
    ],
    "asof": "2026-12-08",
    "close": 5785.0,
-   "disparity": 81.1,
+   "disparity": 85.5,
    "disparity20": 96.4,
    "rsi": 37.1,
    "macd": -120.4058,
    "macd_signal": -111.3781,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "0047A0",
@@ -16931,25 +17730,30 @@
    ],
    "asof": "2026-12-08",
    "close": 8725.0,
-   "disparity": 72.1,
+   "disparity": 75.8,
    "disparity20": 97.0,
    "rsi": 39.0,
    "macd": -292.5969,
    "macd_signal": -335.7511,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "0053L0",
@@ -17026,25 +17830,30 @@
    ],
    "asof": "2026-12-08",
    "close": 8085.0,
-   "disparity": 83.7,
+   "disparity": 88.5,
    "disparity20": 98.5,
    "rsi": 47.2,
    "macd": -95.5339,
    "macd_signal": -90.6235,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": false
    },
-   "aux_count": 0,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   },
   {
    "code": "0060H0",
@@ -17121,25 +17930,30 @@
    ],
    "asof": "2026-12-08",
    "close": 11310.0,
-   "disparity": 89.7,
+   "disparity": 91.4,
    "disparity20": 98.1,
    "rsi": 38.9,
    "macd": -155.631,
    "macd_signal": -164.062,
    "macd_above_zero": false,
-   "macd_core_cross": false,
+   "on": {
+    "macd": false,
+    "disparity": false,
+    "rsi_bull_div": false,
+    "rsi_bear_div": false
+   },
+   "signals": [],
+   "entry_count": 0,
+   "rsi_zone": null,
    "aux": {
     "ma": false,
     "rsi": false,
     "value": true
    },
-   "aux_count": 1,
    "ma_order": "혼조",
    "verdict": "관찰",
    "level": 0,
-   "reasons": [
-    "MACD 0선 아래"
-   ]
+   "reasons": []
   }
  ],
  "domestic": {
@@ -17343,28 +18157,113 @@
   ]
  },
  "backtest": {
-  "signals": 298,
   "period_from": "2024-09-30",
   "period_to": "2026-12-08",
-  "horizons": {
-   "5일": {
-    "n": 297,
-    "avg": 0.42,
-    "median": 0.79,
-    "win": 54.5
+  "types": [
+   {
+    "key": "macd",
+    "name": "① MACD 눌림 후 돌파",
+    "kind": "진입",
+    "signals": 1034,
+    "horizons": {
+     "5일": {
+      "n": 1033,
+      "avg": 1.54,
+      "median": 0.94,
+      "win": 56.5
+     },
+     "10일": {
+      "n": 1031,
+      "avg": 1.12,
+      "median": 0.27,
+      "win": 51.4
+     },
+     "20일": {
+      "n": 1031,
+      "avg": 3.69,
+      "median": 2.46,
+      "win": 63.4
+     }
+    }
    },
-   "10일": {
-    "n": 295,
-    "avg": 1.21,
-    "median": 0.86,
-    "win": 61.0
+   {
+    "key": "disparity",
+    "name": "② 이격도 확산",
+    "kind": "진입",
+    "signals": 184,
+    "horizons": {
+     "5일": {
+      "n": 183,
+      "avg": 2.06,
+      "median": 1.99,
+      "win": 68.9
+     },
+     "10일": {
+      "n": 183,
+      "avg": 4.03,
+      "median": 3.43,
+      "win": 76.5
+     },
+     "20일": {
+      "n": 182,
+      "avg": 6.88,
+      "median": 6.09,
+      "win": 73.6
+     }
+    }
    },
-   "20일": {
-    "n": 295,
-    "avg": 2.84,
-    "median": 2.91,
-    "win": 68.5
+   {
+    "key": "rsi_bull_div",
+    "name": "④ RSI 상승 다이버전스",
+    "kind": "진입",
+    "signals": 150,
+    "horizons": {
+     "5일": {
+      "n": 150,
+      "avg": 2.06,
+      "median": 1.5,
+      "win": 69.3
+     },
+     "10일": {
+      "n": 149,
+      "avg": -0.03,
+      "median": -1.54,
+      "win": 37.6
+     },
+     "20일": {
+      "n": 117,
+      "avg": 0.96,
+      "median": 1.58,
+      "win": 54.7
+     }
+    }
+   },
+   {
+    "key": "rsi_bear_div",
+    "name": "③ RSI 하락 다이버전스",
+    "kind": "이탈",
+    "signals": 297,
+    "horizons": {
+     "5일": {
+      "n": 297,
+      "avg": 3.04,
+      "median": 2.39,
+      "win": 73.7
+     },
+     "10일": {
+      "n": 297,
+      "avg": 2.65,
+      "median": 1.34,
+      "win": 57.2
+     },
+     "20일": {
+      "n": 297,
+      "avg": 5.12,
+      "median": 3.59,
+      "win": 64.6
+     }
+    }
    }
-  }
+  ]
  }
 }
