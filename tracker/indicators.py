@@ -51,6 +51,8 @@ def compute(df: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     out["disparity20"] = close / out["ma20"] * 100
     out["disparity"] = close / out[f"ma{cfg['disparity_ma']}"] * 100
     out["rsi"] = rsi(close, cfg["rsi_period"])
+    lv = disparity_levels(out, cfg)
+    out["disp_level"], out["disp_level_n"], out["disp_level_auto"] = lv["level"], lv["n"], lv["auto"]
     hd = cfg.get("high_days", 250)
     out["high250"] = close.rolling(hd, min_periods=hd).max()                # 250일 최고 종가 (오늘 포함)
     out["high_gap"] = (close / out["high250"] - 1) * 100                    # 250일 고점 대비 %
@@ -90,13 +92,61 @@ def _macd_events(ind: pd.DataFrame, cfg: dict) -> np.ndarray:
     return ev
 
 
-def _disparity_events(ind: pd.DataFrame, cfg: dict) -> np.ndarray:
-    """② 이격도가 base 아래에서 움직이다가 break 이상으로 올라선 날."""
+def _cluster_level(peaks: list[float], cfg: dict) -> tuple[float | None, int]:
+    """고점들 중 폭 disparity_cluster_width 안에 가장 많이 몰린 묶음의 평균과 개수."""
+    w, need = cfg.get("disparity_cluster_width", 3), cfg.get("disparity_cluster_min", 3)
+    pk = np.asarray(peaks)
+    best_n, best = 0, None
+    for x in pk:
+        m = pk[(pk >= x) & (pk <= x + w)]
+        if len(m) > best_n or (len(m) == best_n and best is not None and m.mean() < best.mean()):
+            best_n, best = len(m), m
+    if best_n < need:
+        return None, best_n
+    return round(float(best.mean()), 1), best_n
+
+
+def disparity_levels(ind: pd.DataFrame, cfg: dict) -> pd.DataFrame:
+    """날짜별 ETF 저항 이격도(level)와 근거 고점 수(n). 그날까지 확인된 이격도 고점만 쓴다."""
     d = ind["disparity"].to_numpy()
-    base, brk, n = cfg["disparity_base"], cfg["disparity_break"], cfg["disparity_base_days"]
+    default = float(cfg["disparity_break"])
+    lv = np.full(len(d), default)
+    cnt = np.zeros(len(d), dtype=int)
+    auto = np.zeros(len(d), dtype=bool)
+    if not cfg.get("disparity_auto", False):
+        return pd.DataFrame({"level": lv, "n": cnt, "auto": auto}, index=ind.index)
+    w = cfg.get("disparity_peak_window", 5)
+    lo, hi = cfg.get("disparity_peak_range", [104, 120])
+    confirm = {}                                  # 고점이 확인되는 날(고점 + w일) → 고점 값
+    for k in range(w, len(d) - w):
+        x = d[k]
+        if np.isnan(x) or not (lo <= x <= hi):
+            continue
+        win = d[k - w:k + w + 1]
+        if not np.isnan(win).any() and win.max() == x and (win == x).sum() == 1:
+            confirm[k + w] = x
+    peaks: list[float] = []
+    cur, cur_n, is_auto = default, 0, False
+    for j in range(len(d)):
+        if j in confirm:
+            peaks.append(confirm[j])
+            v, n = _cluster_level(peaks, cfg)
+            cur, cur_n, is_auto = (v, n, True) if v is not None else (default, n, False)
+        lv[j], cnt[j], auto[j] = cur, cur_n, is_auto
+    return pd.DataFrame({"level": lv, "n": cnt, "auto": auto}, index=ind.index)
+
+
+def _disparity_events(ind: pd.DataFrame, cfg: dict) -> np.ndarray:
+    """② 이격도가 (ETF별 저항값 - band) 아래에서 움직이다가 저항값 이상으로 올라선 날."""
+    d = ind["disparity"].to_numpy()
+    levels = ind["disp_level"].to_numpy() if "disp_level" in ind else np.full(len(d), float(cfg["disparity_break"]))
+    band = cfg.get("disparity_band", cfg["disparity_break"] - cfg["disparity_base"])
+    n = cfg["disparity_base_days"]
     near = cfg.get("disparity_approach_days", 3)
     ev = np.zeros(len(d), dtype=bool)
     for j in range(n + 1, len(d)):
+        brk = levels[j]
+        base = brk - band
         if np.isnan(d[j]) or not (d[j] >= brk and d[j - 1] < brk):
             continue
         before = d[j - n:j]
@@ -281,6 +331,9 @@ def judge(ind: pd.DataFrame, cfg: dict) -> dict:
     return {
         "close": float(last["close"]),
         "disparity": round(float(last["disparity"]), 1),
+        "disp_level": round(float(last["disp_level"]), 1),
+        "disp_level_n": int(last["disp_level_n"]),
+        "disp_level_auto": bool(last["disp_level_auto"]),
         "disparity20": round(float(last["disparity20"]), 1),
         "rsi": round(r, 1),
         "macd": round(float(last["macd"]), 4),

@@ -161,3 +161,21 @@ def test_high_near_and_first_high():
     assert ind["close"].iloc[i] >= 120 and ind["trend_days"].iloc[i] >= SIG["trend_ma_days"]
     # 첫 돌파 뒤 다음 날들은 25일 안에 신고가가 있었으므로 ⑥이 다시 나지 않는다
     assert not ev["high_first"][i + 1:i + 1 + SIG["high_quiet_days"]].any()
+
+
+def test_disparity_level_per_etf():
+    # 이격도가 108 근처에서 세 번 막힌 뒤 네 번째에 뚫는 흐름 → 이 ETF의 저항 이격도는 약 108
+    idx = pd.bdate_range("2025-01-01", periods=400)
+    ind = pd.DataFrame({"disparity": 100.0}, index=idx)
+    d = np.full(400, 100.0)
+    for c0 in (130, 180, 230):                       # 108 근처 고점 세 번
+        d[c0 - 10:c0 + 11] = 108 - np.abs(np.arange(-10, 11)) * 0.6
+    d[300:330] = np.r_[np.full(20, 105.0), 105 + np.arange(1, 11) * 0.5]   # 105에서 머물다 올라 110까지 → 108 돌파
+    ind["disparity"] = d
+    lv = I.disparity_levels(ind, SIG)
+    assert lv["auto"].iloc[320] and abs(lv["level"].iloc[320] - 108) < 0.5 and lv["n"].iloc[320] == 3
+    assert not lv["auto"].iloc[150]                  # 고점이 하나뿐일 때는 기본값
+    ind["disp_level"] = lv["level"]
+    ev = I._disparity_events(ind, SIG)
+    j = int(np.flatnonzero(ev)[-1])
+    assert ind["disparity"].iloc[j] >= lv["level"].iloc[j] > ind["disparity"].iloc[j - 1]

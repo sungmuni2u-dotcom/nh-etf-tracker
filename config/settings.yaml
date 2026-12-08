@@ -45,6 +45,15 @@ signal:
   disparity_break: 112
   disparity_base_days: 20         # '111 아래에서 움직임'을 확인하는 기간(거래일)
   disparity_approach_days: 3      # 돌파 직전 이 기간은 111~112 사이로 다가와도 인정
+  # ETF별 저항 이격도: 과거 이격도 고점(앞뒤 5일 중 최고)들이 몰려 있는 값의 평균을 그 ETF의 돌파 기준으로 쓴다.
+  #   고점이 104~120 사이에서 폭 3 안에 3번 이상 몰린 곳이 없으면 위의 기본값(111 → 112)을 쓴다.
+  #   그날까지 확인된 고점만 쓰므로 과거 검증에 미래 정보가 섞이지 않는다.
+  disparity_auto: true
+  disparity_peak_window: 5
+  disparity_peak_range: [104, 120]
+  disparity_cluster_width: 3
+  disparity_cluster_min: 3
+  disparity_band: 1               # 기준 아래 구간 = 저항값 - 1 (기본값의 111 · 112 간격과 같음)
 
   # RSI
   rsi_period: 14

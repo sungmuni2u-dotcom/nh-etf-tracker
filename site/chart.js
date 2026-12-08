@@ -32,7 +32,7 @@ function drawEtfChart(el, c, n) {
   const d = {
     dates: sl(c.dates), open: sl(c.open), high: sl(c.high), low: sl(c.low), close: sl(c.close), value: sl(c.value), rsi: sl(c.rsi), macd: sl(c.macd), sig: sl(c.macd_signal),
     ma: [...(c.chart_ma || [20, 60]).map((m) => sl(c["ma" + m])), sl(c["ma" + c.ma_long])], disp: sl(c.disparity),
-    high250: sl(c.high250),
+    high250: sl(c.high250), lvl: c.disp_level && c.disp_level.length ? sl(c.disp_level) : null,
   };
   const len = d.dates.length;
   if (len < 2) { el.innerHTML = '<div class="empty">차트 자료가 없습니다.</div>'; return; }
@@ -48,7 +48,7 @@ function drawEtfChart(el, c, n) {
   const panels = [
     { key: "price", h: 250, title: "" },
     { key: "value", h: 56, title: "거래대금 (억원)" },
-    { key: "disp", h: 96, title: `이격도 (${c.ma_long}일선 대비 %)` },
+    { key: "disp", h: 96, title: `이격도 (${c.ma_long}일선 대비 %) · ${c.disp_level_auto ? `이 ETF 저항 이격도 ${fmtN(c.disp_level ? c.disp_level[c.disp_level.length - 1] : c.disparity_break, 1)} (과거 고점 ${c.disp_level_n}번이 몰린 값의 평균)` : `저항 이격도 기본값 ${c.disparity_break} (고점이 몰린 값을 아직 못 찾음)`}` },
     { key: "rsi", h: 84, title: "RSI" },
     { key: "macd", h: 92, title: "MACD" },
   ];
@@ -148,17 +148,22 @@ function drawEtfChart(el, c, n) {
   // 이격도
   const Dp = panels[2];
   const dv = d.disp.filter(has);
-  const base = c.disparity_base || 111, brk = c.disparity_break || 112;
-  scale(Dp, Math.min(100, ...dv), Math.max(brk, ...dv), 0.08);
+  // ETF별 저항 이격도: 날짜마다 그날까지 확인된 값(계단선). 아래 점선은 저항값 - band ('아래에서 움직임' 기준)
+  const band = c.disparity_band || 1;
+  const lvl = d.lvl || d.disp.map(() => c.disparity_break || 112);
+  const brk = lvl[len - 1];
+  const lv = lvl.filter(has);
+  scale(Dp, Math.min(100, ...dv), Math.max(...lv, ...dv), 0.08);
   title(Dp);
-  // 눈금 글자가 112 기준선 글자와 겹치지 않게 14px 이상 떨어진 것만
+  // 눈금 글자가 저항값 글자와 겹치지 않게 14px 이상 떨어진 것만
   yAxis(Dp, niceTicks(Dp.lo, Dp.hi, 4).filter((t) => Math.abs(Dp.y(t) - Dp.y(brk)) >= 14), (t) => fmtN(t));
-  parts.push(`<rect x="${PL}" y="${Dp.y(Dp.hi)}" width="${W - PL - PR}" height="${Math.max(0, Dp.y(brk) - Dp.y(Dp.hi))}" fill="#FFF5F6"/>`);
+  const stepPath = (arr, off) => { let o = ""; arr.forEach((v, i) => { if (!has(v)) return; const yy = Dp.y(v - off).toFixed(1); o += i === 0 || !has(arr[i - 1]) ? `M${x(i).toFixed(1)},${yy}` : `L${x(i).toFixed(1)},${Dp.y(arr[i - 1] - off).toFixed(1)}L${x(i).toFixed(1)},${yy}`; }); return o; };
+  // 저항값 위쪽을 옅은 빨강으로
+  { let a = ""; lvl.forEach((v, i) => { a += `${i ? "L" : "M"}${x(i).toFixed(1)},${Dp.y(v).toFixed(1)}`; }); a += `L${x(len - 1).toFixed(1)},${Dp.top}L${x(0).toFixed(1)},${Dp.top}Z`; parts.push(`<path d="${a}" fill="#FFF5F6"/>`); }
   parts.push(`<line x1="${PL}" x2="${W - PR}" y1="${Dp.y(100)}" y2="${Dp.y(100)}" stroke="#8B95A1"/>`);
-  [[base, "#B0B8C1"], [brk, CH.up]].forEach(([t, col]) => {
-    parts.push(`<line x1="${PL}" x2="${W - PR}" y1="${Dp.y(t)}" y2="${Dp.y(t)}" stroke="${col}" stroke-dasharray="3 3"/>`);
-  });
-  parts.push(`<text x="${W - PR + 8}" y="${Dp.y(brk) + 4}" font-size="11" fill="${CH.up}">${brk}</text>`);
+  parts.push(`<path d="${stepPath(lvl, band)}" fill="none" stroke="#B0B8C1" stroke-dasharray="3 3"/>`);
+  parts.push(`<path d="${stepPath(lvl, 0)}" fill="none" stroke="${CH.up}" stroke-width="1.2" stroke-dasharray="4 3"/>`);
+  parts.push(`<text x="${W - PR + 8}" y="${Dp.y(brk) + 4}" font-size="11" fill="${CH.up}">${fmtN(brk, 1)}</text>`);
   parts.push(`<path d="${path(d.disp, Dp.y)}" fill="none" stroke="${CH.disp}" stroke-width="1.6"/>`);
 
   // RSI
@@ -238,7 +243,7 @@ function drawEtfChart(el, c, n) {
       ${(c.chart_ma || [20, 60]).map((m, k) => `<div class="r"><span><i style="background:${CH.ma[k]}"></i>${m}일선</span><span>${fmtN(d.ma[k][i], 2)}</span></div>`).join("")}
       <div class="r"><span><i style="background:${CH.ma[2]}"></i>${c.ma_long}일선</span><span>${fmtN(d.ma[2][i], 2)}</span></div>
       <div class="r"><span><i style="background:${CH.high}"></i>250일 고점</span><span>${fmtN(d.high250[i], 2)}${has(d.high250[i]) ? ` <span class="faint">(${(d.close[i] / d.high250[i] * 100 - 100).toFixed(1)}%)</span>` : ""}</span></div>
-      <div class="r"><span>이격도${c.ma_long}</span><span>${fmtN(d.disp[i], 1)}</span></div>
+      <div class="r"><span>이격도${c.ma_long}</span><span>${fmtN(d.disp[i], 1)} <span class="faint">/ 저항 ${fmtN(lvl[i], 1)}</span></span></div>
       <div class="r"><span>거래대금</span><span>${fmtN(d.value[i], 1)}억</span></div>
       <div class="r"><span>RSI</span><span>${fmtN(d.rsi[i], 1)}</span></div>
       <div class="r"><span>MACD / 시그널</span><span>${fmtN(d.macd[i], 2)} / ${fmtN(d.sig[i], 2)}</span></div>
