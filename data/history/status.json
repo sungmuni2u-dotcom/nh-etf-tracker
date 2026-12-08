@@ -9,5 +9,10 @@
    "FRED VIXCLS 수집 실패: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=30)",
    "국내 수집 실패: KRX에서 거래일을 받지 못했습니다. 로그인 정보(KRX_ID/KRX_PW)를 확인하세요."
   ]
+ },
+ "site": {
+  "time": "2026-12-08 17:14",
+  "ok": true,
+  "errors": []
  }
 }
