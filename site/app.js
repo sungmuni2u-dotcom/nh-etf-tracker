@@ -367,7 +367,7 @@ document.addEventListener("click", (ev) => {
 
 const pages = { home, themes: themesPage, signals: signalsPage, global: globalPage, news: newsPage, universe: universePage };
 function route() {
-  const k = decodeURIComponent((location.hash || "#home").slice(1));
+  const k = decodeURIComponent((location.hash || "#global").slice(1));
   const [page, arg] = [k.split("/")[0], k.slice(k.indexOf("/") + 1)];
   const tab = { theme: "themes", etf: "signals" }[page] || page;
   document.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + tab));
