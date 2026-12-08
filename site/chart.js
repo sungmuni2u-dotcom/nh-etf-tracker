@@ -346,7 +346,7 @@ function drawThemeFlow(el, t) {
     fm.forEach((v, i) => { if (!ok(v)) { pen = false; return; } dm += `${pen ? "L" : "M"}${x(i).toFixed(1)},${fy(v).toFixed(1)}`; pen = true; });
     parts.push(`<path d="${dm}" fill="none" stroke="${TF.ma}" stroke-width="1.8" stroke-dasharray="5 3"/>`);
   }
-  parts.push(`<polyline points="${f.map((v, i) => `${x(i).toFixed(1)},${fy(v).toFixed(1)}`).join(" ")}" fill="none" stroke="${TF.flow}" stroke-width="2.4" stroke-linejoin="round"/>`);
+  parts.push(`<polyline points="${f.map((v, i) => `${x(i).toFixed(1)},${fy(v).toFixed(1)}`).join(" ")}" fill="none" stroke="${TF.flow}" stroke-width="1.4" stroke-linejoin="round"/>`);
   // ④ 유입 전환(누계가 평균을 위로 뚫은 날) ▲ · 유출 전환 ▼
   let lastLbl = -99;
   st.on.forEach((v, i) => {
