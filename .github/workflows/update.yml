@@ -24,7 +24,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -53,6 +53,7 @@ jobs:
       - name: 수집 · 분석
         run: python -m tracker.run ${{ steps.mode.outputs.mode }}
         continue-on-error: true
+        timeout-minutes: 80   # 넘으면 모은 데이터까지만 저장하고 다음 실행에서 이어 받음
 
       - name: 결과 저장 (커밋)
         run: |
