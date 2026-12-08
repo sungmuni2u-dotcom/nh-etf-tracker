@@ -68,7 +68,7 @@ function home() {
   const rcls = r.label === "공격" ? "b-attack" : r.label === "방어" ? "b-defend" : "b-neutral";
   const nParts = (r.parts || []).length || 6;
   const pos = 50 + ((r.score || 0) / nParts) * 50;
-  const regimeMsg = { "공격": "위험자산 비중을 늘려도 되는 환경", "중립": "신호가 확실한 곳만 선별", "방어": "신호가 좋아도 현금 비중 유지" }[r.label] || "";
+  const regimeMsg = { "공격": "시장 지표 대부분이 우호적", "중립": "시장 지표가 엇갈림", "방어": "시장 지표 대부분이 비우호적" }[r.label] || "";
   const parts = (r.parts || []).map((p) => `<div class="factor"><span>${esc(p.name)}</span><span class="muted">${esc(p.detail)}</span><span class="dot ${p.score > 0 ? "p" : p.score < 0 ? "m" : "z"}">${p.score > 0 ? "+" : ""}${p.score}</span></div>`).join("");
 
   const themeMap = Object.fromEntries((D.themes || []).map((t) => [t.theme, t]));
@@ -115,7 +115,7 @@ function home() {
     </section>
     <section class="card focus">
       <div class="card-head"><span class="eyebrow" style="color:var(--brand-ink)"><span class="n" style="background:var(--brand)">3</span>진입 신호 ETF</span><a href="#signals" class="muted">전체 보기 ›</a></div>
-      <div class="list">${picks || empty("진입 신호와 테마 자금유입을 함께 갖춘 ETF가 없습니다.", "오늘은 기다릴 때")}</div>
+      <div class="list">${picks || empty("진입 신호와 테마 자금유입을 함께 갖춘 ETF가 없습니다.", "해당 ETF 없음")}</div>
       ${watch ? `<span class="muted">신호는 났지만 테마 자금유입이 없는 ETF</span><div class="list">${watch}</div>` : ""}
     </section>
   </div>
@@ -159,7 +159,7 @@ function themesPage() {
 // ───────── 신호 ─────────
 let sigFilter = "전체";
 function signalsPage() {
-  const groups = ["전체", "진입 신호", "매수 검토", "매도 검토", "이탈 신호", "관찰", "국내", "해외"];
+  const groups = ["전체", "진입 신호", "매수 검토", "매도 검토", "이탈 신호", "관찰"];
   const rows = (D.etfs || []).filter((e) => sigFilter === "전체" || e.verdict === sigFilter || e.region === sigFilter);
   const body = rows.map((e) => `<tr>
     <td class="wrap"><b>${esc(e.name)}</b><div class="muted">${esc(e.code)} · ${esc(e.region)} · ${e.grade}등급${e.tags ? " · " + esc(e.tags) : ""}</div>
@@ -185,11 +185,17 @@ function signalsPage() {
 function backtestBlock() {
   const b = D.backtest || {};
   const H = ["5일", "10일", "20일"];
-  const rows = (b.types || []).map((t) => `<tr><td><b>${esc(t.name)}</b> <span class="muted">${esc(t.kind)}</span></td><td>${t.signals}</td>${H.map((k) => {
+  const types = b.types || [];
+  const base = types.find((t) => t.key === "_base");
+  const cell = (t, k) => {
     const v = (t.horizons || {})[k];
-    return v ? `<td>${pct(v.avg, 2)} <span class="muted">· 상승 ${num(v.win, 0)}%</span></td>` : "<td>–</td>";
-  }).join("")}</tr>`).join("");
-  return `<section class="card"><h2>신호별 과거 검증</h2><span class="muted">${esc(b.period_from || "")} ~ ${esc(b.period_to || "")} · 농협 매매가능 ETF 전체 · 신호가 난 날 종가 기준 이후 평균 수익률과 상승 확률 · 이탈 신호는 수익률이 낮을수록 잘 맞은 것 · 과거 결과가 미래를 보장하지 않습니다</span>
+    if (!v) return "<td>–</td>";
+    const bv = base && t !== base ? (base.horizons || {})[k] : null;
+    const diff = bv ? v.avg - bv.avg : null;
+    return `<td>${pct(v.avg, 2)} <span class="muted">· 상승 ${num(v.win, 0)}%</span>${diff === null ? "" : `<div class="muted">기준 대비 ${diff >= 0 ? "+" : ""}${num(diff, 2)}%p</div>`}</td>`;
+  };
+  const rows = types.map((t) => `<tr${t === base ? ' style="background:var(--line2)"' : ""}><td><b>${esc(t.name)}</b>${t === base ? "" : ` <span class="muted">${esc(t.kind)}</span>`}</td><td>${num(t.signals, 0)}</td>${H.map((k) => cell(t, k)).join("")}</tr>`).join("");
+  return `<section class="card"><h2>신호별 과거 검증</h2><span class="muted">${esc(b.period_from || "")} ~ ${esc(b.period_to || "")} · 추적 대상 ETF 전체 · 신호가 난 날 종가 기준 이후 평균 수익률과 상승 확률 · <b>기준</b>은 같은 기간 아무 날에나 샀을 때로, 신호가 평소보다 나았는지 비교하는 잣대입니다 · 과거 결과가 미래를 보장하지 않습니다</span>
   <div class="tbl"><table><thead><tr><th>신호</th><th>횟수</th><th>5일 뒤</th><th>10일 뒤</th><th>20일 뒤</th></tr></thead><tbody>${rows || `<tr><td colspan="5">${empty("검증할 데이터가 아직 부족합니다")}</td></tr>`}</tbody></table></div></section>`;
 }
 

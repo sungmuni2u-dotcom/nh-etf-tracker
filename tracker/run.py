@@ -243,12 +243,19 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
                 for h in (5, 10, 20):
                     row[f"r{h}"] = float(ind["close"].iloc[i + h] / ind["close"].iloc[i] * 100 - 100) if i + h < len(ind) else None
                 bt_rows.append(row)
+        # 기준선: 신호 판단이 가능한 모든 날에 샀다고 가정
+        close = ind["close"].to_numpy()
+        for i in range(sc["disparity_ma"], len(close)):
+            row = {"code": u["code"], "signal": "_base"}
+            for h in (5, 10, 20):
+                row[f"r{h}"] = float(close[i + h] / close[i] * 100 - 100) if i + h < len(close) else None
+            bt_rows.append(row)
     bt = pd.DataFrame(bt_rows)
     backtest = {"period_from": etf_close.index[0].strftime("%Y-%m-%d"),
                 "period_to": etf_close.index[-1].strftime("%Y-%m-%d"), "types": []}
-    for key, name in indicators.SIGNAL_NAMES.items():
+    for key, name in [("_base", "기준: 아무 날에나 샀을 때"), *indicators.SIGNAL_NAMES.items()]:
         sub = bt[bt["signal"] == key] if not bt.empty else bt
-        item = {"key": key, "name": name, "kind": "이탈" if key in indicators.EXIT else "진입",
+        item = {"key": key, "name": name, "kind": "기준" if key == "_base" else "이탈" if key in indicators.EXIT else "진입",
                 "signals": int(len(sub)), "horizons": {}}
         for h in (5, 10, 20):
             col = f"r{h}"

@@ -36,7 +36,8 @@ def universe() -> list[dict]:
     with (DATA / "universe.csv").open(encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
     skip = set((settings().get("data") or {}).get("exclude_codes") or [])
-    rows = [r for r in rows if r["code"] not in skip]
+    regions = (settings().get("data") or {}).get("regions")
+    rows = [r for r in rows if r["code"] not in skip and (not regions or r["region"] in regions)]
     for r in rows:
         r["themes"] = [t for t in r["themes"].split("|") if t]
         r["risk_grade"] = int(r["risk_grade"])
