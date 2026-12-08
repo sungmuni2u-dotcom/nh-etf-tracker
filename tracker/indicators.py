@@ -115,7 +115,7 @@ def _episodes(r: np.ndarray, enter, leave) -> np.ndarray:
     return lab
 
 
-def _divergence_events(ind: pd.DataFrame, cfg: dict, bull: bool) -> np.ndarray:
+def _divergence_events(ind: pd.DataFrame, cfg: dict, bull: bool, lines: list | None = None) -> np.ndarray:
     """④ 상승 다이버전스(bull) / ③ 하락 다이버전스.
 
     상승: RSI 과매도(rsi_oversold 이하) 구간이 다시 왔을 때, 이번 구간 RSI 저점 > 이전 구간들 RSI 저점 이고 주가 저점 <= 이전 주가 저점.
@@ -158,7 +158,24 @@ def _divergence_events(ind: pd.DataFrame, cfg: dict, bull: bool) -> np.ndarray:
         if ok:
             ev[j] = True
             fired.add(e)   # 한 구간에서 한 번만
+            if lines is not None:
+                # 차트 추세선: 이전 구간의 RSI 고점(저점) → 이번 구간 RSI 고점(저점), 주가도 같은 방식
+                pick = np.argmin if bull else np.argmax
+                pi, ci = np.flatnonzero(prev), np.flatnonzero(cur)
+                lines.append({
+                    "type": "bull" if bull else "bear", "at": int(j),
+                    "rsi": [int(pi[pick(r[pi])]), int(ci[pick(r[ci])])],
+                    "price": [int(pi[pick(c[pi])]), int(ci[pick(c[ci])])],
+                })
     return ev
+
+
+def divergence_lines(ind: pd.DataFrame, cfg: dict) -> list[dict]:
+    """③·④ 다이버전스가 확인된 구간의 추세선 양 끝 위치 (RSI 와 주가 각각)."""
+    out: list[dict] = []
+    _divergence_events(ind, cfg, bull=True, lines=out)
+    _divergence_events(ind, cfg, bull=False, lines=out)
+    return sorted(out, key=lambda d: d["at"])
 
 
 def events(ind: pd.DataFrame, cfg: dict) -> dict[str, np.ndarray]:

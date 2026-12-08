@@ -36,7 +36,8 @@ function drawEtfChart(el, c, n) {
   // 날짜별 신호: 보조지표(①②④ 진입, ③ 이탈) + 테마 자금흐름(기준 통과 시작 = 진입, 통과 종료 = 이탈)
   const ev = {};
   const add = (i, e) => { if (i >= s) (ev[i - s] = ev[i - s] || []).push(e); };
-  Object.entries(c.events || {}).forEach(([k, arr]) => arr.forEach((i) => add(i, { k, exit: k === "rsi_bear_div", label: SIG_NAME[k] || k })));
+  // ③·④ RSI 다이버전스는 날짜 화살표 대신 RSI·주가 추세선으로 그린다 (아래 '다이버전스 추세선')
+  Object.entries(c.events || {}).forEach(([k, arr]) => { if (!k.startsWith("rsi_")) arr.forEach((i) => add(i, { k, exit: false, label: SIG_NAME[k] || k })); });
   (c.theme_events || []).forEach((e) => add(e.i, { k: e.type, exit: e.type === "theme_out",
     label: `테마 ${e.type === "theme_out" ? "이탈" : "유입 시작"} · ${e.theme}` }));
 
@@ -158,6 +159,22 @@ function drawEtfChart(el, c, n) {
     parts.push(`<text x="${W - PR + 8}" y="${R.y(t) + 4}" font-size="11" fill="${CH.sub}">${t}</text>`);
   });
   parts.push(`<path d="${path(d.rsi, R.y)}" fill="none" stroke="${CH.rsi}" stroke-width="1.6"/>`);
+
+  // 다이버전스 추세선: 과매수 구간 하락 다이버전스(청색) · 과매도 구간 상승 다이버전스(적색)
+  // RSI 칸은 RSI 고점(저점)끼리, 가격 칸은 같은 구간의 종가 고점(저점)끼리 잇는다. 화면 밖에서 시작하면 잘라서 보여 준다.
+  const divs = [];
+  (c.div_lines || []).forEach((dl) => {
+    const [r1, r2] = dl.rsi.map((i) => i - s), [p1, p2] = dl.price.map((i) => i - s);
+    if (Math.max(r2, p2) < 0) return;
+    const col = dl.type === "bear" ? CH.down : CH.up;
+    const rv = (i) => c.rsi[i + s], cv = (i) => c.close[i + s];
+    if ([r1, r2, p1, p2].some((i) => i + s < 0 || i + s >= N)) return;
+    const seg = (xa, ya, xb, yb, dash) => `<line x1="${x(xa).toFixed(1)}" y1="${ya.toFixed(1)}" x2="${x(xb).toFixed(1)}" y2="${yb.toFixed(1)}" stroke="${col}" stroke-width="2.2" stroke-linecap="round"${dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    const dot = (xi, yy) => xi >= 0 ? `<circle cx="${x(xi).toFixed(1)}" cy="${yy.toFixed(1)}" r="3.5" fill="${col}" stroke="#fff" stroke-width="1.5"/>` : "";
+    divs.push(seg(r1, R.y(rv(r1)), r2, R.y(rv(r2))), dot(r1, R.y(rv(r1))), dot(r2, R.y(rv(r2))));
+    divs.push(seg(p1, P.y(cv(p1)), p2, P.y(cv(p2)), true), dot(p1, P.y(cv(p1))), dot(p2, P.y(cv(p2))));
+  });
+  parts.push(`<defs><clipPath id="plotclip"><rect x="${PL}" y="0" width="${W - PL - PR}" height="${H}"/></clipPath></defs><g clip-path="url(#plotclip)">${divs.join("")}</g>`);
 
   // MACD
   const M = panels[4];
