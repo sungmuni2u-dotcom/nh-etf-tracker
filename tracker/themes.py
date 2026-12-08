@@ -170,6 +170,7 @@ def theme_series(
         "spike_today": round(float(spike.iloc[-1]), 2) if pd.notna(spike.iloc[-1]) else None,
         "asof": last.strftime("%Y-%m-%d"),
         "value_series": value.iloc[-60:],
+        "ok_series": ok,                 # 날마다 기준 통과 여부 (차트의 테마 진입·이탈 표시용, 저장 전 제거)
         "flow_daily": fl.reindex(value.index).iloc[-60:] if (fl is not None and flow_available) else None,
     }
 

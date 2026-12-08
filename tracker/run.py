@@ -184,6 +184,11 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
             if r.get("flow_daily") is not None:
                 r["flow_daily"] = {d.strftime("%Y-%m-%d"): float(v) for d, v in r["flow_daily"].fillna(0).items()}
             results.append(r)
+    theme_ev = {}
+    for r in results:
+        ok = r.pop("ok_series").astype(bool)
+        prev = ok.shift(1, fill_value=False).astype(bool)
+        theme_ev[r["theme"]] = {"theme_in": list(ok.index[ok & ~prev]), "theme_out": list(ok.index[~ok & prev])}
     results = themes.score(results, cfg)
     theme_status = {r["theme"]: r["status"] for r in results}
 
@@ -201,7 +206,7 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
         for k, tbl in ohlc.items():
             if u["code"] in tbl:
                 ind[k] = tbl[u["code"]].reindex(ind.index)
-        write_etf_chart(u, ind, sc)
+        write_etf_chart(u, ind, sc, theme_ev)
         st = [theme_status.get(t) for t in u["themes"] if t in theme_status]
         etf_rows.append({
             "code": u["code"], "name": u["name"], "region": u["region"], "grade": u["risk_grade"],
@@ -287,7 +292,17 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
     }
 
 
-def write_etf_chart(u: dict, ind: pd.DataFrame, sc: dict, days: int = 250) -> None:
+def _theme_events(u: dict, tail: pd.DataFrame, theme_ev: dict) -> list[dict]:
+    """이 ETF가 속한 테마의 자금흐름 기준 통과 시작(진입) · 종료(이탈) 날짜를 차트 위치로."""
+    pos = {d: i for i, d in enumerate(tail.index)}
+    out = []
+    for t in u["themes"]:
+        for kind, dates in theme_ev.get(t, {}).items():
+            out += [{"i": pos[d], "type": kind, "theme": t} for d in dates if d in pos]
+    return sorted(out, key=lambda e: e["i"])
+
+
+def write_etf_chart(u: dict, ind: pd.DataFrame, sc: dict, theme_ev: dict | None = None, days: int = 250) -> None:
     """ETF 상세 화면용 차트 데이터 (site/data/etf/코드.json). 최근 1년."""
     ev = indicators.events(ind, sc)
     tail = ind.iloc[-days:]
@@ -314,6 +329,8 @@ def write_etf_chart(u: dict, ind: pd.DataFrame, sc: dict, days: int = 250) -> No
         "disparity": col("disparity", 1), "rsi": col("rsi", 1), "macd": col("macd", 4), "macd_signal": col("macd_signal", 4),
         "events": {k: [int(i - off) for i in np.flatnonzero(v) if i >= off] for k, v in ev.items()},
         "ma_long": sc["disparity_ma"],
+        "disparity_base": sc["disparity_base"], "disparity_break": sc["disparity_break"],
+        "theme_events": _theme_events(u, tail, theme_ev or {}),
     }
     path = SITE_DATA / "etf" / f"{u['code']}.json"
     path.parent.mkdir(parents=True, exist_ok=True)

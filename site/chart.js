@@ -6,7 +6,7 @@ const CH = {
   ink: "#191F28", sub: "#8B95A1", grid: "#EEF0F3", line: "#E5E8EB",
   ma: ["#257de0", "#f47230", "#00b894"],          // 이동평균 20 · 60 · 장기
   up: "#F04452", down: "#3182F6", bar: "#C9CED6",
-  rsi: "#257de0", macd: "#257de0", sig: "#f47230",
+  rsi: "#257de0", macd: "#257de0", sig: "#f47230", disp: "#7b5cd6",
 };
 
 function niceTicks(min, max, count = 4) {
@@ -20,6 +20,7 @@ function niceTicks(min, max, count = 4) {
   return out;
 }
 
+const SIG_NAME = { macd: "① MACD 눌림 후 돌파", disparity: "② 이격도 확산", rsi_bull_div: "④ RSI 상승 다이버전스", rsi_bear_div: "③ RSI 하락 다이버전스" };
 const fmtN = (v, d = 0) => (v === null || v === undefined ? "–" : Number(v).toLocaleString("ko-KR", { maximumFractionDigits: d }));
 
 function drawEtfChart(el, c, n) {
@@ -32,13 +33,18 @@ function drawEtfChart(el, c, n) {
   };
   const len = d.dates.length;
   if (len < 2) { el.innerHTML = '<div class="empty">차트 자료가 없습니다.</div>'; return; }
+  // 날짜별 신호: 보조지표(①②④ 진입, ③ 이탈) + 테마 자금흐름(기준 통과 시작 = 진입, 통과 종료 = 이탈)
   const ev = {};
-  Object.entries(c.events || {}).forEach(([k, arr]) => arr.forEach((i) => { if (i >= s) (ev[i - s] = ev[i - s] || []).push(k); }));
+  const add = (i, e) => { if (i >= s) (ev[i - s] = ev[i - s] || []).push(e); };
+  Object.entries(c.events || {}).forEach(([k, arr]) => arr.forEach((i) => add(i, { k, exit: k === "rsi_bear_div", label: SIG_NAME[k] || k })));
+  (c.theme_events || []).forEach((e) => add(e.i, { k: e.type, exit: e.type === "theme_out",
+    label: `테마 ${e.type === "theme_out" ? "이탈" : "유입 시작"} · ${e.theme}` }));
 
   const W = Math.max(320, el.clientWidth), PL = 6, PR = 58;
   const panels = [
     { key: "price", h: 250, title: "" },
     { key: "value", h: 56, title: "거래대금 (억원)" },
+    { key: "disp", h: 96, title: `이격도 (${c.ma_long}일선 대비 %)` },
     { key: "rsi", h: 84, title: "RSI" },
     { key: "macd", h: 92, title: "MACD" },
   ];
@@ -102,13 +108,14 @@ function drawEtfChart(el, c, n) {
     parts.push(`<path d="${path(d.close, P.y)}" fill="none" stroke="${CH.ink}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`);
   }
   d.ma.forEach((arr, k) => parts.push(`<path d="${path(arr, P.y)}" fill="none" stroke="${CH.ma[k]}" stroke-width="1.5" stroke-linejoin="round" opacity=".9"/>`));
-  Object.entries(ev).forEach(([i, ks]) => {
+  // 화살표: 진입은 봉 아래에서 위로(적색), 이탈은 봉 위에서 아래로(청색)
+  const arrow = (cx, tip, dir, col) => `<path d="M${cx},${tip} l6,${7 * dir} h-3.5 v${8 * dir} h-5 v${-8 * dir} h-3.5 z" fill="${col}" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>`;
+  Object.entries(ev).forEach(([i, es]) => {
     i = +i;
     if (!ok(i)) return;
-    const exit = ks.includes("rsi_bear_div"), entry = ks.some((k) => k !== "rsi_bear_div");
     const cx = x(i).toFixed(1);
-    if (entry) { const yy = P.y(Lo(i)) + 6; parts.push(`<path d="M${cx},${yy} l5,9 h-10 z" fill="${CH.up}" stroke="#fff" stroke-width="1.5"/>`); }
-    if (exit) { const yy = P.y(Hi(i)) - 6; parts.push(`<path d="M${cx},${yy} l5,-9 h-10 z" fill="${CH.down}" stroke="#fff" stroke-width="1.5"/>`); }
+    if (es.some((e) => !e.exit)) parts.push(arrow(cx, (P.y(Lo(i)) + 5).toFixed(1), 1, CH.up));
+    if (es.some((e) => e.exit)) parts.push(arrow(cx, (P.y(Hi(i)) - 5).toFixed(1), -1, CH.down));
   });
 
   // 거래대금
@@ -124,8 +131,24 @@ function drawEtfChart(el, c, n) {
     parts.push(`<rect x="${(x(i) - bw / 2).toFixed(1)}" y="${yy.toFixed(1)}" width="${bw.toFixed(1)}" height="${(V.top + V.h - yy).toFixed(1)}" rx="${bw > 3 ? 1.5 : 0}" fill="${i === len - 1 ? CH.ink : CH.bar}"/>`);
   });
 
+  // 이격도
+  const Dp = panels[2];
+  const dv = d.disp.filter(has);
+  const base = c.disparity_base || 111, brk = c.disparity_break || 112;
+  scale(Dp, Math.min(100, ...dv), Math.max(brk, ...dv), 0.08);
+  title(Dp);
+  // 눈금 글자가 112 기준선 글자와 겹치지 않게 14px 이상 떨어진 것만
+  yAxis(Dp, niceTicks(Dp.lo, Dp.hi, 4).filter((t) => Math.abs(Dp.y(t) - Dp.y(brk)) >= 14), (t) => fmtN(t));
+  parts.push(`<rect x="${PL}" y="${Dp.y(Dp.hi)}" width="${W - PL - PR}" height="${Math.max(0, Dp.y(brk) - Dp.y(Dp.hi))}" fill="#FFF5F6"/>`);
+  parts.push(`<line x1="${PL}" x2="${W - PR}" y1="${Dp.y(100)}" y2="${Dp.y(100)}" stroke="#8B95A1"/>`);
+  [[base, "#B0B8C1"], [brk, CH.up]].forEach(([t, col]) => {
+    parts.push(`<line x1="${PL}" x2="${W - PR}" y1="${Dp.y(t)}" y2="${Dp.y(t)}" stroke="${col}" stroke-dasharray="3 3"/>`);
+  });
+  parts.push(`<text x="${W - PR + 8}" y="${Dp.y(brk) + 4}" font-size="11" fill="${CH.up}">${brk}</text>`);
+  parts.push(`<path d="${path(d.disp, Dp.y)}" fill="none" stroke="${CH.disp}" stroke-width="1.6"/>`);
+
   // RSI
-  const R = panels[2];
+  const R = panels[3];
   scale(R, 0, 100, 0);
   title(R);
   parts.push(`<rect x="${PL}" y="${R.y(70)}" width="${W - PL - PR}" height="${R.y(30) - R.y(70)}" fill="#F7F8FA"/>`);
@@ -136,7 +159,7 @@ function drawEtfChart(el, c, n) {
   parts.push(`<path d="${path(d.rsi, R.y)}" fill="none" stroke="${CH.rsi}" stroke-width="1.6"/>`);
 
   // MACD
-  const M = panels[3];
+  const M = panels[4];
   const mv = [...d.macd, ...d.sig].filter((v) => v !== null && v !== undefined);
   scale(M, Math.min(0, ...mv), Math.max(0, ...mv), 0.1);
   title(M);
@@ -168,7 +191,6 @@ function drawEtfChart(el, c, n) {
     <div class="tip" hidden></div></div>`;
 
   const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), xh = el.querySelector(".xh");
-  const name = { macd: "① MACD 눌림 후 돌파", disparity: "② 이격도 확산", rsi_bull_div: "④ RSI 상승 다이버전스", rsi_bear_div: "③ RSI 하락 다이버전스" };
   const show = (evt) => {
     const r = svg.getBoundingClientRect();
     const px = evt.clientX - r.left;
@@ -189,7 +211,7 @@ function drawEtfChart(el, c, n) {
       <div class="r"><span>거래대금</span><span>${fmtN(d.value[i], 1)}억</span></div>
       <div class="r"><span>RSI</span><span>${fmtN(d.rsi[i], 1)}</span></div>
       <div class="r"><span>MACD / 시그널</span><span>${fmtN(d.macd[i], 2)} / ${fmtN(d.sig[i], 2)}</span></div>
-      ${(ev[i] || []).map((k) => `<div class="r sig"><span>${name[k] || k}</span></div>`).join("")}`;
+      ${(ev[i] || []).map((e) => `<div class="r sig"><span style="color:${e.exit ? "#8DB8FF" : "#FF8A95"}!important">${e.exit ? "↓ 이탈" : "↑ 진입"} · ${e.label}</span></div>`).join("")}`;
     tip.hidden = false;
     const tw = tip.offsetWidth;
     tip.style.left = `${cx + 14 + tw > W ? cx - tw - 14 : cx + 14}px`;
