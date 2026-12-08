@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
+import re
 from datetime import datetime, timedelta, timezone
 
 from .config import DATA, HISTORY, SITE_DATA, calendar, settings, universe
@@ -115,8 +117,20 @@ def build() -> dict:
     }
     SITE_DATA.mkdir(parents=True, exist_ok=True)
     (SITE_DATA / "latest.json").write_text(json.dumps(out, ensure_ascii=False, default=str), encoding="utf-8")
+    bust_cache()
     return out
 
 
 if __name__ == "__main__":
     build()
+
+
+def bust_cache() -> None:
+    """화면 파일이 바뀌면 브라우저가 예전 파일을 쓰지 않도록 index.html 의 주소에 버전을 붙인다."""
+    site = SITE_DATA.parent
+    idx = site / "index.html"
+    html = idx.read_text(encoding="utf-8")
+    for name in ("app.js", "style.css"):
+        v = hashlib.md5((site / name).read_bytes()).hexdigest()[:8]
+        html = re.sub(rf'{re.escape(name)}(\?v=\w+)?"', f'{name}?v={v}"', html)
+    idx.write_text(html, encoding="utf-8")
