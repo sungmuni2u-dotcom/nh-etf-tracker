@@ -5,8 +5,14 @@
   "errors": [],
   "warnings": []
  },
- "all": {
-  "time": "2026-12-09 07:51",
+ "kr": {
+  "time": "2026-12-09 07:28",
+  "ok": true,
+  "errors": [],
+  "warnings": []
+ },
+ "global": {
+  "time": "2026-12-09 07:56",
   "ok": true,
   "errors": [],
   "warnings": [
