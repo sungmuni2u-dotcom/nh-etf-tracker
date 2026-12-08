@@ -61,7 +61,8 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add data site/data
           git diff --cached --quiet || git commit -m "데이터 갱신 (${{ steps.mode.outputs.mode }}) $(date +'%Y-%m-%d %H:%M')"
-          git pull --rebase origin ${{ github.ref_name }} && git push
+          # 그 사이 다른 실행이 같은 데이터 파일을 올렸으면 이번 실행 결과를 우선한다
+          git pull --rebase -X theirs origin ${{ github.ref_name }} && git push
 
       - name: 화면 파일 버전 표시 (배포용, 커밋하지 않음)
         run: python -c "from tracker.build_site import bust_cache; bust_cache()"
