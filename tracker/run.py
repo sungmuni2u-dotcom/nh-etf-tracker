@@ -232,6 +232,10 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
         dom["foreign_20d"] = float(daily["foreign"].iloc[-20:].sum())
         dom["inst_20d"] = float(daily["inst"].iloc[-20:].sum())
         dom["foreign_spark"] = [round(float(x) / 1e8) for x in daily["foreign"].rolling(20, min_periods=1).sum().iloc[-60:]]
+        fr = daily["foreign"].rolling(20).sum().dropna()
+        ins = daily["inst"].rolling(20).sum().reindex(fr.index)
+        dom["foreign_hist"] = {"d": [pd.Timestamp(d).strftime("%Y-%m-%d") for d in fr.index],
+                               "v": [round(float(x) / 1e8) for x in fr], "v2": [round(float(x) / 1e8) for x in ins]}
     if not stocks.empty:
         g = stocks.groupby(["date", "market"])
         br = pd.DataFrame({"up": g["chg"].apply(lambda s: (s > 0).sum()),
@@ -245,6 +249,18 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
         dom["market_value"] = float(tot.iloc[-1])
         dom["market_value_vs20"] = round(float(tot.iloc[-1] / tot.iloc[-20:].mean() * 100 - 100), 1)
         dom["market_value_spark"] = [round(float(x) / 1e12, 2) for x in tot.iloc[-60:]]
+        dom["market_value_hist"] = {"d": [pd.Timestamp(d).strftime("%Y-%m-%d") for d in tot.index],
+                                    "v": [round(float(x) / 1e12, 2) for x in tot]}
+        adr = {}
+        for m in ("KOSPI", "KOSDAQ"):
+            x = br[br["market"] == m].set_index("date").sort_index()
+            r = (x["up"].rolling(20).sum() / x["down"].rolling(20).sum().clip(lower=1) * 100).dropna()
+            adr[m] = r
+        if len(adr["KOSPI"]):
+            k = adr["KOSPI"]
+            dom["adr_hist"] = {"d": [pd.Timestamp(d).strftime("%Y-%m-%d") for d in k.index],
+                               "v": [round(float(x), 1) for x in k],
+                               "v2": [None if pd.isna(x) else round(float(x), 1) for x in adr["KOSDAQ"].reindex(k.index)]}
 
     # 백테스트: 신호별로 발생 뒤 5·10·20일 수익률
     bt_rows = []

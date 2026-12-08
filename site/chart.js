@@ -392,3 +392,49 @@ function drawThemeFlow(el, t) {
   hit.addEventListener("pointerdown", show);
   hit.addEventListener("pointerleave", () => { tip.hidden = true; [xh, d1].forEach((n) => n.setAttribute("visibility", "hidden")); });
 }
+
+// 지표 카드 확대 차트: 선 1~2개 + (가격형이면) 20·60일 이동평균, 기준선, 십자선 툴팁.
+// z = {title, unit, dec, d:[날짜], v:[값], v2?, name?, name2?, ma?:bool, refs?:[[값, 라벨]]}
+function drawZoom(el, z, n) {
+  const W = Math.max(320, el.clientWidth || 800), H = W < 560 ? 280 : 360;
+  const PL = 12, PR = 64, PT = 16, PB = 28;
+  const all = z.v.length, s0 = Math.max(0, all - n);
+  const d = z.d.slice(s0), v = z.v.slice(s0), v2 = z.v2 ? z.v2.slice(s0) : null;
+  const ok = (x) => x !== null && x !== undefined && isFinite(x);
+  const sma = (k) => z.v.map((_, i) => (i + 1 < k ? null : z.v.slice(i + 1 - k, i + 1).reduce((a, b) => a + b, 0) / k)).slice(s0);
+  const m20 = z.ma ? sma(20) : null, m60 = z.ma ? sma(60) : null;
+  const vals = [...v, ...(v2 || []), ...(m20 || []), ...(m60 || []), ...(z.refs || []).map((r) => r[0])].filter(ok);
+  let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.06 || 1; lo -= pad; hi += pad;
+  const N = v.length, x = (i) => PL + (N < 2 ? 0 : (i / (N - 1)) * (W - PL - PR)), y = (val) => PT + (1 - (val - lo) / (hi - lo)) * (H - PT - PB);
+  const path = (a) => { let s = "", pen = false; a.forEach((val, i) => { if (!ok(val)) { pen = false; return; } s += `${pen ? "L" : "M"}${x(i).toFixed(1)},${y(val).toFixed(1)}`; pen = true; }); return s; };
+  const up = v[N - 1] >= v[0], c1 = z.color || (up ? CH.up : CH.down);
+  const p = [];
+  niceTicks(lo, hi, 5).forEach((t) => p.push(`<line x1="${PL}" x2="${W - PR}" y1="${y(t)}" y2="${y(t)}" stroke="${CH.grid}"/><text x="${W - PR + 8}" y="${y(t) + 4}" font-size="11" fill="${CH.sub}">${fmtN(t, z.dec ?? 2)}</text>`));
+  (z.refs || []).forEach(([rv, lbl]) => { if (rv < lo || rv > hi) return; p.push(`<line x1="${PL}" x2="${W - PR}" y1="${y(rv)}" y2="${y(rv)}" stroke="${CH.high}" stroke-dasharray="4 3"/><text x="${PL + 4}" y="${y(rv) - 4}" font-size="10.5" fill="${CH.high}">${lbl}</text>`); });
+  if (!v2) p.push(`<path d="${path(v)}L${x(N - 1)},${H - PB}L${x(0)},${H - PB}Z" fill="${c1}" opacity=".08"/>`);
+  if (m60) p.push(`<path d="${path(m60)}" fill="none" stroke="${CH.ma[1]}" stroke-width="1.4"/>`);
+  if (m20) p.push(`<path d="${path(m20)}" fill="none" stroke="${CH.ma[0]}" stroke-width="1.4"/>`);
+  if (v2) p.push(`<path d="${path(v2)}" fill="none" stroke="${CH.sig}" stroke-width="2"/>`);
+  p.push(`<path d="${path(v)}" fill="none" stroke="${c1}" stroke-width="2.2" stroke-linejoin="round"/>`);
+  const xt = Math.min(6, Math.floor((W - PL - PR) / 90));
+  for (let k = 0; k <= xt; k++) { const i = Math.round((k / xt) * (N - 1)); p.push(`<text x="${x(i)}" y="${H - 8}" font-size="11" fill="${CH.sub}" text-anchor="${k === 0 ? "start" : k === xt ? "end" : "middle"}">${(d[i] || "").slice(2).replace(/-/g, ".")}</text>`); }
+  p.push(`<line id="zx" y1="${PT}" y2="${H - PB}" stroke="${CH.sub}" stroke-dasharray="3 3" visibility="hidden"/><circle id="zc" r="4" fill="#fff" stroke="${c1}" stroke-width="2" visibility="hidden"/>`);
+  el.style.position = "relative";
+  el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;touch-action:pan-y">${p.join("")}<rect id="zh" x="${PL}" y="0" width="${W - PL - PR}" height="${H}" fill="transparent"/></svg><div class="tip" style="display:none"></div>`;
+  const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), lx = el.querySelector("#zx"), cc = el.querySelector("#zc");
+  const row = (lbl, val, col) => `<div class="r"><span>${col ? `<i style="background:${col}"></i>` : ""}${lbl}</span><b>${val}</b></div>`;
+  const show = (ev) => {
+    const r = svg.getBoundingClientRect(), mx = (ev.clientX - r.left) * (W / r.width);
+    const i = Math.max(0, Math.min(N - 1, Math.round(((mx - PL) / (W - PL - PR)) * (N - 1))));
+    lx.setAttribute("x1", x(i)); lx.setAttribute("x2", x(i)); lx.setAttribute("visibility", "visible");
+    if (ok(v[i])) { cc.setAttribute("cx", x(i)); cc.setAttribute("cy", y(v[i])); cc.setAttribute("visibility", "visible"); }
+    const chg = ok(v[i]) && ok(v[0]) && v[0] !== 0 && !z.noPct ? (v[i] / v[0] - 1) * 100 : null;
+    tip.innerHTML = `<b>${d[i]}</b>${row(z.name || z.title, `${fmtN(v[i], z.dec ?? 2)}${z.unit ? " " + z.unit : ""}`, c1)}${v2 ? row(z.name2, fmtN(v2[i], z.dec ?? 2), CH.sig) : ""}${m20 && ok(m20[i]) ? row("20일 평균", fmtN(m20[i], z.dec ?? 2), CH.ma[0]) : ""}${m60 && ok(m60[i]) ? row("60일 평균", fmtN(m60[i], z.dec ?? 2), CH.ma[1]) : ""}${chg !== null ? row("기간 시작 대비", `<span class="${chg > 0 ? "up" : chg < 0 ? "down" : ""}">${chg > 0 ? "+" : ""}${chg.toFixed(2)}%</span>`) : ""}`;
+    tip.style.display = "block";
+    const px = (x(i) / W) * r.width, tw = tip.offsetWidth;
+    tip.style.left = `${px + 14 + tw > r.width ? px - tw - 14 : px + 14}px`; tip.style.top = "12px";
+  };
+  const hide = () => { tip.style.display = "none"; lx.setAttribute("visibility", "hidden"); cc.setAttribute("visibility", "hidden"); };
+  const hit = el.querySelector("#zh");
+  hit.addEventListener("pointermove", show); hit.addEventListener("pointerdown", show); hit.addEventListener("pointerleave", hide);
+}

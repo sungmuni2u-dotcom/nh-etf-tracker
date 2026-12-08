@@ -146,3 +146,10 @@ section.card.clickable:hover{box-shadow:0 0 0 2px var(--brand-bg),var(--shadow)}
 .tip .r i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .tip .up{color:#FF8A95}.tip .down{color:#8DB8FF}
 .tip .sig span{color:#FFD27A!important;font-weight:700}
+.tile.zoomable{cursor:pointer;transition:box-shadow .15s,transform .15s}
+.tile.zoomable:hover{box-shadow:0 6px 20px rgba(0,0,0,.10);transform:translateY(-1px)}
+.tile.zoomable:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.tile .zi{float:right;color:var(--faint,#B0B8C1);font-size:13px}
+.zoom-ov{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+.zoom-card{background:var(--card,#fff);border-radius:20px;padding:20px 22px;width:min(1000px,100%);max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.zoom-x{margin-left:6px}

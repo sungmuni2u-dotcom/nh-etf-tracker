@@ -48,7 +48,34 @@ const flowCell = (t) => t.flow_cum
 const empty = (msg, title) => `<div class="empty">${title ? `<b>${esc(title)}</b>` : ""}${esc(msg)}</div>`;
 const pageHead = (title, sub) => `<div class="page-head"><h1>${title}</h1>${sub ? `<span class="muted">${sub}</span>` : ""}</div>`;
 const scoreBar = (v) => `<div class="score"><b>${v ?? "–"}</b><span class="bar"><i style="width:${Math.max(0, Math.min(100, v || 0))}%"></i></span></div>`;
-const tile = (title, val, sub, sp) => `<div class="tile"><span class="t">${title}</span><span class="v">${val}</span>${sp || ""}<span class="s">${sub}</span></div>`;
+// 카드 클릭 → 확대 차트. ZOOM[key] = drawZoom 에 넘길 시계열(날짜·값)
+const ZOOM = {};
+const zkey = (z) => { if (!z || !z.d || z.d.length < 2) return ""; const k = "z" + Object.keys(ZOOM).length; ZOOM[k] = z; return k; };
+const tile = (title, val, sub, sp, zk) => `<div class="tile${zk ? " zoomable" : ""}"${zk ? ` data-zoom="${zk}" role="button" tabindex="0" title="클릭하면 확대 차트"` : ""}><span class="t">${title}${zk ? '<span class="zi">⤢</span>' : ""}</span><span class="v">${val}</span>${sp || ""}<span class="s">${sub}</span></div>`;
+const histZ = (x, extra = {}) => (x && x.hist ? { title: x.name, unit: x.unit || "", d: x.hist.d, v: x.hist.v, ma: true, dec: 2, ...(x.key === "vix" || x.symbol === "^VIX" ? { refs: [[20, "20 경계"], [30, "30 공포"]] } : {}), ...extra } : null);
+let zoomDays = 126;
+function openZoom(k) {
+  const z = ZOOM[k]; if (!z) return;
+  closeZoom();
+  for (const z in ZOOM) delete ZOOM[z];
+  const o = document.createElement("div"); o.className = "zoom-ov"; o.id = "zoom"; o.dataset.k = k;
+  const lg = [[z.color || "#F04452", z.name || z.title], ...(z.v2 ? [[CH.sig, z.name2]] : []), ...(z.ma ? [[CH.ma[0], "20일 평균"], [CH.ma[1], "60일 평균"]] : [])];
+  const spans = [[63, "3개월"], [126, "6개월"], [250, "1년"], [500, "2년"]].filter(([n], i) => i === 0 || z.v.length > [0, 63, 126, 250][i]);
+  o.innerHTML = `<div class="zoom-card" role="dialog" aria-modal="true" aria-label="${esc(z.title)} 확대 차트">
+    <div class="card-head"><h2>${esc(z.title)}</h2><div class="filters">${spans.map(([n, l]) => `<button data-zn="${n}" class="${n === zoomDays ? "on" : ""}">${l}</button>`).join("")}<button class="zoom-x" aria-label="닫기">✕</button></div></div>
+    <div class="legend">${lg.map(([c, l]) => `<span><i style="background:${c}"></i>${esc(l)}</span>`).join("")}</div>
+    <div id="zchart" class="chart-wrap"></div>
+    <span class="muted">${z.d.length ? `보관 데이터 ${esc(z.d[0])} ~ ${esc(z.d[z.d.length - 1])} · ` : ""}선 위에 마우스를 올리거나 눌러 날짜별 값을 확인하세요</span></div>`;
+  document.body.appendChild(o); document.body.style.overflow = "hidden";
+  const draw = () => drawZoom(o.querySelector("#zchart"), z, zoomDays);
+  o.addEventListener("click", (ev) => {
+    if (ev.target === o || ev.target.closest(".zoom-x")) return closeZoom();
+    const b = ev.target.closest("[data-zn]");
+    if (b) { zoomDays = +b.dataset.zn; o.querySelectorAll("[data-zn]").forEach((x) => x.classList.toggle("on", x === b)); draw(); }
+  });
+  draw();
+}
+function closeZoom() { const o = document.getElementById("zoom"); if (o) { o.remove(); document.body.style.overflow = ""; } }
 
 function header() {
   const st = D.status || {};
@@ -87,7 +114,7 @@ function home() {
   const mtile = (k) => {
     const m = mac[k];
     if (!m) return tile(k, "–", "수집 전");
-    return tile(esc(m.name), `${num(m.last, 2)}<span class="muted" style="font-size:13px;font-weight:600"> ${esc(m.unit || "")}</span>`, `20일 ${pct(m.chg_20d)}${m.check && !["일치", "교차 확인 못 함"].includes(m.check) ? ` · <span class="faint">${esc(m.check)}</span>` : ""}`, spark(m.spark, 160, 36));
+    return tile(esc(m.name), `${num(m.last, 2)}<span class="muted" style="font-size:13px;font-weight:600"> ${esc(m.unit || "")}</span>`, `20일 ${pct(m.chg_20d)}${m.check && !["일치", "교차 확인 못 함"].includes(m.check) ? ` · <span class="faint">${esc(m.check)}</span>` : ""}`, spark(m.spark, 160, 36), zkey(histZ(m)));
   };
   const alerts = [];
   if (D.universe && D.universe.stale) alerts.push(`농협 매매가능 목록이 ${D.universe.stale_days}일 지났습니다. 새 엑셀을 uploads 폴더에 올려 주세요.`);
@@ -104,9 +131,9 @@ function home() {
   <div class="sec-title"><h2>시장 지표</h2><a href="#global" class="muted">글로벌 · 지표 ›</a></div>
   <section class="grid small">
     ${mtile("usdkrw")}${mtile("us10y")}${mtile("vix")}${mtile("gold")}${mtile("wti")}
-    ${tile("외국인 20일 누적", jo(dom.foreign_20d), `기관 ${jo(dom.inst_20d)}`, spark(dom.foreign_spark, 160, 36))}
-    ${tile("시장 거래대금", dom.market_value ? num(dom.market_value / 1e12, 1) + "조" : "–", `20일 평균 대비 ${pct(dom.market_value_vs20)}`, spark(dom.market_value_spark, 160, 36))}
-    ${tile("ADR 20일", `${num(dom.adr_kospi, 0)} <span class="muted" style="font-size:14px">/ ${num(dom.adr_kosdaq, 0)}</span>`, "코스피 / 코스닥 · 120 과열 · 75 침체")}
+    ${tile("외국인 20일 누적", jo(dom.foreign_20d), `기관 ${jo(dom.inst_20d)}`, spark(dom.foreign_spark, 160, 36), zkey(dom.foreign_hist && { title: "외국인·기관 20일 누적 순매수", name: "외국인 20일 누적", name2: "기관 20일 누적", unit: "억", dec: 0, noPct: true, color: "#191F28", refs: [[0, "0"]], ...dom.foreign_hist }))}
+    ${tile("시장 거래대금", dom.market_value ? num(dom.market_value / 1e12, 1) + "조" : "–", `20일 평균 대비 ${pct(dom.market_value_vs20)}`, spark(dom.market_value_spark, 160, 36), zkey(dom.market_value_hist && { title: "시장 거래대금 (코스피+코스닥)", unit: "조", dec: 2, ma: true, ...dom.market_value_hist }))}
+    ${tile("ADR 20일", `${num(dom.adr_kospi, 0)} <span class="muted" style="font-size:14px">/ ${num(dom.adr_kosdaq, 0)}</span>`, "코스피 / 코스닥 · 120 과열 · 75 침체", "", zkey(dom.adr_hist && { title: "ADR 20일 (상승 종목 수 ÷ 하락 종목 수)", name: "코스피", name2: "코스닥", dec: 0, noPct: true, color: "#191F28", refs: [[120, "120 과열"], [100, "100"], [75, "75 침체"]], ...dom.adr_hist }))}
   </section>
   <div class="grid">
     <section class="card">
@@ -211,7 +238,7 @@ function usThemeTable() {
 
 function globalPage() {
   const g = D.global || {};
-  const box = (x, extra = "") => tile(esc(x.name), `${num(x.last, 2)} <span style="font-size:14px">${pct(x.chg_1d, 2)}</span>`, `20일 ${pct(x.chg_20d)} · 20일선 ${x.above_ma20 ? "위" : "아래"}${extra}<br><span class="faint">${esc(x.asof || "")}</span>`, spark(x.spark, 160, 36));
+  const box = (x, extra = "") => tile(esc(x.name), `${num(x.last, 2)} <span style="font-size:14px">${pct(x.chg_1d, 2)}</span>`, `20일 ${pct(x.chg_20d)} · 20일선 ${x.above_ma20 ? "위" : "아래"}${extra}<br><span class="faint">${esc(x.asof || "")}</span>`, spark(x.spark, 160, 36), zkey(histZ(x)));
   const macro = (g.macro || []).map((m) => box(m, ` · ${esc(m.source)}${m.fred_last !== undefined ? ` / FRED ${num(m.fred_last, 2)} (${esc(m.fred_asof)})` : ""}${m.check ? ` · <b>${esc(m.check)}</b>` : ""}`)).join("");
   const countries = (g.countries || []).map((c) => `<div class="kv"><span>${esc(c.name)}</span><span>20일 ${pct(c.chg_20d)} · 1일 ${pct(c.chg_1d, 2)}</span></div>`).join("");
   $app.innerHTML = `<div class="page-head"><h1>글로벌 · 지표</h1></div><section><div class="sec-title" style="margin-bottom:12px"><h2>미국 지수 · 위험 지표</h2></div><div class="grid small">${(g.indices || []).map((x) => box(x)).join("") || empty("수집 전")}</div></section>
@@ -319,6 +346,9 @@ function themeDetail(name) {
     <div class="tbl"><table><thead><tr><th>ETF</th><th>종가 · 1일</th><th>60일</th><th>판정 · 신호</th><th>이격도${D.settings.signal.disparity_ma}</th><th>RSI</th><th></th></tr></thead>
     <tbody>${rows || `<tr><td colspan="7">${empty("추적 대상 ETF가 없습니다.")}</td></tr>`}</tbody></table></div></section>`;
   themeData = t;
+  const zc = document.getElementById("zchart");
+  const zk = document.getElementById("zoom")?.dataset.k;
+  if (zc && ZOOM[zk]) drawZoom(zc, ZOOM[zk], zoomDays);
   const tf = document.getElementById("tflow");
   if (tf && t) drawThemeFlow(tf, t);
 }
@@ -357,16 +387,28 @@ function etfDetail(code) {
 window.addEventListener("resize", () => {
   const el = document.getElementById("chart");
   if (el && chartData) drawEtfChart(el, chartData, chartDays);
+  const zc = document.getElementById("zchart");
+  const zk = document.getElementById("zoom")?.dataset.k;
+  if (zc && ZOOM[zk]) drawZoom(zc, ZOOM[zk], zoomDays);
   const tf = document.getElementById("tflow");
   if (tf && themeData) drawThemeFlow(tf, themeData);
 });
 document.addEventListener("click", (ev) => {
+  const zt = ev.target.closest("[data-zoom]");
+  if (zt) return openZoom(zt.dataset.zoom);
   const r = ev.target.closest("[data-href]");
   if (r && !ev.target.closest("a,button")) location.hash = r.dataset.href;
 });
 
 const pages = { home, themes: themesPage, signals: signalsPage, global: globalPage, news: newsPage, universe: universePage };
+document.addEventListener("keydown", (ev) => {
+  if (ev.key === "Escape") closeZoom();
+  else if (ev.key === "Enter" && ev.target.dataset && ev.target.dataset.zoom) openZoom(ev.target.dataset.zoom);
+});
+
 function route() {
+  closeZoom();
+  for (const z in ZOOM) delete ZOOM[z];
   const k = decodeURIComponent((location.hash || "#global").slice(1));
   const [page, arg] = [k.split("/")[0], k.slice(k.indexOf("/") + 1)];
   const tab = { theme: "themes", etf: "signals" }[page] || page;

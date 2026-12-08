@@ -78,6 +78,12 @@ def fred(series: str) -> pd.Series:
     return df.dropna().set_index("date")["value"]
 
 
+def _hist(close: pd.Series, n: int = 500) -> dict:
+    """확대 차트용: 최근 n거래일 날짜·값."""
+    c = close.dropna().iloc[-n:]
+    return {"d": [d.strftime("%Y-%m-%d") for d in c.index], "v": [round(float(x), 4) for x in c]}
+
+
 def _stats(close: pd.Series) -> dict:
     close = close.dropna()
     if len(close) < 2:
@@ -127,7 +133,7 @@ def collect(mk: dict, cfg: dict, errors: list[str], warnings: list[str] | None =
     out: dict = {"indices": [], "macro": [], "countries": [], "us_themes": []}
     for x in mk["us_indices"]:
         if x["symbol"] in close:
-            out["indices"].append({**x, **_stats(close[x["symbol"]])})
+            out["indices"].append({**x, **_stats(close[x["symbol"]]), "hist": _hist(close[x["symbol"]])})
 
     for x in mk["macro"]:
         s = close.get(x["yahoo"])
@@ -136,7 +142,7 @@ def collect(mk: dict, cfg: dict, errors: list[str], warnings: list[str] | None =
         s = s.dropna()
         if x["key"] == "us10y" and len(s) and s.iloc[-1] > 20:
             s = s / 10
-        item = {**x, **_stats(s), "source": "Yahoo", "check": None}
+        item = {**x, **_stats(s), "hist": _hist(s), "source": "Yahoo", "check": None}
         if x.get("fred"):
             try:
                 f = fred(x["fred"])
