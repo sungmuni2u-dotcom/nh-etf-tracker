@@ -58,7 +58,12 @@ function home() {
   };
   const alerts = [];
   if (D.universe && D.universe.stale) alerts.push(`농협 매매가능 목록이 ${D.universe.stale_days}일 지났습니다. 새 엑셀을 uploads 폴더에 올려 주세요.`);
-  Object.entries(D.status || {}).forEach(([k, v]) => v && v.ok === false && alerts.push(`${k} 갱신 실패: ${(v.errors || []).slice(0, 2).join(" / ")}`));
+  const modeName = { kr: "국내", global: "글로벌", all: "전체", site: "화면" };
+  Object.entries(D.status || {}).forEach(([k, v]) => {
+    if (!v || v.ok !== false) return;
+    const crit = (v.errors || []).filter((e) => /국내 수집 실패|글로벌 수집 실패|KRX/.test(e));
+    alerts.push(`${modeName[k] || k} 갱신 실패 (${v.time}): ${(crit.length ? crit : v.errors || []).slice(0, 2).join(" / ")}`);
+  });
 
   $app.innerHTML = `
   ${alerts.map((a) => `<div class="alert">${esc(a)}</div>`).join("")}

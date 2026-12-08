@@ -7,6 +7,7 @@ GitHub 저장소의 Secrets 에 KRX_ID, KRX_PW 를 넣어 둔다.
 from __future__ import annotations
 
 import logging
+import os
 import time
 from datetime import date, datetime, timedelta
 
@@ -19,6 +20,8 @@ _stock = None
 
 def stock():
     global _stock
+    if not os.getenv("KRX_ID") or not os.getenv("KRX_PW"):
+        raise RuntimeError("KRX 계정이 등록되지 않았습니다. 저장소 Settings → Secrets and variables → Actions 에 KRX_ID, KRX_PW 를 등록하세요.")
     if _stock is None:
         from pykrx import stock as s  # 가져올 때 로그인한다
 
@@ -39,7 +42,7 @@ def business_days(benchmark: str, calendar_days: int = 400, end: date | None = N
     end = end or date.today()
     df = stock().get_etf_ohlcv_by_date(ymd(end - timedelta(days=calendar_days)), ymd(end), benchmark)
     if df is None or df.empty:
-        raise RuntimeError("KRX에서 거래일을 받지 못했습니다. 로그인 정보(KRX_ID/KRX_PW)를 확인하세요.")
+        raise RuntimeError("KRX에서 거래일을 받지 못했습니다. KRX 아이디·비밀번호가 맞는지, KRX 사이트에서 비밀번호 변경 요구가 없는지 확인하세요.")
     return [pd.Timestamp(x) for x in df.index]
 
 

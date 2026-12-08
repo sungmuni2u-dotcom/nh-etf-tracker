@@ -291,12 +291,13 @@ def main(mode: str) -> int:
     cfg, mk, uni = settings(), markets(), universe()
     status = read_json(STATUS_FILE)
     errors: list[str] = []
+    warnings: list[str] = []
     alerts: list[str] = []
     ok = True
 
     if mode in ("global", "all"):
         try:
-            g = globalmkt.collect(mk, cfg, errors)
+            g = globalmkt.collect(mk, cfg, errors, warnings)
             g["updated"] = now_kst()
             write_json(GL_FILE, g)
         except Exception as e:  # noqa: BLE001
@@ -319,12 +320,16 @@ def main(mode: str) -> int:
         if mode == "kr":
             news.collect(mk, errors)
 
-    status[mode] = {"time": now_kst(), "ok": ok, "errors": errors[:50]}
+    status = {k: v for k, v in status.items() if not (mode == "all" and k in ("kr", "global"))}
+    if mode == "kr" or mode == "global":
+        status.pop("all", None)
+    status[mode] = {"time": now_kst(), "ok": ok, "errors": errors[:50], "warnings": warnings[:50]}
     write_json(STATUS_FILE, status)
     build_site.build()
 
     if not ok and cfg["notify"]["data_error"]:
-        alerts.insert(0, f"⚠️ 데이터 갱신 실패 ({mode}): " + "; ".join(errors[:3]))
+        crit = [e for e in errors if "실패" in e and "FRED" not in e] or errors
+        alerts.insert(0, f"⚠️ 데이터 갱신 실패 ({mode}): " + "; ".join(crit[:3]))
     notify.send(alerts)
     return 0 if ok else 1
 

@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import io
 import logging
+import time
 
 import numpy as np
 import pandas as pd
@@ -19,15 +20,30 @@ FRED_CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={}"
 
 
 def yahoo(symbols: list[str], period: str = "2y") -> pd.DataFrame:
-    """long 형태: date, symbol, close, volume."""
+    """long 형태: date, symbol, close, volume. 빠진 기호는 한 번 더 받는다."""
     import yfinance as yf
 
-    data = yf.download(symbols, period=period, interval="1d", auto_adjust=False,
-                       group_by="ticker", progress=False, threads=True)
+    def _get(syms):
+        return yf.download(syms, period=period, interval="1d", auto_adjust=False,
+                           group_by="ticker", progress=False, threads=False)
+
+    data = _get(symbols)
+    missing = [s for s in symbols if s not in data.columns.get_level_values(0) or data[s]["Close"].dropna().empty]
+    if missing:
+        time.sleep(3)
+        retry = _get(missing)
+        frames = {s: data[s] for s in symbols if s not in missing}
+        for s in missing:
+            try:
+                frames[s] = retry[s]
+            except KeyError:
+                if len(missing) == 1 and "Close" in retry.columns:
+                    frames[s] = retry
+        data = pd.concat(frames, axis=1) if frames else data
     rows = []
     for s in symbols:
         try:
-            sub = data[s] if len(symbols) > 1 else data
+            sub = data[s]
         except KeyError:
             continue
         sub = sub.dropna(subset=["Close"])
@@ -43,8 +59,18 @@ def yahoo(symbols: list[str], period: str = "2y") -> pd.DataFrame:
 
 
 def fred(series: str) -> pd.Series:
-    r = requests.get(FRED_CSV.format(series), timeout=30, headers={"User-Agent": "nh-etf-tracker"})
-    r.raise_for_status()
+    last = None
+    for attempt in range(3):
+        try:
+            r = requests.get(FRED_CSV.format(series), timeout=60,
+                             headers={"User-Agent": "Mozilla/5.0 (nh-etf-tracker)"})
+            r.raise_for_status()
+            break
+        except requests.RequestException as e:
+            last = e
+            time.sleep(5 * (attempt + 1))
+    else:
+        raise last
     df = pd.read_csv(io.StringIO(r.text))
     df.columns = ["date", "value"]
     df["date"] = pd.to_datetime(df["date"])
@@ -74,7 +100,8 @@ def _stats(close: pd.Series) -> dict:
     }
 
 
-def collect(mk: dict, cfg: dict, errors: list[str]) -> dict:
+def collect(mk: dict, cfg: dict, errors: list[str], warnings: list[str] | None = None) -> dict:
+    warnings = errors if warnings is None else warnings
     syms: set[str] = set()
     for x in mk["us_indices"]:
         syms.add(x["symbol"])
@@ -129,7 +156,8 @@ def collect(mk: dict, cfg: dict, errors: list[str]) -> dict:
                 if len(f) > 21:
                     item["fred_chg_20d"] = round(float(f.iloc[-1] - f.iloc[-21]), 4)
             except Exception as e:  # noqa: BLE001
-                errors.append(f"FRED {x['fred']} 수집 실패: {e}")
+                warnings.append(f"FRED {x['fred']} 교차 확인 생략(접속 지연): {type(e).__name__}")
+                item["check"] = "교차 확인 못 함"
         # 하루 변동이 비정상이면 표시
         if item.get("chg_1d") is not None and abs(item["chg_1d"]) > 8 and x["key"] in ("usdkrw", "us10y"):
             item["check"] = "이상값 의심"
