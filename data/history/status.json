@@ -1,21 +1,17 @@
 {
- "all": {
-  "time": "2026-12-08 19:04",
-  "ok": true,
-  "errors": [
-   "ETF 시세 없음: 0040S0"
-  ],
-  "warnings": [
-   "FRED DEXKOUS 교차 확인 생략(접속 지연): ReadTimeout",
-   "FRED DGS10 교차 확인 생략(접속 지연): ReadTimeout",
-   "FRED DCOILWTICO 교차 확인 생략(접속 지연): ReadTimeout",
-   "FRED VIXCLS 교차 확인 생략(접속 지연): ReadTimeout"
-  ]
- },
  "site": {
   "time": "2026-12-08 19:06",
   "ok": true,
   "errors": [],
+  "warnings": []
+ },
+ "kr": {
+  "time": "2026-12-08 20:31",
+  "ok": true,
+  "errors": [
+   "ETF 시세 없음: 0040S0",
+   "발언 수집 실패(젠슨 황): 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%EC%A0%A0%EC%8A%A8%20%ED%99%A9+when:7d&hl=ko&gl=KR&ceid=KR:ko"
+  ],
   "warnings": []
  }
 }
