@@ -129,6 +129,8 @@ def bust_cache() -> None:
     """화면 파일이 바뀌면 브라우저가 예전 파일을 쓰지 않도록 index.html 의 주소에 버전을 붙인다."""
     site = SITE_DATA.parent
     idx = site / "index.html"
+    if not idx.exists():
+        return
     html = idx.read_text(encoding="utf-8")
     for name in ("app.js", "style.css"):
         v = hashlib.md5((site / name).read_bytes()).hexdigest()[:8]
