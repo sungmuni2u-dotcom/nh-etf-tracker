@@ -101,6 +101,13 @@ function home() {
   $app.innerHTML = `
   ${alerts.map((a) => `<div class="alert">${esc(a)}</div>`).join("")}
   <div class="page-head"><div><span class="muted">${esc(D.kr_asof || "")} 기준</span><h1>오늘의 ETF</h1></div><span class="muted">매일 이 3칸만 확인하세요</span></div>
+  <div class="sec-title"><h2>시장 지표</h2><a href="#global" class="muted">글로벌 · 지표 ›</a></div>
+  <section class="grid small">
+    ${mtile("usdkrw")}${mtile("us10y")}${mtile("vix")}${mtile("gold")}${mtile("wti")}
+    ${tile("외국인 20일 누적", jo(dom.foreign_20d), `기관 ${jo(dom.inst_20d)}`, spark(dom.foreign_spark, 160, 36))}
+    ${tile("시장 거래대금", dom.market_value ? num(dom.market_value / 1e12, 1) + "조" : "–", `20일 평균 대비 ${pct(dom.market_value_vs20)}`, spark(dom.market_value_spark, 160, 36))}
+    ${tile("ADR 20일", `${num(dom.adr_kospi, 0)} <span class="muted" style="font-size:14px">/ ${num(dom.adr_kosdaq, 0)}</span>`, "코스피 / 코스닥 · 120 과열 · 75 침체")}
+  </section>
   <div class="grid">
     <section class="card">
       <span class="eyebrow"><span class="n">1</span>오늘의 국면</span>
@@ -119,13 +126,6 @@ function home() {
       ${watch ? `<span class="muted">신호는 났지만 테마 자금유입이 없는 ETF</span><div class="list">${watch}</div>` : ""}
     </section>
   </div>
-  <div class="sec-title"><h2>시장 지표</h2><a href="#global" class="muted">글로벌 · 지표 ›</a></div>
-  <section class="grid small">
-    ${mtile("usdkrw")}${mtile("us10y")}${mtile("vix")}${mtile("gold")}${mtile("wti")}
-    ${tile("외국인 20일 누적", jo(dom.foreign_20d), `기관 ${jo(dom.inst_20d)}`, spark(dom.foreign_spark, 160, 36))}
-    ${tile("시장 거래대금", dom.market_value ? num(dom.market_value / 1e12, 1) + "조" : "–", `20일 평균 대비 ${pct(dom.market_value_vs20)}`, spark(dom.market_value_spark, 160, 36))}
-    ${tile("ADR 20일", `${num(dom.adr_kospi, 0)} <span class="muted" style="font-size:14px">/ ${num(dom.adr_kosdaq, 0)}</span>`, "코스피 / 코스닥 · 120 과열 · 75 침체")}
-  </section>
   ${themeTable((D.themes || []).slice(0, 10), "테마 자금유입 상위 10")}
   ${usThemeTable()}
   ${newsBlock(8)}`;
