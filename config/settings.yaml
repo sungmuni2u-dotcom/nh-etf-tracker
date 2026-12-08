@@ -19,6 +19,7 @@ theme:
     breadth: 10                   # 종목 확산
   value_ratio_min: 1.10           # 거래대금 20일 평균 / 60일 평균 이 값 이상이면 '증가'
   value_weeks_min: 2              # 주간 거래대금이 12주 평균을 넘은 연속 주 수
+  flow_chart_days: 20             # 테마 화면 '순매수 누계' 그래프 기간(거래일)
   flow_days: 20                   # 순매수 누적 기간(거래일)
   excess_days: 20                 # 초과수익 비교 기간(거래일)
   breadth_ma: 20                  # 구성종목이 이 이평선 위에 있는 비율로 확산 판단

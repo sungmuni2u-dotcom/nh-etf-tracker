@@ -68,6 +68,7 @@ def theme_series(
         stocks = {k: v for k, v in stocks.items() if k in stock_close.columns}
 
     use_stocks = len(stocks) >= 3 and not stock_close.empty
+    fl = None
     idx = stock_close.index if use_stocks else etf_close.index
 
     if use_stocks:
@@ -169,6 +170,7 @@ def theme_series(
         "spike_today": round(float(spike.iloc[-1]), 2) if pd.notna(spike.iloc[-1]) else None,
         "asof": last.strftime("%Y-%m-%d"),
         "value_series": value.iloc[-60:],
+        "flow_daily": fl.reindex(value.index).iloc[-60:] if (fl is not None and flow_available) else None,
     }
 
 

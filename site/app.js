@@ -27,6 +27,19 @@ const statusBadge = (s) => {
 };
 const ox = (b) => (b === null || b === undefined ? '<span class="no">–</span>' : b ? '<span class="ok">O</span>' : '<span class="no">X</span>');
 const sigBadges = (e) => (e.signals || []).map((x) => `<span class="badge ${x.startsWith("③") ? "b-hot" : "b-in"}">${esc(x)}</span>`).join(" ");
+// 순매수 누계 그래프: 0선을 점선으로 그리고, 누계가 + 면 빨강, - 면 파랑
+function flowSpark(vals, w = 110, h = 28) {
+  const v = (vals || []).filter((x) => x !== null && x !== undefined);
+  if (v.length < 2) return "";
+  const mn = Math.min(0, ...v), mx = Math.max(0, ...v), r = mx - mn || 1;
+  const y = (x) => (h - 2 - ((x - mn) / r) * (h - 4)).toFixed(1);
+  const pts = v.map((x, i) => `${((i / (v.length - 1)) * w).toFixed(1)},${y(x)}`).join(" ");
+  const color = v[v.length - 1] >= 0 ? "#D64545" : "#3E6FE8";
+  return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><line x1="0" x2="${w}" y1="${y(0)}" y2="${y(0)}" stroke="#9AA3B2" stroke-dasharray="2 2" stroke-width="1"/><polyline fill="none" stroke="${color}" stroke-width="1.6" points="${pts}"/></svg>`;
+}
+const flowCell = (t) => t.flow_cum
+  ? `${flowSpark(t.flow_cum, 90, 24)} <span class="muted">${eok(t.flow_cum[t.flow_cum.length - 1] * 1e8)}</span>`
+  : `${spark(t.spark, 90, 24, "#9AA3B2")} <span class="muted">거래대금</span>`;
 const empty = (msg) => `<div class="empty">${esc(msg)}</div>`;
 
 function header() {
@@ -101,9 +114,9 @@ function themeTable(rows, title) {
     <td>${t.streak_days}일</td>
     <td>${(t.us_lead || []).map(esc).join(", ") || "–"}</td>
     <td>${statusBadge(t.status)}</td>
-    <td>${spark(t.spark, 90, 24)}</td></tr>`).join("");
+    <td>${flowCell(t)}</td></tr>`).join("");
   return `<section class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><h2>${title}</h2><span class="muted">통과: ${D.settings.theme.pass_ratio * 100}% 이상 · ${D.settings.theme.confirm_days}거래일 이상 이어지면 유입 확인</span></div>
-  <div class="tbl"><table><thead><tr><th>순위</th><th>테마</th><th>점수</th><th>거래대금 지속 (${w.value_trend}%)</th><th>외국인·기관 20일 (${w.flow}%)</th><th>4주 초과수익 (${w.excess_return}%)</th><th>확산 (${w.breadth}%)</th><th>연속</th><th>미국 선행</th><th>판정</th><th>거래대금 추이</th></tr></thead><tbody>${body}</tbody></table></div></section>`;
+  <div class="tbl"><table><thead><tr><th>순위</th><th>테마</th><th>점수</th><th>거래대금 지속 (${w.value_trend}%)</th><th>외국인·기관 20일 (${w.flow}%)</th><th>4주 초과수익 (${w.excess_return}%)</th><th>확산 (${w.breadth}%)</th><th>연속</th><th>미국 선행</th><th>판정</th><th>외국인·기관 순매수 누계 (${D.settings.theme.flow_chart_days || 20}일)</th></tr></thead><tbody>${body}</tbody></table></div></section>`;
 }
 
 function themesPage() {

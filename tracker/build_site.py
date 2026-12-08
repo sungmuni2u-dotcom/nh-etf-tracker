@@ -53,6 +53,9 @@ def build() -> dict:
         lead = [u for u in us_by_theme.get(t["theme"], []) if u["strong"]]
         t["us_lead"] = [u["name"] for u in lead]
         t["spark"] = [round(v / 1e8) for v in list(series.get(t["theme"], {}).values())[-40:]]
+        # 외국인·기관 순매수 누계 (최근 N거래일, 억원). 0에서 시작해 날마다 더한다.
+        fd = list((t.pop("flow_daily", None) or {}).values())[-cfg["theme"].get("flow_chart_days", 20):]
+        t["flow_cum"] = [0] + [round(x / 1e8) for x in __import__("itertools").accumulate(fd)] if fd else None
     for u in gl.get("us_themes", []):
         u["nh_etfs"] = sum(1 for x in uni if u["theme"] in x["themes"])
 
