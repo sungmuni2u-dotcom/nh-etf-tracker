@@ -1,13 +1,15 @@
 {
  "all": {
-  "time": "2026-12-08 17:10",
-  "ok": false,
+  "time": "2026-12-08 19:04",
+  "ok": true,
   "errors": [
-   "FRED DEXKOUS 수집 실패: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=30)",
-   "FRED DGS10 수집 실패: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=30)",
-   "FRED DCOILWTICO 수집 실패: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=30)",
-   "FRED VIXCLS 수집 실패: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=30)",
-   "국내 수집 실패: KRX에서 거래일을 받지 못했습니다. 로그인 정보(KRX_ID/KRX_PW)를 확인하세요."
+   "ETF 시세 없음: 0040S0"
+  ],
+  "warnings": [
+   "FRED DEXKOUS 교차 확인 생략(접속 지연): ReadTimeout",
+   "FRED DGS10 교차 확인 생략(접속 지연): ReadTimeout",
+   "FRED DCOILWTICO 교차 확인 생략(접속 지연): ReadTimeout",
+   "FRED VIXCLS 교차 확인 생략(접속 지연): ReadTimeout"
   ]
  },
  "site": {
