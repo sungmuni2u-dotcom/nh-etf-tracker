@@ -401,21 +401,32 @@ function drawZoom(el, z, n) {
   const all = z.v.length, s0 = Math.max(0, all - n);
   const d = z.d.slice(s0), v = z.v.slice(s0), v2 = z.v2 ? z.v2.slice(s0) : null;
   const ok = (x) => x !== null && x !== undefined && isFinite(x);
+  // 캔들: 시가·고가·저가가 있으면 종가선 대신 봉으로 그림
+  const cdl = z.o && z.h && z.l ? { o: z.o.slice(s0), h: z.h.slice(s0), l: z.l.slice(s0) } : null;
   const sma = (k) => z.v.map((_, i) => (i + 1 < k ? null : z.v.slice(i + 1 - k, i + 1).reduce((a, b) => a + b, 0) / k)).slice(s0);
   const m20 = z.ma ? sma(20) : null, m60 = z.ma ? sma(60) : null;
-  const vals = [...v, ...(v2 || []), ...(m20 || []), ...(m60 || []), ...(z.refs || []).map((r) => r[0])].filter(ok);
+  const vals = [...v, ...(v2 || []), ...(cdl ? [...cdl.h, ...cdl.l] : []), ...(m20 || []), ...(m60 || []), ...(z.refs || []).map((r) => r[0])].filter(ok);
   let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.06 || 1; lo -= pad; hi += pad;
-  const N = v.length, x = (i) => PL + (N < 2 ? 0 : (i / (N - 1)) * (W - PL - PR)), y = (val) => PT + (1 - (val - lo) / (hi - lo)) * (H - PT - PB);
+  const N = v.length, bw = cdl ? Math.max(1, ((W - PL - PR) / N) * 0.65) : 0;
+  const x = (i) => PL + bw / 2 + (N < 2 ? 0 : (i / (N - 1)) * (W - PL - PR - bw)), y = (val) => PT + (1 - (val - lo) / (hi - lo)) * (H - PT - PB);
   const path = (a) => { let s = "", pen = false; a.forEach((val, i) => { if (!ok(val)) { pen = false; return; } s += `${pen ? "L" : "M"}${x(i).toFixed(1)},${y(val).toFixed(1)}`; pen = true; }); return s; };
   const up = v[N - 1] >= v[0], c1 = z.color || (up ? CH.up : CH.down);
   const p = [];
   niceTicks(lo, hi, 5).forEach((t) => p.push(`<line x1="${PL}" x2="${W - PR}" y1="${y(t)}" y2="${y(t)}" stroke="${CH.grid}"/><text x="${W - PR + 8}" y="${y(t) + 4}" font-size="11" fill="${CH.sub}">${fmtN(t, z.dec ?? 2)}</text>`));
   (z.refs || []).forEach(([rv, lbl]) => { if (rv < lo || rv > hi) return; p.push(`<line x1="${PL}" x2="${W - PR}" y1="${y(rv)}" y2="${y(rv)}" stroke="${CH.high}" stroke-dasharray="4 3"/><text x="${PL + 4}" y="${y(rv) - 4}" font-size="10.5" fill="${CH.high}">${lbl}</text>`); });
-  if (!v2) p.push(`<path d="${path(v)}L${x(N - 1)},${H - PB}L${x(0)},${H - PB}Z" fill="${c1}" opacity=".08"/>`);
+  if (!v2 && !cdl) p.push(`<path d="${path(v)}L${x(N - 1)},${H - PB}L${x(0)},${H - PB}Z" fill="${c1}" opacity=".08"/>`);
   if (m60) p.push(`<path d="${path(m60)}" fill="none" stroke="${CH.ma[1]}" stroke-width="1.4"/>`);
   if (m20) p.push(`<path d="${path(m20)}" fill="none" stroke="${CH.ma[0]}" stroke-width="1.4"/>`);
   if (v2) p.push(`<path d="${path(v2)}" fill="none" stroke="${CH.sig}" stroke-width="2"/>`);
-  p.push(`<path d="${path(v)}" fill="none" stroke="${c1}" stroke-width="2.2" stroke-linejoin="round"/>`);
+  if (cdl) {
+    v.forEach((c, i) => {
+      const o = cdl.o[i], h = cdl.h[i], l = cdl.l[i];
+      if (!ok(c)) return;
+      if (!ok(o) || !ok(h) || !ok(l)) { p.push(`<line x1="${x(i) - bw / 2}" x2="${x(i) + bw / 2}" y1="${y(c)}" y2="${y(c)}" stroke="${CH.sub}"/>`); return; }
+      const col = c >= o ? CH.up : CH.down, top = y(Math.max(o, c)), bh = Math.max(1, Math.abs(y(o) - y(c)));
+      p.push(`<line x1="${x(i)}" x2="${x(i)}" y1="${y(Math.max(h, o, c))}" y2="${y(Math.min(l, o, c))}" stroke="${col}" stroke-width="1"/><rect x="${(x(i) - bw / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="${col}"/>`);
+    });
+  } else p.push(`<path d="${path(v)}" fill="none" stroke="${c1}" stroke-width="2.2" stroke-linejoin="round"/>`);
   const xt = Math.min(6, Math.floor((W - PL - PR) / 90));
   for (let k = 0; k <= xt; k++) { const i = Math.round((k / xt) * (N - 1)); p.push(`<text x="${x(i)}" y="${H - 8}" font-size="11" fill="${CH.sub}" text-anchor="${k === 0 ? "start" : k === xt ? "end" : "middle"}">${(d[i] || "").slice(2).replace(/-/g, ".")}</text>`); }
   p.push(`<line id="zx" y1="${PT}" y2="${H - PB}" stroke="${CH.sub}" stroke-dasharray="3 3" visibility="hidden"/><circle id="zc" r="4" fill="#fff" stroke="${c1}" stroke-width="2" visibility="hidden"/>`);
@@ -427,9 +438,10 @@ function drawZoom(el, z, n) {
     const r = svg.getBoundingClientRect(), mx = (ev.clientX - r.left) * (W / r.width);
     const i = Math.max(0, Math.min(N - 1, Math.round(((mx - PL) / (W - PL - PR)) * (N - 1))));
     lx.setAttribute("x1", x(i)); lx.setAttribute("x2", x(i)); lx.setAttribute("visibility", "visible");
-    if (ok(v[i])) { cc.setAttribute("cx", x(i)); cc.setAttribute("cy", y(v[i])); cc.setAttribute("visibility", "visible"); }
+    if (ok(v[i]) && !cdl) { cc.setAttribute("cx", x(i)); cc.setAttribute("cy", y(v[i])); cc.setAttribute("visibility", "visible"); }
     const chg = ok(v[i]) && ok(v[0]) && v[0] !== 0 && !z.noPct ? (v[i] / v[0] - 1) * 100 : null;
-    tip.innerHTML = `<b>${d[i]}</b>${row(z.name || z.title, `${fmtN(v[i], z.dec ?? 2)}${z.unit ? " " + z.unit : ""}`, c1)}${v2 ? row(z.name2, fmtN(v2[i], z.dec ?? 2), CH.sig) : ""}${m20 && ok(m20[i]) ? row("20일 평균", fmtN(m20[i], z.dec ?? 2), CH.ma[0]) : ""}${m60 && ok(m60[i]) ? row("60일 평균", fmtN(m60[i], z.dec ?? 2), CH.ma[1]) : ""}${chg !== null ? row("기간 시작 대비", `<span class="${chg > 0 ? "up" : chg < 0 ? "down" : ""}">${chg > 0 ? "+" : ""}${chg.toFixed(2)}%</span>`) : ""}`;
+    const dd = z.dec ?? 2;
+    tip.innerHTML = `<b>${d[i]}</b>${cdl ? row("시가 · 종가", `${fmtN(cdl.o[i], dd)} · ${fmtN(v[i], dd)}${z.unit ? " " + z.unit : ""}`) + row("고가 · 저가", `${fmtN(cdl.h[i], dd)} · ${fmtN(cdl.l[i], dd)}`) + (i > 0 && ok(v[i - 1]) && v[i - 1] ? row("전일 대비", `<span class="${v[i] > v[i - 1] ? "up" : v[i] < v[i - 1] ? "down" : ""}">${v[i] > v[i - 1] ? "+" : ""}${((v[i] / v[i - 1] - 1) * 100).toFixed(2)}%</span>`) : "") : row(z.name || z.title, `${fmtN(v[i], dd)}${z.unit ? " " + z.unit : ""}`, c1)}${v2 ? row(z.name2, fmtN(v2[i], z.dec ?? 2), CH.sig) : ""}${m20 && ok(m20[i]) ? row("20일 평균", fmtN(m20[i], z.dec ?? 2), CH.ma[0]) : ""}${m60 && ok(m60[i]) ? row("60일 평균", fmtN(m60[i], z.dec ?? 2), CH.ma[1]) : ""}${chg !== null ? row("기간 시작 대비", `<span class="${chg > 0 ? "up" : chg < 0 ? "down" : ""}">${chg > 0 ? "+" : ""}${chg.toFixed(2)}%</span>`) : ""}`;
     tip.style.display = "block";
     const px = (x(i) / W) * r.width, tw = tip.offsetWidth;
     tip.style.left = `${px + 14 + tw > r.width ? px - tw - 14 : px + 14}px`; tip.style.top = "12px";

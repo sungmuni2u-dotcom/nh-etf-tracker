@@ -52,6 +52,9 @@ def yahoo(symbols: list[str], period: str = "2y") -> pd.DataFrame:
         rows.append(pd.DataFrame({
             "date": pd.to_datetime(sub.index).tz_localize(None).normalize(),
             "symbol": s,
+            "open": sub["Open"].astype(float).to_numpy() if "Open" in sub else float("nan"),
+            "high": sub["High"].astype(float).to_numpy() if "High" in sub else float("nan"),
+            "low": sub["Low"].astype(float).to_numpy() if "Low" in sub else float("nan"),
             "close": sub["Close"].astype(float).to_numpy(),
             "volume": sub["Volume"].astype(float).fillna(0).to_numpy(),
         }))
@@ -78,10 +81,16 @@ def fred(series: str) -> pd.Series:
     return df.dropna().set_index("date")["value"]
 
 
-def _hist(close: pd.Series, n: int = 500) -> dict:
-    """확대 차트용: 최근 n거래일 날짜·값."""
+def _hist(close: pd.Series, ohlc: dict | None = None, n: int = 500) -> dict:
+    """확대 차트용: 최근 n거래일 날짜·종가, 받을 수 있으면 시가·고가·저가(캔들)."""
     c = close.dropna().iloc[-n:]
-    return {"d": [d.strftime("%Y-%m-%d") for d in c.index], "v": [round(float(x), 4) for x in c]}
+    out = {"d": [d.strftime("%Y-%m-%d") for d in c.index], "v": [round(float(x), 4) for x in c]}
+    if ohlc:
+        cols = {k: s.reindex(c.index) for k, s in ohlc.items() if s is not None}
+        if len(cols) == 3 and all(v.notna().mean() > 0.8 for v in cols.values()):
+            for k, v in cols.items():
+                out[k] = [None if pd.isna(x) else round(float(x), 4) for x in v]
+    return out
 
 
 def _stats(close: pd.Series) -> dict:
@@ -129,20 +138,26 @@ def collect(mk: dict, cfg: dict, errors: list[str], warnings: list[str] | None =
         return {}
     close = px.pivot_table(index="date", columns="symbol", values="close")
     vol = px.pivot_table(index="date", columns="symbol", values="volume")
+    piv = {k: px.pivot_table(index="date", columns="symbol", values=c)
+           for k, c in (("o", "open"), ("h", "high"), ("l", "low")) if c in px and px[c].notna().any()}
+
+    def ohlc(sym, scale=1.0):
+        return {k: (t[sym] * scale if sym in t else None) for k, t in piv.items()} if len(piv) == 3 else None
 
     out: dict = {"indices": [], "macro": [], "countries": [], "us_themes": []}
     for x in mk["us_indices"]:
         if x["symbol"] in close:
-            out["indices"].append({**x, **_stats(close[x["symbol"]]), "hist": _hist(close[x["symbol"]])})
+            out["indices"].append({**x, **_stats(close[x["symbol"]]), "hist": _hist(close[x["symbol"]], ohlc(x["symbol"]))})
 
     for x in mk["macro"]:
         s = close.get(x["yahoo"])
         if s is None:
             continue
         s = s.dropna()
+        scale = 1.0
         if x["key"] == "us10y" and len(s) and s.iloc[-1] > 20:
-            s = s / 10
-        item = {**x, **_stats(s), "hist": _hist(s), "source": "Yahoo", "check": None}
+            s, scale = s / 10, 0.1
+        item = {**x, **_stats(s), "hist": _hist(s, ohlc(x["yahoo"], scale)), "source": "Yahoo", "check": None}
         if x.get("fred"):
             try:
                 f = fred(x["fred"])
