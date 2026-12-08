@@ -118,17 +118,18 @@ def _episodes(r: np.ndarray, enter, leave) -> np.ndarray:
 def _divergence_events(ind: pd.DataFrame, cfg: dict, bull: bool) -> np.ndarray:
     """④ 상승 다이버전스(bull) / ③ 하락 다이버전스.
 
-    상승: RSI 30 이하 구간이 다시 왔을 때, 이번 구간 RSI 저점 > 직전 구간 RSI 저점 이고 주가 저점 <= 직전 주가 저점.
-    하락: RSI 70 이상 구간이 다시 왔을 때, 이번 구간 RSI 고점 < 직전 구간 RSI 고점 이고 주가 고점 >= 직전 주가 고점.
-    직전 구간과 이번 구간 사이에 RSI가 반등(40 위) / 눌림(60 아래)으로 구간이 끊겨 있어야 한다.
+    상승: RSI 과매도(rsi_oversold 이하) 구간이 다시 왔을 때, 이번 구간 RSI 저점 > 이전 구간들 RSI 저점 이고 주가 저점 <= 이전 주가 저점.
+    하락: RSI 과매수(rsi_overbought 이상) 구간이 다시 왔을 때, 이번 구간 RSI 고점 < 이전 구간들 RSI 고점 이고 주가 고점 >= 이전 주가 고점.
+    이전 구간들 = 최근 rsi_div_lookback 거래일 안에 시작한 과매수(과매도) 구간.
+    직전 구간과 이번 구간 사이에 RSI가 반등(rsi_reset_low 이상) / 눌림(rsi_reset_high 이하)으로 구간이 끊겨 있어야 한다.
     """
     r = ind["rsi"].to_numpy()
     c = ind["close"].to_numpy()
     lb = cfg["rsi_div_lookback"]
     if bull:
-        lab = _episodes(r, lambda x: x <= cfg["rsi_oversold"], lambda x: x > cfg["rsi_reset_low"])
+        lab = _episodes(r, lambda x: x <= cfg["rsi_oversold"], lambda x: x >= cfg["rsi_reset_low"])
     else:
-        lab = _episodes(r, lambda x: x >= cfg["rsi_overbought"], lambda x: x < cfg["rsi_reset_high"])
+        lab = _episodes(r, lambda x: x >= cfg["rsi_overbought"], lambda x: x <= cfg["rsi_reset_high"])
     ev = np.zeros(len(r), dtype=bool)
     starts = {}
     for i, e in enumerate(lab):
@@ -136,14 +137,19 @@ def _divergence_events(ind: pd.DataFrame, cfg: dict, bull: bool) -> np.ndarray:
             starts[e] = i
     fired = set()
     for j, e in enumerate(lab):
-        if e < 1 or e in fired or (e - 1) not in starts or starts[e - 1] < j - lb:
+        if e < 1 or e in fired:
             continue
         # 이번 구간도 실제로 30 이하(70 이상)인 날에만 판단
         if bull and not r[j] <= cfg["rsi_oversold"]:
             continue
         if not bull and not r[j] >= cfg["rsi_overbought"]:
             continue
-        prev = lab == e - 1
+        # 전고점(전저점): 최근 lookback 안에 시작한 이전 구간 전체에서 찾는다.
+        # 눌림 기준이 과매수선 바로 아래(70/71)라 RSI가 선 근처에서 들락거리면 구간이 잘게 나뉘기 때문.
+        prev_ids = [k for k in range(e) if k in starts and starts[k] >= j - lb]
+        if not prev_ids:
+            continue
+        prev = np.isin(lab, prev_ids)
         cur = (lab == e) & (np.arange(len(r)) <= j)
         if bull:
             ok = r[cur].min() > r[prev].min() and c[cur].min() <= c[prev].min()

@@ -89,13 +89,14 @@ def test_rsi_bullish_divergence_entry():
 
 def test_rsi_bearish_divergence_exit():
     steps = np.r_[np.tile([0.3, -0.2], 60),
-                  np.full(10, 2.0),                      # 급등: RSI 70 위, 첫 고점
-                  np.tile([-1.0, -0.2], 6),              # 눌림: RSI 60 아래
+                  np.full(10, 2.0),                      # 급등: RSI 과매수선 위, 첫 고점
+                  np.tile([-1.0, -0.2], 6),              # 눌림: RSI 눌림 기준 아래
                   np.tile([1.5, -0.45], 10)]             # 완만한 재상승: 주가 고점은 더 높고 RSI 고점은 낮음
     ind = I.compute(frame(_path(steps)), SIG)
     ev = I.events(ind, SIG)["rsi_bear_div"]
-    assert ev.any()
-    j = int(np.flatnonzero(ev)[0])
+    late = [int(i) for i in np.flatnonzero(ev) if i >= SIG["disparity_ma"]]   # 판정 가능한 구간(장기 이평 계산 뒤)
+    assert late
+    j = late[0]
     jj = I.judge(ind.iloc[: j + 1], SIG)
     assert jj["verdict"] == "이탈 신호" and I.EXIT["rsi_bear_div"] in jj["signals"]
 

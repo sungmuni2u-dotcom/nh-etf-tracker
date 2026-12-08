@@ -151,8 +151,9 @@ function drawEtfChart(el, c, n) {
   const R = panels[3];
   scale(R, 0, 100, 0);
   title(R);
-  parts.push(`<rect x="${PL}" y="${R.y(70)}" width="${W - PL - PR}" height="${R.y(30) - R.y(70)}" fill="#F7F8FA"/>`);
-  [30, 70].forEach((t) => {
+  const rHi = c.rsi_overbought || 70, rLo = c.rsi_oversold || 30;
+  parts.push(`<rect x="${PL}" y="${R.y(rHi)}" width="${W - PL - PR}" height="${R.y(rLo) - R.y(rHi)}" fill="#F7F8FA"/>`);
+  [rLo, rHi].forEach((t) => {
     parts.push(`<line x1="${PL}" x2="${W - PR}" y1="${R.y(t)}" y2="${R.y(t)}" stroke="#B0B8C1" stroke-dasharray="3 3"/>`);
     parts.push(`<text x="${W - PR + 8}" y="${R.y(t) + 4}" font-size="11" fill="${CH.sub}">${t}</text>`);
   });

@@ -330,6 +330,7 @@ def write_etf_chart(u: dict, ind: pd.DataFrame, sc: dict, theme_ev: dict | None 
         "events": {k: [int(i - off) for i in np.flatnonzero(v) if i >= off] for k, v in ev.items()},
         "ma_long": sc["disparity_ma"],
         "disparity_base": sc["disparity_base"], "disparity_break": sc["disparity_break"],
+        "rsi_overbought": sc["rsi_overbought"], "rsi_oversold": sc["rsi_oversold"],
         "theme_events": _theme_events(u, tail, theme_ev or {}),
     }
     path = SITE_DATA / "etf" / f"{u['code']}.json"

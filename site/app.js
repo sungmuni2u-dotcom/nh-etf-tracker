@@ -258,8 +258,8 @@ function settingsView(st) {
   return `<h3>진입 · 이탈 신호 (각각 따로 판단)</h3>
     ${kv("진입 ① MACD", `0선 위에서 눌림(MACD &lt; 시그널) 후 MACD선이 시그널선 상향 돌파 · MACD ${s.macd_fast}·${s.macd_slow}·${s.macd_signal}`)}
     ${kv(`진입 ② 이격도 (${s.disparity_ma}일)`, `${s.disparity_base_days}일간 ${s.disparity_base} 아래 → ${s.disparity_break} 이상으로 확산`)}
-    ${kv(`이탈 ③ RSI 과매수 (${s.rsi_period}일)`, `${s.rsi_overbought} 이상 매도 검토 · 눌림(${s.rsi_reset_high} 아래) 후 다시 ${s.rsi_overbought} 돌파했지만 RSI 전고점 못 넘고 주가는 전고점 위 → 이탈 신호`)}
-    ${kv(`진입 ④ RSI 과매도 (${s.rsi_period}일)`, `${s.rsi_oversold} 이하 매수 검토 · 반등(${s.rsi_reset_low} 위) 후 다시 ${s.rsi_oversold} 이하인데 RSI 전저점보다 높고 주가는 전저점 아래 → 진입 신호`)}
+    ${kv(`이탈 ③ RSI 과매수 (${s.rsi_period}일)`, `${s.rsi_overbought} 이상 매도 검토 · 눌림(${s.rsi_reset_high} 이하) 후 다시 ${s.rsi_overbought} 이상 돌파했지만 RSI 전고점 못 넘고 주가는 전고점 위 → 이탈 신호`)}
+    ${kv(`진입 ④ RSI 과매도 (${s.rsi_period}일)`, `${s.rsi_oversold} 이하 매수 검토 · 반등(${s.rsi_reset_low} 이상) 후 다시 ${s.rsi_oversold} 이하인데 RSI 전저점보다 높고 주가는 전저점 아래 → 진입 신호`)}
     ${kv("다이버전스 비교 기간", `최근 ${s.rsi_div_lookback}거래일 안의 직전 고점·저점`)}
     ${kv("신호 표시 기간", `최근 ${s.signal_recent_days}거래일 안에 난 신호`)}
     ${kv("참고 · 이동평균", `종가가 20일선과 60일선 위 (정배열 ${s.ma_periods.join("·")}일)`)}
