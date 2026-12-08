@@ -57,7 +57,6 @@ let zoomDays = 126;
 function openZoom(k) {
   const z = ZOOM[k]; if (!z) return;
   closeZoom();
-  for (const z in ZOOM) delete ZOOM[z];
   const o = document.createElement("div"); o.className = "zoom-ov"; o.id = "zoom"; o.dataset.k = k;
   const lg = [z.o ? ["linear-gradient(90deg,#F04452 50%,#3182F6 50%)", "캔들 (빨강 상승 · 파랑 하락)"] : [z.color || "#F04452", z.name || z.title], ...(z.v2 ? [[CH.sig, z.name2]] : []), ...(z.ma ? [[CH.ma[0], "20일 평균"], [CH.ma[1], "60일 평균"]] : [])];
   const spans = [[63, "3개월"], [126, "6개월"], [250, "1년"], [500, "2년"]].filter(([n], i) => i === 0 || z.v.length > [0, 63, 126, 250][i]);

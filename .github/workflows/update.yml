@@ -37,6 +37,8 @@ jobs:
       TZ: Asia/Seoul
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # 대기하다 시작한 실행도 최신 데이터에서 출발
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
