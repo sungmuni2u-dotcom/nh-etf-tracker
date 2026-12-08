@@ -1,6 +1,6 @@
 "use strict";
 // ETF 가격 차트 (SVG, 외부 라이브러리 없음)
-// 패널: 가격+이동평균 / 거래대금 / RSI / MACD. 축은 패널마다 하나씩, 가로 축(날짜)은 공유.
+// 패널: 캔들(시가·고가·저가·종가)+이동평균 / 거래대금 / RSI / MACD. 축은 패널마다 하나씩, 가로 축(날짜)은 공유.
 
 const CH = {
   ink: "#191F28", sub: "#8B95A1", grid: "#EEF0F3", line: "#E5E8EB",
@@ -27,7 +27,7 @@ function drawEtfChart(el, c, n) {
   const s = Math.max(0, N - n);
   const sl = (a) => (a || []).slice(s);
   const d = {
-    dates: sl(c.dates), close: sl(c.close), value: sl(c.value), rsi: sl(c.rsi), macd: sl(c.macd), sig: sl(c.macd_signal),
+    dates: sl(c.dates), open: sl(c.open), high: sl(c.high), low: sl(c.low), close: sl(c.close), value: sl(c.value), rsi: sl(c.rsi), macd: sl(c.macd), sig: sl(c.macd_signal),
     ma: [sl(c.ma20), sl(c.ma60), sl(c["ma" + c.ma_long])], disp: sl(c.disparity),
   };
   const len = d.dates.length;
@@ -75,19 +75,40 @@ function drawEtfChart(el, c, n) {
 
   // 가격
   const P = panels[0];
-  const pv = [...d.close, ...d.ma.flat()].filter((v) => v !== null && v !== undefined);
+  const has = (v) => v !== null && v !== undefined;
+  const candle = d.open.length === len && d.open.some(has);
+  // 봉 하나: 시가·종가가 몸통, 고가·저가가 꼬리. 시가가 없는 날은 종가로 대신한다.
+  const O = (i) => (candle && has(d.open[i]) ? d.open[i] : d.close[i]);
+  const Hi = (i) => Math.max(O(i), d.close[i], candle && has(d.high[i]) ? d.high[i] : -Infinity);
+  const Lo = (i) => Math.min(O(i), d.close[i], candle && has(d.low[i]) ? d.low[i] : Infinity);
+  const ok = (i) => has(d.close[i]);
+  const pv = [...d.ma.flat().filter(has)];
+  for (let i = 0; i < len; i++) if (ok(i)) pv.push(Hi(i), Lo(i));
   scale(P, Math.min(...pv), Math.max(...pv), 0.08);
   yAxis(P, niceTicks(P.lo, P.hi, 5), (t) => fmtN(t, t < 100 ? 2 : 0));
-  d.ma.forEach((arr, k) => parts.push(`<path d="${path(arr, P.y)}" fill="none" stroke="${CH.ma[k]}" stroke-width="1.5" stroke-linejoin="round"/>`));
-  parts.push(`<path d="${path(d.close, P.y)}" fill="none" stroke="${CH.ink}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`);
+  if (candle) {
+    const cw = Math.max(1, Math.min(9, step * 0.66));
+    for (let i = 0; i < len; i++) {
+      if (!ok(i)) continue;
+      const o = O(i), cl = d.close[i];
+      const prev = i > 0 && ok(i - 1) ? d.close[i - 1] : o;
+      const col = cl > o || (cl === o && cl >= prev) ? CH.up : CH.down;
+      const cx = x(i);
+      parts.push(`<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${P.y(Hi(i)).toFixed(1)}" y2="${P.y(Lo(i)).toFixed(1)}" stroke="${col}" stroke-width="1"/>`);
+      const a = P.y(Math.max(o, cl)), b = P.y(Math.min(o, cl));
+      parts.push(`<rect x="${(cx - cw / 2).toFixed(1)}" y="${a.toFixed(1)}" width="${cw.toFixed(1)}" height="${Math.max(1, b - a).toFixed(1)}" fill="${col}"/>`);
+    }
+  } else {
+    parts.push(`<path d="${path(d.close, P.y)}" fill="none" stroke="${CH.ink}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`);
+  }
+  d.ma.forEach((arr, k) => parts.push(`<path d="${path(arr, P.y)}" fill="none" stroke="${CH.ma[k]}" stroke-width="1.5" stroke-linejoin="round" opacity=".9"/>`));
   Object.entries(ev).forEach(([i, ks]) => {
     i = +i;
-    const v = d.close[i];
-    if (v === null || v === undefined) return;
+    if (!ok(i)) return;
     const exit = ks.includes("rsi_bear_div"), entry = ks.some((k) => k !== "rsi_bear_div");
     const cx = x(i).toFixed(1);
-    if (entry) { const yy = P.y(v) + 10; parts.push(`<path d="M${cx},${yy} l5,9 h-10 z" fill="${CH.up}" stroke="#fff" stroke-width="1.5"/>`); }
-    if (exit) { const yy = P.y(v) - 10; parts.push(`<path d="M${cx},${yy} l5,-9 h-10 z" fill="${CH.down}" stroke="#fff" stroke-width="1.5"/>`); }
+    if (entry) { const yy = P.y(Lo(i)) + 6; parts.push(`<path d="M${cx},${yy} l5,9 h-10 z" fill="${CH.up}" stroke="#fff" stroke-width="1.5"/>`); }
+    if (exit) { const yy = P.y(Hi(i)) - 6; parts.push(`<path d="M${cx},${yy} l5,-9 h-10 z" fill="${CH.down}" stroke="#fff" stroke-width="1.5"/>`); }
   });
 
   // 거래대금
@@ -142,12 +163,11 @@ function drawEtfChart(el, c, n) {
   el.innerHTML = `<div class="chart-wrap" style="position:relative">
     <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${c.name} 가격 차트">${parts.join("")}
       <line class="xh" x1="0" x2="0" y1="${panels[0].top}" y2="${M.top + M.h}" stroke="#191F28" stroke-opacity=".35" stroke-dasharray="3 3" visibility="hidden"/>
-      <circle class="xd" r="4.5" fill="#fff" stroke="${CH.ink}" stroke-width="2" visibility="hidden"/>
       <rect class="hit" x="${PL}" y="0" width="${W - PL - PR}" height="${H}" fill="transparent"/>
     </svg>
     <div class="tip" hidden></div></div>`;
 
-  const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), xh = el.querySelector(".xh"), xd = el.querySelector(".xd");
+  const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), xh = el.querySelector(".xh");
   const name = { macd: "① MACD 눌림 후 돌파", disparity: "② 이격도 확산", rsi_bull_div: "④ RSI 상승 다이버전스", rsi_bear_div: "③ RSI 하락 다이버전스" };
   const show = (evt) => {
     const r = svg.getBoundingClientRect();
@@ -155,10 +175,12 @@ function drawEtfChart(el, c, n) {
     const i = Math.max(0, Math.min(len - 1, Math.round((px - PL) / step)));
     const cx = x(i);
     xh.setAttribute("x1", cx); xh.setAttribute("x2", cx); xh.setAttribute("visibility", "visible");
-    if (d.close[i] !== null) { xd.setAttribute("cx", cx); xd.setAttribute("cy", P.y(d.close[i])); xd.setAttribute("visibility", "visible"); }
     const prev = i > 0 ? d.close[i - 1] : null;
     const chg = prev ? ((d.close[i] / prev - 1) * 100) : null;
     tip.innerHTML = `<b>${d.dates[i]}</b>
+      ${candle ? `<div class="r"><span>시가</span><span>${fmtN(O(i), 2)}</span></div>
+      <div class="r"><span>고가</span><span>${fmtN(Hi(i), 2)}</span></div>
+      <div class="r"><span>저가</span><span>${fmtN(Lo(i), 2)}</span></div>` : ""}
       <div class="r"><span>종가</span><span><b>${fmtN(d.close[i], 2)}</b> ${chg === null ? "" : `<span class="${chg > 0 ? "up" : chg < 0 ? "down" : ""}">${chg > 0 ? "+" : ""}${chg.toFixed(2)}%</span>`}</span></div>
       <div class="r"><span><i style="background:${CH.ma[0]}"></i>20일선</span><span>${fmtN(d.ma[0][i], 2)}</span></div>
       <div class="r"><span><i style="background:${CH.ma[1]}"></i>60일선</span><span>${fmtN(d.ma[1][i], 2)}</span></div>
@@ -173,7 +195,7 @@ function drawEtfChart(el, c, n) {
     tip.style.left = `${cx + 14 + tw > W ? cx - tw - 14 : cx + 14}px`;
     tip.style.top = `${Math.max(4, Math.min(P.y(d.close[i] ?? 0) - 40, H - tip.offsetHeight - 4))}px`;
   };
-  const hide = () => { tip.hidden = true; xh.setAttribute("visibility", "hidden"); xd.setAttribute("visibility", "hidden"); };
+  const hide = () => { tip.hidden = true; xh.setAttribute("visibility", "hidden"); };
   const hit = el.querySelector(".hit");
   hit.addEventListener("pointermove", show);
   hit.addEventListener("pointerdown", show);

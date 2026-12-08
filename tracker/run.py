@@ -61,11 +61,16 @@ def collect_kr(cfg, mk, uni, errors):
     prices = store.load("etf_prices")
     last_by_code = prices.groupby("code")["date"].max().to_dict() if not prices.empty else {}
     hist_start = latest - pd.Timedelta(days=cfg["data"]["etf_history_days"])
+    ohlc_ok = set()
+    if not prices.empty and "open" in prices:
+        ohlc_ok = set(prices.groupby("code")["open"].apply(lambda s: s.notna().all()).loc[lambda s: s].index)
     codes = sorted({u["code"] for u in uni} | {bench, mk["benchmarks"]["overseas"]})
     new = []
     for code in codes:
         start = last_by_code.get(code)
         start = (start - pd.Timedelta(days=7)) if start is not None else hist_start
+        if code not in ohlc_ok:          # 시가·고가·저가가 없던 예전 자료는 한 번 처음부터 다시 받는다
+            start = hist_start
         try:
             df = krx.etf_ohlcv(code, start, latest)
             if df.empty:
@@ -138,6 +143,8 @@ def _spark(s: pd.Series, n=60):
 def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
     etf_close = prices.pivot_table(index="date", columns="code", values="close").sort_index()
     etf_value = prices.pivot_table(index="date", columns="code", values="value").sort_index()
+    ohlc = {k: prices.pivot_table(index="date", columns="code", values=k).sort_index()
+            for k in ("open", "high", "low") if k in prices}
     if not stocks.empty:
         stock_close = stocks.pivot_table(index="date", columns="ticker", values="close").sort_index()
         stock_value = stocks.pivot_table(index="date", columns="ticker", values="value").sort_index()
@@ -191,6 +198,9 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
             continue
         ind = indicators.compute(df, sc)
         j = indicators.judge(ind, sc)
+        for k, tbl in ohlc.items():
+            if u["code"] in tbl:
+                ind[k] = tbl[u["code"]].reindex(ind.index)
         write_etf_chart(u, ind, sc)
         st = [theme_status.get(t) for t in u["themes"] if t in theme_status]
         etf_rows.append({
@@ -288,9 +298,17 @@ def write_etf_chart(u: dict, ind: pd.DataFrame, sc: dict, days: int = 250) -> No
             return []
         return [None if pd.isna(x) else round(float(x), d) for x in tail[name]]
 
+    def ohlc(name):
+        # 거래가 없던 날은 시가·고가·저가가 0으로 오므로 종가로 채운다
+        if name not in tail:
+            return []
+        s = tail[name].where(tail[name] > 0)
+        return [None if pd.isna(x) else round(float(x), 2) for x in s.fillna(tail["close"])]
+
     out = {
         "code": u["code"], "name": u["name"], "themes": u["themes"],
         "dates": [d.strftime("%Y-%m-%d") for d in tail.index],
+        "open": ohlc("open"), "high": ohlc("high"), "low": ohlc("low"),
         "close": col("close", 2), "value": [None if pd.isna(x) else round(float(x) / 1e8, 1) for x in tail["value"]],
         "ma20": col("ma20"), "ma60": col("ma60"), f"ma{sc['disparity_ma']}": col(f"ma{sc['disparity_ma']}"),
         "disparity": col("disparity", 1), "rsi": col("rsi", 1), "macd": col("macd", 4), "macd_signal": col("macd_signal", 4),

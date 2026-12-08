@@ -19,7 +19,8 @@ TICKS = [f"{i:06d}" for i in range(5930, 5990)]
 def fake_ohlcv(code, start, end):
     d = DAYS[(DAYS >= pd.Timestamp(start)) & (DAYS <= pd.Timestamp(end))]
     p = 10000 + RNG.normal(0, 50, len(d)).cumsum()
-    return pd.DataFrame({"date": d, "code": code, "close": p, "volume": 1e5, "value": RNG.uniform(1e9, 3e9, len(d)), "nav": p})
+    o = p * (1 + RNG.normal(0, 0.005, len(d)))
+    return pd.DataFrame({"date": d, "code": code, "open": o, "high": np.maximum(o, p) * 1.01, "low": np.minimum(o, p) * 0.99, "close": p, "volume": 1e5, "value": RNG.uniform(1e9, 3e9, len(d)), "nav": p})
 
 
 def fake_pdf(code, on):
@@ -68,6 +69,7 @@ def test_kr_pipeline_end_to_end(tmp_path, monkeypatch):
     files = list((site / "etf").glob("*.json"))
     assert len(files) == len(out["etfs"])
     ch = json.loads(files[0].read_text(encoding="utf-8"))
-    assert len(ch["dates"]) == len(ch["close"]) == len(ch["rsi"]) > 100
+    assert len(ch["dates"]) == len(ch["close"]) == len(ch["open"]) == len(ch["high"]) == len(ch["rsi"]) > 100
+    assert all(h >= l for h, l in zip(ch["high"], ch["low"]))
     # 두 번째 실행은 캐시를 이어 쓴다
     assert R.main("kr") == 0

@@ -60,6 +60,9 @@ def etf_ohlcv(code: str, start, end) -> pd.DataFrame:
     out = pd.DataFrame({
         "date": pd.to_datetime(df.index),
         "code": code,
+        "open": df[_col(df, "시가")].astype(float).to_numpy(),
+        "high": df[_col(df, "고가")].astype(float).to_numpy(),
+        "low": df[_col(df, "저가")].astype(float).to_numpy(),
         "close": df[_col(df, "종가")].astype(float).to_numpy(),
         "volume": df[_col(df, "거래량")].astype(float).to_numpy(),
         "value": df[_col(df, "거래대금")].astype(float).to_numpy(),
