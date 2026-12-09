@@ -328,7 +328,7 @@ function drawThemeFlow(el, t) {
   if (len < 2) { el.innerHTML = '<div class="empty">순매수 자료가 없습니다.</div>'; return; }
   const hasP = ohlc.length === len, hasM = fm.length === len;
   const ok = (v) => v !== null && v !== undefined;
-  const W = Math.max(320, el.clientWidth), PL = 8, PR = 64, XAX = 22;
+  const W = Math.max(320, el.clientWidth), PL = 8, PR = 76, XAX = 22;
   const PP = { top: 18, h: hasP ? 150 : 0 }, FP = { top: (hasP ? 18 + 150 + 30 : 18), h: 150 };
   const H = FP.top + FP.h + XAX;
   const x = (i) => PL + (i / (len - 1)) * (W - PL - PR);
@@ -373,7 +373,7 @@ function drawThemeFlow(el, t) {
     });
   }
   // ③ 아래 칸: 순매수 누계 · 20일 평균 · 사이 채움
-  ttl(FP, `외국인·기관 순매수 누계 (억원) · 빨강 = 누계가 ${t.flow_ma_days || 20}일 평균 위 (유입 늘어나는 중)`);
+  ttl(FP, `외국인·기관 순매수 누계 (억원) · 빨강 = 누계가 ${t.flow_ma_days || 20}${t.ma_word || "일"} 평균 위 (유입 늘어나는 중)`);
   axis(FP, flo, fhi, fy, (v) => `${fmtN(v)}억`);
   parts.push(`<line x1="${PL}" x2="${W - PR}" y1="${fy(0).toFixed(1)}" y2="${fy(0).toFixed(1)}" stroke="#9AA3B2" stroke-dasharray="3 3"/>`);
   if (hasM) for (let i = 0; i < len - 1; i++) {
@@ -393,13 +393,13 @@ function drawThemeFlow(el, t) {
     if (i === 0 || v === st.on[i - 1] || !ok(fm[i]) || step < 4) return;   // 긴 기간은 띠 색으로만 (▲▼가 겹쳐 안 보임)
     const cx = x(i).toFixed(1);
     const lbl = v && i - lastLbl >= 8; if (lbl) lastLbl = i;
-    if (v) parts.push(`<path d="M${cx},${(fy(f[i]) + 6).toFixed(1)} l6,10 h-12 z" fill="${CH.up}" stroke="#fff" stroke-width="1.2"/>` + (lbl ? `<text x="${cx}" y="${(fy(f[i]) + 28).toFixed(1)}" font-size="10.5" font-weight="700" fill="${CH.up}" text-anchor="middle">유입 전환</text>` : ""));
+    if (v) parts.push(`<path d="M${cx},${(fy(f[i]) + 6).toFixed(1)} l6,10 h-12 z" fill="${CH.up}" stroke="#fff" stroke-width="1.2"/>` + (lbl ? `<text x="${Math.min(W - PR - 24, Math.max(PL + 24, +cx)).toFixed(1)}" y="${(fy(f[i]) + 28).toFixed(1)}" font-size="10.5" font-weight="700" fill="${CH.up}" text-anchor="middle">유입 전환</text>` : ""));
     else parts.push(`<path d="M${cx},${(fy(f[i]) - 6).toFixed(1)} l6,-10 h-12 z" fill="${CH.down}" stroke="#fff" stroke-width="1.2"/>`);
   });
   const xt = Math.min(5, Math.floor((W - PL - PR) / 90));
   if (dates.length === len) for (let k = 0; k <= xt; k++) {
     const i = Math.round((k / xt) * (len - 1)), ds = dates[i];
-    parts.push(`<text x="${x(i).toFixed(1)}" y="${H - 6}" font-size="11" fill="${CH.sub}" text-anchor="${k === 0 ? "start" : k === xt ? "end" : "middle"}">${ds.slice(5, 7)}.${ds.slice(8, 10)}</text>`);
+    parts.push(`<text x="${x(i).toFixed(1)}" y="${H - 6}" font-size="11" fill="${CH.sub}" text-anchor="${k === 0 ? "start" : k === xt ? "end" : "middle"}">${ds.slice(2, 4)}.${ds.slice(5, 7)}.${ds.slice(8, 10)}</text>`);
   }
   el.innerHTML = `<div class="chart-wrap" style="position:relative">
     <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t.theme} 순매수 누계와 테마 주가">${parts.join("")}
@@ -421,7 +421,7 @@ function drawThemeFlow(el, t) {
     const p = hasP ? ohlc[i] : null;
     tip.innerHTML = `<b>${dates[i] || ""}</b> ${st.on[i] ? '<span class="up">유입 늘어나는 중</span>' : ""}
       <div class="r"><span><i style="background:${TF.flow}"></i>순매수 누계</span><span class="${cls(f[i])}">${sg(f[i], 0)}억</span></div>
-      ${hasM ? `<div class="r"><span><i style="background:${TF.ma}"></i>누계 ${t.flow_ma_days || 20}일 평균</span><span>${sg(fm[i], 0)}억</span></div>` : ""}
+      ${hasM ? `<div class="r"><span><i style="background:${TF.ma}"></i>누계 ${t.flow_ma_days || 20}${t.ma_word || "일"} 평균</span><span>${sg(fm[i], 0)}억</span></div>` : ""}
       ${p ? `<div class="r"><span>테마 시가 · 종가</span><span>${sg(p[0], 2)}% · <span class="${cls(p[3])}">${sg(p[3], 2)}%</span></span></div>
       <div class="r"><span>테마 고가 · 저가</span><span>${sg(p[1], 2)}% · ${sg(p[2], 2)}%</span></div>` : ""}`;
     tip.hidden = false;
@@ -433,7 +433,7 @@ function drawThemeFlow(el, t) {
 }
 
 // ───────── 기간 · 일/주/월 (지표 확대 차트와 개별 ETF 차트 공통) ─────────
-const RANGES = [[3, "3개월"], [6, "6개월"], [12, "1년"], [36, "3년"], [0, "전체"]];
+const RANGES = [[1, "1개월"], [3, "3개월"], [6, "6개월"], [12, "1년"], [24, "2년"], [36, "3년"], [0, "전체"]];
 const UNITS = [["D", "일"], ["W", "주"], ["M", "월"]];
 const UNIT_MA = { D: "일선", W: "주선", M: "개월선" };
 const UNIT_PREV = { D: "전일 대비", W: "전주 대비", M: "전월 대비" };
@@ -441,13 +441,15 @@ function periodBar(prefix, unit, range) {
   return `<div class="filters">${UNITS.map(([u, l]) => `<button data-${prefix}u="${u}" class="${u === unit ? "on" : ""}">${l}</button>`).join("")}<span class="fsep"></span>${RANGES.map(([m, l]) => `<button data-${prefix}r="${m}" class="${m === range ? "on" : ""}">${l}</button>`).join("")}</div>`;
 }
 // 일봉 → 주봉(월요일 시작 주) · 월봉. 시가=첫날, 고가=최고, 저가=최저, 종가=마지막날, 거래대금=합계
+function periodKey(s, unit) {
+  if (unit === "M") return s.slice(0, 7);
+  if (unit !== "W") return s;
+  const t = new Date(s + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() - ((t.getUTCDay() + 6) % 7));
+  return t.toISOString().slice(0, 10);
+}
 function aggregate(z, unit) {
   if (unit === "D") return z;
-  const key = (s) => {
-    if (unit === "M") return s.slice(0, 7);
-    const t = new Date(s + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() - ((t.getUTCDay() + 6) % 7));
-    return t.toISOString().slice(0, 10);
-  };
+  const key = (s) => periodKey(s, unit);
   const ok = (x) => x !== null && x !== undefined && isFinite(x);
   const out = { ...z, d: [], v: [], o: z.o ? [] : null, h: z.h ? [] : null, l: z.l ? [] : null, vol: z.vol ? [] : null, v2: z.v2 ? [] : null };
   let cur = null, j = -1;
