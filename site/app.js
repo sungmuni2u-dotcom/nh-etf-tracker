@@ -205,6 +205,7 @@ function signalsPage() {
   const body = rows.map((e) => `<tr class="clickable" data-href="#etf/${esc(e.code)}">
     <td class="wrap"><b>${esc(e.name)}</b><div class="muted">${esc(e.code)} · ${esc(e.region)} · ${e.grade}등급${e.tags ? " · " + esc(e.tags) : ""}</div>
       <div class="muted">${(e.themes || []).map(esc).join(", ")} ${statusBadge(e.theme_status)}</div></td>
+    <td>${e.mktcap ? capFmt(e.mktcap) : "–"}</td>
     <td class="wrap">${verdictBadge(e.verdict)} ${sigBadges(e)}<div class="muted">${(e.reasons || []).map(esc).join(" · ")}</div></td>
     <td>${num(e.close, 0)} ${pct(e.chg_1d, 2)}<div>${spark(e.spark, 90, 22)}</div></td>
     <td><b>${num(e.disparity)}</b><div class="muted">저항 ${num(e.disp_level)}${e.disp_level_auto ? "" : " 기본"}</div></td>
@@ -220,7 +221,7 @@ function signalsPage() {
     진입 ⑤ 신고가 직전: 최근 ${D.settings.signal.high_quiet_days}일 신고가 없이 ${D.settings.signal.high_days}일 고점 -${D.settings.signal.high_near_pct}% 이내 + ${D.settings.signal.trend_ma}일선 ${D.settings.signal.trend_ma_days}일 이상 상승 · ⑥ 첫 ${D.settings.signal.high_days}일 신고가 + ${D.settings.signal.trend_ma}일선 상승<br>
     이탈 ③ RSI ${D.settings.signal.rsi_overbought} 이상 매도 검토, 하락 다이버전스면 이탈 · 이평·거래대금은 참고</div>
     <div class="filters">${groups.map((g) => `<button class="${g === sigFilter ? "on" : ""}" data-f="${esc(g)}">${esc(g)}</button>`).join("")}</div>
-    <div class="tbl"><table><thead><tr><th>ETF · 테마</th><th>판정 · 신호</th><th>종가 · 60일</th><th>이격도${D.settings.signal.disparity_ma}</th><th>250일 고점 대비</th><th>MACD 0선</th><th>RSI</th><th>이평 배열 <span class="faint">참고</span></th><th>거래대금 <span class="faint">참고</span></th></tr></thead><tbody>${body || `<tr><td colspan="9">${empty("해당 ETF 없음")}</td></tr>`}</tbody></table></div></section>
+    <div class="tbl"><table><thead><tr><th>ETF · 테마</th><th>시가총액</th><th>판정 · 신호</th><th>종가 · 60일</th><th>이격도${D.settings.signal.disparity_ma}</th><th>250일 고점 대비</th><th>MACD 0선</th><th>RSI</th><th>이평 배열 <span class="faint">참고</span></th><th>거래대금 <span class="faint">참고</span></th></tr></thead><tbody>${body || `<tr><td colspan="10">${empty("해당 ETF 없음")}</td></tr>`}</tbody></table></div></section>
     ${backtestBlock()}`;
   $app.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => { sigFilter = b.dataset.f; signalsPage(); }));
 }
