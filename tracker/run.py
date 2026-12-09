@@ -130,6 +130,33 @@ def collect_kr(cfg, mk, uni, errors):
     stocks = store.upsert("stocks", pd.concat(rows, ignore_index=True) if rows else pd.DataFrame(),
                           ["date", "ticker"], keep_dates=n)
 
+    # 시장 폭(상승·하락 종목 수 · 거래대금) 일별 요약. 전 종목 시세보다 훨씬 작아 3년치를 보관한다 (ADR · 거래대금 차트)
+    nb = cfg["data"].get("breadth_history_bdays", 750)
+    breadth = store.load("breadth")
+    have = (set(breadth["date"]) if not breadth.empty else set()) | (set(stocks["date"]) if not stocks.empty else set())
+    need = [d for d in bdays[-nb:] if d not in have]
+    rows = [_breadth(stocks)] if not stocks.empty else []
+    br_until = _t.monotonic() + cfg["data"].get("breadth_backfill_minutes", 25) * 60
+    fails = 0
+    for k, d in enumerate(reversed(need)):
+        if _t.monotonic() > br_until or fails >= 6:
+            log.info("시장 폭 과거분 %d일 남음 → 다음 실행에서 이어서", len(need) - k)
+            break
+        day = []
+        for m in ("KOSPI", "KOSDAQ"):
+            try:
+                day.append(krx.market_day(d, m))
+                fails = 0
+            except Exception as e:  # noqa: BLE001
+                fails += 1
+                log.warning("시장 폭 과거분 수집 실패 %s %s: %s", d.date(), m, e)
+            sleep()
+        day = [x for x in day if not x.empty]
+        if len(day) == 2:
+            rows.append(_breadth(pd.concat(day, ignore_index=True)))
+    if rows:
+        store.upsert("breadth", pd.concat(rows, ignore_index=True), ["date", "market"], keep_dates=nb)
+
     # 외국인 · 기관 순매수
     n = cfg["data"]["flow_history_bdays"]
     flows = store.load("flows")
@@ -165,6 +192,14 @@ def collect_kr(cfg, mk, uni, errors):
         errors.append(f"ETF 시가총액 수집 실패(지난 값 사용): {type(e).__name__}")
     sleep()
     return prices, pdf, stocks, flows
+
+
+def _breadth(stocks: pd.DataFrame) -> pd.DataFrame:
+    g = stocks.groupby(["date", "market"])
+    return pd.DataFrame({"up": g["chg"].apply(lambda s: int((s > 0).sum())),
+                         "down": g["chg"].apply(lambda s: int((s < 0).sum())),
+                         "n": g["chg"].size(),
+                         "value": g["value"].sum()}).reset_index()
 
 
 # ───────────────────────── 국내 분석 ─────────────────────────
@@ -271,10 +306,11 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
         dom["foreign_hist"] = {"d": [pd.Timestamp(d).strftime("%Y-%m-%d") for d in fr.index],
                                "v": [round(float(x) / 1e8) for x in fr], "v2": [round(float(x) / 1e8) for x in ins]}
     if not stocks.empty:
-        g = stocks.groupby(["date", "market"])
-        br = pd.DataFrame({"up": g["chg"].apply(lambda s: (s > 0).sum()),
-                           "down": g["chg"].apply(lambda s: (s < 0).sum()),
-                           "value": g["value"].sum()}).reset_index()
+        br = store.load("breadth")
+        if br.empty:
+            br = _breadth(stocks)
+        else:   # 보관 요약 + 이번 시세(최신일 값 우선)
+            br = pd.concat([br, _breadth(stocks)]).drop_duplicates(["date", "market"], keep="last")
         for m in ("KOSPI", "KOSDAQ"):
             x = br[br["market"] == m].sort_values("date")
             if len(x) >= 20:
