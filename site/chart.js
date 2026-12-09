@@ -388,12 +388,13 @@ function drawThemeFlow(el, t) {
   }
   parts.push(`<polyline points="${f.map((v, i) => `${x(i).toFixed(1)},${fy(v).toFixed(1)}`).join(" ")}" fill="none" stroke="${TF.flow}" stroke-width="1.4" stroke-linejoin="round"/>`);
   // ④ 유입 전환(누계가 평균을 위로 뚫은 날) ▲ · 유출 전환 ▼
-  let lastLbl = -99;
+  let lastLbl = -1e9;   // 글자 겹침 방지: 앞 라벨과 60px 이상 떨어질 때만 "유입 전환" 글자를 붙인다
   st.on.forEach((v, i) => {
     if (i === 0 || v === st.on[i - 1] || !ok(fm[i]) || step < 4) return;   // 긴 기간은 띠 색으로만 (▲▼가 겹쳐 안 보임)
     const cx = x(i).toFixed(1);
-    const lbl = v && i - lastLbl >= 8; if (lbl) lastLbl = i;
-    if (v) parts.push(`<path d="M${cx},${(fy(f[i]) + 6).toFixed(1)} l6,10 h-12 z" fill="${CH.up}" stroke="#fff" stroke-width="1.2"/>` + (lbl ? `<text x="${Math.min(W - PR - 24, Math.max(PL + 24, +cx)).toFixed(1)}" y="${(fy(f[i]) + 28).toFixed(1)}" font-size="10.5" font-weight="700" fill="${CH.up}" text-anchor="middle">유입 전환</text>` : ""));
+    const tx = Math.min(W - PR - 24, Math.max(PL + 24, +cx));
+    const lbl = v && tx - lastLbl >= 60 && fy(f[i]) + 28 <= FP.top + FP.h - 2; if (lbl) lastLbl = tx;   // 날짜 축에 닿으면 ▲만
+    if (v) parts.push(`<path d="M${cx},${(fy(f[i]) + 6).toFixed(1)} l6,10 h-12 z" fill="${CH.up}" stroke="#fff" stroke-width="1.2"/>` + (lbl ? `<text x="${tx.toFixed(1)}" y="${(fy(f[i]) + 28).toFixed(1)}" font-size="10.5" font-weight="700" fill="${CH.up}" text-anchor="middle">유입 전환</text>` : ""));
     else parts.push(`<path d="M${cx},${(fy(f[i]) - 6).toFixed(1)} l6,-10 h-12 z" fill="${CH.down}" stroke="#fff" stroke-width="1.2"/>`);
   });
   const xt = Math.min(5, Math.floor((W - PL - PR) / 90));

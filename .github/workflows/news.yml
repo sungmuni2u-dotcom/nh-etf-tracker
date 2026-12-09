@@ -1,4 +1,4 @@
-name: 뉴스 · 발언 갱신 (15분)
+name: 뉴스 · 발언 (15분) · 글로벌 지표 (1시간) 갱신
 
 # GitHub 예약 실행(cron)은 자주 늦거나 빠지므로, 실행이 끝날 때 15분 뒤 다음 실행을 직접 건다.
 # 아래 예약 실행은 이 고리가 끊겼을 때 다시 살리는 백업이다.
@@ -36,26 +36,46 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
 
-      - name: 뉴스 · 발언 수집
-        run: python -m tracker.run news
+      - name: 이번에 갱신할 것 (뉴스는 매번, 글로벌 지표는 1시간마다)
+        id: mode
+        run: |
+          m=$(python - <<'PY'
+          import json, datetime as dt
+          try:
+              t = json.load(open("data/history/global_latest.json")).get("updated", "")
+              age = (dt.datetime.now() - dt.datetime.strptime(t[:16], "%Y-%m-%d %H:%M")).total_seconds() / 60
+          except Exception:
+              age = 999
+          print("global" if age >= 55 else "news")
+          PY
+          )
+          echo "mode=$m" >> "$GITHUB_OUTPUT"; echo "이번 실행: $m"
+
+      - name: 수집 (global 이면 글로벌 지표 + 뉴스)
+        run: python -m tracker.run ${{ steps.mode.outputs.mode }}
         continue-on-error: true
-        timeout-minutes: 15
+        timeout-minutes: 25
 
       - name: 결과 저장 (커밋)
-        # 국내·글로벌 갱신과 겹쳐도 그쪽 자료를 덮어쓰지 않도록, 최신 main 위에 뉴스만 얹고 화면 자료를 다시 만든다
+        # 국내 갱신과 겹쳐도 그쪽 자료를 덮어쓰지 않도록, 최신 main 위에 이번에 바뀐 파일만 얹고 화면 자료를 다시 만든다
+        env:
+          MODE: ${{ steps.mode.outputs.mode }}
         run: |
           git config user.name "etf-tracker-bot"
           git config user.email "actions@users.noreply.github.com"
-          cp data/history/news.json "$RUNNER_TEMP/news.json"
-          python -c "import json;print(json.dumps(json.load(open('data/history/status.json'))['news']))" > "$RUNNER_TEMP/st.json"
+          K="$RUNNER_TEMP/keep"; mkdir -p "$K"
+          files="data/history/news.json"
+          [ "$MODE" = global ] && files="$files data/history/global_latest.json data/cache/global.csv.gz data/cache/global_long.csv.gz site/data/hist"
+          for f in $files; do [ -e "$f" ] && cp -r --parents "$f" "$K/"; done
+          python -c "import json,os;print(json.dumps(json.load(open('data/history/status.json'))[os.environ['MODE']]))" > "$RUNNER_TEMP/st.json"
           for i in 1 2 3 4 5; do
             git fetch -q origin main && git reset -q --hard origin/main
-            cp "$RUNNER_TEMP/news.json" data/history/news.json
-            python -c "import json,os;p='data/history/status.json';s=json.load(open(p));s['news']=json.load(open(os.environ['RUNNER_TEMP']+'/st.json'));json.dump(s,open(p,'w'),ensure_ascii=False,indent=1)"
+            cp -r "$K/." .
+            python -c "import json,os;p='data/history/status.json';s=json.load(open(p));s[os.environ['MODE']]=json.load(open(os.environ['RUNNER_TEMP']+'/st.json'));json.dump(s,open(p,'w'),ensure_ascii=False,indent=1)"
             python -c "from tracker.build_site import build; build()"
-            git add data/history/news.json data/history/status.json site/data
+            git add data/history data/cache site/data
             git diff --cached --quiet && break
-            git commit -qm "뉴스 갱신 $(date +'%Y-%m-%d %H:%M')" && git push -q origin HEAD:main && break
+            git commit -qm "$([ "$MODE" = global ] && echo 글로벌·뉴스 || echo 뉴스) 갱신 $(date +'%Y-%m-%d %H:%M')" && git push -q origin HEAD:main && break
             sleep 10
           done
 
