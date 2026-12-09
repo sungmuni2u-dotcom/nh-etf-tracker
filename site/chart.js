@@ -23,6 +23,11 @@ function niceTicks(min, max, count = 4) {
 
 const SIG_NAME = { macd: "① MACD 눌림 후 돌파", disparity: "② 이격도 확산", rsi_bull_div: "④ RSI 상승 다이버전스", rsi_bear_div: "③ RSI 하락 다이버전스",
   high_near: "⑤ 신고가 직전", high_first: "⑥ 첫 250일 신고가" };
+// 십자선 가로줄: 마우스 높이를 따라가되 차트 칸 범위 안에서만
+function crossY(line, yy, top, bottom) {
+  if (yy < top || yy > bottom) { line.setAttribute("visibility", "hidden"); return; }
+  line.setAttribute("y1", yy); line.setAttribute("y2", yy); line.setAttribute("visibility", "visible");
+}
 const fmtN = (v, d = 0) => (v === null || v === undefined ? "–" : Number(v).toLocaleString("ko-KR", { maximumFractionDigits: d }));
 
 function drawEtfChart(el, c, n) {
@@ -267,17 +272,19 @@ function drawEtfChart(el, c, n) {
   el.innerHTML = `<div class="chart-wrap" style="position:relative">
     <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${c.name} 가격 차트">${bandSvg}${parts.join("")}
       <line class="xh" x1="0" x2="0" y1="${panels[0].top}" y2="${M.top + M.h}" stroke="#191F28" stroke-opacity=".35" stroke-dasharray="3 3" visibility="hidden"/>
+      <line class="yh" x1="${PL}" x2="${W - PR}" y1="0" y2="0" stroke="#191F28" stroke-opacity=".35" stroke-dasharray="3 3" visibility="hidden"/>
       <rect class="hit" x="${PL}" y="0" width="${W - PL - PR}" height="${H}" fill="transparent"/>
     </svg>
-    <div class="tip" hidden></div></div>`;
+    <div class="tip fixed" hidden></div></div>`;
 
-  const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), xh = el.querySelector(".xh");
+  const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), xh = el.querySelector(".xh"), yh = el.querySelector(".yh");
   const show = (evt) => {
     const r = svg.getBoundingClientRect();
     const px = evt.clientX - r.left;
     const i = Math.max(0, Math.min(len - 1, Math.round((px - PL) / step)));
     const cx = x(i);
     xh.setAttribute("x1", cx); xh.setAttribute("x2", cx); xh.setAttribute("visibility", "visible");
+    crossY(yh, evt.clientY - r.top, panels[0].top, M.top + M.h);
     const prev = i > 0 ? d.close[i - 1] : null;
     const chg = prev ? ((d.close[i] / prev - 1) * 100) : null;
     tip.innerHTML = `<b>${d.dates[i]}</b>
@@ -293,13 +300,10 @@ function drawEtfChart(el, c, n) {
       ${hasFl && flC[i] !== null ? `<div class="r"><span>구성종목 순매수 (하루)</span><span class="${flD[i] > 0 ? "up" : flD[i] < 0 ? "down" : ""}">${flD[i] > 0 ? "+" : ""}${fmtN(flD[i], 1)}억</span></div><div class="r"><span>순매수 누계 / 20일 평균</span><span>${fmtN(flC[i], 0)} / ${fmtN(flM[i], 0)}억</span></div>` : ""}
       <div class="r"><span>RSI</span><span>${fmtN(d.rsi[i], 1)}</span></div>
       <div class="r"><span>MACD / 시그널</span><span>${fmtN(d.macd[i], 2)} / ${fmtN(d.sig[i], 2)}</span></div>
-      ${(ev[i] || []).map((e) => `<div class="r sig"><span style="color:${e.exit ? "#8DB8FF" : "#FF8A95"}!important">${e.exit ? "↓ 약세 전환" : "↑ 강세 전환"} · ${e.label}</span></div>`).join("")}`;
+      ${(ev[i] || []).map((e) => `<div class="r sig"><span class="${e.exit ? "down" : "up"}">${e.exit ? "↓ 약세 전환" : "↑ 강세 전환"} · ${e.label}</span></div>`).join("")}`;
     tip.hidden = false;
-    const tw = tip.offsetWidth;
-    tip.style.left = `${cx + 14 + tw > W ? cx - tw - 14 : cx + 14}px`;
-    tip.style.top = `${Math.max(4, Math.min(P.y(d.close[i] ?? 0) - 40, H - tip.offsetHeight - 4))}px`;
   };
-  const hide = () => { tip.hidden = true; xh.setAttribute("visibility", "hidden"); };
+  const hide = () => { tip.hidden = true; xh.setAttribute("visibility", "hidden"); yh.setAttribute("visibility", "hidden"); };
   const hit = el.querySelector(".hit");
   hit.addEventListener("pointermove", show);
   hit.addEventListener("pointerdown", show);
@@ -401,9 +405,10 @@ function drawThemeFlow(el, t) {
     <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${t.theme} 순매수 누계와 테마 주가">${parts.join("")}
       <line class="xh" x1="0" x2="0" y1="${PP.top}" y2="${FP.top + FP.h}" stroke="#191F28" stroke-opacity=".35" stroke-dasharray="3 3" visibility="hidden"/>
       <circle class="d1" r="4" fill="#fff" stroke="${TF.flow}" stroke-width="2" visibility="hidden"/>
+      <line class="yh" x1="${PL}" x2="${W - PR}" y1="0" y2="0" stroke="#191F28" stroke-opacity=".35" stroke-dasharray="3 3" visibility="hidden"/>
       <rect class="hit" x="${PL}" y="0" width="${W - PL - PR}" height="${H}" fill="transparent"/>
-    </svg><div class="tip" hidden></div></div>`;
-  const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), xh = el.querySelector(".xh"), d1 = el.querySelector(".d1");
+    </svg><div class="tip fixed" hidden></div></div>`;
+  const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), xh = el.querySelector(".xh"), d1 = el.querySelector(".d1"), yh = el.querySelector(".yh");
   const sg = (v, d) => (ok(v) ? `${v > 0 ? "+" : ""}${fmtN(v, d)}` : "–");
   const cls = (v) => (v > 0 ? "up" : v < 0 ? "down" : "");
   const show = (evt) => {
@@ -412,21 +417,19 @@ function drawThemeFlow(el, t) {
     const cx = x(i);
     xh.setAttribute("x1", cx); xh.setAttribute("x2", cx); xh.setAttribute("visibility", "visible");
     d1.setAttribute("cx", cx); d1.setAttribute("cy", fy(f[i])); d1.setAttribute("visibility", "visible");
+    crossY(yh, evt.clientY - r.top, PP.top, FP.top + FP.h);
     const p = hasP ? ohlc[i] : null;
     tip.innerHTML = `<b>${dates[i] || ""}</b> ${st.on[i] ? '<span class="up">유입 늘어나는 중</span>' : ""}
-      <div class="r"><span><i style="background:#fff"></i>순매수 누계</span><span class="${cls(f[i])}">${sg(f[i], 0)}억</span></div>
+      <div class="r"><span><i style="background:${TF.flow}"></i>순매수 누계</span><span class="${cls(f[i])}">${sg(f[i], 0)}억</span></div>
       ${hasM ? `<div class="r"><span><i style="background:${TF.ma}"></i>누계 ${t.flow_ma_days || 20}일 평균</span><span>${sg(fm[i], 0)}억</span></div>` : ""}
       ${p ? `<div class="r"><span>테마 시가 · 종가</span><span>${sg(p[0], 2)}% · <span class="${cls(p[3])}">${sg(p[3], 2)}%</span></span></div>
       <div class="r"><span>테마 고가 · 저가</span><span>${sg(p[1], 2)}% · ${sg(p[2], 2)}%</span></div>` : ""}`;
     tip.hidden = false;
-    const tw = tip.offsetWidth;
-    tip.style.left = `${cx + 14 + tw > W ? cx - tw - 14 : cx + 14}px`;
-    tip.style.top = `${PP.top + 4}px`;
   };
   const hit = el.querySelector(".hit");
   hit.addEventListener("pointermove", show);
   hit.addEventListener("pointerdown", show);
-  hit.addEventListener("pointerleave", () => { tip.hidden = true; [xh, d1].forEach((n) => n.setAttribute("visibility", "hidden")); });
+  hit.addEventListener("pointerleave", () => { tip.hidden = true; [xh, d1, yh].forEach((n) => n.setAttribute("visibility", "hidden")); });
 }
 
 // ───────── 기간 · 일/주/월 (지표 확대 차트와 개별 ETF 차트 공통) ─────────
@@ -523,25 +526,24 @@ function drawZoom(el, z, n) {
   const xt = Math.min(6, Math.floor((W - PL - PR) / 90));
   const dl = (s) => (uk === "M" ? s.slice(2, 7) : s.slice(2)).replace(/-/g, ".");
   for (let k = 0; k <= xt; k++) { const i = Math.round((k / xt) * (N - 1)); p.push(`<text x="${x(i)}" y="${H - 8}" font-size="11" fill="${CH.sub}" text-anchor="${k === 0 ? "start" : k === xt ? "end" : "middle"}">${dl(d[i] || "")}</text>`); }
-  p.push(`<line id="zx" y1="${PT}" y2="${vol ? vt + VH : PT + HP}" stroke="${CH.sub}" stroke-dasharray="3 3" visibility="hidden"/><circle id="zc" r="4" fill="#fff" stroke="${c1}" stroke-width="2" visibility="hidden"/>`);
+  p.push(`<line id="zx" y1="${PT}" y2="${vol ? vt + VH : PT + HP}" stroke="${CH.sub}" stroke-dasharray="3 3" visibility="hidden"/><line id="zy" x1="${PL}" x2="${W - PR}" stroke="${CH.sub}" stroke-dasharray="3 3" visibility="hidden"/><circle id="zc" r="4" fill="#fff" stroke="${c1}" stroke-width="2" visibility="hidden"/>`);
   el.style.position = "relative";
-  el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;touch-action:pan-y">${p.join("")}<rect id="zh" x="${PL}" y="0" width="${W - PL - PR}" height="${H}" fill="transparent"/></svg><div class="tip" style="display:none"></div>`;
-  const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), lx = el.querySelector("#zx"), cc = el.querySelector("#zc");
+  el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;touch-action:pan-y">${p.join("")}<rect id="zh" x="${PL}" y="0" width="${W - PL - PR}" height="${H}" fill="transparent"/></svg><div class="tip fixed" style="display:none"></div>`;
+  const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), lx = el.querySelector("#zx"), cc = el.querySelector("#zc"), ly = el.querySelector("#zy");
   const row = (lbl, val, col) => `<div class="r"><span>${col ? `<i style="background:${col}"></i>` : ""}${lbl}</span><b>${val}</b></div>`;
   const sgn = (q) => `<span class="${q > 0 ? "up" : q < 0 ? "down" : ""}">${q > 0 ? "+" : ""}${q.toFixed(2)}%</span>`;
   const show = (ev) => {
     const r = svg.getBoundingClientRect(), mx = (ev.clientX - r.left) * (W / r.width);
     const i = Math.max(0, Math.min(N - 1, Math.round(((mx - PL - bw / 2) / (W - PL - PR - bw)) * (N - 1))));
     lx.setAttribute("x1", x(i)); lx.setAttribute("x2", x(i)); lx.setAttribute("visibility", "visible");
+    crossY(ly, (ev.clientY - r.top) * (H / r.height), PT, vol ? vt + VH : PT + HP);
     if (ok(v[i]) && !cdl) { cc.setAttribute("cx", x(i)); cc.setAttribute("cy", y(v[i])); cc.setAttribute("visibility", "visible"); }
     const chg = ok(v[i]) && ok(v[0]) && v[0] !== 0 && !z.noPct ? (v[i] / v[0] - 1) * 100 : null;
     const head = uk === "D" ? d[i] : `${d[i]} ${uk === "W" ? "주봉" : "월봉"} (마지막 거래일)`;
     tip.innerHTML = `<b>${head}</b>${cdl ? row("시가 · 종가", `${fmtN(cdl.o[i], dd)} · ${fmtN(v[i], dd)}${z.unit ? " " + z.unit : ""}`) + row("고가 · 저가", `${fmtN(cdl.h[i], dd)} · ${fmtN(cdl.l[i], dd)}`) + (i > 0 && ok(v[i - 1]) && v[i - 1] ? row(UNIT_PREV[uk], sgn((v[i] / v[i - 1] - 1) * 100)) : "") : row(z.name || z.title, `${fmtN(v[i], dd)}${z.unit ? " " + z.unit : ""}`, c1)}${v2 ? row(z.name2, fmtN(v2[i], dd), CH.sig) : ""}${mas.filter((m) => ok(m.a[i])).map((m) => row(`${m.k}${UNIT_MA[uk]}`, fmtN(m.a[i], dd), m.col)).join("")}${vol && ok(vol[i]) ? row(z.volLabel || "거래대금", fmtN(vol[i], 0)) : ""}${chg !== null ? row("기간 시작 대비", sgn(chg)) : ""}`;
-    tip.style.display = "block";
-    const px = (x(i) / W) * r.width, tw = tip.offsetWidth;
-    tip.style.left = `${px + 14 + tw > r.width ? px - tw - 14 : px + 14}px`; tip.style.top = "12px";
+    tip.style.display = "flex";
   };
-  const hide = () => { tip.style.display = "none"; lx.setAttribute("visibility", "hidden"); cc.setAttribute("visibility", "hidden"); };
+  const hide = () => { tip.style.display = "none"; [lx, cc, ly].forEach((n) => n.setAttribute("visibility", "hidden")); };
   const hit = el.querySelector("#zh");
   hit.addEventListener("pointermove", show); hit.addEventListener("pointerdown", show); hit.addEventListener("pointerleave", hide);
 }
