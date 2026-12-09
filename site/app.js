@@ -246,9 +246,11 @@ function globalPage() {
 }
 
 // ───────── 뉴스 ─────────
+// 영문 기사는 번역한 한글 제목을 보여주고 원문 제목은 마우스를 올리면 보이게 (번역 실패 시 원문 그대로)
+const newsTitle = (x) => (x.title_ko ? `<span title="${esc(x.title)}">${esc(x.title_ko)}</span> <span class="badge" style="font-size:10.5px;padding:1px 6px">번역</span>` : esc(x.title));
 function newsBlock(limit) {
   const n = D.news || {};
-  const rows = (n.themes || []).slice(0, limit).map((x) => `<tr><td>${esc(x.time)}</td><td>${esc(x.theme)}</td><td class="wrap"><a href="${safeUrl(x.link)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a> <span class="muted">${esc(x.source)}</span></td><td>${x.nh_etfs}개</td><td>${x.after && x.after.d1 !== undefined ? pct(x.after.d1) : "–"} / ${x.after && x.after.w1 !== undefined ? pct(x.after.w1) : "–"}</td></tr>`).join("");
+  const rows = (n.themes || []).slice(0, limit).map((x) => `<tr><td>${esc(x.time)}</td><td>${esc(x.theme)}</td><td class="wrap"><a href="${safeUrl(x.link)}" target="_blank" rel="noopener noreferrer">${newsTitle(x)}</a> <span class="muted">${esc(x.source)}</span></td><td>${x.nh_etfs}개</td><td>${x.after && x.after.d1 !== undefined ? pct(x.after.d1) : "–"} / ${x.after && x.after.w1 !== undefined ? pct(x.after.w1) : "–"}</td></tr>`).join("");
   return `<section class="card"><h2>돈의 흐름 관련 뉴스</h2><span class="muted">테마 키워드 기준 · 제목과 링크만 · 오른쪽은 뉴스 뒤 테마 거래대금 변화(직전 20일 평균 대비, 당일 / 5일 평균)</span>
   <div class="tbl"><table><thead><tr><th>시각</th><th>테마</th><th>제목 (출처)</th><th>농협 ETF</th><th>거래대금 1일 / 1주</th></tr></thead><tbody>${rows || `<tr><td colspan="5">${empty("뉴스 수집 전")}</td></tr>`}</tbody></table></div></section>`;
 }
@@ -258,8 +260,8 @@ function newsPage() {
   const n = D.news || {};
   const people = ["전체", ...new Set((n.people || []).map((p) => p.person))];
   const plist = (n.people || []).filter((p) => person === "전체" || p.person === person).slice(0, 60).map((p) =>
-    `<div class="kv"><span class="wrap"><b>${esc(p.person)}</b> · <a href="${safeUrl(p.link)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a> <span class="muted">${esc(p.source)}</span></span><span class="muted">${esc(p.time)}</span></div>`).join("");
-  const market = (n.market || []).slice(0, 20).map((p) => `<div class="kv"><span><span class="badge">${esc(p.label)}</span> <a href="${safeUrl(p.link)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a> <span class="muted">${esc(p.source)}</span></span><span class="muted">${esc(p.time)}</span></div>`).join("");
+    `<div class="kv"><span class="wrap"><b>${esc(p.person)}</b> · <a href="${safeUrl(p.link)}" target="_blank" rel="noopener noreferrer">${newsTitle(p)}</a> <span class="muted">${esc(p.source)}</span></span><span class="muted">${esc(p.time)}</span></div>`).join("");
+  const market = (n.market || []).slice(0, 20).map((p) => `<div class="kv"><span><span class="badge">${esc(p.label)}</span> <a href="${safeUrl(p.link)}" target="_blank" rel="noopener noreferrer">${newsTitle(p)}</a> <span class="muted">${esc(p.source)}</span></span><span class="muted">${esc(p.time)}</span></div>`).join("");
   const ev = (D.events || []).map((e) => `<div class="kv"><span>${esc(e.date)} ${esc(e.title)}</span><span class="muted">${esc(e.region || "")}</span></div>`).join("");
   $app.innerHTML = `${pageHead("뉴스 · 발언", "해석 없이 제목·출처·링크만")}${newsBlock(80)}
   <div class="row"><section class="card"><h2>주요 인사 발언 (보도 제목)</h2><span class="muted">해석 없이 보도 제목과 출처만 보여줍니다.</span>
@@ -354,7 +356,7 @@ let themeData = null;
 // 테마 상세 하단: 이 테마 뉴스 + 주요 인사 발언·시장 뉴스 중 이 테마 키워드가 제목에 든 것 (해석 없이 제목·출처·링크)
 function themeNews(name) {
   const n = D.news || {};
-  const link = (x) => `<a href="${safeUrl(x.link)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a> <span class="muted">${esc(x.source)}</span>`;
+  const link = (x) => `<a href="${safeUrl(x.link)}" target="_blank" rel="noopener noreferrer">${newsTitle(x)}</a> <span class="muted">${esc(x.source)}</span>`;
   const tn = (n.themes || []).filter((x) => x.theme === name).slice(0, 15).map((x) =>
     `<div class="kv"><span class="wrap">${link(x)}</span><span class="muted" style="white-space:nowrap">${esc(x.time.slice(5))}${x.after && x.after.d1 !== undefined ? `<br>거래대금 1일 ${pct(x.after.d1)}` : ""}</span></div>`).join("");
   const rel = [...(n.people || []).map((x) => ({ ...x, tagLbl: x.person, cls: "b-in" })), ...(n.market || []).map((x) => ({ ...x, tagLbl: x.label || "시장", cls: "" }))]

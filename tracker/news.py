@@ -51,6 +51,37 @@ def fetch(q: str, lang: str, days: int, limit: int) -> list[dict]:
     return items
 
 
+GT = "https://translate.googleapis.com/translate_a/single"
+
+
+def _translate(text: str) -> str | None:
+    """영문 제목 → 한글 (구글 번역 무료 엔드포인트). 실패하면 None: 화면은 원문 제목을 그대로 보여준다."""
+    try:
+        r = requests.get(GT, params={"client": "gtx", "sl": "en", "tl": "ko", "dt": "t", "q": text},
+                         timeout=10, headers={"User-Agent": "Mozilla/5.0 (nh-etf-tracker)"})
+        r.raise_for_status()
+        out = "".join(seg[0] for seg in r.json()[0] if seg and seg[0]).strip()
+        return out or None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def translate_titles(merged: dict, max_new: int = 200) -> int:
+    """영문 기사에 title_ko 를 붙인다. 이미 번역한 제목은 다시 요청하지 않는다. 연속 실패하면 멈춘다."""
+    done, fails = 0, 0
+    for rows in merged.values():
+        for n in rows:
+            if n.get("lang") != "en" or n.get("title_ko") or done >= max_new or fails >= 5:
+                continue
+            ko = _translate(n["title"])
+            if ko:
+                n["title_ko"], done, fails = ko, done + 1, 0
+            else:
+                fails += 1
+            time.sleep(0.3)
+    return done
+
+
 def _norm(t: str) -> str:
     return re.sub(r"\W+", "", t.lower())[:60]
 
@@ -93,6 +124,15 @@ def collect(mk: dict, errors: list[str]) -> dict:
             seen.add(key)
             rows.append(n)
         merged[k] = rows
+    # 지난 수집분의 번역을 이어받고, 새 영문 제목만 번역
+    ko = {(_norm(n["title"])): n["title_ko"] for k in old for n in old.get(k, []) if n.get("title_ko")}
+    for rows in merged.values():
+        for n in rows:
+            if n.get("lang") == "en" and not n.get("title_ko") and _norm(n["title"]) in ko:
+                n["title_ko"] = ko[_norm(n["title"])]
+    n_tr = translate_titles(merged)
+    if n_tr:
+        log.info("영문 제목 %d건 번역", n_tr)
     FILE.parent.mkdir(parents=True, exist_ok=True)
     FILE.write_text(json.dumps(merged, ensure_ascii=False, indent=1), encoding="utf-8")
     return merged
