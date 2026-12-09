@@ -286,12 +286,12 @@ function newsPage() {
 function universePage() {
   const u = D.universe || {};
   const ch = (u.changes || []).slice().reverse().map((c) => `<div class="kv"><span>${esc(c.date)} <b>${esc(c.change)}</b> ${esc(c.name)} (${esc(c.code)})</span></div>`).join("");
-  $app.innerHTML = `${pageHead("목록 · 설정")}<div class="row"><section class="card"><h2>농협 매매가능 ETF 목록</h2>
+  $app.innerHTML = `${pageHead("목록 · 설정")}<section class="card"><h2>농협 매매가능 ETF 목록</h2>
     <div class="kv"><span>기준일</span><span>${esc(u.asof)}${u.stale ? " · 갱신 필요" : ""}</span></div>
     ${Object.entries(u.by_region || {}).map(([k, v]) => `<div class="kv"><span>${esc(k)}</span><span>${v}개</span></div>`).join("")}
     <p class="muted">업데이트: 농협에서 받은 새 엑셀을 GitHub 저장소의 <b>uploads</b> 폴더에 올리면 자동으로 다시 분류되고, 추가·삭제된 ETF가 알림으로 옵니다.</p>
     <h3>최근 변경</h3>${ch || empty("변경 이력 없음")}</section>
-    <section class="card"><h2>설정 · 기준값</h2><span class="muted">config/settings.yaml 의 숫자를 바꾸면 다음 갱신부터 반영됩니다.</span>${settingsView(D.settings)}</section></div>`;
+    <section class="card"><h2>설정 · 기준값</h2><span class="muted">config/settings.yaml 의 숫자를 바꾸면 다음 갱신부터 반영됩니다.</span>${settingsView(D.settings)}</section>`;
 }
 
 function settingsView(st) {
