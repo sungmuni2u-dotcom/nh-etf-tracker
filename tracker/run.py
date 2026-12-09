@@ -420,7 +420,7 @@ def kr_alerts(prev: dict, cur: dict, cfg: dict) -> list[str]:
     if not prev.get("etfs") or not any("signals" in e for e in prev["etfs"]):   # 처음이거나 기준이 바뀐 직후
         core = sum(1 for e in cur["etfs"] if e["verdict"] == "진입 신호")
         early = sum(1 for t in cur["themes"] if t["status"] in ("유입 초기", "유입 확인"))
-        return [f"✅ 첫 분석 완료 ({cur['asof']}) · 유입 테마 {early}개 · 상승 신호 {core}개. 다음부터는 바뀐 것만 알립니다."]
+        return [f"✅ 첫 분석 완료 ({cur['asof']}) · 유입 테마 {early}개 · 강세 전환 {core}개. 다음부터는 바뀐 것만 알립니다."]
     prev_etf = {e["code"]: e for e in prev.get("etfs", [])}
     prev_th = {t["theme"]: t["status"] for t in prev.get("themes", [])}
     if n["theme_status"]:
@@ -437,9 +437,9 @@ def kr_alerts(prev: dict, cur: dict, cfg: dict) -> list[str]:
         entries = [x for x in new_sig if not x.startswith("③")]
         info = f"이격도100 {e['disparity']} · RSI {e['rsi']} · 테마 {e['theme_status'] or '-'}"
         if n.get("entry_signal", True) and entries:
-            out.append(f"🟦 상승 신호 | {e['name']} ({e['code']})\n   {' · '.join(entries)}\n   {info}")
+            out.append(f"🟦 강세 전환 | {e['name']} ({e['code']})\n   {' · '.join(entries)}\n   {info}")
         if n.get("exit_signal", True) and exits:
-            out.append(f"🟥 하락 신호 | {e['name']} ({e['code']})\n   {' · '.join(exits)}\n   {info}")
+            out.append(f"🟥 약세 전환 | {e['name']} ({e['code']})\n   {' · '.join(exits)}\n   {info}")
     return out
 
 
