@@ -82,7 +82,7 @@ function drawZoomNow() {
   const z = ZOOM[o.dataset.k]; if (!z || !z.d) return;
   const a = { ...aggregate(z, zoomUnit), unitKey: zoomUnit };
   const n = a.d.length - rangeStart(a.d, zoomRange);
-  const lg = [a.o ? ["linear-gradient(90deg,#F04452 50%,#3182F6 50%)", "캔들 (빨강 상승 · 파랑 하락)"] : [a.color || "#F04452", a.name || a.title], ...(a.v2 ? [[CH.sig, a.name2]] : []), ...(a.ma ? ZMA.map(([m, c]) => [c, `${m}${UNIT_MA[zoomUnit]}`]) : [])];
+  const lg = [...(a.o ? [] : [[a.color || "#F04452", a.name || a.title]]), ...(a.v2 ? [[CH.sig, a.name2]] : []), ...(a.ma ? ZMA.map(([m, c]) => [c, `${m}${UNIT_MA[zoomUnit]}`]) : [])];
   o.querySelector("#zlegend").innerHTML = lg.map(([c, l]) => `<span><i style="background:${c}"></i>${esc(l)}</span>`).join("");
   o.querySelector("#znote").textContent = `보관 데이터 ${z.d[0]} ~ ${z.d[z.d.length - 1]} · ${zoomUnit === "D" ? "일봉" : zoomUnit === "W" ? "주봉" : "월봉"} ${n}개 · 선 위에 마우스를 올리거나 눌러 값을 확인하세요`;
   drawZoom(o.querySelector("#zchart"), a, n);
@@ -423,7 +423,7 @@ function drawEtfNow() {
   const mas = [...(c.chart_ma || [20, 60]), c.ma_long].map((m, k) => [m, CH.ma[k]]);
   const a = { ...aggregate({ title: c.name, d: c.dates, v: c.close, o: c.open, h: c.high, l: c.low, vol: c.value }, chartUnit),
     unit: "원", dec: 0, mas, unitKey: chartUnit, volLabel: "거래대금 (억원)" };
-  if (alt) alt.innerHTML = `<span><i style="background:linear-gradient(90deg,#F04452 50%,#3182F6 50%)"></i>캔들 (빨강 상승 · 파랑 하락)</span>${mas.map(([m, col]) => `<span><i style="background:${col}"></i>${m}${UNIT_MA[chartUnit]}</span>`).join("")}<span class="muted">· 진입·이탈 신호와 보조지표는 일봉에서 보입니다</span>`;
+  if (alt) alt.innerHTML = `${mas.map(([m, col]) => `<span><i style="background:${col}"></i>${m}${UNIT_MA[chartUnit]}</span>`).join("")}<span class="muted">· 진입·이탈 신호와 보조지표는 일봉에서 보입니다</span>`;
   drawZoom(el, a, a.d.length - rangeStart(a.d, chartRange));
 }
 window.addEventListener("resize", () => {
