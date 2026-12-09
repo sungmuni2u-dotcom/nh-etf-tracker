@@ -102,6 +102,7 @@ function header() {
   document.getElementById("meta").innerHTML = [
     `국내 ${esc((D.kr_updated || "–").slice(5))}`,
     `글로벌 ${esc((D.global_updated || "–").slice(5))}`,
+    `뉴스 ${esc(((st.news || {}).time || D.global_updated || "–").slice(5))}`,
     `ETF 목록 ${esc(u.asof || "–")} · ${u.count || 0}개`,
     bad.length ? `<span class="bad">갱신 실패: ${esc(bad.join(", "))}</span>` : "",
   ].filter(Boolean).map((x) => `<span>${x}</span>`).join("");
@@ -523,3 +524,19 @@ fetch("data/latest.json", { cache: "no-store" })
   .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then((d) => { D = d; header(); route(); window.addEventListener("hashchange", route); })
   .catch(() => { $app.innerHTML = empty("아직 데이터가 없습니다. 첫 자동 갱신이 끝나면 표시됩니다."); document.getElementById("meta").textContent = "데이터 없음"; });
+
+// 열어 둔 화면도 5분마다 새 자료를 확인한다 (뉴스 화면은 바로 다시 그림)
+const dataSig = (d) => [d.kr_updated, d.global_updated, ((d.status || {}).news || {}).time].join("|");
+function refreshData() {
+  if (document.hidden || !D) return;
+  fetch("data/latest.json", { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => {
+      if (!d || dataSig(d) === dataSig(D)) return;
+      D = d; header();
+      if ((location.hash || "").startsWith("#news")) { const y = window.scrollY; route(); window.scrollTo(0, y); }
+    })
+    .catch(() => {});
+}
+setInterval(refreshData, 5 * 60 * 1000);
+document.addEventListener("visibilitychange", refreshData);

@@ -465,6 +465,9 @@ def main(mode: str) -> int:
             ok = False
         news.collect(mk, errors)
 
+    if mode == "news":          # 15분마다: 뉴스 · 주요 인사 발언만
+        news.collect(mk, errors)
+
     if mode in ("kr", "all"):
         try:
             prev = read_json(KR_FILE)

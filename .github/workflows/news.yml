@@ -1,0 +1,85 @@
+name: 뉴스 · 발언 갱신 (15분)
+
+# GitHub 예약 실행(cron)은 자주 늦거나 빠지므로, 실행이 끝날 때 15분 뒤 다음 실행을 직접 건다.
+# 아래 예약 실행은 이 고리가 끊겼을 때 다시 살리는 백업이다.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  actions: write
+
+concurrency:
+  group: news
+  cancel-in-progress: false
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment:
+      name: github-pages
+    env:
+      TZ: Asia/Seoul
+    steps:
+      - run: echo "START=$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: 뉴스 · 발언 수집
+        run: python -m tracker.run news
+        continue-on-error: true
+        timeout-minutes: 15
+
+      - name: 결과 저장 (커밋)
+        # 국내·글로벌 갱신과 겹쳐도 그쪽 자료를 덮어쓰지 않도록, 최신 main 위에 뉴스만 얹고 화면 자료를 다시 만든다
+        run: |
+          git config user.name "etf-tracker-bot"
+          git config user.email "actions@users.noreply.github.com"
+          cp data/history/news.json "$RUNNER_TEMP/news.json"
+          python -c "import json;print(json.dumps(json.load(open('data/history/status.json'))['news']))" > "$RUNNER_TEMP/st.json"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp "$RUNNER_TEMP/news.json" data/history/news.json
+            python -c "import json,os;p='data/history/status.json';s=json.load(open(p));s['news']=json.load(open(os.environ['RUNNER_TEMP']+'/st.json'));json.dump(s,open(p,'w'),ensure_ascii=False,indent=1)"
+            python -c "from tracker.build_site import build; build()"
+            git add data/history/news.json data/history/status.json site/data
+            git diff --cached --quiet && break
+            git commit -qm "뉴스 갱신 $(date +'%Y-%m-%d %H:%M')" && git push -q origin HEAD:main && break
+            sleep 10
+          done
+
+      - name: 화면 파일 버전 표시 (배포용, 커밋하지 않음)
+        run: python -c "from tracker.build_site import bust_cache; bust_cache()"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 45
+      - id: deploy_retry
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+
+      - name: 다음 실행 예약 (시작 15분 뒤)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          wait=$(( 900 - ($(date +%s) - START) ))
+          [ "$wait" -gt 0 ] && sleep "$wait"
+          gh workflow run news.yml --ref main -R "${{ github.repository }}"
