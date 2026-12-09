@@ -125,8 +125,10 @@ def build() -> dict:
         n["nh_etfs"] = sum(1 for x in uni if n["theme"] in x["themes"])
         news_themes.append(n)
     people = []
+    names = {p["name"] for p in (markets().get("news") or {}).get("people", [])}
     for n in nw.get("people", [])[:200]:
-        people.append(tag(dict(n)))
+        if n.get("person") in names:  # 설정에서 빠진 인물(예: 전 연준 의장)의 지난 기사는 숨김
+            people.append(tag(dict(n)))
     market_news = [tag(dict(n)) for n in nw.get("market", [])[:60]]
 
     events = [e for e in calendar() if str(e.get("date", "")) >= today]

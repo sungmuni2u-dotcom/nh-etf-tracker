@@ -77,4 +77,4 @@ news:
     - {name: "트럼프", queries: [{q: "트럼프 발언 관세", lang: ko}, {q: "Trump says tariffs", lang: en}]}
     - {name: "젠슨 황", queries: [{q: "젠슨 황", lang: ko}, {q: "Jensen Huang says", lang: en}]}
     - {name: "머스크", queries: [{q: "일론 머스크 테슬라", lang: ko}, {q: "Elon Musk says", lang: en}]}
-    - {name: "파월", queries: [{q: "파월 연준 금리", lang: ko}, {q: "Powell Fed rates", lang: en}]}
+    - {name: "워시", queries: [{q: "워시 연준 의장 금리", lang: ko}, {q: "Fed Chair Warsh rates", lang: en}]}
