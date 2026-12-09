@@ -210,7 +210,7 @@ function signalsPage() {
     <td class="wrap"><b>${esc(e.name)}</b><div class="muted">${esc(e.code)} · ${esc(e.region)} · ${e.grade}등급${e.tags ? " · " + esc(e.tags) : ""}</div>
       <div class="muted">${(e.themes || []).map(esc).join(", ")} ${statusBadge(e.theme_status)}</div></td>
     <td>${e.mktcap ? capFmt(e.mktcap) : "–"}</td>
-    <td class="wrap">${verdictBadge(e.verdict)} ${sigBadges(e)}<div class="muted">${(e.reasons || []).map((r) => esc(vtxt(r))).join(" · ")}</div></td>
+    <td class="vcol">${verdictBadge(e.verdict)} ${sigBadges(e)}<div class="muted">${(e.reasons || []).map((r) => esc(vtxt(r))).join(" · ")}</div></td>
     <td>${num(e.close, 0)} ${pct(e.chg_1d, 2)}<div>${spark(e.spark, 90, 22)}</div></td>
     <td><b>${num(e.disparity)}</b><div class="muted">저항 ${num(e.disp_level)}${e.disp_level_auto ? "" : " 기본"}</div></td>
     <td>${e.high_gap === null || e.high_gap === undefined ? "–" : `<b class="${e.high_gap >= -D.settings.signal.high_near_pct ? "up" : ""}">${num(e.high_gap, 1)}%</b>`}<div class="muted">75일선 ${e.trend_days ?? "–"}일↑</div></td>

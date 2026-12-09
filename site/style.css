@@ -165,3 +165,7 @@ section.card.clickable:hover{box-shadow:0 0 0 2px var(--brand-bg),var(--shadow)}
 .tip.fixed .faint{color:#8B95A1}
 .tip.fixed .sig span{font-weight:700}
 .tip.fixed .sig span.up{color:#F04452!important}.tip.fixed .sig span.down{color:#3182F6!important}
+
+/* 판정 · 신호 열: 내용만큼만 차지 (신호가 많으면 줄바꿈) */
+td.vcol{white-space:normal;width:1%;min-width:72px;max-width:230px}
+td.vcol .badge{margin:2px 0}
