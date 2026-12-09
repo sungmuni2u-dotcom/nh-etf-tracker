@@ -50,29 +50,42 @@ const pageHead = (title, sub) => `<div class="page-head"><h1>${title}</h1>${sub 
 const scoreBar = (v) => `<div class="score"><b>${v ?? "–"}</b><span class="bar"><i style="width:${Math.max(0, Math.min(100, v || 0))}%"></i></span></div>`;
 // 카드 클릭 → 확대 차트. ZOOM[key] = drawZoom 에 넘길 시계열(날짜·값)
 const ZOOM = {};
-const zkey = (z) => { if (!z || !z.d || z.d.length < 2) return ""; const k = "z" + Object.keys(ZOOM).length; ZOOM[k] = z; return k; };
+const zkey = (z) => { if (!z || (!z.src && (!z.d || z.d.length < 2))) return ""; const k = "z" + Object.keys(ZOOM).length; ZOOM[k] = z; return k; };
 const tile = (title, val, sub, sp, zk) => `<div class="tile${zk ? " zoomable" : ""}"${zk ? ` data-zoom="${zk}" role="button" tabindex="0" title="클릭하면 확대 차트"` : ""}><span class="t">${title}${zk ? '<span class="zi">⤢</span>' : ""}</span><span class="v">${val}</span>${sp || ""}<span class="s">${sub}</span></div>`;
-const histZ = (x, extra = {}) => (x && x.hist ? { title: x.name, unit: x.unit || "", d: x.hist.d, v: x.hist.v, o: x.hist.o, h: x.hist.h, l: x.hist.l, ma: true, dec: 2, ...(x.key === "vix" || x.symbol === "^VIX" ? { refs: [[20, "20 경계"], [30, "30 공포"]] } : {}), ...extra } : null);
-let zoomDays = 126;
+// 글로벌·매크로 지표는 장기 시세(약 10년)를 data/hist/키.json 에 따로 두고 카드를 누를 때 받는다
+const histZ = (x, extra = {}) => (x && x.hist ? { title: x.name, unit: x.unit || "", src: `data/hist/${encodeURIComponent(x.key)}.json?v=${encodeURIComponent(D.global_updated || "")}`, ma: true, dec: 2, ...(x.key === "vix" ? { refs: [[20, "20 경계"], [30, "30 공포"]] } : {}), ...extra } : null);
+let zoomUnit = "D", zoomRange = 6;
 function openZoom(k) {
   const z = ZOOM[k]; if (!z) return;
   closeZoom();
   const o = document.createElement("div"); o.className = "zoom-ov"; o.id = "zoom"; o.dataset.k = k;
-  const lg = [z.o ? ["linear-gradient(90deg,#F04452 50%,#3182F6 50%)", "캔들 (빨강 상승 · 파랑 하락)"] : [z.color || "#F04452", z.name || z.title], ...(z.v2 ? [[CH.sig, z.name2]] : []), ...(z.ma ? ZMA.map(([k, c]) => [c, `${k}일선`]) : [])];
-  const spans = [[63, "3개월"], [126, "6개월"], [250, "1년"], [500, "2년"]].filter(([n], i) => i === 0 || z.v.length > [0, 63, 126, 250][i]);
   o.innerHTML = `<div class="zoom-card" role="dialog" aria-modal="true" aria-label="${esc(z.title)} 확대 차트">
-    <div class="card-head"><h2>${esc(z.title)}</h2><div class="filters">${spans.map(([n, l]) => `<button data-zn="${n}" class="${n === zoomDays ? "on" : ""}">${l}</button>`).join("")}<button class="zoom-x" aria-label="닫기">✕</button></div></div>
-    <div class="legend">${lg.map(([c, l]) => `<span><i style="background:${c}"></i>${esc(l)}</span>`).join("")}</div>
-    <div id="zchart" class="chart-wrap"></div>
-    <span class="muted">${z.d.length ? `보관 데이터 ${esc(z.d[0])} ~ ${esc(z.d[z.d.length - 1])} · ` : ""}선 위에 마우스를 올리거나 눌러 날짜별 값을 확인하세요</span></div>`;
+    <div class="card-head"><h2>${esc(z.title)}</h2><div style="display:flex;gap:6px;align-items:center">${periodBar("z", zoomUnit, zoomRange)}<button class="zoom-x" aria-label="닫기">✕</button></div></div>
+    <div class="legend" id="zlegend"></div>
+    <div id="zchart" class="chart-wrap"><div class="empty">불러오는 중…</div></div>
+    <span class="muted" id="znote"></span></div>`;
   document.body.appendChild(o); document.body.style.overflow = "hidden";
-  const draw = () => drawZoom(o.querySelector("#zchart"), z, zoomDays);
   o.addEventListener("click", (ev) => {
     if (ev.target === o || ev.target.closest(".zoom-x")) return closeZoom();
-    const b = ev.target.closest("[data-zn]");
-    if (b) { zoomDays = +b.dataset.zn; o.querySelectorAll("[data-zn]").forEach((x) => x.classList.toggle("on", x === b)); draw(); }
+    const bu = ev.target.closest("[data-zu]"), br = ev.target.closest("[data-zr]");
+    if (bu) { zoomUnit = bu.dataset.zu; o.querySelectorAll("[data-zu]").forEach((x) => x.classList.toggle("on", x === bu)); drawZoomNow(); }
+    if (br) { zoomRange = +br.dataset.zr; o.querySelectorAll("[data-zr]").forEach((x) => x.classList.toggle("on", x === br)); drawZoomNow(); }
   });
-  draw();
+  if (z.src && !z.d) {
+    fetch(z.src).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((h) => { Object.assign(z, h); delete z.src; if (document.getElementById("zoom")?.dataset.k === k) drawZoomNow(); })
+      .catch(() => { const el = document.getElementById("zchart"); if (el) el.innerHTML = empty("확대 차트 자료를 아직 받지 못했습니다. 다음 갱신 뒤 다시 열어 보세요."); });
+  } else drawZoomNow();
+}
+// 현재 열린 확대 차트를 고른 단위(일·주·월)와 기간으로 다시 그림
+function drawZoomNow() {
+  const o = document.getElementById("zoom"); if (!o) return;
+  const z = ZOOM[o.dataset.k]; if (!z || !z.d) return;
+  const a = { ...aggregate(z, zoomUnit), unitKey: zoomUnit };
+  const n = a.d.length - rangeStart(a.d, zoomRange);
+  const lg = [a.o ? ["linear-gradient(90deg,#F04452 50%,#3182F6 50%)", "캔들 (빨강 상승 · 파랑 하락)"] : [a.color || "#F04452", a.name || a.title], ...(a.v2 ? [[CH.sig, a.name2]] : []), ...(a.ma ? ZMA.map(([m, c]) => [c, `${m}${UNIT_MA[zoomUnit]}`]) : [])];
+  o.querySelector("#zlegend").innerHTML = lg.map(([c, l]) => `<span><i style="background:${c}"></i>${esc(l)}</span>`).join("");
+  o.querySelector("#znote").textContent = `보관 데이터 ${z.d[0]} ~ ${z.d[z.d.length - 1]} · ${zoomUnit === "D" ? "일봉" : zoomUnit === "W" ? "주봉" : "월봉"} ${n}개 · 선 위에 마우스를 올리거나 눌러 값을 확인하세요`;
+  drawZoom(o.querySelector("#zchart"), a, n);
 }
 function closeZoom() { const o = document.getElementById("zoom"); if (o) { o.remove(); document.body.style.overflow = ""; } }
 
@@ -368,7 +381,7 @@ function themeNews(name) {
 }
 
 // ───────── ETF 상세 (가격 차트) ─────────
-let chartDays = 126, chartData = null;
+let chartUnit = "D", chartRange = 6, chartData = null;
 function etfDetail(code) {
   const e = (D.etfs || []).find((x) => x.code === code);
   const back = e && e.themes && e.themes.length
@@ -381,28 +394,43 @@ function etfDetail(code) {
     ${e ? `<div style="text-align:right"><div class="big">${num(e.close, 0)}</div><div>${pct(e.chg_1d, 2)} <span class="muted">${esc(e.asof || "")}</span></div></div>` : ""}</div>
   ${e ? `<div class="stats">${stat(`이격도${D.settings.signal.disparity_ma}`, num(e.disparity))}${stat("저항 이격도", num(e.disp_level) + (e.disp_level_auto ? ` <span class="muted">고점 ${e.disp_level_n}번</span>` : ' <span class="muted">기본값</span>'))}${stat("RSI", num(e.rsi, 1))}${stat("MACD 0선", e.macd_above_zero ? "위" : "아래")}${stat("이평 배열", esc(e.ma_order || "–"))}${stat("거래대금 증가", e.aux && e.aux.value ? "예" : "아니오")}${stat("테마 판정", esc(e.theme_status || "–"))}${stat("250일 고점 대비", e.high_gap === null || e.high_gap === undefined ? "–" : num(e.high_gap, 1) + "%")}${stat(`${D.settings.signal.trend_ma}일선 연속 상승`, (e.trend_days ?? "–") + "일")}</div>` : ""}
   <section class="card">
-    <div class="card-head"><h2>가격 차트</h2><div class="filters">${[[63, "3개월"], [126, "6개월"], [250, "1년"]].map(([n, l]) => `<button data-n="${n}" class="${n === chartDays ? "on" : ""}">${l}</button>`).join("")}</div></div>
-    <div class="legend">${(D.settings.signal.chart_ma || [20, 60]).map((m, k) => `<span><i style="background:${CH.ma[k]}"></i>${m}일선</span>`).join("")}<span><i style="background:${CH.ma[2]}"></i>${D.settings.signal.disparity_ma}일선</span><span><i style="background:repeating-linear-gradient(90deg,${CH.high} 0 2px,transparent 2px 4px)"></i>250일 고점</span><span><i style="background:rgba(240,68,82,.18);width:12px;height:10px"></i>250일 신고가 돌파 구간</span><span><i style="background:#E5E8EB;width:12px;height:10px"></i>돌파 실패 구간</span><span><b style="color:${CH.up}">↑</b> 진입 신호</span><span><b style="color:${CH.down}">↓</b> 이탈 신호</span><span><i style="background:${CH.down}"></i>과매수 하락 다이버전스</span><span><i style="background:${CH.up}"></i>과매도 상승 다이버전스</span></div>
+    <div class="card-head"><h2>가격 차트</h2>${periodBar("c", chartUnit, chartRange)}</div>
+    <div class="legend" id="clegend-alt" style="display:none"></div>
+    <div class="legend" id="clegend">${(D.settings.signal.chart_ma || [20, 60]).map((m, k) => `<span><i style="background:${CH.ma[k]}"></i>${m}일선</span>`).join("")}<span><i style="background:${CH.ma[2]}"></i>${D.settings.signal.disparity_ma}일선</span><span><i style="background:repeating-linear-gradient(90deg,${CH.high} 0 2px,transparent 2px 4px)"></i>250일 고점</span><span><i style="background:rgba(240,68,82,.18);width:12px;height:10px"></i>250일 신고가 돌파 구간</span><span><i style="background:#E5E8EB;width:12px;height:10px"></i>돌파 실패 구간</span><span><b style="color:${CH.up}">↑</b> 진입 신호</span><span><b style="color:${CH.down}">↓</b> 이탈 신호</span><span><i style="background:${CH.down}"></i>과매수 하락 다이버전스</span><span><i style="background:${CH.up}"></i>과매도 상승 다이버전스</span></div>
     <div id="chart"><div class="empty">차트를 불러오는 중…</div></div>
     <span class="muted">↑ 진입: ① MACD 눌림 후 돌파 · ② 이격도 확산 · ⑤ 신고가 직전 · ⑥ 첫 250일 신고가 · 테마 자금흐름 기준 통과 시작 &nbsp;|&nbsp; ↓ 이탈: 테마 자금흐름 기준 통과 종료 &nbsp;|&nbsp; 다이버전스 추세선: 과매수(RSI ${D.settings.signal.rsi_overbought} 이상 · 이격도 저항값 이상) 주가 고점 뒤 ${D.settings.signal.div_lookback}거래일 안에 주가는 같거나 높은데 RSI·이격도 고점은 낮으면 청색, 과매도(RSI ${D.settings.signal.rsi_oversold} 이하 · 이격도 ${D.settings.signal.div_disp_low} 이하) 저점 뒤 주가는 같거나 낮은데 지표 저점은 높으면 적색 (실선 지표, 점선 종가) &nbsp;|&nbsp; 차트 위에 손가락이나 마우스를 올리면 그날의 값과 신호 이름이 보입니다.</span>
   </section>`;
-  $app.querySelectorAll("[data-n]").forEach((b) => b.addEventListener("click", () => {
-    chartDays = +b.dataset.n;
-    $app.querySelectorAll("[data-n]").forEach((x) => x.classList.toggle("on", x === b));
-    if (chartData) drawEtfChart(document.getElementById("chart"), chartData, chartDays);
+  $app.querySelectorAll("[data-cu],[data-cr]").forEach((b) => b.addEventListener("click", () => {
+    if (b.dataset.cu) { chartUnit = b.dataset.cu; $app.querySelectorAll("[data-cu]").forEach((x) => x.classList.toggle("on", x === b)); }
+    else { chartRange = +b.dataset.cr; $app.querySelectorAll("[data-cr]").forEach((x) => x.classList.toggle("on", x === b)); }
+    drawEtfNow();
   }));
   chartData = null;
   fetch(`data/etf/${encodeURIComponent(code)}.json?v=${encodeURIComponent(D.kr_updated || "")}`)
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((c) => { if (!location.hash.endsWith(code)) return; chartData = c; drawEtfChart(document.getElementById("chart"), c, chartDays); })
+    .then((c) => { if (!location.hash.endsWith(code)) return; chartData = c; drawEtfNow(); })
     .catch(() => { const el = document.getElementById("chart"); if (el) el.innerHTML = empty("차트 자료가 아직 없습니다. 다음 국내 갱신 뒤에 표시됩니다."); });
+}
+// 개별 ETF 차트: 일봉은 신호·보조지표 포함 전체 차트, 주봉·월봉은 캔들 · 25/75/100봉 이동평균 · 거래대금만
+function drawEtfNow() {
+  const el = document.getElementById("chart"), c = chartData;
+  if (!el || !c) return;
+  const daily = chartUnit === "D";
+  const lg = document.getElementById("clegend"), alt = document.getElementById("clegend-alt");
+  if (lg) lg.style.display = daily ? "" : "none";
+  if (alt) alt.style.display = daily ? "none" : "";
+  if (daily) return drawEtfChart(el, c, c.dates.length - rangeStart(c.dates, chartRange));
+  const mas = [...(c.chart_ma || [20, 60]), c.ma_long].map((m, k) => [m, CH.ma[k]]);
+  const a = { ...aggregate({ title: c.name, d: c.dates, v: c.close, o: c.open, h: c.high, l: c.low, vol: c.value }, chartUnit),
+    unit: "원", dec: 0, mas, unitKey: chartUnit, volLabel: "거래대금 (억원)" };
+  if (alt) alt.innerHTML = `<span><i style="background:linear-gradient(90deg,#F04452 50%,#3182F6 50%)"></i>캔들 (빨강 상승 · 파랑 하락)</span>${mas.map(([m, col]) => `<span><i style="background:${col}"></i>${m}${UNIT_MA[chartUnit]}</span>`).join("")}<span class="muted">· 진입·이탈 신호와 보조지표는 일봉에서 보입니다</span>`;
+  drawZoom(el, a, a.d.length - rangeStart(a.d, chartRange));
 }
 window.addEventListener("resize", () => {
   const el = document.getElementById("chart");
-  if (el && chartData) drawEtfChart(el, chartData, chartDays);
+  if (el && chartData) drawEtfNow();
   const zc = document.getElementById("zchart");
-  const zk = document.getElementById("zoom")?.dataset.k;
-  if (zc && ZOOM[zk]) drawZoom(zc, ZOOM[zk], zoomDays);
+  if (zc) drawZoomNow();
   const tf = document.getElementById("tflow");
   if (tf && themeData) drawThemeFlow(tf, themeData);
 });

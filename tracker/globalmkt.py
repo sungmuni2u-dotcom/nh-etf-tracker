@@ -5,6 +5,7 @@ Yahoo 는 비공식 출처라 금리·환율·원유·VIX 는 FRED 값과 교차
 from __future__ import annotations
 
 import io
+import json
 import logging
 import time
 
@@ -13,6 +14,7 @@ import pandas as pd
 import requests
 
 from . import store
+from .config import SITE_DATA
 from .themes import weeks_up
 
 log = logging.getLogger(__name__)
@@ -81,6 +83,32 @@ def fred(series: str) -> pd.Series:
     return df.dropna().set_index("date")["value"]
 
 
+LONG_DATES = 2700  # 확대 차트용 장기 시세 보관(약 10년)
+
+
+def _long_store(px: pd.DataFrame, zs: set[str], warnings: list[str]) -> pd.DataFrame:
+    """확대 차트(일·주·월봉)용 10년 시세. 처음 또는 모자란 기호만 10년치를 받고, 이후엔 최근 시세만 덧붙인다."""
+    keys = ["date", "symbol"]
+    long = store.load("global_long")
+    cnt = long.groupby("symbol")["date"].nunique() if not long.empty else pd.Series(dtype=int)
+    short = sorted(s for s in zs if cnt.get(s, 0) < 1500)
+    if short:
+        try:
+            long = store.upsert("global_long", yahoo(short, "10y"), keys, keep_dates=LONG_DATES)
+        except Exception as e:  # noqa: BLE001
+            warnings.append(f"장기 시세(10년) 수집 실패: {type(e).__name__}")
+    recent = px[px["symbol"].isin(zs)]
+    if not recent.empty:
+        long = store.upsert("global_long", recent, keys, keep_dates=LONG_DATES)
+    return long
+
+
+def _write_hist(key: str, h: dict) -> None:
+    d = SITE_DATA / "hist"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / f"{key}.json").write_text(json.dumps(h, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
 def _hist(close: pd.Series, ohlc: dict | None = None, n: int = 500) -> dict:
     """확대 차트용: 최근 n거래일 날짜·종가, 받을 수 있으면 시가·고가·저가(캔들)."""
     c = close.dropna().iloc[-n:]
@@ -138,16 +166,24 @@ def collect(mk: dict, cfg: dict, errors: list[str], warnings: list[str] | None =
         return {}
     close = px.pivot_table(index="date", columns="symbol", values="close")
     vol = px.pivot_table(index="date", columns="symbol", values="volume")
-    piv = {k: px.pivot_table(index="date", columns="symbol", values=c)
-           for k, c in (("o", "open"), ("h", "high"), ("l", "low")) if c in px and px[c].notna().any()}
+    # 확대 차트용 장기 시세 → site/data/hist/키.json (화면에서 카드를 누를 때만 받음)
+    zs = {x["symbol"] for x in mk["us_indices"]} | {x["yahoo"] for x in mk["macro"]}
+    long = _long_store(px, zs, warnings)
+    lc = long.pivot_table(index="date", columns="symbol", values="close") if not long.empty else close
+    lpiv = {k: long.pivot_table(index="date", columns="symbol", values=c)
+            for k, c in (("o", "open"), ("h", "high"), ("l", "low")) if not long.empty and c in long and long[c].notna().any()}
 
-    def ohlc(sym, scale=1.0):
-        return {k: (t[sym] * scale if sym in t else None) for k, t in piv.items()} if len(piv) == 3 else None
+    def hist(key, sym, scale=1.0):
+        if sym not in lc:
+            return False
+        o = {k: (t[sym] * scale if sym in t else None) for k, t in lpiv.items()} if len(lpiv) == 3 else None
+        _write_hist(key, _hist(lc[sym] * scale, o, n=LONG_DATES))
+        return True
 
     out: dict = {"indices": [], "macro": [], "countries": [], "us_themes": []}
     for x in mk["us_indices"]:
         if x["symbol"] in close:
-            out["indices"].append({**x, **_stats(close[x["symbol"]]), "hist": _hist(close[x["symbol"]], ohlc(x["symbol"]))})
+            out["indices"].append({**x, **_stats(close[x["symbol"]]), "hist": hist(x["key"], x["symbol"])})
 
     for x in mk["macro"]:
         s = close.get(x["yahoo"])
@@ -157,7 +193,7 @@ def collect(mk: dict, cfg: dict, errors: list[str], warnings: list[str] | None =
         scale = 1.0
         if x["key"] == "us10y" and len(s) and s.iloc[-1] > 20:
             s, scale = s / 10, 0.1
-        item = {**x, **_stats(s), "hist": _hist(s, ohlc(x["yahoo"], scale)), "source": "Yahoo", "check": None}
+        item = {**x, **_stats(s), "hist": hist(x["key"], x["yahoo"], scale), "source": "Yahoo", "check": None}
         if x.get("fred"):
             try:
                 f = fred(x["fred"])

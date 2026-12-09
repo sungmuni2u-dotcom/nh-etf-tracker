@@ -393,30 +393,79 @@ function drawThemeFlow(el, t) {
   hit.addEventListener("pointerleave", () => { tip.hidden = true; [xh, d1].forEach((n) => n.setAttribute("visibility", "hidden")); });
 }
 
-// 지표 카드 확대 차트: 선 1~2개 + (가격형이면) 20·60일 이동평균, 기준선, 십자선 툴팁.
-// z = {title, unit, dec, d:[날짜], v:[값], v2?, name?, name2?, ma?:bool, refs?:[[값, 라벨]]}
+// ───────── 기간 · 일/주/월 (지표 확대 차트와 개별 ETF 차트 공통) ─────────
+const RANGES = [[3, "3개월"], [6, "6개월"], [12, "1년"], [36, "3년"], [0, "전체"]];
+const UNITS = [["D", "일"], ["W", "주"], ["M", "월"]];
+const UNIT_MA = { D: "일선", W: "주선", M: "개월선" };
+const UNIT_PREV = { D: "전일 대비", W: "전주 대비", M: "전월 대비" };
+function periodBar(prefix, unit, range) {
+  return `<div class="filters">${UNITS.map(([u, l]) => `<button data-${prefix}u="${u}" class="${u === unit ? "on" : ""}">${l}</button>`).join("")}<span class="fsep"></span>${RANGES.map(([m, l]) => `<button data-${prefix}r="${m}" class="${m === range ? "on" : ""}">${l}</button>`).join("")}</div>`;
+}
+// 일봉 → 주봉(월요일 시작 주) · 월봉. 시가=첫날, 고가=최고, 저가=최저, 종가=마지막날, 거래대금=합계
+function aggregate(z, unit) {
+  if (unit === "D") return z;
+  const key = (s) => {
+    if (unit === "M") return s.slice(0, 7);
+    const t = new Date(s + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() - ((t.getUTCDay() + 6) % 7));
+    return t.toISOString().slice(0, 10);
+  };
+  const ok = (x) => x !== null && x !== undefined && isFinite(x);
+  const out = { ...z, d: [], v: [], o: z.o ? [] : null, h: z.h ? [] : null, l: z.l ? [] : null, vol: z.vol ? [] : null, v2: z.v2 ? [] : null };
+  let cur = null, j = -1;
+  z.d.forEach((ds, i) => {
+    const k = key(ds);
+    if (k !== cur) {
+      cur = k; j++;
+      out.d.push(ds); out.v.push(z.v[i]);
+      if (out.o) { out.o.push(ok(z.o[i]) ? z.o[i] : z.v[i]); out.h.push(z.h[i]); out.l.push(z.l[i]); }
+      if (out.vol) out.vol.push(z.vol[i] || 0);
+      if (out.v2) out.v2.push(z.v2[i]);
+      return;
+    }
+    out.d[j] = ds;
+    if (ok(z.v[i])) out.v[j] = z.v[i];
+    if (out.o) {
+      if (ok(z.h[i])) out.h[j] = ok(out.h[j]) ? Math.max(out.h[j], z.h[i]) : z.h[i];
+      if (ok(z.l[i])) out.l[j] = ok(out.l[j]) ? Math.min(out.l[j], z.l[i]) : z.l[i];
+    }
+    if (out.vol) out.vol[j] += z.vol[i] || 0;
+    if (out.v2 && ok(z.v2[i])) out.v2[j] = z.v2[i];
+  });
+  if (out.vol) out.vol = out.vol.map((x) => Math.round(x * 10) / 10);
+  return out;
+}
+// 기간 시작 위치: 마지막 날짜에서 months 개월 전 이후 첫 봉 (0 = 전체)
+function rangeStart(dates, months) {
+  if (!months || !dates.length) return 0;
+  const t = new Date(dates[dates.length - 1] + "T00:00:00Z"); t.setUTCMonth(t.getUTCMonth() - months);
+  const cut = t.toISOString().slice(0, 10), i = dates.findIndex((x) => x >= cut);
+  return i < 0 ? 0 : i;
+}
+
+// 확대 차트: 캔들(또는 선 1~2개) + 이동평균 + 기준선 + (있으면) 거래대금, 십자선 툴팁.
+// z = {title, unit, dec, d, v, o?, h?, l?, v2?, vol?, name?, name2?, ma?:bool, mas?:[[기간,색]], refs?, unitKey?:"D"|"W"|"M"}
 const ZMA = [[20, "#257de0"], [60, "#f47230"], [120, "#00b894"], [200, "#8B5CF6"]];
 function drawZoom(el, z, n) {
-  const W = Math.max(320, el.clientWidth || 800), H = W < 560 ? 280 : 360;
-  const PL = 12, PR = 64, PT = 16, PB = 28;
-  const all = z.v.length, s0 = Math.max(0, all - n);
-  const d = z.d.slice(s0), v = z.v.slice(s0), v2 = z.v2 ? z.v2.slice(s0) : null;
+  const W = Math.max(320, el.clientWidth || 800), HP = W < 560 ? 260 : 340;
+  const VH = z.vol ? 64 : 0, VG = z.vol ? 22 : 0;
+  const PL = 12, PR = 64, PT = 16, PB = 28, H = PT + HP + VG + VH + PB;
+  const all = z.v.length, s0 = Math.max(0, all - n), uk = z.unitKey || "D";
+  const d = z.d.slice(s0), v = z.v.slice(s0), v2 = z.v2 ? z.v2.slice(s0) : null, vol = z.vol ? z.vol.slice(s0) : null;
   const ok = (x) => x !== null && x !== undefined && isFinite(x);
   // 캔들: 시가·고가·저가가 있으면 종가선 대신 봉으로 그림
   const cdl = z.o && z.h && z.l ? { o: z.o.slice(s0), h: z.h.slice(s0), l: z.l.slice(s0) } : null;
-  const sma = (k) => z.v.map((_, i) => (i + 1 < k ? null : z.v.slice(i + 1 - k, i + 1).reduce((a, b) => a + b, 0) / k)).slice(s0);
-  // 지표 차트 이동평균: 20 · 60 · 120 · 200일
-  const mas = z.ma ? ZMA.map(([k, col]) => ({ k, col, a: sma(k) })) : [];
+  const sma = (k) => { const r = []; let sum = 0, cnt = 0; z.v.forEach((x, i) => { sum += ok(x) ? x : 0; cnt += ok(x) ? 1 : 0; if (i >= k) { const y = z.v[i - k]; sum -= ok(y) ? y : 0; cnt -= ok(y) ? 1 : 0; } r.push(i + 1 >= k && cnt === k ? sum / k : null); }); return r.slice(s0); };
+  const mas = z.ma || z.mas ? (z.mas || ZMA).map(([k, col]) => ({ k, col, a: sma(k) })) : [];
   const vals = [...v, ...(v2 || []), ...(cdl ? [...cdl.h, ...cdl.l] : []), ...mas.flatMap((m) => m.a), ...(z.refs || []).map((r) => r[0])].filter(ok);
   let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.06 || 1; lo -= pad; hi += pad;
   const N = v.length, bw = cdl ? Math.max(1, ((W - PL - PR) / N) * 0.65) : 0;
-  const x = (i) => PL + bw / 2 + (N < 2 ? 0 : (i / (N - 1)) * (W - PL - PR - bw)), y = (val) => PT + (1 - (val - lo) / (hi - lo)) * (H - PT - PB);
+  const x = (i) => PL + bw / 2 + (N < 2 ? 0 : (i / (N - 1)) * (W - PL - PR - bw)), y = (val) => PT + (1 - (val - lo) / (hi - lo)) * HP;
   const path = (a) => { let s = "", pen = false; a.forEach((val, i) => { if (!ok(val)) { pen = false; return; } s += `${pen ? "L" : "M"}${x(i).toFixed(1)},${y(val).toFixed(1)}`; pen = true; }); return s; };
   const up = v[N - 1] >= v[0], c1 = z.color || (up ? CH.up : CH.down);
-  const p = [];
-  niceTicks(lo, hi, 5).forEach((t) => p.push(`<line x1="${PL}" x2="${W - PR}" y1="${y(t)}" y2="${y(t)}" stroke="${CH.grid}"/><text x="${W - PR + 8}" y="${y(t) + 4}" font-size="11" fill="${CH.sub}">${fmtN(t, z.dec ?? 2)}</text>`));
+  const dd = z.dec ?? 2, p = [];
+  niceTicks(lo, hi, 5).forEach((t) => p.push(`<line x1="${PL}" x2="${W - PR}" y1="${y(t)}" y2="${y(t)}" stroke="${CH.grid}"/><text x="${W - PR + 8}" y="${y(t) + 4}" font-size="11" fill="${CH.sub}">${fmtN(t, dd)}</text>`));
   (z.refs || []).forEach(([rv, lbl]) => { if (rv < lo || rv > hi) return; p.push(`<line x1="${PL}" x2="${W - PR}" y1="${y(rv)}" y2="${y(rv)}" stroke="${CH.high}" stroke-dasharray="4 3"/><text x="${PL + 4}" y="${y(rv) - 4}" font-size="10.5" fill="${CH.high}">${lbl}</text>`); });
-  if (!v2 && !cdl) p.push(`<path d="${path(v)}L${x(N - 1)},${H - PB}L${x(0)},${H - PB}Z" fill="${c1}" opacity=".08"/>`);
+  if (!v2 && !cdl) p.push(`<path d="${path(v)}L${x(N - 1)},${PT + HP}L${x(0)},${PT + HP}Z" fill="${c1}" opacity=".08"/>`);
   mas.slice().reverse().forEach((m) => p.push(`<path d="${path(m.a)}" fill="none" stroke="${m.col}" stroke-width="1.4"/>`));
   if (v2) p.push(`<path d="${path(v2)}" fill="none" stroke="${CH.sig}" stroke-width="2"/>`);
   if (cdl) {
@@ -428,21 +477,30 @@ function drawZoom(el, z, n) {
       p.push(`<line x1="${x(i)}" x2="${x(i)}" y1="${y(Math.max(h, o, c))}" y2="${y(Math.min(l, o, c))}" stroke="${col}" stroke-width="1"/><rect x="${(x(i) - bw / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="${col}"/>`);
     });
   } else p.push(`<path d="${path(v)}" fill="none" stroke="${c1}" stroke-width="2.2" stroke-linejoin="round"/>`);
+  // 거래대금 칸
+  const vt = PT + HP + VG;
+  if (vol) {
+    const vmax = Math.max(...vol.filter(ok), 1), vw = Math.max(1, ((W - PL - PR) / N) * 0.65);
+    p.push(`<text x="${PL}" y="${vt - 6}" font-size="11" fill="${CH.sub}">${esc(z.volLabel || "거래대금")}</text><text x="${W - PR + 8}" y="${vt + 10}" font-size="11" fill="${CH.sub}">${fmtN(vmax, 0)}</text>`);
+    vol.forEach((q, i) => { if (!ok(q) || q <= 0) return; const hh = (q / vmax) * VH; p.push(`<rect x="${(x(i) - vw / 2).toFixed(1)}" y="${(vt + VH - hh).toFixed(1)}" width="${vw.toFixed(1)}" height="${hh.toFixed(1)}" fill="${CH.bar}"/>`); });
+  }
   const xt = Math.min(6, Math.floor((W - PL - PR) / 90));
-  for (let k = 0; k <= xt; k++) { const i = Math.round((k / xt) * (N - 1)); p.push(`<text x="${x(i)}" y="${H - 8}" font-size="11" fill="${CH.sub}" text-anchor="${k === 0 ? "start" : k === xt ? "end" : "middle"}">${(d[i] || "").slice(2).replace(/-/g, ".")}</text>`); }
-  p.push(`<line id="zx" y1="${PT}" y2="${H - PB}" stroke="${CH.sub}" stroke-dasharray="3 3" visibility="hidden"/><circle id="zc" r="4" fill="#fff" stroke="${c1}" stroke-width="2" visibility="hidden"/>`);
+  const dl = (s) => (uk === "M" ? s.slice(2, 7) : s.slice(2)).replace(/-/g, ".");
+  for (let k = 0; k <= xt; k++) { const i = Math.round((k / xt) * (N - 1)); p.push(`<text x="${x(i)}" y="${H - 8}" font-size="11" fill="${CH.sub}" text-anchor="${k === 0 ? "start" : k === xt ? "end" : "middle"}">${dl(d[i] || "")}</text>`); }
+  p.push(`<line id="zx" y1="${PT}" y2="${vol ? vt + VH : PT + HP}" stroke="${CH.sub}" stroke-dasharray="3 3" visibility="hidden"/><circle id="zc" r="4" fill="#fff" stroke="${c1}" stroke-width="2" visibility="hidden"/>`);
   el.style.position = "relative";
   el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;touch-action:pan-y">${p.join("")}<rect id="zh" x="${PL}" y="0" width="${W - PL - PR}" height="${H}" fill="transparent"/></svg><div class="tip" style="display:none"></div>`;
   const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), lx = el.querySelector("#zx"), cc = el.querySelector("#zc");
   const row = (lbl, val, col) => `<div class="r"><span>${col ? `<i style="background:${col}"></i>` : ""}${lbl}</span><b>${val}</b></div>`;
+  const sgn = (q) => `<span class="${q > 0 ? "up" : q < 0 ? "down" : ""}">${q > 0 ? "+" : ""}${q.toFixed(2)}%</span>`;
   const show = (ev) => {
     const r = svg.getBoundingClientRect(), mx = (ev.clientX - r.left) * (W / r.width);
-    const i = Math.max(0, Math.min(N - 1, Math.round(((mx - PL) / (W - PL - PR)) * (N - 1))));
+    const i = Math.max(0, Math.min(N - 1, Math.round(((mx - PL - bw / 2) / (W - PL - PR - bw)) * (N - 1))));
     lx.setAttribute("x1", x(i)); lx.setAttribute("x2", x(i)); lx.setAttribute("visibility", "visible");
     if (ok(v[i]) && !cdl) { cc.setAttribute("cx", x(i)); cc.setAttribute("cy", y(v[i])); cc.setAttribute("visibility", "visible"); }
     const chg = ok(v[i]) && ok(v[0]) && v[0] !== 0 && !z.noPct ? (v[i] / v[0] - 1) * 100 : null;
-    const dd = z.dec ?? 2;
-    tip.innerHTML = `<b>${d[i]}</b>${cdl ? row("시가 · 종가", `${fmtN(cdl.o[i], dd)} · ${fmtN(v[i], dd)}${z.unit ? " " + z.unit : ""}`) + row("고가 · 저가", `${fmtN(cdl.h[i], dd)} · ${fmtN(cdl.l[i], dd)}`) + (i > 0 && ok(v[i - 1]) && v[i - 1] ? row("전일 대비", `<span class="${v[i] > v[i - 1] ? "up" : v[i] < v[i - 1] ? "down" : ""}">${v[i] > v[i - 1] ? "+" : ""}${((v[i] / v[i - 1] - 1) * 100).toFixed(2)}%</span>`) : "") : row(z.name || z.title, `${fmtN(v[i], dd)}${z.unit ? " " + z.unit : ""}`, c1)}${v2 ? row(z.name2, fmtN(v2[i], z.dec ?? 2), CH.sig) : ""}${mas.filter((m) => ok(m.a[i])).map((m) => row(`${m.k}일선`, fmtN(m.a[i], dd), m.col)).join("")}${chg !== null ? row("기간 시작 대비", `<span class="${chg > 0 ? "up" : chg < 0 ? "down" : ""}">${chg > 0 ? "+" : ""}${chg.toFixed(2)}%</span>`) : ""}`;
+    const head = uk === "D" ? d[i] : `${d[i]} ${uk === "W" ? "주봉" : "월봉"} (마지막 거래일)`;
+    tip.innerHTML = `<b>${head}</b>${cdl ? row("시가 · 종가", `${fmtN(cdl.o[i], dd)} · ${fmtN(v[i], dd)}${z.unit ? " " + z.unit : ""}`) + row("고가 · 저가", `${fmtN(cdl.h[i], dd)} · ${fmtN(cdl.l[i], dd)}`) + (i > 0 && ok(v[i - 1]) && v[i - 1] ? row(UNIT_PREV[uk], sgn((v[i] / v[i - 1] - 1) * 100)) : "") : row(z.name || z.title, `${fmtN(v[i], dd)}${z.unit ? " " + z.unit : ""}`, c1)}${v2 ? row(z.name2, fmtN(v2[i], dd), CH.sig) : ""}${mas.filter((m) => ok(m.a[i])).map((m) => row(`${m.k}${UNIT_MA[uk]}`, fmtN(m.a[i], dd), m.col)).join("")}${vol && ok(vol[i]) ? row(z.volLabel || "거래대금", fmtN(vol[i], 0)) : ""}${chg !== null ? row("기간 시작 대비", sgn(chg)) : ""}`;
     tip.style.display = "block";
     const px = (x(i) / W) * r.width, tw = tip.offsetWidth;
     tip.style.left = `${px + 14 + tw > r.width ? px - tw - 14 : px + 14}px`; tip.style.top = "12px";

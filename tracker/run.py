@@ -65,16 +65,22 @@ def collect_kr(cfg, mk, uni, errors):
     if not prices.empty and "open" in prices:
         ohlc_ok = set(prices.groupby("code")["open"].apply(lambda s: s.notna().all()).loc[lambda s: s].index)
     codes = sorted({u["code"] for u in uni} | {bench, mk["benchmarks"]["overseas"]})
+    # 보관 기간을 늘리면(예: 주봉·월봉용 5년) 종목마다 한 번만 처음부터 다시 받는다
+    bf_file = HISTORY / "etf_backfill.json"
+    backfill = read_json(bf_file)
+    want = cfg["data"]["etf_history_days"]
     new = []
     for code in codes:
         start = last_by_code.get(code)
         start = (start - pd.Timedelta(days=7)) if start is not None else hist_start
-        if code not in ohlc_ok:          # 시가·고가·저가가 없던 예전 자료는 한 번 처음부터 다시 받는다
+        if code not in ohlc_ok or backfill.get(code, 0) < want:  # 예전 자료가 짧거나 시가·고가·저가가 없으면 처음부터
             start = hist_start
         try:
             df = krx.etf_ohlcv(code, start, latest)
             if df.empty:
                 errors.append(f"ETF 시세 없음: {code}")
+            elif start == hist_start:
+                backfill[code] = want
             new.append(df)
         except Exception as e:  # noqa: BLE001
             errors.append(f"ETF 시세 수집 실패 {code}: {e}")
@@ -83,6 +89,7 @@ def collect_kr(cfg, mk, uni, errors):
                           ["date", "code"])
     prices = prices[prices["date"] >= hist_start]
     store.save("etf_prices", prices)
+    write_json(bf_file, backfill)
 
     # 구성종목 (국내 ETF)
     pdf_rows = []
@@ -320,10 +327,10 @@ def _theme_events(u: dict, tail: pd.DataFrame, theme_ev: dict) -> list[dict]:
     return sorted(out, key=lambda e: e["i"])
 
 
-def write_etf_chart(u: dict, ind: pd.DataFrame, sc: dict, theme_ev: dict | None = None, days: int = 250) -> None:
-    """ETF 상세 화면용 차트 데이터 (site/data/etf/코드.json). 최근 1년."""
+def write_etf_chart(u: dict, ind: pd.DataFrame, sc: dict, theme_ev: dict | None = None, days: int | None = None) -> None:
+    """ETF 상세 화면용 차트 데이터 (site/data/etf/코드.json). 보관 기간 전체(약 5년): 화면에서 기간·일/주/월을 고른다."""
     ev = indicators.events(ind, sc)
-    tail = ind.iloc[-days:]
+    tail = ind.iloc[-days:] if days else ind
     off = len(ind) - len(tail)
 
     def col(name, d=2):
