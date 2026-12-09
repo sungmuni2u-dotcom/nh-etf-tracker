@@ -73,11 +73,14 @@ def collect_kr(cfg, mk, uni, errors):
     backfill = read_json(bf_file)
     want = cfg["data"]["etf_history_days"]
     new = []
+    # 과거분 다시 받기는 실행당 시간 한도 안에서만 (넘으면 다음 실행에서 이어서)
+    import time as _t
+    bf_until = _t.monotonic() + cfg["data"].get("etf_backfill_minutes", 8) * 60
     for code in codes:
         start = last_by_code.get(code)
         start = (start - pd.Timedelta(days=7)) if start is not None else hist_start
-        if code not in ohlc_ok or backfill.get(code, 0) < want:  # 예전 자료가 짧거나 시가·고가·저가가 없으면 처음부터
-            start = hist_start
+        if (code not in ohlc_ok or backfill.get(code, 0) < want) and (start == hist_start or _t.monotonic() < bf_until):
+            start = hist_start  # 예전 자료가 짧거나 시가·고가·저가가 없으면 처음부터
         try:
             df = krx.etf_ohlcv(code, start, latest)
             if df.empty:
