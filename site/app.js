@@ -205,7 +205,7 @@ function themesPage() {
 // ───────── 신호 ─────────
 let sigFilter = "전체";
 function signalsPage() {
-  const groups = ["전체", "진입 신호", "매수 검토", "매도 검토", "이탈 신호", "관찰"];
+  const groups = ["전체", "진입 신호", "이탈 신호", "매수 검토", "매도 검토", "관찰"];
   const rows = (D.etfs || []).filter((e) => sigFilter === "전체" || e.verdict === sigFilter || e.region === sigFilter);
   const body = rows.map((e) => `<tr class="clickable" data-href="#etf/${esc(e.code)}">
     <td class="wrap"><b>${esc(e.name)}</b><div class="muted">${esc(e.code)} · ${esc(e.region)} · ${e.grade}등급${e.tags ? " · " + esc(e.tags) : ""}</div>
