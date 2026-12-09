@@ -24,7 +24,7 @@ ${G.nums([
 <h2>언제 업데이트되나</h2>
 <p>국내 데이터(ETF 시세, 테마 자금흐름, 신호)는 평일 오후 6시 40분쯤 장 마감 뒤에 하루 한 번, 글로벌 지표와 뉴스는 매시간 자동으로 갱신됩니다. 화면 맨 위 오른쪽에 <b>국내 · 글로벌 갱신 시각</b>이 표시됩니다. 이 날짜가 오래됐다면 갱신이 실패한 것이니 숫자를 믿지 마세요.</p>
 <h2>이 가이드 읽는 순서</h2>
-<p>처음이라면 <a href="#guide/basics">1장 기초 개념</a> → <a href="#guide/quick">2장 5분 빠른 시작</a>까지만 읽어도 매일 사이트를 볼 수 있습니다. 그다음 <a href="#guide/flow">4장 자금흐름</a>을 꼭 읽으세요. 이 사이트에서 가장 중요한 정보입니다. 화면 곳곳의 <span class="help help-demo"><i>?</i>보는 법</span> 버튼을 누르면 그 화면의 설명으로 바로 옵니다.</p>
+<p>처음이라면 <a href="#guide/basics">1장 기초 개념</a> → <a href="#guide/quick">2장 5분 빠른 시작</a>까지만 읽어도 매일 사이트를 볼 수 있습니다. 그다음 <a href="#guide/flow">4장 자금흐름</a>을 꼭 읽으세요. 이 사이트에서 가장 중요한 정보입니다. 화면 곳곳의 <span class="help help-demo">?</span> 버튼을 누르면 그 화면의 설명으로 바로 옵니다.</p>
 ` },
 
   { id: "basics", title: "1. 기초 개념", body: () => `
@@ -365,4 +365,4 @@ function guidePage(arg) {
   if (sid) setTimeout(() => { const el = document.getElementById(`g-${c.id}-${sid}`); if (el) el.scrollIntoView({ block: "start" }); }, 0);
 }
 // 화면 곳곳의 '?' 버튼: 해당 가이드 위치로
-const help = (to, label = "설명 보기") => `<a class="help" href="#guide/${to}" title="${label}" aria-label="${label}" onclick="event.stopPropagation()"><i>?</i>보는 법</a>`;
+const help = (to, label = "설명 보기") => `<a class="help" href="#guide/${to}" title="${label}" aria-label="${label}" onclick="event.stopPropagation()">?</a>`;
