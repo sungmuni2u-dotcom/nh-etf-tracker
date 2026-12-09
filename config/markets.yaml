@@ -8,6 +8,8 @@ us_indices:
   - {key: rut, name: "러셀2000", symbol: "^RUT"}
   - {key: vix, name: "VIX", symbol: "^VIX"}
   - {key: dxy, name: "달러인덱스", symbol: "DX-Y.NYB"}
+  - {key: kospi, name: "코스피", symbol: "^KS11"}
+  - {key: kosdaq, name: "코스닥", symbol: "^KQ11"}
 
 # 매크로 지표: 주 출처와 교차 확인 출처
 macro:

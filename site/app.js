@@ -240,7 +240,7 @@ function globalPage() {
   const box = (x, extra = "") => tile(esc(x.name), `${num(x.last, 2)} <span style="font-size:14px">${pct(x.chg_1d, 2)}</span>`, `20일 ${pct(x.chg_20d)} · 20일선 ${x.above_ma20 ? "위" : "아래"}${extra}<br><span class="faint">${esc(x.asof || "")}</span>`, spark(x.spark, 160, 36), zkey(histZ(x)));
   const macro = (g.macro || []).filter((m) => m.key !== "vix").map((m) => box(m, ` · ${esc(m.source)}${m.fred_last !== undefined ? ` / FRED ${num(m.fred_last, 2)} (${esc(m.fred_asof)})` : ""}${m.check ? ` · <b>${esc(m.check)}</b>` : ""}`)).join("");
   const countries = (g.countries || []).map((c) => `<div class="kv"><span>${esc(c.name)}</span><span>20일 ${pct(c.chg_20d)} · 1일 ${pct(c.chg_1d, 2)}</span></div>`).join("");
-  $app.innerHTML = `<div class="page-head"><h1>글로벌 · 지표</h1></div><section><div class="sec-title" style="margin-bottom:12px"><h2>미국 지수 · 위험 지표</h2></div><div class="grid small">${(g.indices || []).map((x) => box(x)).join("") || empty("수집 전")}</div></section>
+  $app.innerHTML = `<div class="page-head"><h1>글로벌 · 지표</h1></div><section><div class="sec-title" style="margin-bottom:12px"><h2>미국·국내 지수 · 위험 지표</h2></div><div class="grid small">${(g.indices || []).map((x) => box(x)).join("") || empty("수집 전")}</div></section>
   <section><div class="sec-title" style="margin-bottom:12px"><h2>매크로 · 금리 · 환율 · 금 · 원유</h2></div><div class="grid small">${macro || empty("수집 전")}</div><p class="muted">Yahoo 값을 FRED(공식) 값과 교차 확인합니다. 차이가 크면 '확인 필요'로 표시합니다. FRED 원유·금리는 하루~며칠 늦게 반영됩니다.</p></section>
   <div class="row">${usThemeTable()}<section class="card"><h2>국가별 흐름</h2>${countries || empty("수집 전")}</section></div>`;
 }
