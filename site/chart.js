@@ -464,7 +464,7 @@ function drawZoom(el, z, n) {
   const up = v[N - 1] >= v[0], c1 = z.color || (up ? CH.up : CH.down);
   const dd = z.dec ?? 2, p = [];
   niceTicks(lo, hi, 5).forEach((t) => p.push(`<line x1="${PL}" x2="${W - PR}" y1="${y(t)}" y2="${y(t)}" stroke="${CH.grid}"/><text x="${W - PR + 8}" y="${y(t) + 4}" font-size="11" fill="${CH.sub}">${fmtN(t, dd)}</text>`));
-  (z.refs || []).forEach(([rv, lbl]) => { if (rv < lo || rv > hi) return; p.push(`<line x1="${PL}" x2="${W - PR}" y1="${y(rv)}" y2="${y(rv)}" stroke="${CH.high}" stroke-dasharray="4 3"/><text x="${PL + 4}" y="${y(rv) - 4}" font-size="10.5" fill="${CH.high}">${lbl}</text>`); });
+  (z.refs || []).forEach(([rv, lbl, rc]) => { if (rv < lo || rv > hi) return; const col = rc || CH.high; p.push(`<line x1="${PL}" x2="${W - PR}" y1="${y(rv)}" y2="${y(rv)}" stroke="${col}" stroke-width="${rc ? 1.4 : 1}" stroke-dasharray="4 3"/><text x="${PL + 4}" y="${y(rv) - 4}" font-size="10.5" font-weight="${rc ? 700 : 400}" fill="${col}">${lbl}</text>`); });
   if (!v2 && !cdl) p.push(`<path d="${path(v)}L${x(N - 1)},${PT + HP}L${x(0)},${PT + HP}Z" fill="${c1}" opacity=".08"/>`);
   mas.slice().reverse().forEach((m) => p.push(`<path d="${path(m.a)}" fill="none" stroke="${m.col}" stroke-width="1.4"/>`));
   if (v2) p.push(`<path d="${path(v2)}" fill="none" stroke="${CH.sig}" stroke-width="2"/>`);
