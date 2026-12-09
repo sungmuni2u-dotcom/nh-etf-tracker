@@ -400,6 +400,7 @@ def write_etf_chart(u: dict, ind: pd.DataFrame, sc: dict, theme_ev: dict | None 
         "disparity_base": sc["disparity_base"], "disparity_break": sc["disparity_break"],
         "disp_level": col("disp_level", 1), "disparity_band": sc.get("disparity_band", 1),
         "disp_level_n": int(ind["disp_level_n"].iloc[-1]), "disp_level_auto": bool(ind["disp_level_auto"].iloc[-1]),
+        "disp_sup": col("disp_sup", 1), "disp_sup_n": int(ind["disp_sup_n"].iloc[-1]), "disp_sup_auto": bool(ind["disp_sup_auto"].iloc[-1]),
         "rsi_overbought": sc["rsi_overbought"], "rsi_oversold": sc["rsi_oversold"],
         "theme_events": _theme_events(u, tail, theme_ev or {}),
         "div_lines": [{**d, "pt": [i - off for i in d["pt"]], "price": [i - off for i in d["price"]], "at": d["at"] - off}

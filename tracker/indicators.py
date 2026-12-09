@@ -53,6 +53,7 @@ def compute(df: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     out["rsi"] = rsi(close, cfg["rsi_period"])
     lv = disparity_levels(out, cfg)
     out["disp_level"], out["disp_level_n"], out["disp_level_auto"] = lv["level"], lv["n"], lv["auto"]
+    out["disp_sup"], out["disp_sup_n"], out["disp_sup_auto"] = lv["sup"], lv["sup_n"], lv["sup_auto"]
     hd = cfg.get("high_days", 250)
     out["high250"] = close.rolling(hd, min_periods=hd).max()                # 250일 최고 종가 (오늘 포함)
     out["high_gap"] = (close / out["high250"] - 1) * 100                    # 250일 고점 대비 %
@@ -106,17 +107,11 @@ def _cluster_level(peaks: list[float], cfg: dict) -> tuple[float | None, int]:
     return round(float(best.mean()), 1), best_n
 
 
-def disparity_levels(ind: pd.DataFrame, cfg: dict) -> pd.DataFrame:
-    """날짜별 ETF 저항 이격도(level)와 근거 고점 수(n). 그날까지 확인된 이격도 고점만 쓴다."""
-    d = ind["disparity"].to_numpy()
-    default = float(cfg["disparity_break"])
+def _levels(d: np.ndarray, lo: float, hi: float, default: float, cfg: dict):
     lv = np.full(len(d), default)
     cnt = np.zeros(len(d), dtype=int)
     auto = np.zeros(len(d), dtype=bool)
-    if not cfg.get("disparity_auto", False):
-        return pd.DataFrame({"level": lv, "n": cnt, "auto": auto}, index=ind.index)
     w = cfg.get("disparity_peak_window", 5)
-    lo, hi = cfg.get("disparity_peak_range", [104, 120])
     confirm = {}                                  # 고점이 확인되는 날(고점 + w일) → 고점 값
     for k in range(w, len(d) - w):
         x = d[k]
@@ -133,7 +128,25 @@ def disparity_levels(ind: pd.DataFrame, cfg: dict) -> pd.DataFrame:
             v, n = _cluster_level(peaks, cfg)
             cur, cur_n, is_auto = (v, n, True) if v is not None else (default, n, False)
         lv[j], cnt[j], auto[j] = cur, cur_n, is_auto
-    return pd.DataFrame({"level": lv, "n": cnt, "auto": auto}, index=ind.index)
+    return lv, cnt, auto
+
+
+def disparity_levels(ind: pd.DataFrame, cfg: dict) -> pd.DataFrame:
+    """날짜별 ETF 저항 이격도(level · 고점이 몰린 값)와 지지 이격도(sup · 저점이 몰린 값), 근거 개수(n).
+    그날까지 확인된 고점·저점만 쓴다. 지지는 100 기준으로 뒤집어 저항과 똑같은 방법으로 찾는다."""
+    d = ind["disparity"].to_numpy().astype(float)
+    default = float(cfg["disparity_break"])
+    sdef = float(cfg.get("disparity_support_default", 200 - default))
+    if not cfg.get("disparity_auto", False):
+        z = np.zeros(len(d), dtype=int)
+        return pd.DataFrame({"level": np.full(len(d), default), "n": z, "auto": z.astype(bool),
+                             "sup": np.full(len(d), sdef), "sup_n": z, "sup_auto": z.astype(bool)}, index=ind.index)
+    lo, hi = cfg.get("disparity_peak_range", [104, 120])
+    lv, cnt, auto = _levels(d, lo, hi, default, cfg)
+    tlo, thi = cfg.get("disparity_trough_range", [200 - hi, 200 - lo])
+    sv, scnt, sauto = _levels(200 - d, 200 - thi, 200 - tlo, 200 - sdef, cfg)
+    return pd.DataFrame({"level": lv, "n": cnt, "auto": auto, "sup": np.round(200 - sv, 1), "sup_n": scnt, "sup_auto": sauto},
+                        index=ind.index)
 
 
 def _disparity_events(ind: pd.DataFrame, cfg: dict) -> np.ndarray:

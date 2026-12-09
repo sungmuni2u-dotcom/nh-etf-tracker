@@ -32,7 +32,7 @@ function drawEtfChart(el, c, n) {
   const d = {
     dates: sl(c.dates), open: sl(c.open), high: sl(c.high), low: sl(c.low), close: sl(c.close), value: sl(c.value), rsi: sl(c.rsi), macd: sl(c.macd), sig: sl(c.macd_signal),
     ma: [...(c.chart_ma || [20, 60]).map((m) => sl(c["ma" + m])), sl(c["ma" + c.ma_long])], disp: sl(c.disparity),
-    high250: sl(c.high250), lvl: c.disp_level && c.disp_level.length ? sl(c.disp_level) : null,
+    high250: sl(c.high250), lvl: c.disp_level && c.disp_level.length ? sl(c.disp_level) : null, sup: c.disp_sup && c.disp_sup.length ? sl(c.disp_sup) : null,
   };
   const len = d.dates.length;
   if (len < 2) { el.innerHTML = '<div class="empty">차트 자료가 없습니다.</div>'; return; }
@@ -55,7 +55,7 @@ function drawEtfChart(el, c, n) {
     { key: "price", h: 250, title: "" },
     { key: "value", h: 56, title: "거래대금 (억원)" },
     ...(hasFl ? [{ key: "flow", h: 104, title: "구성종목 순매수 누계 (외국인+기관, 이 ETF 비중 반영 · 억원) · 빨강 = 누계가 20일 평균 위 (유입 늘어나는 중)" }] : []),
-    { key: "disp", h: 96, title: `이격도 (${c.ma_long}일선 대비 %) · ${c.disp_level_auto ? `이 ETF 저항 이격도 ${fmtN(c.disp_level ? c.disp_level[c.disp_level.length - 1] : c.disparity_break, 1)} (과거 고점 ${c.disp_level_n}번이 몰린 값의 평균)` : `저항 이격도 기본값 ${c.disparity_break} (고점이 몰린 값을 아직 못 찾음)`}` },
+    { key: "disp", h: 96, title: `이격도 (${c.ma_long}일선 대비 %) · ${c.disp_level_auto ? `이 ETF 저항 이격도 ${fmtN(c.disp_level ? c.disp_level[c.disp_level.length - 1] : c.disparity_break, 1)} (과거 고점 ${c.disp_level_n}번이 몰린 값의 평균)` : `저항 이격도 기본값 ${c.disparity_break} (고점이 몰린 값을 아직 못 찾음)`}${c.disp_sup ? ` · 지지 이격도 ${fmtN(c.disp_sup[c.disp_sup.length - 1], 1)} ${c.disp_sup_auto ? `(과거 저점 ${c.disp_sup_n}번이 몰린 값의 평균)` : "(기본값)"}` : ""}` },
     { key: "rsi", h: 84, title: "RSI" },
     { key: "macd", h: 92, title: "MACD" },
   ];
@@ -183,17 +183,24 @@ function drawEtfChart(el, c, n) {
   const lvl = d.lvl || d.disp.map(() => c.disparity_break || 112);
   const brk = lvl[len - 1];
   const lv = lvl.filter(has);
-  scale(Dp, Math.min(100, ...dv), Math.max(...lv, ...dv), 0.08);
+  const sup = d.sup, sv = sup ? sup.filter(has) : [], sLast = sup ? sup[len - 1] : null;
+  scale(Dp, Math.min(100, ...dv, ...sv), Math.max(...lv, ...dv), 0.08);
   title(Dp);
   // 눈금 글자가 저항값 글자와 겹치지 않게 14px 이상 떨어진 것만
-  yAxis(Dp, niceTicks(Dp.lo, Dp.hi, 4).filter((t) => Math.abs(Dp.y(t) - Dp.y(brk)) >= 14), (t) => fmtN(t));
+  yAxis(Dp, niceTicks(Dp.lo, Dp.hi, 4).filter((t) => Math.abs(Dp.y(t) - Dp.y(brk)) >= 14 && (!has(sLast) || Math.abs(Dp.y(t) - Dp.y(sLast)) >= 14)), (t) => fmtN(t));
   const stepPath = (arr, off) => { let o = ""; arr.forEach((v, i) => { if (!has(v)) return; const yy = Dp.y(v - off).toFixed(1); o += i === 0 || !has(arr[i - 1]) ? `M${x(i).toFixed(1)},${yy}` : `L${x(i).toFixed(1)},${Dp.y(arr[i - 1] - off).toFixed(1)}L${x(i).toFixed(1)},${yy}`; }); return o; };
   // 저항값 위쪽을 옅은 빨강으로
-  { let a = ""; lvl.forEach((v, i) => { a += `${i ? "L" : "M"}${x(i).toFixed(1)},${Dp.y(v).toFixed(1)}`; }); a += `L${x(len - 1).toFixed(1)},${Dp.top}L${x(0).toFixed(1)},${Dp.top}Z`; parts.push(`<path d="${a}" fill="#FFF5F6"/>`); }
+  { let a = ""; lvl.forEach((v, i) => { a += `${i ? "L" : "M"}${x(i).toFixed(1)},${Dp.y(v).toFixed(1)}`; }); a += `L${x(len - 1).toFixed(1)},${Dp.top}L${x(0).toFixed(1)},${Dp.top}Z`; parts.push(`<path d="${a}" fill="rgba(240,68,82,.10)"/>`); }
+  // 지지값 아래쪽을 옅은 파랑으로
+  if (sup) { let a = ""; sup.forEach((v, i) => { a += `${i ? "L" : "M"}${x(i).toFixed(1)},${Dp.y(v).toFixed(1)}`; }); a += `L${x(len - 1).toFixed(1)},${Dp.top + Dp.h}L${x(0).toFixed(1)},${Dp.top + Dp.h}Z`; parts.push(`<path d="${a}" fill="rgba(49,130,246,.10)"/>`); }
   parts.push(`<line x1="${PL}" x2="${W - PR}" y1="${Dp.y(100)}" y2="${Dp.y(100)}" stroke="#8B95A1"/>`);
   parts.push(`<path d="${stepPath(lvl, band)}" fill="none" stroke="#B0B8C1" stroke-dasharray="3 3"/>`);
   parts.push(`<path d="${stepPath(lvl, 0)}" fill="none" stroke="${CH.up}" stroke-width="1.2" stroke-dasharray="4 3"/>`);
   parts.push(`<text x="${W - PR + 8}" y="${Dp.y(brk) + 4}" font-size="11" fill="${CH.up}">${fmtN(brk, 1)}</text>`);
+  if (sup) {
+    parts.push(`<path d="${stepPath(sup, 0)}" fill="none" stroke="${CH.down}" stroke-width="1.2" stroke-dasharray="4 3"/>`);
+    parts.push(`<text x="${W - PR + 8}" y="${Dp.y(sLast) + 4}" font-size="11" fill="${CH.down}">${fmtN(sLast, 1)}</text>`);
+  }
   parts.push(`<path d="${path(d.disp, Dp.y)}" fill="none" stroke="${CH.disp}" stroke-width="1.6"/>`);
 
   // RSI
@@ -281,7 +288,7 @@ function drawEtfChart(el, c, n) {
       ${(c.chart_ma || [20, 60]).map((m, k) => `<div class="r"><span><i style="background:${CH.ma[k]}"></i>${m}일선</span><span>${fmtN(d.ma[k][i], 2)}</span></div>`).join("")}
       <div class="r"><span><i style="background:${CH.ma[2]}"></i>${c.ma_long}일선</span><span>${fmtN(d.ma[2][i], 2)}</span></div>
       <div class="r"><span><i style="background:${CH.high}"></i>250일 고점</span><span>${fmtN(d.high250[i], 2)}${has(d.high250[i]) ? ` <span class="faint">(${(d.close[i] / d.high250[i] * 100 - 100).toFixed(1)}%)</span>` : ""}</span></div>
-      <div class="r"><span>이격도${c.ma_long}</span><span>${fmtN(d.disp[i], 1)} <span class="faint">/ 저항 ${fmtN(lvl[i], 1)}</span></span></div>
+      <div class="r"><span>이격도${c.ma_long}</span><span>${fmtN(d.disp[i], 1)} <span class="faint">/ 저항 ${fmtN(lvl[i], 1)}${sup ? ` · 지지 ${fmtN(sup[i], 1)}` : ""}</span></span></div>
       <div class="r"><span>거래대금</span><span>${fmtN(d.value[i], 1)}억</span></div>
       ${hasFl && flC[i] !== null ? `<div class="r"><span>구성종목 순매수 (하루)</span><span class="${flD[i] > 0 ? "up" : flD[i] < 0 ? "down" : ""}">${flD[i] > 0 ? "+" : ""}${fmtN(flD[i], 1)}억</span></div><div class="r"><span>순매수 누계 / 20일 평균</span><span>${fmtN(flC[i], 0)} / ${fmtN(flM[i], 0)}억</span></div>` : ""}
       <div class="r"><span>RSI</span><span>${fmtN(d.rsi[i], 1)}</span></div>

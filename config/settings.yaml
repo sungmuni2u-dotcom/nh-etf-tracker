@@ -52,6 +52,8 @@ signal:
   disparity_auto: true
   disparity_peak_window: 5
   disparity_peak_range: [104, 120]
+  disparity_trough_range: [80, 96]   # 지지(하락 시 멈추는) 이격도를 찾을 저점 범위 (저항 범위를 100 기준으로 뒤집은 값)
+  disparity_support_default: 88      # 저점이 몰린 값을 못 찾았을 때 지지 이격도 기본값
   disparity_cluster_width: 3
   disparity_cluster_min: 3
   disparity_band: 1               # 기준 아래 구간 = 저항값 - 1 (기본값의 111 · 112 간격과 같음)
