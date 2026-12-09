@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import logging
 import sys
+import time as _t
 from datetime import date, datetime, timedelta, timezone
 
 import numpy as np
@@ -74,7 +75,6 @@ def collect_kr(cfg, mk, uni, errors):
     want = cfg["data"]["etf_history_days"]
     new = []
     # 과거분 다시 받기는 실행당 시간 한도 안에서만 (넘으면 다음 실행에서 이어서)
-    import time as _t
     bf_until = _t.monotonic() + cfg["data"].get("etf_backfill_minutes", 8) * 60
     for code in codes:
         start = last_by_code.get(code)
@@ -136,7 +136,12 @@ def collect_kr(cfg, mk, uni, errors):
     have = set(flows["date"]) if not flows.empty else set()
     need = [d for d in bdays[-n:] if d not in have] + ([latest] if latest in have else [])
     rows = []
-    for d in need:
+    # 최근 날짜부터 받고, 과거분 채우기는 실행당 시간 한도 안에서만 (남으면 다음 실행에서 이어서)
+    fl_until = _t.monotonic() + cfg["data"].get("flow_backfill_minutes", 25) * 60
+    for k, d in enumerate(reversed(need)):
+        if k >= 3 and _t.monotonic() > fl_until:
+            log.info("순매수 과거분 %d일 남음 → 다음 실행에서 이어서", len(need) - k)
+            break
         for m in ("KOSPI", "KOSDAQ"):
             try:
                 rows.append(krx.flows_day(d, m))
@@ -145,6 +150,11 @@ def collect_kr(cfg, mk, uni, errors):
             sleep()
     flows = store.upsert("flows", pd.concat(rows, ignore_index=True) if rows else pd.DataFrame(),
                          ["date", "ticker"], keep_dates=n)
+    # 저장 용량: 최근 90거래일은 전 종목(시장 합계용), 그 이전은 추적 ETF 구성종목만
+    if not flows.empty and not pdf.empty:
+        cut = bdays[-90] if len(bdays) >= 90 else bdays[0]
+        flows = flows[(flows["date"] >= cut) | flows["ticker"].isin(set(pdf["ticker"]))]
+        store.save("flows", flows)
     # ETF 시가총액 (테마 화면 정렬·표시용). 실패해도 지난 값을 그대로 쓴다
     try:
         cap = krx.etf_mktcap(latest)
@@ -231,7 +241,7 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
         for k, tbl in ohlc.items():
             if u["code"] in tbl:
                 ind[k] = tbl[u["code"]].reindex(ind.index)
-        write_etf_chart(u, ind, sc, theme_ev)
+        write_etf_chart(u, ind, sc, theme_ev, etf_flow(u["code"], pdf, flow_net))
         st = [theme_status.get(t) for t in u["themes"] if t in theme_status]
         etf_rows.append({
             "code": u["code"], "name": u["name"], "region": u["region"], "grade": u["risk_grade"],
@@ -344,7 +354,20 @@ def _theme_events(u: dict, tail: pd.DataFrame, theme_ev: dict) -> list[dict]:
     return sorted(out, key=lambda e: e["i"])
 
 
-def write_etf_chart(u: dict, ind: pd.DataFrame, sc: dict, theme_ev: dict | None = None, days: int | None = None) -> None:
+def etf_flow(code: str, pdf: pd.DataFrame, flow_net: pd.DataFrame) -> pd.Series | None:
+    """이 ETF 구성종목의 외국인+기관 순매수(원)를 ETF 안 비중으로 가중해 더한 하루 값."""
+    if pdf.empty or flow_net.empty:
+        return None
+    w = pdf[pdf["code"] == code].groupby("ticker")["weight"].sum() / 100
+    w = w[w.index.isin(flow_net.columns)]
+    if w.sum() < 0.2:  # 국내 주식 비중이 작으면(금·해외·채권 등) 의미 없음
+        return None
+    have = flow_net[w.index].notna().any(axis=1)
+    return (flow_net[w.index].fillna(0) @ w)[have]
+
+
+def write_etf_chart(u: dict, ind: pd.DataFrame, sc: dict, theme_ev: dict | None = None, flow: pd.Series | None = None,
+                    days: int | None = None) -> None:
     """ETF 상세 화면용 차트 데이터 (site/data/etf/코드.json). 보관 기간 전체(약 5년): 화면에서 기간·일/주/월을 고른다."""
     ev = indicators.events(ind, sc)
     tail = ind.iloc[-days:] if days else ind
@@ -382,6 +405,9 @@ def write_etf_chart(u: dict, ind: pd.DataFrame, sc: dict, theme_ev: dict | None 
         "div_lines": [{**d, "pt": [i - off for i in d["pt"]], "price": [i - off for i in d["price"]], "at": d["at"] - off}
                       for d in indicators.swing_divergences(ind, sc) if min(d["price"][0], d["pt"][0]) >= off],
     }
+    if flow is not None and len(flow):
+        fl = flow.reindex(tail.index)
+        out["flow"] = [None if pd.isna(x) else round(float(x) / 1e8, 1) for x in fl]
     path = SITE_DATA / "etf" / f"{u['code']}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

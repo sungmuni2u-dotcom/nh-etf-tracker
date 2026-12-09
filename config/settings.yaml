@@ -96,7 +96,8 @@ data:
   etf_history_days: 1900          # ETF 시세 보관 기간(달력일, 약 5년). 주봉·월봉 차트 · 백테스트용
   etf_backfill_minutes: 45        # 과거분 다시 받기에 실행당 쓰는 최대 시간(분). 80분 제한 안에서 저장되도록. 남으면 다음 실행에서 이어서
   stock_history_bdays: 130        # 구성종목 시세 보관 기간(거래일)
-  flow_history_bdays: 90          # 투자자별 순매수 보관 기간(거래일)
+  flow_history_bdays: 250         # 투자자별 순매수 보관 기간(거래일). 90일 이전은 추적 ETF 구성종목만 보관
+  flow_backfill_minutes: 20       # 순매수 과거분 채우기에 실행당 쓰는 최대 시간(분)
   request_sleep_sec: 0.6          # KRX 요청 간격
   universe_stale_days: 90         # 농협 목록이 이 기간보다 오래되면 갱신 알림
   regions: ["국내", "실물자산"]   # 추적할 구분 (해외 ETF 제외). 목록 파일에는 그대로 남음
