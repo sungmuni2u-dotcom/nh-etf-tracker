@@ -96,7 +96,7 @@ function header() {
   document.getElementById("meta").innerHTML = [
     `국내 ${esc((D.kr_updated || "–").slice(5))}`,
     `글로벌 ${esc((D.global_updated || "–").slice(5))}`,
-    `농협 목록 ${esc(u.asof || "–")} · ${u.count || 0}개`,
+    `ETF 목록 ${esc(u.asof || "–")} · ${u.count || 0}개`,
     bad.length ? `<span class="bad">갱신 실패: ${esc(bad.join(", "))}</span>` : "",
   ].filter(Boolean).map((x) => `<span>${x}</span>`).join("");
 }
