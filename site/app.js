@@ -354,19 +354,55 @@ function themeDetail(name) {
   $app.innerHTML = `<a href="#themes" class="muted">‹ 테마 자금흐름</a>
   <div class="page-head"><div><h1>${esc(name)}</h1><div class="muted" style="margin-top:4px">${t ? `${statusBadge(t.status)} 점수 ${t.score} · ${t.streak_days}일 연속 · ${esc(t.basis)} 기준${t.n_stocks ? " " + t.n_stocks + "종목" : ""}` : ""}</div></div></div>
   ${t ? `<div class="grid small">${crit.map(([k, ok, v]) => tile(`${k} ${ox(ok)}`, v, `비중 ${w[{ "거래대금 지속": "value_trend", "외국인·기관": "flow", "4주 초과수익": "excess_return", "종목 확산": "breadth" }[k]]}%`)).join("")}</div>
-  <section class="card"><div class="card-head"><h2>순매수 자금 흐름과 테마 주가 (${D.settings.theme.flow_chart_days || 20}일)</h2>${t.flow_cum_ma ? (() => { const st = themeFlowState(t); return st.now ? `<span class="badge b-hot">유입 늘어나는 중 · ${st.days}일째</span>` : `<span class="badge">유입 둔화 · ${st.days}일째</span>`; })() : ""}</div>
+  <section class="card"><div class="card-head"><h2>순매수 자금 흐름과 테마 주가 ${t.flow_cum_ma ? (() => { const st = themeFlowState(t); return st.now ? `<span class="badge b-hot">유입 늘어나는 중 · ${st.days}일째</span>` : `<span class="badge">유입 둔화 · ${st.days}일째</span>`; })() : ""}</h2>${t.flow_cum ? `<div class="filters">${TF_RANGES.map(([m, l]) => `<button data-tr="${m}" class="${m === tfRange ? "on" : ""}">${l}</button>`).join("")}</div>` : ""}</div>
     ${t.flow_cum ? `<div class="legend"><span><i style="background:${TF.inBand.replace(".08", ".25")};width:12px;height:10px"></i>유입 늘어나는 구간 (누계 &gt; ${D.settings.theme.flow_ma_days || 20}일 평균)</span><span><b style="color:${CH.up}">▲</b> 유입 전환</span><span><i style="background:${TF.flow}"></i>순매수 누계</span>${t.flow_cum_ma ? `<span><i style="background:repeating-linear-gradient(90deg,${TF.ma} 0 5px,transparent 5px 8px)"></i>누계 ${D.settings.theme.flow_ma_days || 20}일 이동평균</span>` : ""}${t.price_pct ? `<span><i style="background:${CH.up};width:7px;height:12px"></i><i style="background:${CH.down};width:7px;height:12px"></i>테마 주가 봉</span>` : ""}</div>
-    <div id="tflow"></div><span class="muted">누계 ${eok(t.flow_cum[t.flow_cum.length - 1] * 1e8)}${t.price_pct ? ` · 테마 주가 ${pct(t.price_pct[t.price_pct.length - 1], 2)}` : ""}</span>` : empty("이 테마는 순매수 자료가 없습니다.")}
+    <div id="tflow"></div><span class="muted" id="tflow-sum"></span>` : empty("이 테마는 순매수 자료가 없습니다.")}
     ${(t.top_stocks || []).length ? `<span class="muted">주요 구성종목: ${t.top_stocks.map((x) => esc(x.name)).join(", ")}</span>` : ""}</section>` : ""}
   <section class="card"><div class="card-head"><h2>이 테마의 농협 ETF ${etfs.length}개</h2><span class="muted">행을 누르면 가격 차트</span></div>
     <div class="tbl"><table><thead><tr><th>ETF</th><th>시가총액</th><th>종가 · 1일</th><th>60일</th><th>판정 · 신호</th><th>이격도${D.settings.signal.disparity_ma}</th><th>RSI</th><th></th></tr></thead>
     <tbody>${rows || `<tr><td colspan="8">${empty("추적 대상 ETF가 없습니다.")}</td></tr>`}</tbody></table></div></section>
   ${themeNews(name)}`;
-  themeData = t;
-  const tf = document.getElementById("tflow");
-  if (tf && t) drawThemeFlow(tf, t);
+  themeBase = t; themeData = t;
+  $app.querySelectorAll("[data-tr]").forEach((b) => b.addEventListener("click", () => {
+    tfRange = +b.dataset.tr; $app.querySelectorAll("[data-tr]").forEach((x) => x.classList.toggle("on", x === b)); drawThemeNow();
+  }));
+  drawThemeNow();
+  if (t && t.flow_cum && themeHist === null) {
+    themeHist = false;   // 받는 중
+    fetch(`data/theme_flow.json?v=${encodeURIComponent(D.kr_updated || "")}`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+      .then((h) => { themeHist = h || {}; if (document.getElementById("tflow")) drawThemeNow(); });
+  }
 }
-let themeData = null;
+// 테마 순매수 흐름: 기간 선택 (1개월 ~ 전체). 누계는 고른 기간 시작 전날 = 0, 테마 주가는 그날 종가 = 0%
+const TF_RANGES = [[1, "1개월"], [3, "3개월"], [6, "6개월"], [12, "1년"], [36, "3년"], [0, "전체"]];
+let tfRange = 3, themeBase = null, themeData = null, themeHist = null;
+function themeWindow(t, h, months) {
+  const n = h.d.length, ma = (D.settings.theme.flow_ma_days || 20);
+  const C = []; let acc = 0; h.f.forEach((v) => C.push((acc += v || 0)));
+  const M = C.map((_, i) => (i < ma - 1 ? null : C.slice(i - ma + 1, i + 1).reduce((a, b) => a + b, 0) / ma));
+  const s = rangeStart(h.d, months), b = s > 0 ? s - 1 : 0, base = s > 0 ? C[s - 1] : 0;
+  const idx = []; for (let i = b; i < n; i++) idx.push(i);
+  const r0 = (v) => Math.round(v);
+  const out = { ...t, flow_ma_days: ma, flow_dates: idx.map((i) => h.d[i]),
+    flow_cum: idx.map((i) => (s > 0 && i === b ? 0 : r0(C[i] - base))),
+    flow_cum_ma: idx.map((i) => (M[i] === null ? null : r0(M[i] - base))) };
+  if (h.p && h.p.length === n) {
+    const c0 = h.p[b][3];
+    out.price_ohlc = idx.map((i) => h.p[i].map((x) => Math.round((x / c0 - 1) * 10000) / 100));
+    out.price_pct = out.price_ohlc.map((r) => r[3]);
+  } else out.price_ohlc = out.price_pct = null;
+  out.span = { from: h.d[0], short: months && h.d[0] > (() => { const x = new Date(h.d[n - 1] + "T00:00:00Z"); x.setUTCMonth(x.getUTCMonth() - months); return x.toISOString().slice(0, 10); })() };
+  return out;
+}
+function drawThemeNow() {
+  const tf = document.getElementById("tflow"), t = themeBase;
+  if (!tf || !t) return;
+  const h = themeHist && themeHist[t.theme];
+  themeData = h && h.d.length > 1 ? themeWindow(t, h, tfRange) : t;
+  drawThemeFlow(tf, themeData);
+  const sum = document.getElementById("tflow-sum"), d = themeData;
+  if (sum && d.flow_cum) sum.innerHTML = `${d.flow_dates ? `${d.flow_dates[0]} ~ ${d.flow_dates[d.flow_dates.length - 1]} · ` : ""}누계 ${eok(d.flow_cum[d.flow_cum.length - 1] * 1e8)}${d.price_pct ? ` · 테마 주가 ${pct(d.price_pct[d.price_pct.length - 1], 2)}` : ""}${d.span && d.span.short ? ` · 순매수 자료는 ${d.span.from}부터 있어 그 이후만 보입니다 (매일 과거분을 더 채우는 중)` : !h ? " · 최근 60일" : ""}`;
+}
 
 // 테마 상세 하단: 이 테마 뉴스 + 주요 인사 발언·시장 뉴스 중 이 테마 키워드가 제목에 든 것 (해석 없이 제목·출처·링크)
 function themeNews(name) {
@@ -433,8 +469,7 @@ window.addEventListener("resize", () => {
   if (el && chartData) drawEtfNow();
   const zc = document.getElementById("zchart");
   if (zc) drawZoomNow();
-  const tf = document.getElementById("tflow");
-  if (tf && themeData) drawThemeFlow(tf, themeData);
+  if (document.getElementById("tflow")) drawThemeNow();
 });
 document.addEventListener("click", (ev) => {
   const zt = ev.target.closest("[data-zoom]");

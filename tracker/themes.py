@@ -197,7 +197,24 @@ def theme_series(
         "flow_daily": fl.reindex(value.index).iloc[-(t.get("flow_chart_days", 20) + 20):] if (fl is not None and flow_available) else None,
         # 테마 주가 흐름: 테마 ETF 종가를 각각 첫날 1로 맞춘 뒤 평균 (순매수 누계 그래프와 겹쳐 보기용)
         "price_daily": _theme_price(etf_close[er_codes].reindex(value.index).iloc[-(t.get("flow_chart_days", 20) + 1):], etf_ohlc),
+        # 테마 화면 기간 선택용: 순매수 자료가 있는 모든 날의 하루 순매수(원)와 테마 주가 봉 (저장 전 별도 파일로 뺀다)
+        "flow_hist": _flow_hist(flow_net, list(stocks) if use_stocks else [], etf_close[er_codes], etf_ohlc) if flow_available else None,
     }
+
+
+def _flow_hist(flow_net: pd.DataFrame, tick: list, close: pd.DataFrame, ohlc: dict | None) -> dict | None:
+    if not tick or flow_net.empty:
+        return None
+    sub = flow_net.reindex(columns=tick)
+    sub = sub[sub.notna().any(axis=1)]
+    sub = sub[sub.index.isin(close.index)]
+    if len(sub) < 2:
+        return None
+    f = sub.fillna(0).sum(axis=1)
+    px = _theme_price(close.reindex(f.index), ohlc)
+    return {"d": [d.strftime("%Y-%m-%d") for d in f.index],
+            "f": [round(float(x) / 1e8, 1) for x in f],
+            "p": [[round(float(r[k]) * 100, 3) for k in ("o", "h", "l", "c")] for _, r in px.iterrows()] if len(px) == len(f) else None}
 
 
 def score(results: list[dict], cfg: dict) -> list[dict]:

@@ -49,6 +49,7 @@ def build() -> dict:
     us_by_theme: dict[str, list[dict]] = {}
     for u in gl.get("us_themes", []):
         us_by_theme.setdefault(u["theme"], []).append(u)
+    flow_hist: dict = {}
     for t in themes:
         lead = [u for u in us_by_theme.get(t["theme"], []) if u["strong"]]
         t["us_lead"] = [u["name"] for u in lead]
@@ -57,6 +58,9 @@ def build() -> dict:
         # 누계의 20일 이동평균을 첫날부터 그리려고 앞쪽 20일을 더 받아 같은 기준(기간 시작 = 0)으로 맞춘다.
         n = cfg["theme"].get("flow_chart_days", 20)
         ma_n = cfg["theme"].get("flow_ma_days", 20)
+        fh = t.pop("flow_hist", None)
+        if fh:
+            flow_hist[t["theme"]] = fh
         fdd = t.pop("flow_daily", None) or {}
         allf = list(fdd.values())
         fd = allf[-n:]
@@ -167,6 +171,8 @@ def build() -> dict:
         "settings": cfg,
     }
     SITE_DATA.mkdir(parents=True, exist_ok=True)
+    # 테마 화면 기간 선택용 긴 순매수 이력 (테마 화면을 열 때만 받는다)
+    (SITE_DATA / "theme_flow.json").write_text(json.dumps(flow_hist, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (SITE_DATA / "latest.json").write_text(json.dumps(out, ensure_ascii=False, default=str), encoding="utf-8")
     return out
 

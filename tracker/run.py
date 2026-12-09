@@ -57,7 +57,7 @@ def _json_default(o):
 def collect_kr(cfg, mk, uni, errors):
     sleep = lambda: krx._sleep(cfg)  # noqa: E731
     bench = mk["benchmarks"]["domestic"]
-    bdays = krx.business_days(bench, 400)
+    bdays = krx.business_days(bench, max(400, int(cfg["data"]["flow_history_bdays"] * 1.5)))
     latest = bdays[-1]
     log.info("최근 거래일 %s", latest.date())
 

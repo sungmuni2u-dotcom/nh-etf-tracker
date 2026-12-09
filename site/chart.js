@@ -379,7 +379,7 @@ function drawThemeFlow(el, t) {
   // ④ 유입 전환(누계가 평균을 위로 뚫은 날) ▲ · 유출 전환 ▼
   let lastLbl = -99;
   st.on.forEach((v, i) => {
-    if (i === 0 || v === st.on[i - 1] || !ok(fm[i])) return;
+    if (i === 0 || v === st.on[i - 1] || !ok(fm[i]) || step < 4) return;   // 긴 기간은 띠 색으로만 (▲▼가 겹쳐 안 보임)
     const cx = x(i).toFixed(1);
     const lbl = v && i - lastLbl >= 8; if (lbl) lastLbl = i;
     if (v) parts.push(`<path d="M${cx},${(fy(f[i]) + 6).toFixed(1)} l6,10 h-12 z" fill="${CH.up}" stroke="#fff" stroke-width="1.2"/>` + (lbl ? `<text x="${cx}" y="${(fy(f[i]) + 28).toFixed(1)}" font-size="10.5" font-weight="700" fill="${CH.up}" text-anchor="middle">유입 전환</text>` : ""));
