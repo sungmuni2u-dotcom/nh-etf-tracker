@@ -244,18 +244,17 @@ function backtestBlock() {
 function usThemeTable() {
   const rows = ((D.global || {}).us_themes || []).map((u) => `<tr><td><b>${esc(u.name)}</b><div class="muted">${u.symbols.map(esc).join(", ")}</div></td>
     <td>${pct(u.excess_20d)}p</td><td>${num(u.value_ratio, 2)}배 · ${u.weeks_up}주</td><td>${u.streak_days}일</td><td>${esc(u.theme)}</td><td>${u.nh_etfs}개</td><td>${u.strong ? '<span class="badge b-in">강세</span>' : '<span class="badge">–</span>'}</td></tr>`).join("");
-  return `<section class="card"><h2>미국 테마 강도 → 국내 연결</h2><span class="muted">미국 테마 ETF의 S&amp;P500 대비 4주 초과수익과 거래대금 추세. 미국에서 먼저 강해진 테마는 국내 선행 신호로 봅니다.</span>
-  <div class="tbl"><table><thead><tr><th>미국 테마</th><th>4주 초과수익</th><th>거래대금 추세</th><th>연속</th><th>국내 연결 테마</th><th>농협 ETF</th><th>판정</th></tr></thead><tbody>${rows || `<tr><td colspan="7">${empty("글로벌 데이터 수집 전")}</td></tr>`}</tbody></table></div></section>`;
+  return `<section class="card"><h2>미국 테마 강도 → 국내 영향</h2><span class="muted">미국 테마 ETF의 S&amp;P500 대비 4주 초과수익과 거래대금 추세. 미국에서 먼저 강해진 테마는 국내 선행 신호로 봅니다.</span>
+  <div class="tbl"><table><thead><tr><th>미국 테마</th><th>4주 초과수익</th><th>거래대금 추세</th><th>연속</th><th>국내 영향 테마</th><th>농협 ETF</th><th>판정</th></tr></thead><tbody>${rows || `<tr><td colspan="7">${empty("글로벌 데이터 수집 전")}</td></tr>`}</tbody></table></div></section>`;
 }
 
 function globalPage() {
   const g = D.global || {};
   const box = (x, extra = "") => tile(esc(x.name), `${num(x.last, 2)} <span style="font-size:14px">${pct(x.chg_1d, 2)}</span>`, `20일 ${pct(x.chg_20d)} · 20일선 ${x.above_ma20 ? "위" : "아래"}${extra}<br><span class="faint">${esc(x.asof || "")}</span>`, spark(x.spark, 160, 36), zkey(histZ(x)));
   const macro = (g.macro || []).filter((m) => m.key !== "vix").map((m) => box(m, ` · ${esc(m.source)}${m.fred_last !== undefined ? ` / FRED ${num(m.fred_last, 2)} (${esc(m.fred_asof)})` : ""}${m.check ? ` · <b>${esc(m.check)}</b>` : ""}`)).join("");
-  const countries = (g.countries || []).map((c) => `<div class="kv"><span>${esc(c.name)}</span><span>20일 ${pct(c.chg_20d)} · 1일 ${pct(c.chg_1d, 2)}</span></div>`).join("");
   $app.innerHTML = `<div class="page-head"><h1>글로벌 · 지표</h1></div><section><div class="sec-title" style="margin-bottom:12px"><h2>미국·국내 지수 · 위험 지표</h2></div><div class="grid small">${(g.indices || []).map((x) => box(x)).join("") || empty("수집 전")}</div></section>
   <section><div class="sec-title" style="margin-bottom:12px"><h2>매크로 · 금리 · 환율 · 금 · 원유</h2></div><div class="grid small">${macro || empty("수집 전")}</div><p class="muted">Yahoo 값을 FRED(공식) 값과 교차 확인합니다. 차이가 크면 '확인 필요'로 표시합니다. FRED 원유·금리는 하루~며칠 늦게 반영됩니다.</p></section>
-  <div class="row">${usThemeTable()}<section class="card"><h2>국가별 흐름</h2>${countries || empty("수집 전")}</section></div>`;
+  ${usThemeTable()}`;
 }
 
 // ───────── 뉴스 ─────────
