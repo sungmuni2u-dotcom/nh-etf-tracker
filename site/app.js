@@ -6,6 +6,8 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const num = (v, d = 1) => (v === null || v === undefined || Number.isNaN(v) ? "–" : Number(v).toLocaleString("ko-KR", { maximumFractionDigits: d, minimumFractionDigits: 0 }));
 const pct = (v, d = 1) => (v === null || v === undefined ? "–" : `<span class="${v > 0 ? "up" : v < 0 ? "down" : ""}">${v > 0 ? "+" : ""}${num(v, d)}%</span>`);
 const eok = (won) => (won === null || won === undefined ? "–" : `${won > 0 ? "+" : ""}${num(won / 1e8, 0)}억`);
+// 시가총액(원) → "1.23조" / "4,567억"
+const capFmt = (won) => (won === null || won === undefined ? "–" : won >= 1e12 ? `${num(won / 1e12, 2)}조` : `${num(won / 1e8, 0)}억`);
 const jo = (won) => (won === null || won === undefined ? "–" : `${won > 0 ? "+" : ""}${num(won / 1e12, 2)}조`);
 const safeUrl = (u) => (/^https?:\/\//i.test(u || "") ? esc(u) : "#");
 
@@ -332,7 +334,7 @@ function settingsView(st) {
 function themeDetail(name) {
   const t = (D.themes || []).find((x) => x.theme === name);
   const etfs = (D.etfs || []).filter((e) => (e.themes || []).includes(name))
-    .sort((a, b) => (b.level || 0) - (a.level || 0) || (b.chg_1d || 0) - (a.chg_1d || 0));
+    .sort((a, b) => (b.mktcap || 0) - (a.mktcap || 0) || (b.level || 0) - (a.level || 0));  // 시가총액 큰 순
   if (!t && !etfs.length) { $app.innerHTML = `<a href="#themes" class="muted">‹ 테마 자금흐름</a>${empty("해당 테마를 찾을 수 없습니다.")}`; return; }
   const w = D.settings.theme.weights;
   const crit = t ? [
@@ -343,6 +345,7 @@ function themeDetail(name) {
   ] : [];
   const rows = etfs.map((e) => `<tr class="clickable" data-href="#etf/${esc(e.code)}">
     <td class="wrap"><b>${esc(e.name)}</b><div class="muted">${esc(e.code)} · ${e.grade}등급${e.tags ? " · " + esc(e.tags) : ""}</div></td>
+    <td>${capFmt(e.mktcap)}</td>
     <td>${num(e.close, 0)}<div>${pct(e.chg_1d, 2)}</div></td>
     <td>${spark(e.spark, 120, 30)}</td>
     <td class="wrap">${verdictBadge(e.verdict)} ${sigBadges(e)}</td>
@@ -356,8 +359,8 @@ function themeDetail(name) {
     <div id="tflow"></div><span class="muted">누계 ${eok(t.flow_cum[t.flow_cum.length - 1] * 1e8)}${t.price_pct ? ` · 테마 주가 ${pct(t.price_pct[t.price_pct.length - 1], 2)}` : ""}</span>` : empty("이 테마는 순매수 자료가 없습니다.")}
     ${(t.top_stocks || []).length ? `<span class="muted">주요 구성종목: ${t.top_stocks.map((x) => esc(x.name)).join(", ")}</span>` : ""}</section>` : ""}
   <section class="card"><div class="card-head"><h2>이 테마의 농협 ETF ${etfs.length}개</h2><span class="muted">행을 누르면 가격 차트</span></div>
-    <div class="tbl"><table><thead><tr><th>ETF</th><th>종가 · 1일</th><th>60일</th><th>판정 · 신호</th><th>이격도${D.settings.signal.disparity_ma}</th><th>RSI</th><th></th></tr></thead>
-    <tbody>${rows || `<tr><td colspan="7">${empty("추적 대상 ETF가 없습니다.")}</td></tr>`}</tbody></table></div></section>
+    <div class="tbl"><table><thead><tr><th>ETF</th><th>시가총액</th><th>종가 · 1일</th><th>60일</th><th>판정 · 신호</th><th>이격도${D.settings.signal.disparity_ma}</th><th>RSI</th><th></th></tr></thead>
+    <tbody>${rows || `<tr><td colspan="8">${empty("추적 대상 ETF가 없습니다.")}</td></tr>`}</tbody></table></div></section>
   ${themeNews(name)}`;
   themeData = t;
   const tf = document.getElementById("tflow");

@@ -28,6 +28,9 @@ def now_kst() -> str:
     return datetime.now(KST).strftime("%Y-%m-%d %H:%M")
 
 
+MKTCAP_FILE = HISTORY / "etf_mktcap.json"
+
+
 def read_json(p):
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
 
@@ -139,6 +142,15 @@ def collect_kr(cfg, mk, uni, errors):
             sleep()
     flows = store.upsert("flows", pd.concat(rows, ignore_index=True) if rows else pd.DataFrame(),
                          ["date", "ticker"], keep_dates=n)
+    # ETF 시가총액 (테마 화면 정렬·표시용). 실패해도 지난 값을 그대로 쓴다
+    try:
+        cap = krx.etf_mktcap(latest)
+        if cap:
+            write_json(MKTCAP_FILE, {"date": latest.strftime("%Y-%m-%d"),
+                                     "cap": {c: cap[c] for c in codes if c in cap}})
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"ETF 시가총액 수집 실패(지난 값 사용): {type(e).__name__}")
+    sleep()
     return prices, pdf, stocks, flows
 
 
@@ -148,6 +160,7 @@ def _spark(s: pd.Series, n=60):
 
 
 def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
+    mktcap = read_json(MKTCAP_FILE).get("cap", {})
     etf_close = prices.pivot_table(index="date", columns="code", values="close").sort_index()
     etf_value = prices.pivot_table(index="date", columns="code", values="value").sort_index()
     ohlc = {k: prices.pivot_table(index="date", columns="code", values=k).sort_index()
@@ -224,6 +237,7 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
             "chg_1d": round(float(df["close"].iloc[-1] / df["close"].iloc[-2] * 100 - 100), 2) if len(df) > 1 else None,
             "spark": _spark(df["close"]),
             "asof": df.index[-1].strftime("%Y-%m-%d"),
+            "mktcap": mktcap.get(u["code"]),
             **{k: v for k, v in j.items()},
         })
 

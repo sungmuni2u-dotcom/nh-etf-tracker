@@ -109,6 +109,18 @@ def market_day(on, market: str) -> pd.DataFrame:
     return out[out["close"] > 0]
 
 
+def etf_mktcap(on) -> dict[str, float]:
+    """그날 ETF 전종목의 시가총액(원). KRX [13101] 전종목 시세 표의 MKTCAP."""
+    stock()  # 로그인
+    from pykrx.website.krx.etx.core import 전종목시세_ETF
+
+    df = 전종목시세_ETF().fetch(ymd(on))
+    if df is None or df.empty or "MKTCAP" not in df:
+        return {}
+    cap = pd.to_numeric(df["MKTCAP"].astype(str).str.replace(",", ""), errors="coerce")
+    return {str(c): float(v) for c, v in zip(df["ISU_SRT_CD"].astype(str), cap) if pd.notna(v) and v > 0}
+
+
 def flows_day(on, market: str) -> pd.DataFrame:
     """하루치 종목별 외국인·기관 순매수 거래대금(원)."""
     parts = {}
