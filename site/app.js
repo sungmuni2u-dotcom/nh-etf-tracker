@@ -159,7 +159,7 @@ function home() {
       <span class="muted">오른쪽 선: 외국인·기관 순매수 ${D.settings.theme.flow_chart_days || 20}일 누계 (빨강 유입 · 파랑 유출)</span>
     </section>
     <section class="card focus">
-      <div class="card-head"><span class="eyebrow" style="color:var(--brand-ink)"><span class="n" style="background:var(--brand)">3</span>오늘의 ETF</span><a href="#signals" class="muted">전체 보기 ›</a></div>
+      <div class="card-head"><span class="eyebrow" style="color:var(--brand-ink)"><span class="n" style="background:var(--brand)">3</span>강세 전환 ETF</span><a href="#signals" class="muted">전체 보기 ›</a></div>
       <div class="list">${picks || empty("강세 전환과 테마 자금유입을 함께 갖춘 ETF가 없습니다.", "해당 ETF 없음")}</div>
       ${watch ? `<span class="muted">신호는 났지만 테마 자금유입이 없는 ETF</span><div class="list">${watch}</div>` : ""}
     </section>
