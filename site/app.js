@@ -135,7 +135,7 @@ function home() {
     return tile(esc(m.name), `${num(m.last, 2)}<span class="muted" style="font-size:13px;font-weight:600"> ${esc(m.unit || "")}</span>`, `20일 ${pct(m.chg_20d)}${m.check && !["일치", "교차 확인 못 함"].includes(m.check) ? ` · <span class="faint">${esc(m.check)}</span>` : ""}`, spark(m.spark, 160, 36), zkey(histZ(m)));
   };
   const alerts = [];
-  if (D.universe && D.universe.stale) alerts.push(`농협 매매가능 목록이 ${D.universe.stale_days}일 지났습니다. 새 엑셀을 uploads 폴더에 올려 주세요.`);
+  if (D.universe && D.universe.stale) alerts.push(`매매가능 ETF 목록이 ${D.universe.stale_days}일 지났습니다. 새 엑셀을 uploads 폴더에 올려 주세요.`);
   const modeName = { kr: "국내", global: "글로벌", all: "전체", site: "화면" };
   Object.entries(D.status || {}).forEach(([k, v]) => {
     if (!v || v.ok !== false) return;
@@ -219,7 +219,7 @@ function signalsPage() {
     <td>${e.ma_order === "정배열" ? '<span class="badge b-ok">정배열</span>' : `<span class="badge">${esc(e.ma_order || "–")}</span>`}</td>
     <td>${!e.aux ? "–" : e.aux.value ? '<span class="badge b-hot">증가</span>' : '<span class="no">–</span>'}</td>
     </tr>`).join("");
-  $app.innerHTML = `${pageHead("기술적 신호", "농협 매매가능 ETF " + (D.etfs || []).length + "개")}<section class="card"><h2>신호 판정</h2>
+  $app.innerHTML = `${pageHead("기술적 신호", "매매가능 ETF " + (D.etfs || []).length + "개")}<section class="card"><h2>신호 판정</h2>
     <div class="muted">각 신호를 따로 판단합니다 (최근 ${D.settings.signal.signal_recent_days}거래일 안에 난 신호 표시).<br>
     강세 ① MACD 0선 위 눌림 후 시그널선 상향 돌파 · ② ${D.settings.signal.disparity_ma}일 이격도가 ETF별 저항값 -${D.settings.signal.disparity_band || 1} 아래에서 저항값 이상으로 확산 (저항값을 못 찾으면 ${D.settings.signal.disparity_base} → ${D.settings.signal.disparity_break}) · ④ RSI ${D.settings.signal.rsi_oversold} 이하 과매도, 상승 다이버전스면 강세 전환<br>
     강세 ⑤ 신고가 직전: 최근 ${D.settings.signal.high_quiet_days}일 신고가 없이 ${D.settings.signal.high_days}일 고점 -${D.settings.signal.high_near_pct}% 이내 + ${D.settings.signal.trend_ma}일선 ${D.settings.signal.trend_ma_days}일 이상 상승 · ⑥ 첫 ${D.settings.signal.high_days}일 신고가 + ${D.settings.signal.trend_ma}일선 상승<br>
@@ -293,10 +293,10 @@ function newsPage() {
 function universePage() {
   const u = D.universe || {};
   const ch = (u.changes || []).slice().reverse().map((c) => `<div class="kv"><span>${esc(c.date)} <b>${esc(c.change)}</b> ${esc(c.name)} (${esc(c.code)})</span></div>`).join("");
-  $app.innerHTML = `${pageHead("목록 · 설정")}<section class="card"><h2>농협 매매가능 ETF 목록</h2>
+  $app.innerHTML = `${pageHead("목록 · 설정")}<section class="card"><h2>매매가능 ETF 목록</h2>
     <div class="kv"><span>기준일</span><span>${esc(u.asof)}${u.stale ? " · 갱신 필요" : ""}</span></div>
     ${Object.entries(u.by_region || {}).map(([k, v]) => `<div class="kv"><span>${esc(k)}</span><span>${v}개</span></div>`).join("")}
-    <p class="muted">업데이트: 농협에서 받은 새 엑셀을 GitHub 저장소의 <b>uploads</b> 폴더에 올리면 자동으로 다시 분류되고, 추가·삭제된 ETF가 알림으로 옵니다.</p>
+    <p class="muted">업데이트: 농협에서 받은 새 엑셀을 GitHub 저장소의 <b>uploads</b> 폴더에 올리면 자동으로 다시 분류되고, 추가·삭제된 ETF는 아래 최근 변경에 표시됩니다.</p>
     <h3>최근 변경</h3>${ch || empty("변경 이력 없음")}</section>
     <section class="card"><h2>설정 · 기준값</h2><span class="muted">config/settings.yaml 의 숫자를 바꾸면 다음 갱신부터 반영됩니다.</span>${settingsView(D.settings)}</section>`;
 }
