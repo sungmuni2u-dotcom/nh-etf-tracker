@@ -293,7 +293,7 @@ function drawEtfChart(el, c, n) {
       ${hasFl && flC[i] !== null ? `<div class="r"><span>구성종목 순매수 (하루)</span><span class="${flD[i] > 0 ? "up" : flD[i] < 0 ? "down" : ""}">${flD[i] > 0 ? "+" : ""}${fmtN(flD[i], 1)}억</span></div><div class="r"><span>순매수 누계 / 20일 평균</span><span>${fmtN(flC[i], 0)} / ${fmtN(flM[i], 0)}억</span></div>` : ""}
       <div class="r"><span>RSI</span><span>${fmtN(d.rsi[i], 1)}</span></div>
       <div class="r"><span>MACD / 시그널</span><span>${fmtN(d.macd[i], 2)} / ${fmtN(d.sig[i], 2)}</span></div>
-      ${(ev[i] || []).map((e) => `<div class="r sig"><span style="color:${e.exit ? "#8DB8FF" : "#FF8A95"}!important">${e.exit ? "↓ 이탈" : "↑ 진입"} · ${e.label}</span></div>`).join("")}`;
+      ${(ev[i] || []).map((e) => `<div class="r sig"><span style="color:${e.exit ? "#8DB8FF" : "#FF8A95"}!important">${e.exit ? "↓ 하락 신호" : "↑ 상승 신호"} · ${e.label}</span></div>`).join("")}`;
     tip.hidden = false;
     const tw = tip.offsetWidth;
     tip.style.left = `${cx + 14 + tw > W ? cx - tw - 14 : cx + 14}px`;
