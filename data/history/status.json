@@ -16,5 +16,16 @@
   "ok": true,
   "errors": [],
   "warnings": []
+ },
+ "global": {
+  "time": "2026-12-10 08:35",
+  "ok": true,
+  "errors": [],
+  "warnings": [
+   "FRED DEXKOUS 교차 확인 생략(접속 지연): ReadTimeout",
+   "FRED DGS10 교차 확인 생략(접속 지연): ReadTimeout",
+   "FRED DCOILWTICO 교차 확인 생략(접속 지연): ReadTimeout",
+   "FRED VIXCLS 교차 확인 생략(접속 지연): ReadTimeout"
+  ]
  }
 }
