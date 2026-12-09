@@ -94,7 +94,7 @@ signal:
 # ── 데이터 수집 ──────────────────────────────────────────────
 data:
   etf_history_days: 1900          # ETF 시세 보관 기간(달력일, 약 5년). 주봉·월봉 차트 · 백테스트용
-  etf_backfill_minutes: 8         # 과거분 다시 받기에 실행당 쓰는 최대 시간(분). 남으면 다음 실행에서 이어서
+  etf_backfill_minutes: 45        # 과거분 다시 받기에 실행당 쓰는 최대 시간(분). 80분 제한 안에서 저장되도록. 남으면 다음 실행에서 이어서
   stock_history_bdays: 130        # 구성종목 시세 보관 기간(거래일)
   flow_history_bdays: 90          # 투자자별 순매수 보관 기간(거래일)
   request_sleep_sec: 0.6          # KRX 요청 간격
