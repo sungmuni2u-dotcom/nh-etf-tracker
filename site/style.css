@@ -178,9 +178,11 @@ td.vcol .badge{margin:2px 0}
 @media (max-width:700px){.card-head h2{white-space:normal}.filters.pbar{overflow-x:auto;max-width:100%;scrollbar-width:none}}
 
 /* ── 가이드 ── */
-.help{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#E8F3FF;color:#1B64DA;font-size:11.5px;font-weight:800;text-decoration:none;vertical-align:middle;margin-left:4px;flex:none}
-.help:hover{background:#1B64DA;color:#fff}
-.help-demo{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#E8F3FF;color:#1B64DA;font-size:11.5px;font-weight:800;align-items:center;justify-content:center}
+.help{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 10px 0 3px;border-radius:999px;background:#E8F3FF;color:#1B64DA;font-size:12.5px;font-weight:700;letter-spacing:-.02em;text-decoration:none;vertical-align:middle;margin-left:8px;flex:none;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(49,130,246,.35);transition:background .15s,color .15s}
+.help i{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#3182F6;color:#fff;font-style:normal;font-size:12px;font-weight:800}
+.help:hover{background:#3182F6;color:#fff}
+.help:hover i{background:#fff;color:#3182F6}
+.help-demo{cursor:default}
 .guide{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:start}
 .gtoc{position:sticky;top:110px;display:flex;flex-direction:column;gap:2px;background:#fff;border-radius:16px;padding:10px}
 .gtoc a{padding:9px 12px;border-radius:10px;color:var(--gray-ink,#4E5968);text-decoration:none;font-size:14px;font-weight:600}
