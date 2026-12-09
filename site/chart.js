@@ -395,6 +395,7 @@ function drawThemeFlow(el, t) {
 
 // 지표 카드 확대 차트: 선 1~2개 + (가격형이면) 20·60일 이동평균, 기준선, 십자선 툴팁.
 // z = {title, unit, dec, d:[날짜], v:[값], v2?, name?, name2?, ma?:bool, refs?:[[값, 라벨]]}
+const ZMA = [[20, "#257de0"], [60, "#f47230"], [120, "#00b894"], [200, "#8B5CF6"]];
 function drawZoom(el, z, n) {
   const W = Math.max(320, el.clientWidth || 800), H = W < 560 ? 280 : 360;
   const PL = 12, PR = 64, PT = 16, PB = 28;
@@ -404,8 +405,9 @@ function drawZoom(el, z, n) {
   // 캔들: 시가·고가·저가가 있으면 종가선 대신 봉으로 그림
   const cdl = z.o && z.h && z.l ? { o: z.o.slice(s0), h: z.h.slice(s0), l: z.l.slice(s0) } : null;
   const sma = (k) => z.v.map((_, i) => (i + 1 < k ? null : z.v.slice(i + 1 - k, i + 1).reduce((a, b) => a + b, 0) / k)).slice(s0);
-  const m20 = z.ma ? sma(20) : null, m60 = z.ma ? sma(60) : null;
-  const vals = [...v, ...(v2 || []), ...(cdl ? [...cdl.h, ...cdl.l] : []), ...(m20 || []), ...(m60 || []), ...(z.refs || []).map((r) => r[0])].filter(ok);
+  // 지표 차트 이동평균: 20 · 60 · 120 · 200일
+  const mas = z.ma ? ZMA.map(([k, col]) => ({ k, col, a: sma(k) })) : [];
+  const vals = [...v, ...(v2 || []), ...(cdl ? [...cdl.h, ...cdl.l] : []), ...mas.flatMap((m) => m.a), ...(z.refs || []).map((r) => r[0])].filter(ok);
   let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.06 || 1; lo -= pad; hi += pad;
   const N = v.length, bw = cdl ? Math.max(1, ((W - PL - PR) / N) * 0.65) : 0;
   const x = (i) => PL + bw / 2 + (N < 2 ? 0 : (i / (N - 1)) * (W - PL - PR - bw)), y = (val) => PT + (1 - (val - lo) / (hi - lo)) * (H - PT - PB);
@@ -415,8 +417,7 @@ function drawZoom(el, z, n) {
   niceTicks(lo, hi, 5).forEach((t) => p.push(`<line x1="${PL}" x2="${W - PR}" y1="${y(t)}" y2="${y(t)}" stroke="${CH.grid}"/><text x="${W - PR + 8}" y="${y(t) + 4}" font-size="11" fill="${CH.sub}">${fmtN(t, z.dec ?? 2)}</text>`));
   (z.refs || []).forEach(([rv, lbl]) => { if (rv < lo || rv > hi) return; p.push(`<line x1="${PL}" x2="${W - PR}" y1="${y(rv)}" y2="${y(rv)}" stroke="${CH.high}" stroke-dasharray="4 3"/><text x="${PL + 4}" y="${y(rv) - 4}" font-size="10.5" fill="${CH.high}">${lbl}</text>`); });
   if (!v2 && !cdl) p.push(`<path d="${path(v)}L${x(N - 1)},${H - PB}L${x(0)},${H - PB}Z" fill="${c1}" opacity=".08"/>`);
-  if (m60) p.push(`<path d="${path(m60)}" fill="none" stroke="${CH.ma[1]}" stroke-width="1.4"/>`);
-  if (m20) p.push(`<path d="${path(m20)}" fill="none" stroke="${CH.ma[0]}" stroke-width="1.4"/>`);
+  mas.slice().reverse().forEach((m) => p.push(`<path d="${path(m.a)}" fill="none" stroke="${m.col}" stroke-width="1.4"/>`));
   if (v2) p.push(`<path d="${path(v2)}" fill="none" stroke="${CH.sig}" stroke-width="2"/>`);
   if (cdl) {
     v.forEach((c, i) => {
@@ -441,7 +442,7 @@ function drawZoom(el, z, n) {
     if (ok(v[i]) && !cdl) { cc.setAttribute("cx", x(i)); cc.setAttribute("cy", y(v[i])); cc.setAttribute("visibility", "visible"); }
     const chg = ok(v[i]) && ok(v[0]) && v[0] !== 0 && !z.noPct ? (v[i] / v[0] - 1) * 100 : null;
     const dd = z.dec ?? 2;
-    tip.innerHTML = `<b>${d[i]}</b>${cdl ? row("시가 · 종가", `${fmtN(cdl.o[i], dd)} · ${fmtN(v[i], dd)}${z.unit ? " " + z.unit : ""}`) + row("고가 · 저가", `${fmtN(cdl.h[i], dd)} · ${fmtN(cdl.l[i], dd)}`) + (i > 0 && ok(v[i - 1]) && v[i - 1] ? row("전일 대비", `<span class="${v[i] > v[i - 1] ? "up" : v[i] < v[i - 1] ? "down" : ""}">${v[i] > v[i - 1] ? "+" : ""}${((v[i] / v[i - 1] - 1) * 100).toFixed(2)}%</span>`) : "") : row(z.name || z.title, `${fmtN(v[i], dd)}${z.unit ? " " + z.unit : ""}`, c1)}${v2 ? row(z.name2, fmtN(v2[i], z.dec ?? 2), CH.sig) : ""}${m20 && ok(m20[i]) ? row("20일 평균", fmtN(m20[i], z.dec ?? 2), CH.ma[0]) : ""}${m60 && ok(m60[i]) ? row("60일 평균", fmtN(m60[i], z.dec ?? 2), CH.ma[1]) : ""}${chg !== null ? row("기간 시작 대비", `<span class="${chg > 0 ? "up" : chg < 0 ? "down" : ""}">${chg > 0 ? "+" : ""}${chg.toFixed(2)}%</span>`) : ""}`;
+    tip.innerHTML = `<b>${d[i]}</b>${cdl ? row("시가 · 종가", `${fmtN(cdl.o[i], dd)} · ${fmtN(v[i], dd)}${z.unit ? " " + z.unit : ""}`) + row("고가 · 저가", `${fmtN(cdl.h[i], dd)} · ${fmtN(cdl.l[i], dd)}`) + (i > 0 && ok(v[i - 1]) && v[i - 1] ? row("전일 대비", `<span class="${v[i] > v[i - 1] ? "up" : v[i] < v[i - 1] ? "down" : ""}">${v[i] > v[i - 1] ? "+" : ""}${((v[i] / v[i - 1] - 1) * 100).toFixed(2)}%</span>`) : "") : row(z.name || z.title, `${fmtN(v[i], dd)}${z.unit ? " " + z.unit : ""}`, c1)}${v2 ? row(z.name2, fmtN(v2[i], z.dec ?? 2), CH.sig) : ""}${mas.filter((m) => ok(m.a[i])).map((m) => row(`${m.k}일선`, fmtN(m.a[i], dd), m.col)).join("")}${chg !== null ? row("기간 시작 대비", `<span class="${chg > 0 ? "up" : chg < 0 ? "down" : ""}">${chg > 0 ? "+" : ""}${chg.toFixed(2)}%</span>`) : ""}`;
     tip.style.display = "block";
     const px = (x(i) / W) * r.width, tw = tip.offsetWidth;
     tip.style.left = `${px + 14 + tw > r.width ? px - tw - 14 : px + 14}px`; tip.style.top = "12px";
