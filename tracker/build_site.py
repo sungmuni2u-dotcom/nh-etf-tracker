@@ -188,7 +188,7 @@ def bust_cache() -> None:
     if not idx.exists():
         return
     html = idx.read_text(encoding="utf-8")
-    for name in ("app.js", "chart.js", "style.css"):
+    for name in ("app.js", "chart.js", "guide.js", "style.css"):
         v = hashlib.md5((site / name).read_bytes()).hexdigest()[:8]
         html = re.sub(rf'{re.escape(name)}(\?v=\w+)?"', f'{name}?v={v}"', html)
     idx.write_text(html, encoding="utf-8")
