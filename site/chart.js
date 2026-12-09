@@ -438,7 +438,7 @@ const UNITS = [["D", "일"], ["W", "주"], ["M", "월"]];
 const UNIT_MA = { D: "일선", W: "주선", M: "개월선" };
 const UNIT_PREV = { D: "전일 대비", W: "전주 대비", M: "전월 대비" };
 function periodBar(prefix, unit, range) {
-  return `<div class="filters">${UNITS.map(([u, l]) => `<button data-${prefix}u="${u}" class="${u === unit ? "on" : ""}">${l}</button>`).join("")}<span class="fsep"></span>${RANGES.map(([m, l]) => `<button data-${prefix}r="${m}" class="${m === range ? "on" : ""}">${l}</button>`).join("")}</div>`;
+  return `<div class="filters pbar">${UNITS.map(([u, l]) => `<button data-${prefix}u="${u}" class="${u === unit ? "on" : ""}">${l}</button>`).join("")}<span class="fsep"></span>${RANGES.map(([m, l]) => `<button data-${prefix}r="${m}" class="${m === range ? "on" : ""}">${l}</button>`).join("")}</div>`;
 }
 // 일봉 → 주봉(월요일 시작 주) · 월봉. 시가=첫날, 고가=최고, 저가=최저, 종가=마지막날, 거래대금=합계
 function periodKey(s, unit) {

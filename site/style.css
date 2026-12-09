@@ -169,3 +169,10 @@ section.card.clickable:hover{box-shadow:0 0 0 2px var(--brand-bg),var(--shadow)}
 /* 판정 · 신호 열: 내용만큼만 차지 (신호가 많으면 줄바꿈) */
 td.vcol{white-space:normal;width:1%;min-width:72px;max-width:230px}
 td.vcol .badge{margin:2px 0}
+/* 기간 버튼(일/주/월 · 1개월~전체): 제목과 한 줄에 들어가게 작게 */
+.filters.pbar{gap:3px;flex-wrap:nowrap}
+.filters.pbar button{font-size:12.5px;padding:6px 9px;white-space:nowrap}
+.filters.pbar .fsep{margin:0 3px}
+.card-head h2{white-space:nowrap}
+.card-head h2 .badge{font-size:11.5px}
+@media (max-width:700px){.card-head h2{white-space:normal}.filters.pbar{overflow-x:auto;max-width:100%;scrollbar-width:none}}
