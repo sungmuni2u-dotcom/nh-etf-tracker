@@ -10,7 +10,7 @@ const OUT = path.join(__dirname, "..", "site", "guide");
   const p = await b.newPage({ viewport: { width: 1180, height: 1000 }, deviceScaleFactor: 1.5 });
   const errs = [];
   p.on("pageerror", (e) => errs.push(e.message));
-  const go = async (hash, wait = 1600) => { await p.goto(`${BASE}/#${hash}`); await p.waitForTimeout(wait); };
+  const go = async (hash, wait = 1600) => { await p.goto(`${BASE}/#${hash}`); await p.addStyleTag({ content: "header{position:static!important}" }); await p.waitForTimeout(wait); };
   const clear = () => p.evaluate(() => document.querySelectorAll(".gmark").forEach((x) => x.remove()));
   // 요소(css 또는 텍스트)를 찾아 그 위치에 번호 표시
   const mark = async (loc, n, fx = 1, fy = 0, dx = -10, dy = -6) => {
