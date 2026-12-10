@@ -19,7 +19,7 @@ macro:
   - {key: wti, name: "원유(WTI)", unit: "$/bbl", yahoo: "CL=F", fred: "DCOILWTICO", tolerance_pct: 3.0}
   - {key: vix, name: "VIX", unit: "", yahoo: "^VIX", fred: "VIXCLS", tolerance_pct: 5.0}
   - {key: jpykrw, name: "원/100엔", unit: "원", yahoo: "JPYKRW=X", scale: 100}
-  - {key: cnykrw, name: "원/위안", unit: "원", yahoo: "CNYKRW=X"}
+  - {key: cnykrw, name: "원/위안", unit: "원", yahoo: "CNY=X", cross: "KRW=X"}
 
 # FRED(미국 연준 경제자료)에서만 받는 금리·신용 지표 (하루 늦게 반영)
 fred_series:

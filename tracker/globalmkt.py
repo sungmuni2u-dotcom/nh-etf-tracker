@@ -14,7 +14,7 @@ import pandas as pd
 import requests
 
 from . import store
-from .config import SITE_DATA
+from .config import HISTORY, SITE_DATA
 from .themes import weeks_up
 
 log = logging.getLogger(__name__)
@@ -67,7 +67,7 @@ def fred(series: str) -> pd.Series:
     last = None
     for attempt in range(2):
         try:
-            r = requests.get(FRED_CSV.format(series), timeout=20,
+            r = requests.get(FRED_CSV.format(series), timeout=40,
                              headers={"User-Agent": "Mozilla/5.0 (nh-etf-tracker)"})
             r.raise_for_status()
             break
@@ -153,6 +153,8 @@ def collect(mk: dict, cfg: dict, errors: list[str], warnings: list[str] | None =
         syms.add(x["symbol"])
     for x in mk["macro"]:
         syms.add(x["yahoo"])
+        if x.get("cross"):
+            syms.add(x["cross"])
     for x in mk["countries"]:
         syms.add(x["symbol"])
     syms.add(mk["us_themes"]["benchmark"])
@@ -170,7 +172,7 @@ def collect(mk: dict, cfg: dict, errors: list[str], warnings: list[str] | None =
     close = px.pivot_table(index="date", columns="symbol", values="close")
     vol = px.pivot_table(index="date", columns="symbol", values="volume")
     # 확대 차트용 장기 시세 → site/data/hist/키.json (화면에서 카드를 누를 때만 받음)
-    zs = {x["symbol"] for x in mk["us_indices"]} | {x["yahoo"] for x in mk["macro"]}
+    zs = {x["symbol"] for x in mk["us_indices"]} | {x["yahoo"] for x in mk["macro"]} | {x["cross"] for x in mk["macro"] if x.get("cross")}
     long = _long_store(px, zs, warnings)
     lc = long.pivot_table(index="date", columns="symbol", values="close") if not long.empty else close
     lpiv = {k: long.pivot_table(index="date", columns="symbol", values=c)
@@ -189,6 +191,16 @@ def collect(mk: dict, cfg: dict, errors: list[str], warnings: list[str] | None =
             out["indices"].append({**x, **_stats(close[x["symbol"]]), "hist": hist(x["key"], x["symbol"])})
 
     for x in mk["macro"]:
+        if x.get("cross"):  # 교차 환율: cross ÷ yahoo (예: 원/위안 = 원/달러 ÷ 위안/달러)
+            if x["cross"] not in close or x["yahoo"] not in close:
+                continue
+            s = (close[x["cross"]] / close[x["yahoo"]]).dropna()
+            hok = False
+            if x["cross"] in lc and x["yahoo"] in lc:
+                _write_hist(x["key"], _hist((lc[x["cross"]] / lc[x["yahoo"]]).dropna(), None, n=LONG_DATES))
+                hok = True
+            out["macro"].append({**x, **_stats(s), "hist": hok, "source": "Yahoo", "check": None})
+            continue
         s = close.get(x["yahoo"])
         if s is None:
             continue
@@ -225,11 +237,17 @@ def collect(mk: dict, cfg: dict, errors: list[str], warnings: list[str] | None =
         out["macro"].append(item)
 
     # FRED 전용 금리·신용 지표: 공식 출처 그대로, 확대 차트용 장기 시세도 함께
+    try:
+        prev = {m["key"]: m for m in json.loads((HISTORY / "global_latest.json").read_text(encoding="utf-8")).get("macro", [])}
+    except Exception:  # noqa: BLE001
+        prev = {}
     for x in mk.get("fred_series", []):
         try:
             f = fred(x["fred"])
         except Exception as e:  # noqa: BLE001
-            warnings.append(f"FRED {x['fred']} 수집 생략(접속 지연): {type(e).__name__}")
+            warnings.append(f"FRED {x['fred']} 수집 생략(접속 지연, 직전 값 유지): {type(e).__name__}")
+            if x["key"] in prev:  # 접속이 막혀도 직전에 받은 값은 계속 보여줌
+                out["macro"].append(prev[x["key"]])
             continue
         if len(f) < 2:
             continue
