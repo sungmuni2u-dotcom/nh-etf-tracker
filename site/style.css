@@ -279,3 +279,13 @@ details.more[open] summary{margin-bottom:6px}
 .card.fit .fbody:not(.ovf) > .list:only-of-type,.card.fit .fbody:not(.ovf) > .list:first-child{flex:1;justify-content:space-between}
 .card.fit .fbody::-webkit-scrollbar{display:none}
 .card.fit .kv{padding:6px 12px;line-height:1.35}.card.fit .kv .muted{line-height:1.35}.card.fit .capv{margin-top:1px}.card.fit .fbody{gap:8px}
+/* 가격차트 정보창: 이름 | 값 정렬 표 (시가·고가 / 저가·종가만 2쌍) */
+.tip.fixed.tg{width:max-content;max-width:calc(100% - 16px);grid-template-columns:auto auto auto auto;column-gap:14px;row-gap:3px;align-items:baseline}
+.tip.fixed.tg .k{color:#4E5968;white-space:nowrap}
+.tip.fixed.tg .k i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.tip.fixed.tg .v{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tip.fixed.tg .v b{font-weight:800}
+.tip.fixed.tg .s3{grid-column:span 3}
+.tip.fixed.tg .hr{grid-column:1/-1;height:1px;background:#E5E8EB;margin:3px 0}
+.tip.fixed.tg .sig{grid-column:1/-1}
+@media (max-width:640px){.tip.fixed.tg{column-gap:8px;row-gap:1px}.tip.fixed.tg .v{white-space:normal}}
