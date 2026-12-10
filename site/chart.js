@@ -30,6 +30,29 @@ function crossY(line, yy, top, bottom) {
 }
 const fmtN = (v, d = 0) => (v === null || v === undefined ? "–" : Number(v).toLocaleString("ko-KR", { maximumFractionDigits: d }));
 
+// '유입 늘어나는 중' 판정 (테마 · 개별 ETF 공통)
+// ① 순매수 누계가 20일 평균 위 ② 최근 20일 순매수가 평소 하루 거래 규모(최근 120일 |하루 순매수| 평균)의 2배 넘게 플러스
+// ③ 3일 이상 이어진 구간만 — 누계가 평평한데 평균 바로 위에 걸쳐 있거나 1~2일 반짝 걸친 경우는 빼기 위해
+function flowOnArr(cum, ma) {
+  const ok = (v) => v !== null && v !== undefined;
+  const n = cum.length, on = new Array(n).fill(false);
+  const daily = cum.map((v, i) => (i > 0 && ok(v) && ok(cum[i - 1]) ? v - cum[i - 1] : null));
+  for (let i = 5; i < n; i++) {
+    if (!ok(cum[i]) || !ok(ma[i]) || cum[i] <= ma[i]) continue;
+    const k = Math.min(20, i);
+    if (!ok(cum[i - k])) continue;
+    const w = daily.slice(Math.max(1, i - 119), i + 1).filter(ok).map(Math.abs);
+    const avg = w.length ? w.reduce((a, b) => a + b, 0) / w.length : 0;
+    on[i] = cum[i] - cum[i - k] > avg * 2 * (k / 20);
+  }
+  for (let i = 0; i < n;) {           // 3일 미만 구간 지우기
+    if (!on[i]) { i++; continue; }
+    let j = i; while (j < n && on[j]) j++;
+    if (j - i < 3) for (let q = i; q < j; q++) on[q] = false;
+    i = j;
+  }
+  return on;
+}
 function drawEtfChart(el, c, n) {
   const N = c.dates.length;
   const s = Math.max(0, N - n);
@@ -56,7 +79,7 @@ function drawEtfChart(el, c, n) {
   const flC = flD.map((v) => { if (v === null || v === undefined) return fstarted ? facc : null; fstarted = true; return (facc += v); });
   const flM = flC.map((_, i) => { const w = flC.slice(Math.max(0, i - 19), i + 1); return i < 19 || w.some((v) => v === null) ? null : w.reduce((a, b) => a + b, 0) / 20; });
   // 유입 늘어나는 날: 누계가 20일 평균 위 (테마 자금흐름 차트와 같은 기준)
-  const flOn = flC.map((v, i) => v !== null && flM[i] !== null && v > flM[i]);
+  const flOn = flowOnArr(flC, flM);
   const flRuns = [];
   { let a = null; flOn.concat([false]).forEach((v, i) => { if (v && a === null) a = i; if (!v && a !== null) { flRuns.push([a, i - 1]); a = null; } }); }
   const W = Math.max(320, el.clientWidth), PL = 6, PR = 58;
@@ -183,7 +206,7 @@ function drawEtfChart(el, c, n) {
     const lineOf = (arr) => { let s = "", pen = false; arr.forEach((v, i) => { if (v === null) { pen = false; return; } s += `${pen ? "L" : "M"}${x(i).toFixed(1)},${FL.y(v).toFixed(1)}`; pen = true; }); return s; };
     parts.push(`<path d="${lineOf(flM)}" fill="none" stroke="${CH.sig}" stroke-width="1.4" stroke-dasharray="5 3"/>`);
     parts.push(`<path d="${lineOf(flC)}" fill="none" stroke="${CH.ink}" stroke-width="1.4"/>`);
-    // 유입 전환(누계가 평균을 위로 뚫은 날) ▲ · 유출 전환 ▼ — 긴 기간은 띠 색으로만
+    // 유입 늘어나는 구간이 시작된 날 ▲ 유입 전환 · 끝난 날 ▼ 유입 둔화 — 긴 기간은 띠 색으로만
     let lastLbl = -1e9;
     if (step >= 4) flOn.forEach((v, i) => {
       if (i === 0 || v === flOn[i - 1] || flM[i] === null || flM[i - 1] === null) return;
@@ -289,12 +312,12 @@ function drawEtfChart(el, c, n) {
   const flowSvg = FLp ? flRuns.map(([a, b]) => {
     const x0 = Math.max(PL, x(a) - step / 2), w = Math.min(W - PR, x(b) + step / 2) - x0;
     return `<rect x="${x0.toFixed(1)}" y="${FLp.top}" width="${w.toFixed(1)}" height="${FLp.h}" fill="rgba(240,68,82,.08)"/>`
-      + `<rect x="${x0.toFixed(1)}" y="${(P.top + P.h - 6).toFixed(1)}" width="${w.toFixed(1)}" height="6" rx="1" fill="rgba(240,68,82,.55)"/>`;
+      + `<rect x="${x0.toFixed(1)}" y="${(P.top + P.h + 5).toFixed(1)}" width="${w.toFixed(1)}" height="5" rx="1" fill="rgba(240,68,82,.6)"/>`;   // 가격 칸 바로 아래 여백(봉과 겹치지 않게)
   }).join("") : "";
   const fb = document.getElementById("cflowbadge");
   if (fb) {
     let n = 0; for (let i = len - 1; i >= 0 && flOn[i] === flOn[len - 1]; i--) n++;
-    fb.innerHTML = hasFl && flM[len - 1] !== null ? (flOn[len - 1] ? `<span class="badge b-up">유입 늘어나는 중 · ${n}일째</span>` : `<span class="badge b-down">유입 줄어드는 중 · ${n}일째</span>`) : "";
+    fb.innerHTML = hasFl && flM[len - 1] !== null ? (flOn[len - 1] ? `<span class="badge b-up">유입 늘어나는 중 · ${n}일째</span>` : `<span class="badge">유입 둔화 · ${n}일째</span>`) : "";
   }
   el.innerHTML = `<div class="chart-wrap" style="position:relative">
     <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${c.name} 가격 차트">${bandSvg}${flowSvg}${parts.join("")}
@@ -343,7 +366,7 @@ function drawEtfChart(el, c, n) {
 const TF = { flow: "#191F28", ma: "#f47230", inBand: "rgba(240,68,82,.08)", inFill: "rgba(240,68,82,.30)", outFill: "rgba(49,130,246,.22)" };
 function themeFlowState(t) {
   const f = t.flow_cum || [], fm = t.flow_cum_ma || [];
-  const on = f.map((v, i) => fm[i] !== null && fm[i] !== undefined && v > fm[i]);
+  const on = flowOnArr(f, fm);
   let days = 0;
   for (let i = on.length - 1; i >= 0 && on[i] === on[on.length - 1]; i--) days++;
   return { on, now: on[on.length - 1], days };
@@ -414,7 +437,7 @@ function drawThemeFlow(el, t) {
     parts.push(`<path d="${dm}" fill="none" stroke="${TF.ma}" stroke-width="1.8" stroke-dasharray="5 3"/>`);
   }
   parts.push(`<polyline points="${f.map((v, i) => `${x(i).toFixed(1)},${fy(v).toFixed(1)}`).join(" ")}" fill="none" stroke="${TF.flow}" stroke-width="1.4" stroke-linejoin="round"/>`);
-  // ④ 유입 전환(누계가 평균을 위로 뚫은 날) ▲ · 유출 전환 ▼
+  // ④ 유입 늘어나는 구간 시작 ▲ 유입 전환 · 끝 ▼ 유입 둔화
   let lastLbl = -1e9;   // 글자 겹침 방지: 앞 라벨과 60px 이상 떨어질 때만 "유입 전환" 글자를 붙인다
   st.on.forEach((v, i) => {
     if (i === 0 || v === st.on[i - 1] || !ok(fm[i]) || step < 4) return;   // 긴 기간은 띠 색으로만 (▲▼가 겹쳐 안 보임)
