@@ -35,10 +35,10 @@ const vl = (v) => VL[v] || v;
 const vtxt = (t) => String(t).replace(/매수 검토/g, "과매도 구간").replace(/매도 검토/g, "과매수 구간");
 // 오늘의 ETF 3번 칸: 같은 줄의 1·2번 칸 높이에 맞추고 안쪽만 스크롤
 function fitFocus() {
-  // 오늘의 ETF 3번 칸: 같은 줄의 1·2번 칸 높이에 맞추고 안쪽만 스크롤
+  // 오늘의 ETF 2·3번 칸: 같은 줄의 1번 칸 높이에 맞추고 안쪽만 스크롤
   const fits = [...document.querySelectorAll(".card.fit")];
   if (!fits.length) return;
-  fits.forEach((c) => { c.style.height = "0px"; c.style.overflow = "hidden"; });  // 접어서 1·2번 칸 본래 높이를 잰다
+  fits.forEach((c) => { c.style.height = "0px"; c.style.overflow = "hidden"; });  // 접어서 1번 칸 본래 높이를 잰다
   const hs = fits.map((c) => {
     const peers = [...c.parentElement.children].filter((x) => !x.classList.contains("fit") && Math.abs(x.offsetTop - c.offsetTop) < 4);
     return peers.length ? Math.max(...peers.map((x) => x.offsetHeight)) + "px" : "";
@@ -172,10 +172,11 @@ function home() {
       <div><div class="gauge"><i style="left:${pos}%"></i></div><div class="gauge-lbl"><span>방어</span><span>중립</span><span>공격</span></div></div>
       <div>${parts || empty("지표 수집 전")}</div>
     </section>
-    <section class="card">
+    <section class="card fit">
       <div class="card-head"><span class="eyebrow"><span class="n">2</span>새로 떠오르는 테마 ${help("flow")}</span><a href="#themes" class="muted">전체 보기 ›</a></div>
+      <div class="fbody">
       <div class="list">${rising || empty("돈이 새로 들어오는 테마가 없습니다.", "조용한 날")}</div>
-      <span class="muted">오른쪽 선: 외국인·기관 순매수 ${D.settings.theme.flow_chart_days || 20}일 누계 (빨강 유입 · 파랑 유출)</span>
+      <span class="muted">오른쪽 선: 외국인·기관 순매수 ${D.settings.theme.flow_chart_days || 20}일 누계 (빨강 유입 · 파랑 유출)</span></div>
     </section>
     <section class="card focus fit">
       <div class="card-head"><span class="eyebrow" style="color:var(--brand-ink)"><span class="n" style="background:var(--brand)">3</span>강세 전환 ETF ${help("process")}</span><a href="#signals" class="muted">전체 보기 ›</a></div>
