@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-10",
- "updated": "2026-12-10 20:22",
+ "updated": "2026-12-11 00:10",
  "themes": [
   {
    "theme": "우주항공·드론",
@@ -112152,6 +112152,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "⑤ 신고가 직전",
+    "days": 153,
+    "date": "2026-04-27"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 214,
+    "date": "2026-01-26"
+   },
    "rsi_zone": null,
    "high_gap": -43.8,
    "trend_days": 0,
@@ -112258,6 +112268,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "② 이격도 확산",
+    "days": 15,
+    "date": "2026-11-19"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 9,
+    "date": "2026-11-27"
+   },
    "rsi_zone": null,
    "high_gap": -41.0,
    "trend_days": 19,
@@ -112364,6 +112384,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 199,
+    "date": "2026-02-19"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 734,
+    "date": "2023-12-04"
+   },
    "rsi_zone": null,
    "high_gap": -26.1,
    "trend_days": 0,
@@ -112470,6 +112500,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 120,
+    "date": "2026-06-17"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 119,
+    "date": "2026-06-18"
+   },
    "rsi_zone": null,
    "high_gap": -54.1,
    "trend_days": 0,
@@ -112576,6 +112616,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 24,
+    "date": "2026-11-06"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 279,
+    "date": "2025-10-22"
+   },
    "rsi_zone": null,
    "high_gap": -43.9,
    "trend_days": 0,
@@ -112683,6 +112733,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 62,
+    "date": "2026-09-09"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 135,
+    "date": "2026-05-26"
+   },
    "rsi_zone": null,
    "high_gap": -42.6,
    "trend_days": 0,
@@ -112790,6 +112850,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 62,
+    "date": "2026-09-09"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 157,
+    "date": "2026-04-21"
+   },
    "rsi_zone": null,
    "high_gap": -43.7,
    "trend_days": 0,
@@ -112896,6 +112966,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 24,
+    "date": "2026-11-06"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 155,
+    "date": "2026-04-23"
+   },
    "rsi_zone": null,
    "high_gap": -56.7,
    "trend_days": 0,
@@ -113002,6 +113082,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 33,
+    "date": "2026-10-26"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 134,
+    "date": "2026-05-27"
+   },
    "rsi_zone": null,
    "high_gap": -47.0,
    "trend_days": 0,
@@ -113108,6 +113198,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 38,
+    "date": "2026-10-19"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 149,
+    "date": "2026-05-04"
+   },
    "rsi_zone": null,
    "high_gap": -41.9,
    "trend_days": 0,
@@ -113215,6 +113315,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 120,
+    "date": "2026-06-17"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 119,
+    "date": "2026-06-18"
+   },
    "rsi_zone": null,
    "high_gap": -54.6,
    "trend_days": 0,
@@ -113321,6 +113431,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 120,
+    "date": "2026-06-17"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 129,
+    "date": "2026-06-04"
+   },
    "rsi_zone": null,
    "high_gap": -51.4,
    "trend_days": 0,
@@ -113427,6 +113547,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 79,
+    "date": "2026-08-14"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 207,
+    "date": "2026-02-04"
+   },
    "rsi_zone": null,
    "high_gap": -15.2,
    "trend_days": 0,
@@ -113533,6 +113663,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 24,
+    "date": "2026-11-06"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 204,
+    "date": "2026-02-09"
+   },
    "rsi_zone": null,
    "high_gap": -53.2,
    "trend_days": 0,
@@ -113639,6 +113779,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "⑤ 신고가 직전",
+    "days": 153,
+    "date": "2026-04-27"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 214,
+    "date": "2026-01-26"
+   },
    "rsi_zone": null,
    "high_gap": -43.9,
    "trend_days": 0,
@@ -113745,6 +113895,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "⑤ 신고가 직전",
+    "days": 148,
+    "date": "2026-05-06"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 390,
+    "date": "2025-05-08"
+   },
    "rsi_zone": null,
    "high_gap": -47.4,
    "trend_days": 0,
@@ -113851,6 +114011,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 117,
+    "date": "2026-06-22"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 135,
+    "date": "2026-05-26"
+   },
    "rsi_zone": null,
    "high_gap": -52.7,
    "trend_days": 0,
@@ -113957,6 +114127,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 46,
+    "date": "2026-10-06"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 149,
+    "date": "2026-05-04"
+   },
    "rsi_zone": null,
    "high_gap": -38.6,
    "trend_days": 0,
@@ -114063,6 +114243,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 119,
+    "date": "2026-06-18"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 117,
+    "date": "2026-06-22"
+   },
    "rsi_zone": null,
    "high_gap": -51.7,
    "trend_days": 0,
@@ -114169,6 +114359,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 38,
+    "date": "2026-10-19"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 152,
+    "date": "2026-04-28"
+   },
    "rsi_zone": null,
    "high_gap": -38.1,
    "trend_days": 0,
@@ -114275,6 +114475,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 38,
+    "date": "2026-10-19"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 149,
+    "date": "2026-05-04"
+   },
    "rsi_zone": null,
    "high_gap": -41.9,
    "trend_days": 0,
@@ -114381,6 +114591,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 120,
+    "date": "2026-06-17"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 135,
+    "date": "2026-05-26"
+   },
    "rsi_zone": null,
    "high_gap": -50.9,
    "trend_days": 0,
@@ -114487,6 +114707,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 119,
+    "date": "2026-06-18"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 153,
+    "date": "2026-04-27"
+   },
    "rsi_zone": null,
    "high_gap": -52.4,
    "trend_days": 0,
@@ -114593,6 +114823,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "⑤ 신고가 직전",
+    "days": 153,
+    "date": "2026-04-27"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 214,
+    "date": "2026-01-26"
+   },
    "rsi_zone": null,
    "high_gap": -44.1,
    "trend_days": 0,
@@ -114699,6 +114939,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "② 이격도 확산",
+    "days": 85,
+    "date": "2026-08-06"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 74,
+    "date": "2026-08-24"
+   },
    "rsi_zone": null,
    "high_gap": -22.7,
    "trend_days": 0,
@@ -114806,6 +115056,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 55,
+    "date": "2026-09-18"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 135,
+    "date": "2026-05-26"
+   },
    "rsi_zone": null,
    "high_gap": -49.4,
    "trend_days": 0,
@@ -114912,6 +115172,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 119,
+    "date": "2026-06-18"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 134,
+    "date": "2026-05-27"
+   },
    "rsi_zone": null,
    "high_gap": -43.5,
    "trend_days": 0,
@@ -115018,6 +115288,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 119,
+    "date": "2026-06-18"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 134,
+    "date": "2026-05-27"
+   },
    "rsi_zone": null,
    "high_gap": -43.3,
    "trend_days": 0,
@@ -115124,6 +115404,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 14,
+    "date": "2026-11-20"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 148,
+    "date": "2026-05-06"
+   },
    "rsi_zone": null,
    "high_gap": -41.6,
    "trend_days": 0,
@@ -115230,6 +115520,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 119,
+    "date": "2026-06-18"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 134,
+    "date": "2026-05-27"
+   },
    "rsi_zone": null,
    "high_gap": -43.1,
    "trend_days": 0,
@@ -115336,6 +115636,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 24,
+    "date": "2026-11-06"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 155,
+    "date": "2026-04-23"
+   },
    "rsi_zone": null,
    "high_gap": -51.8,
    "trend_days": 0,
@@ -115442,6 +115752,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "② 이격도 확산",
+    "days": 72,
+    "date": "2026-08-26"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 610,
+    "date": "2024-06-10"
+   },
    "rsi_zone": null,
    "high_gap": -15.8,
    "trend_days": 0,
@@ -115548,6 +115868,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 13,
+    "date": "2026-11-23"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 154,
+    "date": "2026-04-24"
+   },
    "rsi_zone": null,
    "high_gap": -40.0,
    "trend_days": 0,
@@ -115654,6 +115984,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 29,
+    "date": "2026-10-30"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 70,
+    "date": "2026-08-28"
+   },
    "rsi_zone": null,
    "high_gap": -20.9,
    "trend_days": 0,
@@ -115760,6 +116100,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 119,
+    "date": "2026-06-18"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 134,
+    "date": "2026-05-27"
+   },
    "rsi_zone": null,
    "high_gap": -44.4,
    "trend_days": 0,
@@ -115866,6 +116216,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 34,
+    "date": "2026-10-23"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 363,
+    "date": "2025-06-18"
+   },
    "rsi_zone": null,
    "high_gap": -35.2,
    "trend_days": 0,
@@ -115972,6 +116332,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "⑤ 신고가 직전",
+    "days": 161,
+    "date": "2026-04-15"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 155,
+    "date": "2026-04-23"
+   },
    "rsi_zone": null,
    "high_gap": -27.0,
    "trend_days": 0,
@@ -116079,6 +116449,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 24,
+    "date": "2026-11-06"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 148,
+    "date": "2026-05-06"
+   },
    "rsi_zone": null,
    "high_gap": -51.2,
    "trend_days": 0,
@@ -116185,6 +116565,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 24,
+    "date": "2026-11-06"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 132,
+    "date": "2026-05-29"
+   },
    "rsi_zone": null,
    "high_gap": -40.9,
    "trend_days": 0,
@@ -116291,6 +116681,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 37,
+    "date": "2026-10-20"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 134,
+    "date": "2026-05-27"
+   },
    "rsi_zone": null,
    "high_gap": -43.6,
    "trend_days": 0,
@@ -116397,6 +116797,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 13,
+    "date": "2026-11-23"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 146,
+    "date": "2026-05-08"
+   },
    "rsi_zone": null,
    "high_gap": -33.6,
    "trend_days": 0,
@@ -116504,6 +116914,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "② 이격도 확산",
+    "days": 48,
+    "date": "2026-10-01"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 153,
+    "date": "2026-04-27"
+   },
    "rsi_zone": null,
    "high_gap": -44.3,
    "trend_days": 0,
@@ -116611,6 +117031,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 24,
+    "date": "2026-11-06"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 156,
+    "date": "2026-04-22"
+   },
    "rsi_zone": null,
    "high_gap": -56.7,
    "trend_days": 0,
@@ -116717,6 +117147,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 63,
+    "date": "2026-09-08"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 152,
+    "date": "2026-04-28"
+   },
    "rsi_zone": null,
    "high_gap": -38.0,
    "trend_days": 0,
@@ -116823,6 +117263,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 135,
+    "date": "2026-05-26"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 131,
+    "date": "2026-06-01"
+   },
    "rsi_zone": null,
    "high_gap": -41.4,
    "trend_days": 0,
@@ -116929,6 +117379,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 119,
+    "date": "2026-06-18"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 136,
+    "date": "2026-05-22"
+   },
    "rsi_zone": null,
    "high_gap": -37.8,
    "trend_days": 0,
@@ -117035,6 +117495,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 136,
+    "date": "2026-05-22"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 143,
+    "date": "2026-05-13"
+   },
    "rsi_zone": null,
    "high_gap": -43.4,
    "trend_days": 0,
@@ -117141,6 +117611,12 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 13,
+    "date": "2026-11-23"
+   },
+   "last_exit": null,
    "rsi_zone": null,
    "high_gap": null,
    "trend_days": 0,
@@ -117247,6 +117723,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 13,
+    "date": "2026-11-23"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 203,
+    "date": "2026-02-10"
+   },
    "rsi_zone": null,
    "high_gap": -20.0,
    "trend_days": 0,
@@ -117353,6 +117839,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 13,
+    "date": "2026-11-23"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 149,
+    "date": "2026-05-04"
+   },
    "rsi_zone": null,
    "high_gap": -33.6,
    "trend_days": 0,
@@ -117459,6 +117955,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 33,
+    "date": "2026-10-26"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 134,
+    "date": "2026-05-27"
+   },
    "rsi_zone": null,
    "high_gap": -40.8,
    "trend_days": 0,
@@ -117565,6 +118071,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 119,
+    "date": "2026-06-18"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 134,
+    "date": "2026-05-27"
+   },
    "rsi_zone": null,
    "high_gap": -43.2,
    "trend_days": 0,
@@ -117671,6 +118187,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 33,
+    "date": "2026-10-26"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 135,
+    "date": "2026-05-26"
+   },
    "rsi_zone": null,
    "high_gap": -41.0,
    "trend_days": 0,
@@ -117777,6 +118303,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 120,
+    "date": "2026-06-17"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 131,
+    "date": "2026-06-01"
+   },
    "rsi_zone": null,
    "high_gap": -41.8,
    "trend_days": 0,
@@ -117883,6 +118419,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 176,
+    "date": "2026-03-25"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 251,
+    "date": "2025-12-01"
+   },
    "rsi_zone": null,
    "high_gap": -51.3,
    "trend_days": 0,
@@ -117989,6 +118535,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 35,
+    "date": "2026-10-22"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 135,
+    "date": "2026-05-26"
+   },
    "rsi_zone": null,
    "high_gap": -43.2,
    "trend_days": 0,
@@ -118095,6 +118651,8 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": null,
+   "last_exit": null,
    "rsi_zone": null,
    "high_gap": null,
    "trend_days": 0,
@@ -118201,6 +118759,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 13,
+    "date": "2026-11-23"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 192,
+    "date": "2026-03-03"
+   },
    "rsi_zone": null,
    "high_gap": -56.4,
    "trend_days": 0,
@@ -118307,6 +118875,12 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 116,
+    "date": "2026-06-23"
+   },
+   "last_exit": null,
    "rsi_zone": null,
    "high_gap": -61.8,
    "trend_days": 0,
@@ -118413,6 +118987,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 119,
+    "date": "2026-06-18"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 135,
+    "date": "2026-05-26"
+   },
    "rsi_zone": null,
    "high_gap": null,
    "trend_days": 0,
@@ -118519,6 +119103,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 14,
+    "date": "2026-11-20"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 208,
+    "date": "2026-02-03"
+   },
    "rsi_zone": null,
    "high_gap": -24.3,
    "trend_days": 0,
@@ -118625,6 +119219,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 23,
+    "date": "2026-11-09"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 154,
+    "date": "2026-04-24"
+   },
    "rsi_zone": null,
    "high_gap": -48.0,
    "trend_days": 0,
@@ -118731,6 +119335,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 119,
+    "date": "2026-06-18"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 135,
+    "date": "2026-05-26"
+   },
    "rsi_zone": null,
    "high_gap": -43.7,
    "trend_days": 0,
@@ -118837,6 +119451,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 142,
+    "date": "2026-05-14"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 204,
+    "date": "2026-02-09"
+   },
    "rsi_zone": null,
    "high_gap": -23.5,
    "trend_days": 0,
@@ -118943,6 +119567,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 33,
+    "date": "2026-10-26"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 134,
+    "date": "2026-05-27"
+   },
    "rsi_zone": null,
    "high_gap": -41.7,
    "trend_days": 0,
@@ -119049,6 +119683,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 24,
+    "date": "2026-11-06"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 131,
+    "date": "2026-06-01"
+   },
    "rsi_zone": null,
    "high_gap": null,
    "trend_days": 0,
@@ -119157,6 +119801,8 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": null,
+   "last_exit": null,
    "rsi_zone": null,
    "high_gap": null,
    "trend_days": 0,
@@ -119263,6 +119909,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 119,
+    "date": "2026-06-18"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 134,
+    "date": "2026-05-27"
+   },
    "rsi_zone": null,
    "high_gap": -43.7,
    "trend_days": 0,
@@ -119369,6 +120025,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 23,
+    "date": "2026-11-09"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 135,
+    "date": "2026-05-26"
+   },
    "rsi_zone": null,
    "high_gap": -39.6,
    "trend_days": 0,
@@ -119476,6 +120142,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 119,
+    "date": "2026-06-18"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 119,
+    "date": "2026-06-18"
+   },
    "rsi_zone": null,
    "high_gap": null,
    "trend_days": 0,
@@ -119583,6 +120259,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "② 이격도 확산",
+    "days": 48,
+    "date": "2026-10-01"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 148,
+    "date": "2026-05-06"
+   },
    "rsi_zone": null,
    "high_gap": -45.4,
    "trend_days": 0,
@@ -119689,6 +120375,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 14,
+    "date": "2026-11-20"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 279,
+    "date": "2025-10-22"
+   },
    "rsi_zone": null,
    "high_gap": -56.1,
    "trend_days": 0,
@@ -119795,6 +120491,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 119,
+    "date": "2026-06-18"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 135,
+    "date": "2026-05-26"
+   },
    "rsi_zone": null,
    "high_gap": -43.6,
    "trend_days": 0,
@@ -119901,6 +120607,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 64,
+    "date": "2026-09-07"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 166,
+    "date": "2026-04-08"
+   },
    "rsi_zone": null,
    "high_gap": -34.8,
    "trend_days": 0,
@@ -120007,6 +120723,12 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 62,
+    "date": "2026-09-09"
+   },
+   "last_exit": null,
    "rsi_zone": null,
    "high_gap": -48.3,
    "trend_days": 0,
@@ -120113,6 +120835,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 135,
+    "date": "2026-05-26"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 363,
+    "date": "2025-06-18"
+   },
    "rsi_zone": null,
    "high_gap": -38.0,
    "trend_days": 0,
@@ -120219,6 +120951,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 13,
+    "date": "2026-11-23"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 132,
+    "date": "2026-05-29"
+   },
    "rsi_zone": null,
    "high_gap": -32.2,
    "trend_days": 0,
@@ -120325,6 +121067,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "① MACD 눌림 후 돌파",
+    "days": 136,
+    "date": "2026-05-22"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 132,
+    "date": "2026-05-29"
+   },
    "rsi_zone": null,
    "high_gap": -40.6,
    "trend_days": 0,
@@ -120431,6 +121183,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 37,
+    "date": "2026-10-20"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 134,
+    "date": "2026-05-27"
+   },
    "rsi_zone": null,
    "high_gap": -45.0,
    "trend_days": 0,
@@ -120537,6 +121299,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "② 이격도 확산",
+    "days": 206,
+    "date": "2026-02-05"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 204,
+    "date": "2026-02-09"
+   },
    "rsi_zone": null,
    "high_gap": -33.1,
    "trend_days": 0,
@@ -120644,6 +121416,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 34,
+    "date": "2026-10-23"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 208,
+    "date": "2026-02-03"
+   },
    "rsi_zone": null,
    "high_gap": -20.1,
    "trend_days": 0,
@@ -120750,6 +121532,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 34,
+    "date": "2026-10-23"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 154,
+    "date": "2026-04-24"
+   },
    "rsi_zone": null,
    "high_gap": -25.9,
    "trend_days": 0,
@@ -120856,6 +121648,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 24,
+    "date": "2026-11-06"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 134,
+    "date": "2026-05-27"
+   },
    "rsi_zone": null,
    "high_gap": -45.9,
    "trend_days": 0,
@@ -120962,6 +121764,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 13,
+    "date": "2026-11-23"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 204,
+    "date": "2026-02-09"
+   },
    "rsi_zone": null,
    "high_gap": -18.7,
    "trend_days": 0,
@@ -121068,6 +121880,16 @@
    },
    "signals": [],
    "entry_count": 0,
+   "last_entry": {
+    "name": "④ RSI 상승 다이버전스",
+    "days": 11,
+    "date": "2026-11-25"
+   },
+   "last_exit": {
+    "name": "③ RSI 하락 다이버전스",
+    "days": 218,
+    "date": "2026-01-20"
+   },
    "rsi_zone": null,
    "high_gap": -40.7,
    "trend_days": 0,
