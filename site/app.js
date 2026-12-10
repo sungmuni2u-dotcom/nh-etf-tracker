@@ -188,7 +188,7 @@ function themeTable(rows, title) {
   if (!rows.length) return `<section class="card"><h2>${title}</h2>${empty("국내 데이터 수집 전입니다.")}</section>`;
   const w = D.settings.theme.weights;
   const GRP = { "유입 확인": "유입 확인 · 자금유입이 이어지는 테마", "유입 초기": "유입 초기 · 자금이 새로 들어오기 시작한 테마", "관찰": "관찰 · 아직 기준을 다 넘지 못한 테마", "이탈": "이탈 · 유입이 끝난 테마" };
-  const body = rows.map((t, i) => `${i === 0 || rows[i - 1].status !== t.status ? `<tr class="grp"><td colspan="11">${statusBadge(t.status)} <span class="muted">${esc((GRP[t.status] || t.status).split(" · ")[1] || "")} · 같은 판정 안에서 점수순</span></td></tr>` : ""}<tr class="clickable" data-href="#theme/${encodeURIComponent(t.theme)}">
+  const body = rows.map((t, i) => `${i === 0 || rows[i - 1].status !== t.status ? `<tr class="grp g-${{"유입 확인":"conf","유입 초기":"early","관찰":"watch","이탈":"out"}[t.status] || "watch"}"><td colspan="11"><b class="g-t">${esc(t.status)}</b><span class="g-n">${rows.filter((r) => r.status === t.status).length}개</span><span class="g-d">${esc((GRP[t.status] || t.status).split(" · ")[1] || "")} · 같은 판정 안에서 점수순</span></td></tr>` : ""}<tr class="clickable" data-href="#theme/${encodeURIComponent(t.theme)}">
     <td class="rank">${t.rank}</td><td><b>${esc(t.theme)}</b><div class="muted">${esc(t.region)} · ${esc(t.basis)} 기준${t.n_stocks ? " " + t.n_stocks + "종목" : ""}</div><div class="m-only">${statusBadge(t.status)}</div></td>
     <td>${scoreBar(t.score)}</td>
     <td>${ox(t.criteria.value_trend)} ${num(t.value_ratio, 2)}배 · ${t.weeks_up}주</td>
