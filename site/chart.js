@@ -3,7 +3,7 @@
 // 패널: 캔들(시가·고가·저가·종가)+이동평균 / 거래대금 / RSI / MACD. 축은 패널마다 하나씩, 가로 축(날짜)은 공유.
 
 const CH = {
-  ink: "#191F28", sub: "#5B6573", upT: "#D6303F", downT: "#1B64DA", grid: "#EEF0F3", line: "#E5E8EB",
+  ink: "#191F28", sub: "#5B6573", upT: "#CC2B3A", downT: "#1B64DA", grid: "#EEF0F3", line: "#E5E8EB",
   ma: ["#257de0", "#f47230", "#00b894"],          // 이동평균 단기(25) · 중기(75) · 장기(100)
   high: "#6B7684", trap: "rgba(139,149,161,.16)", run: "rgba(240,68,82,.09)",
   up: "#F04452", down: "#3182F6", bar: "#C9CED6",
@@ -116,7 +116,7 @@ function drawEtfChart(el, c, n) {
     const a = Math.max(0, t.from - s), b = t.to - s;
     if (b < 0) return;
     parts.push(`<rect x="${(x(a) - step / 2).toFixed(1)}" y="${P.top}" width="${(x(b) - x(a) + step).toFixed(1)}" height="${P.h}" fill="${CH.trap}"/>`);
-    parts.push(`<text x="${x(a).toFixed(1)}" y="${P.top + 24}" font-size="11.5" fill="${CH.sub}">돌파 실패</text>`);
+    parts.push(`<text x="${x(a).toFixed(1)}" y="${P.top + 24}" font-size="12" fill="${CH.sub}">돌파 실패</text>`);
   });
   yAxis(P, niceTicks(P.lo, P.hi, 5), (t) => fmtN(t, t < 100 ? 2 : 0));
   if (candle) {
@@ -268,7 +268,7 @@ function drawEtfChart(el, c, n) {
   }
 
   const bandSvg = runBands.map(([a, b]) => `<rect x="${(x(a) - step / 2).toFixed(1)}" y="${panels[0].top}" width="${(x(b) - x(a) + step).toFixed(1)}" height="${(M.top + M.h - panels[0].top).toFixed(1)}" fill="${CH.run}"/>`
-    + `<text x="${(x(a) + 2).toFixed(1)}" y="${panels[0].top + 11}" font-size="11.5" font-weight="700" fill="${CH.upT}">250일 신고가</text>`).join("");
+    + `<text x="${(x(a) + 2).toFixed(1)}" y="${panels[0].top + 11}" font-size="12" font-weight="700" fill="${CH.upT}">250일 신고가</text>`).join("");
   el.innerHTML = `<div class="chart-wrap" style="position:relative">
     <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${c.name} 가격 차트">${bandSvg}${parts.join("")}
       <line class="xh" x1="0" x2="0" y1="${panels[0].top}" y2="${M.top + M.h}" stroke="#191F28" stroke-opacity=".35" stroke-dasharray="3 3" visibility="hidden"/>
@@ -394,7 +394,7 @@ function drawThemeFlow(el, t) {
     const cx = x(i).toFixed(1);
     const tx = Math.min(W - PR - 24, Math.max(PL + 24, +cx));
     const lbl = v && tx - lastLbl >= 60 && fy(f[i]) + 28 <= FP.top + FP.h - 2; if (lbl) lastLbl = tx;   // 날짜 축에 닿으면 ▲만
-    if (v) parts.push(`<path d="M${cx},${(fy(f[i]) + 6).toFixed(1)} l6,10 h-12 z" fill="${CH.up}" stroke="#fff" stroke-width="1.2"/>` + (lbl ? `<text x="${tx.toFixed(1)}" y="${(fy(f[i]) + 28).toFixed(1)}" font-size="11.5" font-weight="700" fill="${CH.upT}" text-anchor="middle">유입 전환</text>` : ""));
+    if (v) parts.push(`<path d="M${cx},${(fy(f[i]) + 6).toFixed(1)} l6,10 h-12 z" fill="${CH.up}" stroke="#fff" stroke-width="1.2"/>` + (lbl ? `<text x="${tx.toFixed(1)}" y="${(fy(f[i]) + 28).toFixed(1)}" font-size="12" font-weight="700" fill="${CH.upT}" text-anchor="middle">유입 전환</text>` : ""));
     else parts.push(`<path d="M${cx},${(fy(f[i]) - 6).toFixed(1)} l6,-10 h-12 z" fill="${CH.down}" stroke="#fff" stroke-width="1.2"/>`);
   });
   const xt = Math.min(5, Math.floor((W - PL - PR) / 90));
@@ -506,7 +506,7 @@ function drawZoom(el, z, n) {
   const up = v[N - 1] >= v[0], c1 = z.color || (up ? CH.up : CH.down);
   const dd = z.dec ?? 2, p = [];
   niceTicks(lo, hi, 5).forEach((t) => p.push(`<line x1="${PL}" x2="${W - PR}" y1="${y(t)}" y2="${y(t)}" stroke="${CH.grid}"/><text x="${W - PR + 8}" y="${y(t) + 4}" font-size="12" fill="${CH.sub}">${fmtN(t, dd)}</text>`));
-  (z.refs || []).forEach(([rv, lbl, rc]) => { if (rv < lo || rv > hi) return; const col = rc || CH.high; p.push(`<line x1="${PL}" x2="${W - PR}" y1="${y(rv)}" y2="${y(rv)}" stroke="${col}" stroke-width="${rc ? 1.4 : 1}" stroke-dasharray="4 3"/><text x="${PL + 4}" y="${y(rv) - 4}" font-size="11.5" font-weight="${rc ? 700 : 400}" fill="${col}">${lbl}</text>`); });
+  (z.refs || []).forEach(([rv, lbl, rc]) => { if (rv < lo || rv > hi) return; const col = rc || CH.high; p.push(`<line x1="${PL}" x2="${W - PR}" y1="${y(rv)}" y2="${y(rv)}" stroke="${col}" stroke-width="${rc ? 1.4 : 1}" stroke-dasharray="4 3"/><text x="${PL + 4}" y="${y(rv) - 4}" font-size="12" font-weight="${rc ? 700 : 400}" fill="${col}">${lbl}</text>`); });
   if (!v2 && !cdl) p.push(`<path d="${path(v)}L${x(N - 1)},${PT + HP}L${x(0)},${PT + HP}Z" fill="${c1}" opacity=".08"/>`);
   mas.slice().reverse().forEach((m) => p.push(`<path d="${path(m.a)}" fill="none" stroke="${m.col}" stroke-width="1.4"/>`));
   if (v2) p.push(`<path d="${path(v2)}" fill="none" stroke="${CH.sig}" stroke-width="2"/>`);
