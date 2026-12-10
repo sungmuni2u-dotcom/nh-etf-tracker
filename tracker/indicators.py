@@ -426,6 +426,17 @@ def judge(ind: pd.DataFrame, cfg: dict) -> dict:
 
     mp = sorted(cfg["ma_periods"])
     ref = {"value": _value_up(last, cfg)}
+
+    def _last(names: dict) -> dict | None:
+        """가장 최근에 난 신호 이름과 며칠(거래일) 전인지. 신호가 없는 날에도 '얼마나 지났나'를 보여주기 위함."""
+        best = None
+        for k, nm in names.items():
+            idx = np.flatnonzero(np.asarray(ev[k]))
+            if len(idx):
+                days = len(ind) - 1 - int(idx[-1])
+                if best is None or days < best["days"]:
+                    best = {"name": nm, "days": days, "date": ind.index[int(idx[-1])].strftime("%Y-%m-%d")}
+        return best
     return {
         "close": float(last["close"]),
         "disparity": round(float(last["disparity"]), 1),
@@ -440,6 +451,8 @@ def judge(ind: pd.DataFrame, cfg: dict) -> dict:
         "on": on,
         "signals": entry + exits,
         "entry_count": len(entry),
+        "last_entry": _last(ENTRY),
+        "last_exit": _last(EXIT),
         "rsi_zone": "과매수" if overbought else "과매도" if oversold else None,
         "high_gap": None if pd.isna(last["high_gap"]) else round(float(last["high_gap"]), 1),
         "trend_days": int(last["trend_days"]),

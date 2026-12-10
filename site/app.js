@@ -54,6 +54,8 @@ const statusBadge = (s) => {
 };
 const ox = (b) => (b === null || b === undefined ? '<span class="no">–</span>' : b ? '<span class="ok">O</span>' : '<span class="no">X</span>');
 const sigBadges = (e) => (e.signals || []).map((x) => `<span class="badge ${x.startsWith("③") ? "b-event" : "b-up"}">${esc(x)}</span>`).join(" ");
+// 지금 켜진 신호가 없을 때: 마지막 강세 전환이 며칠(거래일) 전이었는지
+const lastSig = (e) => { if ((e.signals || []).length || !e.last_entry) return ""; const n = String(e.last_entry.name || ""), m = n.match(/^[①-⑳]/); return `<div class="faint lastsig" title="마지막 강세 전환: ${esc(n)}">최근 신호 ${m ? m[0] : esc(n)} · ${e.last_entry.days}일 전</div>`; };
 // 순매수 누계 그래프: 0선을 점선으로 그리고, 누계가 + 면 빨강, - 면 파랑
 function flowSpark(vals, w = 110, h = 28) {
   const v = (vals || []).filter((x) => x !== null && x !== undefined);
@@ -73,6 +75,7 @@ const scoreBar = (v) => `<div class="score"><b>${v ?? "–"}</b><span class="bar
 // 카드 클릭 → 확대 차트. ZOOM[key] = drawZoom 에 넘길 시계열(날짜·값)
 const ZOOM = {};
 const zkey = (z) => { if (!z || (!z.src && (!z.d || z.d.length < 2))) return ""; const k = "z" + Object.keys(ZOOM).length; ZOOM[k] = z; return k; };
+const bpTxt = (v) => (v === null || v === undefined ? "–" : `<span class="${v > 0 ? "up" : v < 0 ? "down" : ""}">${v > 0 ? "+" : ""}${num(v, 0)}bp</span>`);
 const tile = (title, val, sub, sp, zk, spl) => `<div class="tile${zk ? " zoomable" : ""}"${zk ? ` data-zoom="${zk}" role="button" tabindex="0" title="클릭하면 확대 차트"` : ""}><span class="t">${title}${zk ? '<span class="zi">⤢</span>' : ""}</span><span class="v${spl ? " vrow" : ""}"><span>${val}</span>${spl ? `<span class="spl">${spl}</span>` : ""}</span>${sp || ""}<span class="s">${sub}</span></div>`;
 // 글로벌·매크로 지표는 장기 시세(약 10년)를 data/hist/키.json 에 따로 두고 카드를 누를 때 받는다
 const histZ = (x, extra = {}) => (x && x.hist ? { title: x.name, unit: x.unit || "", src: `data/hist/${encodeURIComponent(x.key)}.json?v=${encodeURIComponent(D.global_updated || "")}`, ma: true, dec: 2, ...(x.key === "vix" ? { refs: [[20, "20 경계"], [30, "30 공포"]] } : {}), ...extra } : null);
@@ -153,7 +156,7 @@ function home() {
   const mtile = (k) => {
     const m = mac[k];
     if (!m) return tile(k, "–", "수집 전");
-    return tile(esc(m.name), `${num2(m.last)}<span class="muted" style="font-size:13px;font-weight:600"> ${esc(m.unit || "")}</span>`, `20일 전 대비 ${pct(m.chg_20d)}${m.check && !["일치", "교차 확인 못 함"].includes(m.check) ? ` · <span class="faint">${esc(m.check)}</span>` : ""}`, spark(m.spark, 160, 36), zkey(histZ(m)), "60일");
+    return tile(esc(m.name), `${num2(m.last)}<span class="muted" style="font-size:13px;font-weight:600"> ${esc(m.unit || "")}</span>`, `20일 전 대비 ${m.chg_20d_bp !== undefined ? bpTxt(m.chg_20d_bp) : pct(m.chg_20d)}${m.check && !["일치", "교차 확인 못 함"].includes(m.check) ? ` · <span class="faint">${esc(m.check)}</span>` : ""}`, spark(m.spark, 160, 36), zkey(histZ(m)), "60일");
   };
   const alerts = [];
   if (D.universe && D.universe.stale) alerts.push(`매매가능 ETF 목록이 ${D.universe.stale_days}일 지났습니다. 관리자가 목록을 갱신하기 전까지 일부 ETF가 빠지거나 남아 있을 수 있습니다.`);
@@ -182,7 +185,7 @@ function home() {
     <section class="card focus fit">
       <div class="card-head"><span class="eyebrow" style="color:var(--brand-ink)"><span class="n" style="background:var(--brand)">3</span>강세 전환 ETF ${help("process")}</span><a href="#signals" class="muted">전체 보기 ›</a></div>
       <div class="fbody">
-      <div class="list">${picks || empty("강세 전환과 테마 자금유입을 함께 갖춘 ETF가 없습니다.", "오늘 해당 ETF 없음")}</div>
+      <div class="list">${picks || empty("강세 전환과 테마 자금유입을 함께 갖춘 ETF가 없습니다. 하락장이나 횡보장에서는 강세 전환 신호가 드문 것이 정상입니다.", "오늘 해당 ETF 없음")}</div>
       ${watch ? `<span class="muted">신호는 났지만 테마 자금유입이 없는 ETF</span><div class="list">${watch}</div>` : ""}
       ${!picks && !watch && near ? `<span class="muted">참고 · 자금유입 테마의 ETF (아직 강세 전환 신호 없음, 이격도 낮은 순)</span><div class="list">${near}</div>` : ""}
     </div>
@@ -236,10 +239,10 @@ function signalsPage() {
     <td class="wrap"><b>${esc(e.name)}</b><div class="muted">${esc(e.code)} · ${esc(e.region)} · ${e.grade}등급${e.tags ? " · " + esc(e.tags) : ""}</div>
       <div class="muted">${(e.themes || []).map(esc).join(", ")} ${statusBadge(e.theme_status)}</div></td>
     <td>${e.mktcap ? capFmt(e.mktcap) : "–"}</td>
-    <td class="vcol">${verdictBadge(e.verdict)} ${sigBadges(e)}<div class="muted">${(e.reasons || []).map((r) => esc(vtxt(r))).join(" · ")}</div></td>
+    <td class="vcol">${verdictBadge(e.verdict)} ${sigBadges(e)}${lastSig(e)}<div class="muted">${(e.reasons || []).map((r) => esc(vtxt(r))).join(" · ")}</div></td>
     <td>${num(e.close, 0)} ${pct(e.chg_1d, 2)}<div>${spark(e.spark, 90, 22)}</div></td>
     <td><b>${num(e.disparity)}</b><div class="muted">저항 ${num(e.disp_level)}${e.disp_level_auto ? "" : " 기본"}</div></td>
-    <td>${e.high_gap === null || e.high_gap === undefined ? "–" : `<b class="${e.high_gap >= -D.settings.signal.high_near_pct ? "up" : ""}">${num(e.high_gap, 1)}%</b>`}<div class="muted">75일선 ${e.trend_days ?? "–"}일↑</div></td>
+    <td>${e.high_gap === null || e.high_gap === undefined ? "–" : `<b class="${e.high_gap >= -D.settings.signal.high_near_pct ? "up" : ""}">${num(e.high_gap, 1)}%</b>`}<div class="muted">${D.settings.signal.trend_ma ?? 60}일선 ${e.trend_days ?? "–"}일↑</div></td>
     <td>${e.macd_above_zero === undefined ? "–" : ox(e.macd_above_zero)}</td>
     <td>${num(e.rsi)}${e.rsi_zone ? `<div><span class="badge ${e.rsi_zone === "과매수" ? "b-event" : "b-down"}">${esc(e.rsi_zone)}</span></div>` : ""}</td>
     <td>${e.ma_order === "정배열" ? '<span class="badge b-ok">정배열</span>' : `<span class="badge">${esc(e.ma_order || "–")}</span>`}</td>
@@ -251,7 +254,7 @@ function signalsPage() {
     강세 ⑤ 신고가 직전: 최근 ${D.settings.signal.high_quiet_days}일 신고가 없이 ${D.settings.signal.high_days}일 고점 -${D.settings.signal.high_near_pct}% 이내 + ${D.settings.signal.trend_ma}일선 ${D.settings.signal.trend_ma_days}일 이상 상승 · ⑥ 첫 ${D.settings.signal.high_days}일 신고가 + ${D.settings.signal.trend_ma}일선 상승<br>
     과열 경계 ③ RSI ${D.settings.signal.rsi_overbought} 이상 과매수에서 하락 다이버전스 (하락 예고가 아니라 과열 경계) · 이평 배열·거래대금은 참고</div>
     <div class="filters">${groups.map((g) => `<button class="${g === sigFilter ? "on" : ""}" data-f="${esc(g)}">${esc(vl(g))}</button>`).join("")}</div>
-    <div class="tbl"><table><thead><tr><th>ETF · 테마</th><th>시가총액</th><th>판정 · 신호</th><th>종가 · 60일</th><th>이격도${D.settings.signal.disparity_ma}</th><th>250일 고점 대비</th><th>MACD 0선</th><th>RSI</th><th>이평 배열 <span class="faint">참고</span></th><th>거래대금 <span class="faint">참고</span></th></tr></thead><tbody>${body || `<tr><td colspan="10">${empty("해당 ETF 없음")}</td></tr>`}</tbody></table></div></section>
+    <div class="tbl"><table><thead><tr><th>ETF · 테마</th><th>시가총액</th><th>판정 · 신호</th><th>종가 · 60일</th><th>이격도${D.settings.signal.disparity_ma}</th><th>250일 고점 대비</th><th>MACD 0선</th><th>RSI</th><th>이평 배열 <span class="faint">참고</span></th><th>거래대금 <span class="faint">참고</span></th></tr></thead><tbody>${body || `<tr><td colspan="10">${empty(`최근 ${D.settings.signal.signal_recent_days}거래일 안에 이 조건에 해당하는 ETF가 없습니다. 하락장·횡보장에서는 강세 전환 신호가 드뭅니다. 「전체」를 누르면 ETF마다 마지막 강세 전환이 며칠 전이었는지 볼 수 있습니다.`, "해당 ETF 없음")}</td></tr>`}</tbody></table></div></section>
     ${backtestBlock()}`;
   $app.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => { sigFilter = b.dataset.f; signalsPage(); }));
 }
@@ -275,8 +278,8 @@ function backtestBlock() {
 }
 
 // ───────── 시장분석 ─────────
-const BRIEF_GROUPS = [["us", "미국 증시"], ["kr", "국내 증시"], ["fx", "환율 · 달러"], ["rate", "미국 금리"], ["oil", "원유"], ["gold", "금"]];
-const BRIEF_KEYS = { us: ["sp500", "ndx", "sox", "rut", "vix"], kr: ["kospi", "kosdaq"], fx: ["usdkrw", "dxy"], rate: ["us10y"], oil: ["wti"], gold: ["gold"] };
+const BRIEF_GROUPS = [["us", "미국 증시"], ["kr", "국내 증시"], ["fx", "환율 · 달러"], ["rate", "금리 · 신용"], ["oil", "원유"], ["gold", "금"]];
+const BRIEF_KEYS = { us: ["sp500", "ndx", "sox", "rut", "vix"], kr: ["kospi", "kosdaq"], fx: ["usdkrw", "dxy", "jpykrw", "cnykrw"], rate: ["us10y", "us2y", "t10y2y", "hyspread"], oil: ["wti"], gold: ["gold"] };
 const stateBadge = (s) => {
   const t = String(s || "");
   const cls = /상승|강세|반등|회복/.test(t) && !/하락 추세/.test(t) ? "b-up" : /하락|약세|조정|급락/.test(t) ? "b-down" : "";
@@ -288,6 +291,33 @@ const chgCell = (f, k) => {
   return f.chg_unit === "bp" ? `<td><span class="${v > 0 ? "up" : v < 0 ? "down" : ""}">${v > 0 ? "+" : ""}${num(v, 0)}bp</span></td>` : `<td>${pct(v)}</td>`;
 };
 const posBar = (p) => (p === null || p === undefined ? "–" : `<span class="pos1y" title="1년 최저 0 ~ 최고 100 중 ${num(p, 0)}"><i style="left:${Math.max(0, Math.min(100, p))}%"></i></span>`);
+// 다가오는 주요 일정 (config/calendar.yaml) : D-n 표시
+function evRows(n) {
+  const today = new Date((D.kr_asof || new Date().toISOString().slice(0, 10)) + "T00:00:00Z");
+  return (D.events || []).slice(0, n).map((e) => {
+    const dd = Math.round((new Date(e.date + "T00:00:00Z") - today) / 864e5);
+    return `<div class="kv ev"><span><span class="badge ${e.region === "한국" ? "b-in" : "b-review"}">${esc(e.region || "")}</span> ${esc(e.title)}</span><span class="muted" style="white-space:nowrap">${esc(e.date.slice(5).replace("-", "/"))} · <b>${dd <= 0 ? "오늘" : "D-" + dd}</b></span></div>`;
+  }).join("");
+}
+// 테마 강약: 1주·1개월 테마 가격 변화(구성 ETF 평균)와 자금흐름 판정
+function themeStrength(n) {
+  const ch = (p, k) => (p && p.length > k ? ((1 + p[p.length - 1] / 100) / (1 + p[p.length - 1 - k] / 100) - 1) * 100 : null);
+  const rows = (D.themes || []).filter((t) => t.region === "국내").slice(0, n).map((t) => `<tr class="clickable" data-href="#theme/${encodeURIComponent(t.theme)}"><td><b>${esc(t.theme)}</b></td><td>${statusBadge(t.status)}</td><td>${pct(ch(t.price_pct, 5))}</td><td>${pct(ch(t.price_pct, 20))}</td><td>${t.flow_amt !== null && t.flow_amt !== undefined ? `<span class="${t.flow_amt > 0 ? "up" : "down"}">${eok(t.flow_amt)}</span>` : "–"}</td></tr>`).join("");
+  return rows ? `<div class="tbl"><table class="mk-tbl"><thead><tr><th>테마</th><th>판정</th><th>1주</th><th>1개월</th><th>외국인·기관 20일</th></tr></thead><tbody>${rows}</tbody></table></div>` : "";
+}
+// 처음 방문자 안내 (닫으면 이 브라우저에서는 다시 안 보임)
+function welcomeBox() {
+  let seen = false;
+  try { seen = localStorage.getItem("welcome1") === "1"; } catch (e) { /* 저장 불가 브라우저 */ }
+  if (seen) return "";
+  return `<section class="card welcome"><div class="card-head"><h2>처음이신가요? 이렇게 보면 됩니다</h2><button type="button" class="wclose" onclick="try{localStorage.setItem('welcome1','1')}catch(e){};this.closest('.welcome').remove()" aria-label="안내 닫기">닫기 ✕</button></div>
+    <ol class="wsteps">
+      <li><b>시장분석</b> (지금 화면) — 오늘 시장 분위기와 주요 자산 흐름을 먼저 봅니다.</li>
+      <li><a href="#home"><b>오늘의 ETF</b></a> — 3칸(오늘의 국면 · 새로 떠오르는 테마 · 강세 전환 ETF)만 확인합니다.</li>
+      <li>관심 있는 ETF를 눌러 <b>가격 차트</b>와 신호, 구성종목 자금흐름을 확인합니다.</li>
+    </ol>
+    <span class="muted">화면 곳곳의 <span class="help help-demo">?</span> 버튼을 누르면 그 화면 설명으로 갑니다. 처음부터 차근차근 보려면 <a href="#guide/intro">가이드</a>를 읽어 보세요. 갱신 시간표와 색 규칙도 가이드 0장에 있습니다.</span></section>`;
+}
 function marketPage() {
   const B = D.brief || {};
   const F = B.facts || {}, S = F.series || {};
@@ -314,15 +344,21 @@ function marketPage() {
   const countries = (F.countries || []).map((c) => `<tr><td><b>${esc(c.name)}</b></td><td>${pct(c.chg_1d, 2)}</td><td>${pct(c.chg_20d)}</td><td>${c.above_ma60 === null || c.above_ma60 === undefined ? "–" : c.above_ma60 ? '<span class="badge b-up">60일선 위</span>' : '<span class="badge b-down">60일선 아래</span>'}</td></tr>`).join("");
   const src = ai ? `AI 해설 · ${esc(ai.time)} 작성` : "자동 요약 (규칙 문장)";
   const stale = ai && B.updated && ai.time < B.updated ? `<span class="faint">숫자는 ${esc(B.updated)} 기준으로 다시 계산됐고, 해설 문장은 ${esc(ai.time)}에 쓴 것입니다.</span>` : "";
-  $app.innerHTML = `<div class="page-head"><h1>시장분석 ${help("menus/market")}</h1><span class="muted">국내 ${esc(F.kr_asof || "–")} · 글로벌 ${esc((F.global_updated || "–").slice(5))} 갱신 자료 기준</span></div>
+  $app.innerHTML = `${welcomeBox()}<div class="page-head"><h1>시장분석 ${help("menus/market")}</h1><span class="muted">국내 ${esc(F.kr_asof || "–")} · 글로벌 ${esc((F.global_updated || "–").slice(5))} 갱신 자료 기준</span></div>
   <section class="card mk-hero"><div class="card-head"><h2>한눈에 보기</h2><span class="badge ${ai ? "b-brand" : ""}">${src}</span></div>
     <p class="mk-headline">${esc(txt.headline || "")}</p>
     <ul class="mk-list">${list(txt.summary)}</ul>
+    ${ai && (ai.changes || []).length ? `<h3 class="mk-sub">직전 해설 이후 달라진 점</h3><ul class="mk-list">${list(ai.changes)}</ul>` : ""}
     ${stale}
+    ${(B.archive || []).length ? `<details class="more"><summary>지난 해설 보기 (최근 7일)</summary>${B.archive.map((a) => `<div class="mk-arch"><span class="faint">${esc(a.time)}</span><b>${esc(a.headline || "")}</b><ul class="mk-list">${list(a.summary)}</ul></div>`).join("")}</details>` : ""}
     <p class="faint">최종 갱신 자료를 바탕으로 시장 상태를 정리한 참고 정보입니다. 앞으로의 가격을 예측하거나 매수·매도를 권하지 않습니다.</p></section>
   ${ai && ((ai.links || []).length || (ai.watch || []).length) ? `<div class="grid">
     ${(ai.links || []).length ? `<section class="card"><h2>자산 사이 연결</h2><ul class="mk-list">${list(ai.links)}</ul></section>` : ""}
     ${(ai.watch || []).length ? `<section class="card"><h2>지켜볼 부분</h2><ul class="mk-list">${list(ai.watch)}</ul></section>` : ""}</div>` : ""}
+  <div class="mk-grid">
+    <section class="card"><div class="card-head"><h2>다가오는 주요 일정</h2><a href="#news" class="muted">전체 일정 ›</a></div><div class="list">${evRows(6) || empty("등록된 일정이 없습니다.")}</div><span class="faint">FOMC·CPI는 미국 시간 기준이라 한국에서는 다음날 새벽(밤)에 발표됩니다.</span></section>
+    <section class="card"><div class="card-head"><h2>테마 강약 한눈에</h2><a href="#themes" class="muted">테마 자금흐름 ›</a></div>${themeStrength(10) || empty("수집 전")}<span class="faint">1주·1개월 = 테마 ETF 평균 가격 변화 · 외국인·기관 20일 = 구성종목 순매수 합계 · 줄을 누르면 테마 상세</span></section>
+  </div>
   <div class="mk-grid">${BRIEF_GROUPS.map(card).join("")}</div>
   ${countries ? `<section class="card"><h2>주요국 증시</h2><div class="tbl"><table><thead><tr><th>국가</th><th>1일</th><th>1개월(20일)</th><th>추세</th></tr></thead><tbody>${countries}</tbody></table></div></section>` : ""}
   ${flowGuide()}`;
@@ -355,9 +391,13 @@ function usThemeTable(limit) {
 
 function globalPage() {
   const g = D.global || {};
-  const box = (x, extra = "") => tile(esc(x.name), `${num2(x.last)} <span style="font-size:14px">${pct(x.chg_1d, 2)}</span>`, `20일 전 대비 ${pct(x.chg_20d)} · 20일선 ${x.above_ma20 ? "위" : "아래"}${extra}<br><span class="faint">${esc(x.asof || "")}</span>`, spark(x.spark, 160, 36), zkey(histZ(x)), "60일");
+  // 기준일 설명: 미국 시장 지표는 한국보다 하루 늦은 날짜, FRED 지표는 하루~며칠 늦게 반영
+  const US_KEYS = new Set(["sp500", "ndx", "sox", "rut", "vix", "dxy", "us10y", "gold", "wti"]);
+  const asofNote = (x) => (x.source === "FRED" ? " · FRED 공식, 하루~며칠 늦게 반영" : US_KEYS.has(x.key) ? " · 미국 장 마감 기준" : "");
+  const box = (x, extra = "") => tile(esc(x.name), `${num2(x.last)}${x.unit === "%" || x.unit === "%p" ? `<span class="muted" style="font-size:14px;font-weight:600">${esc(x.unit)}</span>` : ""} <span style="font-size:14px">${x.chg_1d_bp !== undefined ? bpTxt(x.chg_1d_bp) : pct(x.chg_1d, 2)}</span>`, `20일 전 대비 ${x.chg_20d_bp !== undefined ? bpTxt(x.chg_20d_bp) : pct(x.chg_20d)} · 20일선 ${x.above_ma20 ? "위" : "아래"}${extra}<br><span class="faint">${esc(x.asof || "")}${asofNote(x)}</span>`, spark(x.spark, 160, 36), zkey(histZ(x)), "60일");
   const chk = (m) => (m.check === "일치" ? ' <span class="faint" title="FRED(공식) 값과 일치">✓FRED</span>' : m.check && m.check !== "교차 확인 못 함" ? ` <span class="badge b-event" title="FRED ${num(m.fred_last, 2)} (${esc(m.fred_asof || "")})">${esc(m.check)}</span>` : "");
-  const macro = (g.macro || []).filter((m) => m.key !== "vix").map((m) => box(m, chk(m))).join("");
+  const MORD = ["usdkrw", "jpykrw", "cnykrw", "us10y", "us2y", "t10y2y", "hyspread", "gold", "wti"];  // 환율 → 금리·신용 → 원자재
+  const macro = (g.macro || []).filter((m) => m.key !== "vix").sort((a, b) => (MORD.indexOf(a.key) + 99) % 99 - (MORD.indexOf(b.key) + 99) % 99).map((m) => box(m, chk(m))).join("");
   $app.innerHTML = `<div class="page-head"><h1>글로벌 · 지표 ${help("menus/global")}</h1></div><section><div class="sec-title" style="margin-bottom:12px"><h2>미국·국내 지수 · 위험 지표</h2></div><div class="grid small">${(g.indices || []).map((x) => box(x)).join("") || empty("수집 전")}</div></section>
   <section><div class="sec-title" style="margin-bottom:12px"><h2>매크로 · 금리 · 환율 · 금 · 원유</h2></div><div class="grid small">${macro || empty("수집 전")}</div><p class="muted">값은 Yahoo 기준이며 FRED(공식) 값과 맞으면 ✓FRED, 차이가 크면 '확인 필요'를 붙입니다. FRED 원유·금리는 하루~며칠 늦게 반영됩니다.</p></section>
   ${usThemeTable()}`;
@@ -381,7 +421,7 @@ function newsPage() {
   const plist = pAll.slice(0, personAll ? 80 : 25).map((p) =>
     `<div class="kv"><span class="wrap"><b>${esc(p.person)}</b> · <a href="${safeUrl(p.link)}" target="_blank" rel="noopener noreferrer">${newsTitle(p)}</a> <span class="muted">${esc(p.source)}</span></span><span class="muted" style="white-space:nowrap">${esc((p.time || "").slice(5))}</span></div>`).join("");
   const market = (n.market || []).slice(0, 20).map((p) => `<div class="kv"><span><span class="badge">${esc(p.label)}</span> <a href="${safeUrl(p.link)}" target="_blank" rel="noopener noreferrer">${newsTitle(p)}</a> <span class="muted">${esc(p.source)}</span></span><span class="muted" style="white-space:nowrap">${esc((p.time || "").slice(5))}</span></div>`).join("");
-  const ev = (D.events || []).map((e) => `<div class="kv"><span>${esc(e.date)} ${esc(e.title)}</span><span class="muted">${esc(e.region || "")}</span></div>`).join("");
+  const ev = evRows(12);
   $app.innerHTML = `${pageHead("뉴스 · 발언", "해석 없이 제목·출처·링크만")}${newsBlock(80)}
   <div class="row top"><section class="card"><h2>주요 인사 발언 (보도 제목) ${help("menus/news")}</h2><span class="muted">해석 없이 보도 제목과 출처만 보여줍니다.</span>
   <div class="filters">${people.map((g) => `<button class="${g === person ? "on" : ""}" data-p="${esc(g)}">${esc(g)}</button>`).join("")}</div>${plist || empty("수집 전")}${!personAll && pAll.length > 25 ? `<button class="more-btn" id="pmore">${pAll.length - 25 > 55 ? 55 : pAll.length - 25}개 더 보기</button>` : ""}</section>
@@ -457,7 +497,7 @@ function themeDetail(name) {
     <td>${capFmt(e.mktcap)}</td>
     <td>${num(e.close, 0)}<div>${pct(e.chg_1d, 2)}</div></td>
     <td>${spark(e.spark, 120, 30)}</td>
-    <td class="wrap">${verdictBadge(e.verdict)} ${sigBadges(e)}</td>
+    <td class="wrap">${verdictBadge(e.verdict)} ${sigBadges(e)}${lastSig(e)}</td>
     <td>${num(e.disparity)}</td><td>${num(e.rsi, 0)}${e.rsi_zone ? ` <span class="badge ${e.rsi_zone === "과매수" ? "b-event" : "b-down"}">${esc(e.rsi_zone)}</span>` : ""}</td>
     <td class="faint">차트 ›</td></tr>`).join("");
   $app.innerHTML = `<a href="#themes" class="muted">‹ 테마 자금흐름</a>
@@ -554,7 +594,7 @@ function etfDetail(code) {
   const stat = (k, v) => `<div class="stat"><span class="muted">${k}</span><b>${v}</b></div>`;
   $app.innerHTML = `<div>${back}</div>
   <div class="page-head"><div><span class="muted">${esc(code)}${e ? ` · ${e.grade}등급 · ${esc(e.region)}` : ""}</span><h1>${esc(e ? e.name : code)}</h1>
-    <div style="margin-top:6px">${e ? `${verdictBadge(e.verdict)} ${sigBadges(e)} ${(e.themes || []).map((th) => `<span class="badge">${esc(th)}</span>`).join(" ")}` : ""}</div></div>
+    <div style="margin-top:6px">${e ? `${verdictBadge(e.verdict)} ${sigBadges(e)} ${(e.themes || []).map((th) => `<span class="badge">${esc(th)}</span>`).join(" ")}${lastSig(e)}` : ""}</div></div>
     ${e ? `<div style="text-align:right"><div class="big">${num(e.close, 0)}</div><div>${pct(e.chg_1d, 2)} <span class="muted">${esc(e.asof || "")}</span></div></div>` : ""}</div>
   ${e ? `<div class="stats">${stat(`이격도${D.settings.signal.disparity_ma}`, num(e.disparity))}${stat("저항 이격도", num(e.disp_level) + (e.disp_level_auto ? ` <span class="muted">고점 ${e.disp_level_n}번</span>` : ' <span class="muted">기본값</span>'))}${stat("RSI", num(e.rsi, 1))}${stat("MACD 0선", e.macd_above_zero ? "위" : "아래")}${stat("거래대금 증가", e.aux && e.aux.value ? "예" : "아니오")}${stat("테마 판정", esc(e.theme_status || "–"))}${stat("250일 고점 대비", e.high_gap === null || e.high_gap === undefined ? "–" : num(e.high_gap, 1) + "%")}${stat(`${D.settings.signal.trend_ma}일선 연속 상승`, (e.trend_days ?? "–") + "일")}</div>` : ""}
   <section class="card">

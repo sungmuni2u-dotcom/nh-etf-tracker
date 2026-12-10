@@ -121,7 +121,8 @@ def _hist(close: pd.Series, ohlc: dict | None = None, n: int = 500) -> dict:
     return out
 
 
-def _stats(close: pd.Series) -> dict:
+def _stats(close: pd.Series, bp: bool = False) -> dict:
+    """bp=True: 금리·스프레드처럼 %로 표시되는 값은 변화를 bp(0.01%p)로도 준다."""
     close = close.dropna()
     if len(close) < 2:
         return {}
@@ -140,6 +141,8 @@ def _stats(close: pd.Series) -> dict:
         "above_ma60": bool(last > ma60) if pd.notna(ma60) else None,
         "asof": close.index[-1].strftime("%Y-%m-%d"),
         "spark": [round(float(x), 4) for x in close.iloc[-60:]],
+        **({"chg_1d_bp": round(float(last - close.iloc[-2]) * 100, 1),
+            "chg_20d_bp": round(float(last - close.iloc[-21]) * 100, 1) if len(close) > 20 else None} if bp else {}),
     }
 
 
@@ -190,10 +193,11 @@ def collect(mk: dict, cfg: dict, errors: list[str], warnings: list[str] | None =
         if s is None:
             continue
         s = s.dropna()
-        scale = 1.0
+        scale = float(x.get("scale", 1.0))  # 예: 엔화는 100엔 기준
+        s = s * scale
         if x["key"] == "us10y" and len(s) and s.iloc[-1] > 20:
             s, scale = s / 10, 0.1
-        item = {**x, **_stats(s), "hist": hist(x["key"], x["yahoo"], scale), "source": "Yahoo", "check": None}
+        item = {**x, **_stats(s, bp=x.get("unit") == "%"), "hist": hist(x["key"], x["yahoo"], scale), "source": "Yahoo", "check": None}
         if x.get("fred"):
             try:
                 f = fred(x["fred"])
@@ -219,6 +223,18 @@ def collect(mk: dict, cfg: dict, errors: list[str], warnings: list[str] | None =
         if item.get("chg_1d") is not None and abs(item["chg_1d"]) > 8 and x["key"] in ("usdkrw", "us10y"):
             item["check"] = "이상값 의심"
         out["macro"].append(item)
+
+    # FRED 전용 금리·신용 지표: 공식 출처 그대로, 확대 차트용 장기 시세도 함께
+    for x in mk.get("fred_series", []):
+        try:
+            f = fred(x["fred"])
+        except Exception as e:  # noqa: BLE001
+            warnings.append(f"FRED {x['fred']} 수집 생략(접속 지연): {type(e).__name__}")
+            continue
+        if len(f) < 2:
+            continue
+        _write_hist(x["key"], _hist(f, None, n=LONG_DATES))
+        out["macro"].append({**x, **_stats(f, bp=True), "hist": True, "source": "FRED", "check": None})
 
     for x in mk["countries"]:
         if x["symbol"] in close:

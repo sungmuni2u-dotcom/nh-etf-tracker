@@ -330,21 +330,21 @@ function drawEtfChart(el, c, n) {
     const chg = prev ? ((d.close[i] / prev - 1) * 100) : null;
     // 정보창: 시가·고가 / 저가·종가는 2쌍, 나머지는 '이름 | 값' 한 줄씩 (값 칸 왼쪽 정렬)
     const cl = (q) => (q > 0 ? "up" : q < 0 ? "down" : "");
-    const k = (lbl, col) => `<span class="k">${col ? `<i style="background:${col}"></i>` : ""}${lbl}</span>`;
-    const one = (lbl, val, col) => `${k(lbl, col)}<span class="v s3">${val}</span>`;
+    const k = (lbl, col, m = "") => `<span class="k${m}">${col ? `<i style="background:${col}"></i>` : ""}${lbl}</span>`;
+    const one = (lbl, val, col, m = "") => `${k(lbl, col, m)}<span class="v s3${m}">${val}</span>`;  // m=" mx": 휴대폰에서는 숨김
     tip.innerHTML = `<b>${d.dates[i]}</b>
-      ${candle ? `${k("시가")}<span class="v">${fmtN(O(i), 2)}</span>${k("고가")}<span class="v">${fmtN(Hi(i), 2)}</span>
-      ${k("저가")}<span class="v">${fmtN(Lo(i), 2)}</span>` : ""}${k("종가")}<span class="v${candle ? "" : " s3"}"><b>${fmtN(d.close[i], 2)}</b>${chg === null ? "" : ` <span class="${cl(chg)}">${chg > 0 ? "+" : ""}${chg.toFixed(2)}%</span>`}</span>
+      ${candle ? `${k("시가", null, " mx")}<span class="v mx">${fmtN(O(i), 2)}</span>${k("고가", null, " mx")}<span class="v mx">${fmtN(Hi(i), 2)}</span>
+      ${k("저가", null, " mx")}<span class="v mx">${fmtN(Lo(i), 2)}</span>` : ""}${k("종가")}<span class="v${candle ? " s3m" : " s3"}"><b>${fmtN(d.close[i], 2)}</b>${chg === null ? "" : ` <span class="${cl(chg)}">${chg > 0 ? "+" : ""}${chg.toFixed(2)}%</span>`}</span>
       <span class="hr"></span>
       ${(c.chart_ma || [20, 60, 120]).map((m, j) => d.ma[j] ? one(`${m}일선`, fmtN(d.ma[j][i], 2), CH.ma[j]) : "").join("")}
-      ${one("250일 고점", `${fmtN(d.high250[i], 2)}${has(d.high250[i]) ? ` <span class="faint">(${(d.close[i] / d.high250[i] * 100 - 100).toFixed(1)}%)</span>` : ""}`, CH.high)}
-      ${one("거래대금", `${fmtN(d.value[i], 1)}억`)}
-      ${hasFl && flC[i] !== null ? one("순매수 (하루)", `<span class="${cl(flD[i])}">${flD[i] > 0 ? "+" : ""}${fmtN(flD[i], 1)}억</span>`) + one("순매수 (누계 / 20일 평균)", `${fmtN(flC[i], 0)} / ${fmtN(flM[i], 0)}억${flOn[i] ? ' <span class="up">· 유입 늘어나는 중</span>' : ""}`) : ""}
+      ${one("250일 고점", `${fmtN(d.high250[i], 2)}${has(d.high250[i]) ? ` <span class="faint">(${(d.close[i] / d.high250[i] * 100 - 100).toFixed(1)}%)</span>` : ""}`, CH.high, " mx")}
+      ${one("거래대금", `${fmtN(d.value[i], 1)}억`, null, " mx")}
+      ${hasFl && flC[i] !== null ? one("순매수 (하루)", `<span class="${cl(flD[i])}">${flD[i] > 0 ? "+" : ""}${fmtN(flD[i], 1)}억</span>`) + one("순매수 (누계 / 20일 평균)", `${fmtN(flC[i], 0)} / ${fmtN(flM[i], 0)}억${flOn[i] ? ' <span class="up">· 유입 늘어나는 중</span>' : ""}`, null, " mx") : ""}
       <span class="hr"></span>
-      ${one(`이격도 기준 (${c.ma_long}일선)`, fmtN(d.mal[i], 2))}
+      ${one(`이격도 기준 (${c.ma_long}일선)`, fmtN(d.mal[i], 2), null, " mx")}
       ${one(`이격도`, `${fmtN(d.disp[i], 1)} <span class="faint">/ 저항 ${fmtN(lvl[i], 1)}${sup ? ` · 지지 ${fmtN(sup[i], 1)}` : ""}</span>`)}
       ${one("RSI", fmtN(d.rsi[i], 1))}
-      ${one("MACD / 시그널", `${fmtN(d.macd[i], 2)} / ${fmtN(d.sig[i], 2)}`)}
+      ${one("MACD / 시그널", `${fmtN(d.macd[i], 2)} / ${fmtN(d.sig[i], 2)}`, null, " mx")}
       ${(ev[i] || []).map((e) => `<span class="sig"><span class="${e.exit ? "down" : "up"}">${e.exit ? "↓ 테마 이탈" : "↑ 강세 전환"} · ${e.label}</span></span>`).join("")}`;
     tip.classList.toggle("at-r", evt.clientX - r.left < r.width / 2);  // 마우스가 왼쪽이면 정보창은 오른쪽 위, 오른쪽이면 왼쪽 위
     tip.hidden = false;

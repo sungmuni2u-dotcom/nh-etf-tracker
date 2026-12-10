@@ -18,6 +18,14 @@ macro:
   - {key: gold, name: "금", unit: "$/oz", yahoo: "GC=F"}
   - {key: wti, name: "원유(WTI)", unit: "$/bbl", yahoo: "CL=F", fred: "DCOILWTICO", tolerance_pct: 3.0}
   - {key: vix, name: "VIX", unit: "", yahoo: "^VIX", fred: "VIXCLS", tolerance_pct: 5.0}
+  - {key: jpykrw, name: "원/100엔", unit: "원", yahoo: "JPYKRW=X", scale: 100}
+  - {key: cnykrw, name: "원/위안", unit: "원", yahoo: "CNYKRW=X"}
+
+# FRED(미국 연준 경제자료)에서만 받는 금리·신용 지표 (하루 늦게 반영)
+fred_series:
+  - {key: us2y, name: "미국 2년 금리", unit: "%", fred: "DGS2"}
+  - {key: t10y2y, name: "미국 금리차(10년-2년)", unit: "%p", fred: "T10Y2Y"}
+  - {key: hyspread, name: "하이일드 스프레드", unit: "%p", fred: "BAMLH0A0HYM2"}
 
 # 국가별 흐름
 countries:

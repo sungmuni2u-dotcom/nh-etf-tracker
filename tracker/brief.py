@@ -26,16 +26,19 @@ MODEL = "claude-opus-5-5"
 GROUPS = [
     ("us", "미국 증시", ["sp500", "ndx", "sox", "rut", "vix"]),
     ("kr", "국내 증시", ["kospi", "kosdaq"]),
-    ("fx", "환율 · 달러", ["usdkrw", "dxy"]),
-    ("rate", "미국 금리", ["us10y"]),
+    ("fx", "환율 · 달러", ["usdkrw", "dxy", "jpykrw", "cnykrw"]),
+    ("rate", "금리 · 신용", ["us10y", "us2y", "t10y2y", "hyspread"]),
     ("oil", "원유", ["wti"]),
     ("gold", "금", ["gold"]),
 ]
 NAMES = {"sp500": "S&P500", "ndx": "나스닥100", "sox": "필라델피아 반도체", "rut": "러셀2000", "vix": "VIX",
          "kospi": "코스피", "kosdaq": "코스닥", "usdkrw": "원/달러", "dxy": "달러인덱스",
-         "us10y": "미국 10년 금리", "wti": "원유(WTI)", "gold": "금"}
-UNITS = {"usdkrw": "원", "us10y": "%", "wti": "달러", "gold": "달러"}
-BP = {"us10y"}          # 변화를 %가 아니라 bp 로 보는 시리즈
+         "us10y": "미국 10년 금리", "wti": "원유(WTI)", "gold": "금",
+         "jpykrw": "원/100엔", "cnykrw": "원/위안", "us2y": "미국 2년 금리",
+         "t10y2y": "미국 금리차(10년-2년)", "hyspread": "하이일드 스프레드"}
+UNITS = {"usdkrw": "원", "us10y": "%", "wti": "달러", "gold": "달러", "jpykrw": "원", "cnykrw": "원",
+         "us2y": "%", "t10y2y": "%p", "hyspread": "%p"}
+BP = {"us10y", "us2y", "t10y2y", "hyspread"}          # 변화를 %가 아니라 bp 로 보는 시리즈
 
 BANNED = re.compile(r"(?<!순)매수(?!세)|(?<!순)매도(?!세)|사세요|파세요|팔아|사야|추천|비중\s*(확대|축소|을 늘|을 줄)|담아|유망|저가\s*매수|목표가|기회(입니다|다)")
 
@@ -99,7 +102,8 @@ def series_facts(key: str) -> dict | None:
         "chg_1d": chg(1), "chg_5d": chg(5), "chg_20d": c20, "chg_60d": c60, "chg_250d": chg(250),
         "chg_unit": "bp" if bp else "%",
         **above, "trend": trend,
-        "from_1y_high": _r((last / hi - 1) * 100, 1), "from_1y_low": _r((last / lo - 1) * 100, 1),
+        "from_1y_high": _r((last - hi) * 100, 0) if bp else _r((last / hi - 1) * 100, 1),   # bp 시리즈는 bp 차이
+        "from_1y_low": _r((last - lo) * 100, 0) if bp else _r((last / lo - 1) * 100, 1),
         "pos_1y": _r((last - lo) / (hi - lo) * 100 if hi > lo else 50, 0),   # 1년 범위 안 위치 (0=최저, 100=최고)
         "vol_ratio": _r(vol20 / vol1y, 2) if vol20 and vol1y else None,      # 최근 20일 변동성 ÷ 1년 보통 수준
         "spark": [_r(x, 4) for x in v[-120:]],
@@ -212,8 +216,10 @@ SCHEMA = {
         "links": {"type": "array", "items": {"type": "string"},
                   "description": "자산 사이 연결이 지금 어떻게 나타나는지 2~4줄 (예: 금리 하락과 달러 약세가 같이 나타남)"},
         "watch": {"type": "array", "items": {"type": "string"}, "description": "앞으로 지켜볼 지표·변수 2~4개 (권유 아님)"},
+        "changes": {"type": "array", "items": {"type": "string"},
+                    "description": "직전 해설과 비교해 달라진 흐름 2~3줄. 직전 해설이 없으면 빈 배열"},
     },
-    "required": ["headline", "summary", "sections", "links", "watch"],
+    "required": ["headline", "summary", "sections", "links", "watch", "changes"],
     "additionalProperties": False,
 }
 
@@ -241,7 +247,7 @@ def _bad(b: dict) -> str | None:
     return m.group(0) if m else None
 
 
-def ai_brief(facts: dict, latest: dict) -> dict | None:
+def ai_brief(facts: dict, latest: dict, prev_ai: dict | None = None) -> dict | None:
     if not os.environ.get("ANTHROPIC_API_KEY"):
         return None
     try:
@@ -252,7 +258,11 @@ def ai_brief(facts: dict, latest: dict) -> dict | None:
     client = anthropic.Anthropic(timeout=240.0)
     user = ("오늘 날짜(한국): " + now().strftime("%Y-%m-%d %H:%M") + "\n\n[숫자]\n"
             + json.dumps(_compact(facts), ensure_ascii=False) + "\n\n[최근 뉴스 제목]\n" + "\n".join(_news_lines(latest))
-            + "\n\n위 자료로 시황을 정리하세요. sections 는 " + ", ".join(f"{g[0]}({g[1]})" for g in GROUPS) + " 를 모두 다룹니다.")
+            + ("\n\n[직전 해설 · " + str(prev_ai.get("time", "")) + "]\n" + json.dumps(
+                {"headline": prev_ai.get("headline"), "summary": prev_ai.get("summary"),
+                 "sections": [{"key": x.get("key"), "state": x.get("state")} for x in prev_ai.get("sections") or []]},
+                ensure_ascii=False) if prev_ai else "\n\n[직전 해설 없음]")
+            + "\n\n위 자료로 시황을 정리하세요. changes 에는 직전 해설과 비교해 달라진 흐름을 씁니다. sections 는 " + ", ".join(f"{g[0]}({g[1]})" for g in GROUPS) + " 를 모두 다룹니다.")
     note = ""
     for attempt in range(2):
         try:
@@ -305,10 +315,15 @@ def _ai_due(prev: dict, mode: str) -> bool:
 def update(mode: str, latest: dict, warnings: list[str] | None = None) -> dict:
     prev = json.loads(BRIEF_FILE.read_text(encoding="utf-8")) if BRIEF_FILE.exists() else {}
     facts = collect_facts(latest)
-    out = {"updated": now().strftime("%Y-%m-%d %H:%M"), "facts": facts, "rule": rule_brief(facts), "ai": prev.get("ai")}
+    out = {"updated": now().strftime("%Y-%m-%d %H:%M"), "facts": facts, "rule": rule_brief(facts), "ai": prev.get("ai"),
+           "archive": prev.get("archive") or []}
     if _ai_due(prev, mode):
-        b = ai_brief(facts, latest)
+        b = ai_brief(facts, latest, prev.get("ai"))
         if b:
+            old = prev.get("ai")
+            if old and old.get("time"):   # 지난 해설은 7일(최대 14개)만 보관: 제목·요약만
+                out["archive"] = ([{"time": old["time"], "headline": old.get("headline"), "summary": old.get("summary")}]
+                                  + out["archive"])[:14]
             out["ai"] = {**b, "time": now().strftime("%Y-%m-%d %H:%M"), "kr_asof": facts.get("kr_asof")}
         elif os.environ.get("ANTHROPIC_API_KEY") and warnings is not None:
             warnings.append("시황 AI 해설을 만들지 못해 이전 해설(또는 규칙 문장)을 표시")
