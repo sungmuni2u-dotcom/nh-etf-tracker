@@ -44,6 +44,8 @@ function fitFocus() {
     return peers.length ? Math.max(...peers.map((x) => x.offsetHeight)) + "px" : "";
   });
   fits.forEach((c, k) => { c.style.height = hs[k]; c.style.overflow = ""; });
+  // 넘칠 때만 아래쪽 흐림 표시, 안 넘치면 줄을 고르게 펼쳐 1번 칸 아래 끝에 맞춘다
+  fits.forEach((c) => { const b = c.querySelector(".fbody"); if (b) { b.classList.remove("ovf"); b.classList.toggle("ovf", b.scrollHeight > b.clientHeight + 1); } });
 }
 addEventListener("resize", () => requestAnimationFrame(fitFocus));
 const statusBadge = (s) => {

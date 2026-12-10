@@ -269,6 +269,8 @@ details.more[open] summary{margin-bottom:6px}
 @media (max-width:640px){.mk-tbl th:nth-child(3),.mk-tbl td:nth-child(3),.mk-tbl th:nth-child(6),.mk-tbl td:nth-child(6){display:none}}
 .b-event-s{background:var(--warn);color:#fff}
 .capv{color:var(--sub);font-size:13.5px;margin-top:3px;white-space:nowrap}.capv b{color:var(--ink);font-weight:700}
-.card.fit .fbody{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;scrollbar-width:none;-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent);padding-bottom:20px}
+.card.fit .fbody{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;scrollbar-width:none}
+.card.fit .fbody.ovf{-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent);padding-bottom:20px}
+.card.fit .fbody:not(.ovf) > .list:only-of-type,.card.fit .fbody:not(.ovf) > .list:first-child{flex:1;justify-content:space-between}
 .card.fit .fbody::-webkit-scrollbar{display:none}
 .card.fit .kv{padding:6px 12px;line-height:1.35}.card.fit .kv .muted{line-height:1.35}.card.fit .capv{margin-top:1px}.card.fit .fbody{gap:8px}
