@@ -289,4 +289,4 @@ details.more[open] summary{margin-bottom:6px}
 .tip.fixed.tg .hr{grid-column:1/-1;height:1px;background:#E5E8EB;margin:3px 0}
 .tip.fixed.tg .sig{grid-column:1/-1}
 @media (max-width:640px){.tip.fixed.tg{column-gap:8px;row-gap:1px}.tip.fixed.tg .v{white-space:normal}}
-.tile .v.vrow{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.tile .v .spl{font-size:12px;font-weight:500;letter-spacing:0;color:var(--sub);white-space:nowrap}
+.tile .v.vrow{display:flex;justify-content:space-between;align-items:baseline;gap:6px}.tile .v .spl{font-size:12px;font-weight:700;letter-spacing:0;color:var(--sub);white-space:nowrap}
