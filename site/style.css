@@ -268,6 +268,6 @@ details.more[open] summary{margin-bottom:6px}
 .mk-tbl .pos1y{width:52px}
 @media (max-width:640px){.mk-tbl th:nth-child(3),.mk-tbl td:nth-child(3),.mk-tbl th:nth-child(6),.mk-tbl td:nth-child(6){display:none}}
 .b-event-s{background:var(--warn);color:#fff}
-.capv{color:var(--ink);font-weight:700;white-space:nowrap}
-.tl{display:flex;align-items:center;gap:5px;white-space:nowrap;min-width:0}.tl .tln{overflow:hidden;text-overflow:ellipsis;min-width:0}.tl .badge,.tl .capv{flex-shrink:0}
-@media (max-width:480px){.hr{font-size:12px;letter-spacing:-.2px}.tl{gap:3px}.tl .badge{padding-left:6px;padding-right:6px}}
+.capv{color:var(--sub);font-size:13.5px;margin-top:3px;white-space:nowrap}.capv b{color:var(--ink);font-weight:700}
+.card.focus .fbody{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:12px;scrollbar-width:none;-webkit-mask-image:linear-gradient(#000 calc(100% - 28px),transparent);mask-image:linear-gradient(#000 calc(100% - 28px),transparent);padding-bottom:20px}
+.card.focus .fbody::-webkit-scrollbar{display:none}

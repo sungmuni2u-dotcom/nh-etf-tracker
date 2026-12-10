@@ -33,6 +33,15 @@ const verdictBadge = (v) => {
 const VL = { "진입 신호": "강세 전환", "매수 검토": "과매도", "매도 검토": "과매수", "이탈 신호": "과열 경계" };
 const vl = (v) => VL[v] || v;
 const vtxt = (t) => String(t).replace(/매수 검토/g, "과매도 구간").replace(/매도 검토/g, "과매수 구간");
+// 오늘의 ETF 3번 칸: 같은 줄의 1·2번 칸 높이에 맞추고 안쪽만 스크롤
+function fitFocus() {
+  const c = document.querySelector(".card.focus");
+  if (!c) return;
+  c.style.height = "0px"; c.style.overflow = "hidden";  // 3번 칸을 접어 1·2번 칸 본래 높이를 잰다
+  const peers = [...c.parentElement.children].filter((x) => x !== c && Math.abs(x.offsetTop - c.offsetTop) < 4);
+  c.style.height = peers.length ? Math.max(...peers.map((x) => x.offsetHeight)) + "px" : ""; c.style.overflow = "";
+}
+addEventListener("resize", () => requestAnimationFrame(fitFocus));
 const statusBadge = (s) => {
   const cls = { "유입 확인": "b-up-s", "유입 초기": "b-up", "이벤트성": "b-event", "이탈": "b-down" }[s] || "";
   return `<span class="badge ${cls}">${esc(s || "–")}</span>`;
@@ -132,7 +141,7 @@ function home() {
   // 3번 칸이 비는 날: 유입 초기·확인 테마에 속한 ETF를 참고로 (신호 대기 · 추천 아님)
   const near = (D.etfs || []).filter((e) => ["유입 확인", "유입 초기"].includes(e.theme_status) && e.disparity != null)
     .sort((a, b) => a.disparity - b.disparity).slice(0, 4)
-    .map((e) => `<div class="kv clickable" data-href="#etf/${esc(e.code)}"><span style="min-width:0;flex:1"><b>${esc(e.name)}</b><div class="muted tl"><span class="tln">${esc((e.themes || []).join(", "))} ·</span>${statusBadge(e.theme_status)}${e.mktcap ? `<span class="capv">(${capFmt(e.mktcap)})</span>` : ""}</div></span><span style="text-align:right">${spark(e.spark, 70, 26)}<span class="muted hr" style="white-space:nowrap">이격도 ${num(e.disparity)} · RSI ${num(e.rsi, 0)}</span></span></div>`).join("");
+    .map((e) => `<div class="kv clickable" data-href="#etf/${esc(e.code)}"><span style="min-width:0"><b>${esc(e.name)}</b><div class="muted">${esc((e.themes || []).join(", "))} · ${statusBadge(e.theme_status)}</div>${e.mktcap ? `<div class="capv">시가총액 <b>${capFmt(e.mktcap)}</b></div>` : ""}</span><span style="text-align:right">${spark(e.spark, 70, 26)}<span class="muted" style="white-space:nowrap">이격도 ${num(e.disparity)} · RSI ${num(e.rsi, 0)}</span></span></div>`).join("");
   const dom = D.domestic || {};
   const mac = Object.fromEntries(((D.global || {}).macro || []).map((m) => [m.key, m]));
   const mtile = (k) => {
@@ -166,9 +175,11 @@ function home() {
     </section>
     <section class="card focus">
       <div class="card-head"><span class="eyebrow" style="color:var(--brand-ink)"><span class="n" style="background:var(--brand)">3</span>강세 전환 ETF ${help("process")}</span><a href="#signals" class="muted">전체 보기 ›</a></div>
+      <div class="fbody">
       <div class="list">${picks || empty("강세 전환과 테마 자금유입을 함께 갖춘 ETF가 없습니다.", "오늘 해당 ETF 없음")}</div>
       ${watch ? `<span class="muted">신호는 났지만 테마 자금유입이 없는 ETF</span><div class="list">${watch}</div>` : ""}
       ${!picks && !watch && near ? `<span class="muted">참고 · 자금유입 테마의 ETF (아직 강세 전환 신호 없음, 이격도 낮은 순)</span><div class="list">${near}</div>` : ""}
+    </div>
     </section>
   </div>
   <div class="sec-title"><h2>시장 지표 ${help("menus/home")}</h2><a href="#global" class="muted">글로벌 · 지표 ›</a></div>
@@ -181,6 +192,7 @@ function home() {
   ${themeTable((D.themes || []).slice(0, 10), "테마 자금유입 상위 10")}
   ${usThemeTable(5)}
   ${newsBlock(5, true)}`;
+  requestAnimationFrame(fitFocus);
 }
 
 // ───────── 테마 ─────────
