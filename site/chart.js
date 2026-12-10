@@ -307,12 +307,11 @@ function drawEtfChart(el, c, n) {
 
   const bandSvg = runBands.map(([a, b]) => `<rect x="${(x(a) - step / 2).toFixed(1)}" y="${panels[0].top}" width="${(x(b) - x(a) + step).toFixed(1)}" height="${(M.top + M.h - panels[0].top).toFixed(1)}" fill="${CH.run}"/>`
     + `<text x="${(x(a) + 2).toFixed(1)}" y="${panels[0].top + 11}" font-size="12" font-weight="700" fill="${CH.upT}">250일 신고가</text>`).join("");
-  // 자금 유입 늘어나는 구간: 순매수 칸 배경 + 가격 칸 아래 띠
+  // 자금 유입 늘어나는 구간: 순매수 칸 배경
   const FLp = pk("flow");
   const flowSvg = FLp ? flRuns.map(([a, b]) => {
     const x0 = Math.max(PL, x(a) - step / 2), w = Math.min(W - PR, x(b) + step / 2) - x0;
-    return `<rect x="${x0.toFixed(1)}" y="${FLp.top}" width="${w.toFixed(1)}" height="${FLp.h}" fill="rgba(240,68,82,.08)"/>`
-      + `<rect x="${x0.toFixed(1)}" y="${(P.top + P.h + 5).toFixed(1)}" width="${w.toFixed(1)}" height="5" rx="1" fill="rgba(240,68,82,.6)"/>`;   // 가격 칸 바로 아래 여백(봉과 겹치지 않게)
+    return `<rect x="${x0.toFixed(1)}" y="${FLp.top}" width="${w.toFixed(1)}" height="${FLp.h}" fill="rgba(240,68,82,.08)"/>`;
   }).join("") : "";
   const fb = document.getElementById("cflowbadge");
   if (fb) {
