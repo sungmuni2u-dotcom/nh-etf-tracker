@@ -246,3 +246,23 @@ details.more[open] summary{margin-bottom:6px}
 .more-btn:hover{background:var(--line)}
 .bt-note{font-size:13.5px;color:var(--warn-ink);background:var(--warn-bg);border-radius:10px;padding:8px 12px}
 .neutral{color:var(--ink2)}
+/* 시장분석 */
+.b-brand{background:var(--brand-bg);color:var(--brand-ink)}
+.mk-hero{gap:10px}
+.mk-headline{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:2px 0 0;line-height:1.45}
+.mk-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;line-height:1.6}
+.mk-grid{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.mk-text{margin:0;line-height:1.65;color:var(--ink2)}
+.mk-flows{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--sub);background:var(--line2);border-radius:10px;padding:8px 12px}
+.mk-flows b{color:var(--ink)}
+.mk-tbl td.r,.mk-tbl th.r{text-align:right}
+.mk-tbl td.r .muted{margin-left:2px}
+.pos1y{position:relative;display:inline-block;width:64px;height:6px;border-radius:3px;background:linear-gradient(90deg,#C9DCFB,#E5E8EB 50%,#FBD3D7);vertical-align:middle}
+.pos1y i{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--ink);border:2px solid #fff;box-shadow:0 0 0 1px var(--ink)}
+.mk-learn p{margin:8px 0 4px;line-height:1.65;color:var(--ink2)}
+@media (max-width:1100px){.mk-grid{grid-template-columns:1fr}}
+@media (max-width:640px){.m-hide{display:none}.mk-headline{font-size:18px}}
+.mk-tbl th,.mk-tbl td{padding-left:7px;padding-right:7px}
+.mk-tbl td{padding-top:11px;padding-bottom:11px}
+.mk-tbl .pos1y{width:52px}
+@media (max-width:640px){.mk-tbl th:nth-child(3),.mk-tbl td:nth-child(3),.mk-tbl th:nth-child(6),.mk-tbl td:nth-child(6){display:none}}

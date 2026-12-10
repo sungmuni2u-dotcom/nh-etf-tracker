@@ -169,6 +169,7 @@ def build() -> dict:
                      "changes": changes},
         "backtest": kr.get("backtest", {}),
         "settings": cfg,
+        "brief": _read(HISTORY / "brief.json"),
     }
     SITE_DATA.mkdir(parents=True, exist_ok=True)
     # 테마 화면 기간 선택용 긴 순매수 이력 (테마 화면을 열 때만 받는다)

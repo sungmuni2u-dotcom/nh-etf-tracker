@@ -256,6 +256,76 @@ function backtestBlock() {
   ${types.some((t) => t.kind === "이탈") ? `<div class="bt-note"><b>③ 약세 전환을 읽는 법:</b> ③은 과열(RSI ${D.settings.signal.rsi_overbought} 이상) 뒤 오르는 힘이 약해지는 모양을 표시합니다. 위 표처럼 과거에는 신호 뒤에도 평균적으로 올랐습니다. '곧 떨어진다'는 예고가 아니라 '과열 구간이니 추격은 조심'하라는 경계 표시로 보세요.</div>` : ""}</section>`;
 }
 
+// ───────── 시장분석 ─────────
+const BRIEF_GROUPS = [["us", "미국 증시"], ["kr", "국내 증시"], ["fx", "환율 · 달러"], ["rate", "미국 금리"], ["oil", "원유"], ["gold", "금"]];
+const BRIEF_KEYS = { us: ["sp500", "ndx", "sox", "rut", "vix"], kr: ["kospi", "kosdaq"], fx: ["usdkrw", "dxy"], rate: ["us10y"], oil: ["wti"], gold: ["gold"] };
+const stateBadge = (s) => {
+  const t = String(s || "");
+  const cls = /상승|강세|반등|회복/.test(t) && !/하락 추세/.test(t) ? "b-up" : /하락|약세|조정|급락/.test(t) ? "b-down" : "";
+  return t ? `<span class="badge ${cls}">${esc(t)}</span>` : "";
+};
+const chgCell = (f, k) => {
+  const v = f[k];
+  if (v === null || v === undefined) return "<td>–</td>";
+  return f.chg_unit === "bp" ? `<td><span class="${v > 0 ? "up" : v < 0 ? "down" : ""}">${v > 0 ? "+" : ""}${num(v, 0)}bp</span></td>` : `<td>${pct(v)}</td>`;
+};
+const posBar = (p) => (p === null || p === undefined ? "–" : `<span class="pos1y" title="1년 최저 0 ~ 최고 100 중 ${num(p, 0)}"><i style="left:${Math.max(0, Math.min(100, p))}%"></i></span>`);
+function marketPage() {
+  const B = D.brief || {};
+  const F = B.facts || {}, S = F.series || {};
+  if (!S || !Object.keys(S).length) { $app.innerHTML = pageHead("시장분석") + empty("다음 자동 갱신 뒤 표시됩니다."); return; }
+  const ai = B.ai && B.ai.sections ? B.ai : null;
+  const txt = ai || B.rule || {};
+  const secText = (k) => (txt.sections || []).find((s) => s.key === k) || ((B.rule || {}).sections || []).find((s) => s.key === k) || {};
+  const card = ([k, title]) => {
+    const fs = (BRIEF_KEYS[k] || []).map((x) => S[x]).filter(Boolean);
+    if (!fs.length) return "";
+    const st = secText(k);
+    const rows = fs.map((f) => {
+      const zk = zkey({ title: f.name, unit: f.unit === "%" ? "%" : f.unit, src: `data/hist/${encodeURIComponent(f.key)}.json?v=${encodeURIComponent(D.global_updated || "")}`, ma: true, dec: 2, ...(f.key === "vix" ? { refs: [[20, "20 경계"], [30, "30 공포"]] } : {}) });
+      return `<tr class="clickable" data-zoom="${zk}" title="클릭하면 확대 차트"><td><b>${esc(f.name)}</b></td><td class="r"><b>${num2(f.last)}</b><span class="muted">${esc(f.unit === "%" ? "%" : f.unit)}</span></td>${chgCell(f, "chg_5d")}${chgCell(f, "chg_20d")}${chgCell(f, "chg_60d")}${chgCell(f, "chg_250d")}<td>${posBar(f.pos_1y)}</td></tr>`;
+    }).join("");
+    const fl = F.flows || {};
+    const flows = k === "kr" && fl.foreign_20d_eok !== null && fl.foreign_20d_eok !== undefined
+      ? `<div class="mk-flows"><span>외국인 20일 <b>${eok(fl.foreign_20d_eok * 1e8)}</b></span><span>기관 20일 <b>${eok(fl.inst_20d_eok * 1e8)}</b></span><span>ADR 코스피 <b>${num(fl.adr_kospi)}</b> · 코스닥 <b>${num(fl.adr_kosdaq)}</b></span></div>` : "";
+    return `<section class="card mk-card"><div class="card-head"><h2>${esc(title)}</h2>${stateBadge(st.state || fs[0].trend)}</div>
+      <p class="mk-text">${esc(st.text || "")}</p>${flows}
+      <div class="tbl"><table class="mk-tbl"><thead><tr><th>지표</th><th class="r">현재</th><th>1주</th><th>1개월</th><th>3개월</th><th>1년</th><th>1년 범위</th></tr></thead><tbody>${rows}</tbody></table></div><span class="faint">기준일 ${esc(fs[0].asof)} · 줄을 누르면 확대 차트 · 1년 범위: 최근 1년 최저(왼쪽)~최고(오른쪽) 중 지금 위치</span></section>`;
+  };
+  const list = (a) => (a || []).map((x) => `<li>${esc(x)}</li>`).join("");
+  const countries = (F.countries || []).map((c) => `<tr><td><b>${esc(c.name)}</b></td><td>${pct(c.chg_1d, 2)}</td><td>${pct(c.chg_20d)}</td><td>${c.above_ma60 === null || c.above_ma60 === undefined ? "–" : c.above_ma60 ? '<span class="badge b-up">60일선 위</span>' : '<span class="badge b-down">60일선 아래</span>'}</td></tr>`).join("");
+  const src = ai ? `AI 해설 · ${esc(ai.time)} 작성` : "자동 요약 (규칙 문장)";
+  const stale = ai && B.updated && ai.time < B.updated ? `<span class="faint">숫자는 ${esc(B.updated)} 기준으로 다시 계산됐고, 해설 문장은 ${esc(ai.time)}에 쓴 것입니다.</span>` : "";
+  $app.innerHTML = `<div class="page-head"><h1>시장분석 ${help("menus/market")}</h1><span class="muted">국내 ${esc(F.kr_asof || "–")} · 글로벌 ${esc((F.global_updated || "–").slice(5))} 갱신 자료 기준</span></div>
+  <section class="card mk-hero"><div class="card-head"><h2>한눈에 보기</h2><span class="badge ${ai ? "b-brand" : ""}">${src}</span></div>
+    <p class="mk-headline">${esc(txt.headline || "")}</p>
+    <ul class="mk-list">${list(txt.summary)}</ul>
+    ${stale}
+    <p class="faint">최종 갱신 자료를 바탕으로 시장 상태를 정리한 참고 정보입니다. 앞으로의 가격을 예측하거나 매수·매도를 권하지 않습니다.</p></section>
+  ${ai && ((ai.links || []).length || (ai.watch || []).length) ? `<div class="grid">
+    ${(ai.links || []).length ? `<section class="card"><h2>자산 사이 연결</h2><ul class="mk-list">${list(ai.links)}</ul></section>` : ""}
+    ${(ai.watch || []).length ? `<section class="card"><h2>지켜볼 부분</h2><ul class="mk-list">${list(ai.watch)}</ul></section>` : ""}</div>` : ""}
+  <div class="mk-grid">${BRIEF_GROUPS.map(card).join("")}</div>
+  ${countries ? `<section class="card"><h2>주요국 증시</h2><div class="tbl"><table><thead><tr><th>국가</th><th>1일</th><th>1개월(20일)</th><th>추세</th></tr></thead><tbody>${countries}</tbody></table></div></section>` : ""}
+  ${flowGuide()}`;
+}
+
+// 시장 흐름 이해하기: 자산 사이의 일반적인 연결 고리 (고정 설명)
+function flowGuide() {
+  const items = [
+    ["금리 → 주식", "금리가 오르면 예금·채권의 매력이 커지고, 기업의 이자 부담과 미래 이익의 현재 가치가 줄어 주식, 특히 성장주(기술주)에 부담이 됩니다. 금리가 내리면 반대로 작용하는 경우가 많습니다. 다만 '경기가 나빠서' 금리가 내리는 경우에는 주식도 함께 약할 수 있습니다."],
+    ["달러 · 환율 → 외국인 수급", "달러가 강해지면(원/달러 상승) 외국인 입장에서는 원화 자산의 가치가 환율만큼 깎이므로 국내 주식을 파는 경향이 있습니다. 원화가 강해지면 외국인 순매수가 늘기 쉽습니다. 수출 기업에는 원/달러 상승이 실적에 도움이 되기도 해, 업종별로 영향이 다릅니다."],
+    ["유가 → 물가 → 금리", "유가가 오르면 운송·생산 비용이 올라 물가를 밀어 올리고, 물가가 높으면 중앙은행이 금리를 낮추기 어려워집니다. 에너지 기업에는 이익 증가 요인이지만, 항공·화학 등 원료를 사는 업종에는 비용 부담입니다."],
+    ["금", "금은 이자가 없는 자산이라 실질금리(금리 - 물가)가 내리거나, 불안감이 커지거나, 달러가 약할 때 강한 경향이 있습니다. 주식과 다르게 움직일 때가 많아 분산 자산으로 쓰입니다."],
+    ["VIX (변동성 지수)", "미국 S&P500 옵션 가격으로 계산한 '앞으로 30일 동안 예상되는 흔들림'입니다. 20 아래면 평온, 20~30은 경계, 30 위는 공포 구간으로 봅니다. 급등은 주로 주가 급락과 함께 나타납니다."],
+    ["미국 증시 → 한국 증시", "한국 증시는 밤사이 미국 증시, 특히 반도체 지수(필라델피아 반도체)의 흐름에 영향을 많이 받습니다. 코스피에서 반도체 대형주 비중이 커서, 반도체 업황이 지수 전체를 좌우하는 경우가 많습니다."],
+    ["외국인 · 기관 수급과 ADR", "외국인·기관 순매수는 큰 자금의 방향을 보여줍니다. ADR(오른 종목 수 ÷ 내린 종목 수)은 지수가 아니라 '얼마나 많은 종목이 함께 오르는지'를 보여줘, 지수는 오르는데 ADR이 낮으면 일부 대형주만 오르는 장이라는 뜻입니다."],
+    ["추세와 1년 범위 위치 읽는 법", "이 화면의 '상승 추세'는 가격이 20일·60일 이동평균선 위에 있고 3개월 변화가 플러스라는 뜻, '하락 추세'는 그 반대입니다. '1년 범위 위치'는 최근 1년 최저가를 0, 최고가를 100으로 놓았을 때 지금 가격의 자리입니다."],
+  ];
+  return `<section class="card"><h2>시장 흐름 이해하기</h2><span class="muted">자산 사이의 일반적인 연결 고리입니다. 시장 상황에 따라 다르게 움직일 때도 많으니, 원리를 이해하는 참고로 보세요.</span>
+  ${items.map(([t, b]) => `<details class="more mk-learn"><summary>${esc(t)}</summary><p>${esc(b)}</p></details>`).join("")}</section>`;
+}
+
 // ───────── 글로벌 ─────────
 function usThemeTable(limit) {
   const all = (D.global || {}).us_themes || [];
@@ -513,7 +583,7 @@ document.addEventListener("click", (ev) => {
   if (r && !ev.target.closest("a,button")) location.hash = r.dataset.href;
 });
 
-const pages = { home, themes: themesPage, signals: signalsPage, global: globalPage, news: newsPage, universe: universePage, guide: () => guidePage("") };
+const pages = { market: marketPage, home, themes: themesPage, signals: signalsPage, global: globalPage, news: newsPage, universe: universePage, guide: () => guidePage("") };
 document.addEventListener("keydown", (ev) => {
   if (ev.key === "Escape") closeZoom();
   else if (ev.key === "Enter" && ev.target.dataset && ev.target.dataset.zoom) openZoom(ev.target.dataset.zoom);
@@ -549,7 +619,7 @@ function refreshData() {
     .then((d) => {
       if (!d || dataSig(d) === dataSig(D)) return;
       D = d; header();
-      if ((location.hash || "").startsWith("#news")) { const y = window.scrollY; route(); window.scrollTo(0, y); }
+      if (/^#(news|market)/.test(location.hash || "")) { const y = window.scrollY; route(); window.scrollTo(0, y); }
     })
     .catch(() => {});
 }

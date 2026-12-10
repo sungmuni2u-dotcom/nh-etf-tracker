@@ -15,7 +15,7 @@ from datetime import date, datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 
-from . import build_site, globalmkt, indicators, krx, news, notify, store, themes
+from . import brief, build_site, globalmkt, indicators, krx, news, notify, store, themes
 from .config import HISTORY, SITE_DATA, markets, settings, universe
 
 log = logging.getLogger("tracker")
@@ -528,7 +528,16 @@ def main(mode: str) -> int:
         status.pop("all", None)
     status[mode] = {"time": now_kst(), "ok": ok, "errors": errors[:50], "warnings": warnings[:50]}
     write_json(STATUS_FILE, status)
-    build_site.build()
+    latest = build_site.build()
+    if mode in ("kr", "global", "all"):      # 시장분석: 숫자는 매번, AI 해설은 하루 두 번
+        try:
+            brief.update(mode, latest, warnings)
+        except Exception as e:  # noqa: BLE001
+            log.exception("시장분석 생성 실패")
+            warnings.append(f"시장분석 생성 실패: {e}")
+        status[mode]["warnings"] = warnings[:50]
+        write_json(STATUS_FILE, status)
+        build_site.build()
 
     # 매시간 도는 글로벌은 실패가 처음 생길 때만 알린다
     if not ok and cfg["notify"]["data_error"] and (mode != "global" or prev_ok):
