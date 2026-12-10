@@ -132,7 +132,7 @@ function home() {
   // 3번 칸이 비는 날: 유입 초기·확인 테마에 속한 ETF를 참고로 (신호 대기 · 추천 아님)
   const near = (D.etfs || []).filter((e) => ["유입 확인", "유입 초기"].includes(e.theme_status) && e.disparity != null)
     .sort((a, b) => a.disparity - b.disparity).slice(0, 4)
-    .map((e) => `<div class="kv clickable" data-href="#etf/${esc(e.code)}"><span style="min-width:0"><b>${esc(e.name)}</b><div class="muted">${esc((e.themes || []).join(", "))} · ${statusBadge(e.theme_status)}</div>${e.mktcap ? `<div class="capv">시가총액 <b>${capFmt(e.mktcap)}</b></div>` : ""}</span><span style="text-align:right">${spark(e.spark, 70, 26)}<span class="muted" style="white-space:nowrap">이격도 ${num(e.disparity)} · RSI ${num(e.rsi, 0)}</span></span></div>`).join("");
+    .map((e) => `<div class="kv clickable" data-href="#etf/${esc(e.code)}"><span style="min-width:0;flex:1"><b>${esc(e.name)}</b><div class="muted tl"><span class="tln">${esc((e.themes || []).join(", "))} ·</span>${statusBadge(e.theme_status)}${e.mktcap ? `<span class="capv">(${capFmt(e.mktcap)})</span>` : ""}</div></span><span style="text-align:right">${spark(e.spark, 70, 26)}<span class="muted hr" style="white-space:nowrap">이격도 ${num(e.disparity)} · RSI ${num(e.rsi, 0)}</span></span></div>`).join("");
   const dom = D.domestic || {};
   const mac = Object.fromEntries(((D.global || {}).macro || []).map((m) => [m.key, m]));
   const mtile = (k) => {
