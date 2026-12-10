@@ -20,7 +20,7 @@
   "warnings": []
  },
  "global": {
-  "time": "2026-12-11 05:38",
+  "time": "2026-12-11 06:38",
   "ok": true,
   "errors": [],
   "warnings": [
@@ -30,7 +30,8 @@
    "FRED VIXCLS 교차 확인 생략(접속 지연): ConnectionError",
    "FRED DGS2 수집 생략(접속 지연, 직전 값 유지): ConnectionError",
    "FRED T10Y2Y 수집 생략(접속 지연, 직전 값 유지): ConnectionError",
-   "FRED BAMLH0A0HYM2 수집 생략(접속 지연, 직전 값 유지): ConnectionError"
+   "FRED BAMLH0A0HYM2 수집 생략(접속 지연, 직전 값 유지): ConnectionError",
+   "시황 AI 해설을 만들지 못해 이전 해설(또는 규칙 문장)을 표시"
   ]
  }
 }
