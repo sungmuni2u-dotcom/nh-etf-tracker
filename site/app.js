@@ -73,7 +73,7 @@ const scoreBar = (v) => `<div class="score"><b>${v ?? "–"}</b><span class="bar
 // 카드 클릭 → 확대 차트. ZOOM[key] = drawZoom 에 넘길 시계열(날짜·값)
 const ZOOM = {};
 const zkey = (z) => { if (!z || (!z.src && (!z.d || z.d.length < 2))) return ""; const k = "z" + Object.keys(ZOOM).length; ZOOM[k] = z; return k; };
-const tile = (title, val, sub, sp, zk, spl) => `<div class="tile${zk ? " zoomable" : ""}"${zk ? ` data-zoom="${zk}" role="button" tabindex="0" title="클릭하면 확대 차트"` : ""}><span class="t">${title}${zk ? '<span class="zi">⤢</span>' : ""}</span><span class="v">${val}</span>${sp ? (spl ? `<div class="spw">${sp}<span class="spl">${spl}</span></div>` : sp) : ""}<span class="s">${sub}</span></div>`;
+const tile = (title, val, sub, sp, zk, spl) => `<div class="tile${zk ? " zoomable" : ""}"${zk ? ` data-zoom="${zk}" role="button" tabindex="0" title="클릭하면 확대 차트"` : ""}><span class="t">${title}${zk ? '<span class="zi">⤢</span>' : ""}</span><span class="v${spl ? " vrow" : ""}"><span>${val}</span>${spl ? `<span class="spl">${spl}</span>` : ""}</span>${sp || ""}<span class="s">${sub}</span></div>`;
 // 글로벌·매크로 지표는 장기 시세(약 10년)를 data/hist/키.json 에 따로 두고 카드를 누를 때 받는다
 const histZ = (x, extra = {}) => (x && x.hist ? { title: x.name, unit: x.unit || "", src: `data/hist/${encodeURIComponent(x.key)}.json?v=${encodeURIComponent(D.global_updated || "")}`, ma: true, dec: 2, ...(x.key === "vix" ? { refs: [[20, "20 경계"], [30, "30 공포"]] } : {}), ...extra } : null);
 let zoomUnit = "D", zoomRange = 12;
@@ -153,7 +153,7 @@ function home() {
   const mtile = (k) => {
     const m = mac[k];
     if (!m) return tile(k, "–", "수집 전");
-    return tile(esc(m.name), `${num2(m.last)}<span class="muted" style="font-size:13px;font-weight:600"> ${esc(m.unit || "")}</span>`, `20일 전 대비 ${pct(m.chg_20d)}${m.check && !["일치", "교차 확인 못 함"].includes(m.check) ? ` · <span class="faint">${esc(m.check)}</span>` : ""}`, spark(m.spark, 160, 36), zkey(histZ(m)), "3개월 흐름");
+    return tile(esc(m.name), `${num2(m.last)}<span class="muted" style="font-size:13px;font-weight:600"> ${esc(m.unit || "")}</span>`, `20일 전 대비 ${pct(m.chg_20d)}${m.check && !["일치", "교차 확인 못 함"].includes(m.check) ? ` · <span class="faint">${esc(m.check)}</span>` : ""}`, spark(m.spark, 160, 36), zkey(histZ(m)), "60일");
   };
   const alerts = [];
   if (D.universe && D.universe.stale) alerts.push(`매매가능 ETF 목록이 ${D.universe.stale_days}일 지났습니다. 관리자가 목록을 갱신하기 전까지 일부 ETF가 빠지거나 남아 있을 수 있습니다.`);
@@ -355,7 +355,7 @@ function usThemeTable(limit) {
 
 function globalPage() {
   const g = D.global || {};
-  const box = (x, extra = "") => tile(esc(x.name), `${num2(x.last)} <span style="font-size:14px">${pct(x.chg_1d, 2)}</span>`, `20일 전 대비 ${pct(x.chg_20d)} · 20일선 ${x.above_ma20 ? "위" : "아래"}${extra}<br><span class="faint">${esc(x.asof || "")}</span>`, spark(x.spark, 160, 36), zkey(histZ(x)), "3개월 흐름");
+  const box = (x, extra = "") => tile(esc(x.name), `${num2(x.last)} <span style="font-size:14px">${pct(x.chg_1d, 2)}</span>`, `20일 전 대비 ${pct(x.chg_20d)} · 20일선 ${x.above_ma20 ? "위" : "아래"}${extra}<br><span class="faint">${esc(x.asof || "")}</span>`, spark(x.spark, 160, 36), zkey(histZ(x)), "60일");
   const chk = (m) => (m.check === "일치" ? ' <span class="faint" title="FRED(공식) 값과 일치">✓FRED</span>' : m.check && m.check !== "교차 확인 못 함" ? ` <span class="badge b-event" title="FRED ${num(m.fred_last, 2)} (${esc(m.fred_asof || "")})">${esc(m.check)}</span>` : "");
   const macro = (g.macro || []).filter((m) => m.key !== "vix").map((m) => box(m, chk(m))).join("");
   $app.innerHTML = `<div class="page-head"><h1>글로벌 · 지표 ${help("menus/global")}</h1></div><section><div class="sec-title" style="margin-bottom:12px"><h2>미국·국내 지수 · 위험 지표</h2></div><div class="grid small">${(g.indices || []).map((x) => box(x)).join("") || empty("수집 전")}</div></section>
