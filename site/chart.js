@@ -316,7 +316,7 @@ function drawEtfChart(el, c, n) {
       <line class="yh" x1="${PL}" x2="${W - PR}" y1="0" y2="0" stroke="#191F28" stroke-opacity=".35" stroke-dasharray="3 3" visibility="hidden"/>
       <rect class="hit" x="${PL}" y="0" width="${W - PL - PR}" height="${H}" fill="transparent"/>
     </svg>
-    <div class="tip fixed" hidden></div></div>`;
+    <div class="tip fixed tw" hidden></div></div>`;
 
   const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), xh = el.querySelector(".xh"), yh = el.querySelector(".yh");
   const show = (evt) => {
@@ -334,14 +334,15 @@ function drawEtfChart(el, c, n) {
       <div class="r"><span>저가</span><span>${fmtN(Lo(i), 2)}</span></div>` : ""}
       <div class="r"><span>종가</span><span><b>${fmtN(d.close[i], 2)}</b> ${chg === null ? "" : `<span class="${chg > 0 ? "up" : chg < 0 ? "down" : ""}">${chg > 0 ? "+" : ""}${chg.toFixed(2)}%</span>`}</span></div>
       ${(c.chart_ma || [20, 60, 120]).map((m, k) => d.ma[k] ? `<div class="r"><span><i style="background:${CH.ma[k]}"></i>${m}일선</span><span>${fmtN(d.ma[k][i], 2)}</span></div>` : "").join("")}
-      <div class="r"><span>${c.ma_long}일선 <span class="faint">이격도 기준</span></span><span>${fmtN(d.mal[i], 2)}</span></div>
+      <div class="r"><span>${c.ma_long}일선 <span class="faint">이격도</span></span><span>${fmtN(d.mal[i], 2)}</span></div>
       <div class="r"><span><i style="background:${CH.high}"></i>250일 고점</span><span>${fmtN(d.high250[i], 2)}${has(d.high250[i]) ? ` <span class="faint">(${(d.close[i] / d.high250[i] * 100 - 100).toFixed(1)}%)</span>` : ""}</span></div>
-      <div class="r"><span>이격도${c.ma_long}</span><span>${fmtN(d.disp[i], 1)} <span class="faint">/ 저항 ${fmtN(lvl[i], 1)}${sup ? ` · 지지 ${fmtN(sup[i], 1)}` : ""}</span></span></div>
+      <div class="r w"><span>이격도${c.ma_long}</span><span>${fmtN(d.disp[i], 1)} <span class="faint">/ 저항 ${fmtN(lvl[i], 1)}${sup ? ` · 지지 ${fmtN(sup[i], 1)}` : ""}</span></span></div>
       <div class="r"><span>거래대금</span><span>${fmtN(d.value[i], 1)}억</span></div>
-      ${hasFl && flC[i] !== null ? `<div class="r"><span>구성종목 순매수 (하루)</span><span class="${flD[i] > 0 ? "up" : flD[i] < 0 ? "down" : ""}">${flD[i] > 0 ? "+" : ""}${fmtN(flD[i], 1)}억</span></div><div class="r"><span>순매수 누계 / 20일 평균</span><span>${fmtN(flC[i], 0)} / ${fmtN(flM[i], 0)}억</span></div>${flOn[i] ? '<div class="r"><span class="up">유입 늘어나는 중</span></div>' : ""}` : ""}
+      ${hasFl && flC[i] !== null ? `<div class="r"><span>순매수 (하루)</span><span class="${flD[i] > 0 ? "up" : flD[i] < 0 ? "down" : ""}">${flD[i] > 0 ? "+" : ""}${fmtN(flD[i], 1)}억</span></div><div class="r w"><span>순매수 누계 / 20일 평균</span><span>${fmtN(flC[i], 0)} / ${fmtN(flM[i], 0)}억</span></div>${flOn[i] ? '<div class="r w"><span class="up">유입 늘어나는 중</span></div>' : ""}` : ""}
       <div class="r"><span>RSI</span><span>${fmtN(d.rsi[i], 1)}</span></div>
-      <div class="r"><span>MACD / 시그널</span><span>${fmtN(d.macd[i], 2)} / ${fmtN(d.sig[i], 2)}</span></div>
+      <div class="r w"><span>MACD / 시그널</span><span>${fmtN(d.macd[i], 2)} / ${fmtN(d.sig[i], 2)}</span></div>
       ${(ev[i] || []).map((e) => `<div class="r sig"><span class="${e.exit ? "down" : "up"}">${e.exit ? "↓ 테마 이탈" : "↑ 강세 전환"} · ${e.label}</span></div>`).join("")}`;
+    tip.classList.toggle("at-r", evt.clientX - r.left < r.width / 2);  // 마우스가 왼쪽이면 정보창은 오른쪽 위, 오른쪽이면 왼쪽 위
     tip.hidden = false;
   };
   const hide = () => { tip.hidden = true; xh.setAttribute("visibility", "hidden"); yh.setAttribute("visibility", "hidden"); };
@@ -449,7 +450,7 @@ function drawThemeFlow(el, t) {
       <circle class="d1" r="4" fill="#fff" stroke="${TF.flow}" stroke-width="2" visibility="hidden"/>
       <line class="yh" x1="${PL}" x2="${W - PR}" y1="0" y2="0" stroke="#191F28" stroke-opacity=".35" stroke-dasharray="3 3" visibility="hidden"/>
       <rect class="hit" x="${PL}" y="0" width="${W - PL - PR}" height="${H}" fill="transparent"/>
-    </svg><div class="tip fixed" hidden></div></div>`;
+    </svg><div class="tip fixed tw" hidden></div></div>`;
   const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), xh = el.querySelector(".xh"), d1 = el.querySelector(".d1"), yh = el.querySelector(".yh");
   const sg = (v, d) => (ok(v) ? `${v > 0 ? "+" : ""}${fmtN(v, d)}` : "–");
   const cls = (v) => (v > 0 ? "up" : v < 0 ? "down" : "");
@@ -464,8 +465,9 @@ function drawThemeFlow(el, t) {
     tip.innerHTML = `<b>${dates[i] || ""}</b> ${st.on[i] ? '<span class="up">유입 늘어나는 중</span>' : ""}
       <div class="r"><span><i style="background:${TF.flow}"></i>순매수 누계</span><span class="${cls(f[i])}">${sg(f[i], 0)}억</span></div>
       ${hasM ? `<div class="r"><span><i style="background:${TF.ma}"></i>누계 ${t.flow_ma_days || 20}${t.ma_word || "일"} 평균</span><span>${sg(fm[i], 0)}억</span></div>` : ""}
-      ${p ? `<div class="r"><span>테마 시가 · 종가</span><span>${sg(p[0], 2)}% · <span class="${cls(p[3])}">${sg(p[3], 2)}%</span></span></div>
-      <div class="r"><span>테마 고가 · 저가</span><span>${sg(p[1], 2)}% · ${sg(p[2], 2)}%</span></div>` : ""}`;
+      ${p ? `<div class="r mw"><span>테마 시가 · 종가</span><span>${sg(p[0], 2)}% · <span class="${cls(p[3])}">${sg(p[3], 2)}%</span></span></div>
+      <div class="r mw"><span>테마 고가 · 저가</span><span>${sg(p[1], 2)}% · ${sg(p[2], 2)}%</span></div>` : ""}`;
+    tip.classList.toggle("at-r", evt.clientX - r.left < r.width / 2);  // 마우스가 왼쪽이면 정보창은 오른쪽 위, 오른쪽이면 왼쪽 위
     tip.hidden = false;
   };
   const hit = el.querySelector(".hit");
@@ -541,15 +543,17 @@ function drawZoom(el, z, n) {
   const mas = z.ma || z.mas ? (z.mas || ZMA).map(([k, col]) => ({ k, col, a: sma(k) })) : [];
   const vals = [...v, ...(v2 || []), ...(cdl ? [...cdl.h, ...cdl.l] : []), ...mas.flatMap((m) => m.a), ...(z.refs || []).map((r) => r[0])].filter(ok);
   let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.06 || 1; lo -= pad; hi += pad;
-  const N = v.length, bw = cdl ? Math.max(1, ((W - PL - PR) / N) * 0.65) : 0;
+  if (z.bars) lo = 0;  // 막대는 0에서 시작
+  const N = v.length, bw = cdl || z.bars ? Math.max(1, ((W - PL - PR) / N) * 0.65) : 0;
   const x = (i) => PL + bw / 2 + (N < 2 ? 0 : (i / (N - 1)) * (W - PL - PR - bw)), y = (val) => PT + (1 - (val - lo) / (hi - lo)) * HP;
   const path = (a) => { let s = "", pen = false; a.forEach((val, i) => { if (!ok(val)) { pen = false; return; } s += `${pen ? "L" : "M"}${x(i).toFixed(1)},${y(val).toFixed(1)}`; pen = true; }); return s; };
   const up = v[N - 1] >= v[0], c1 = z.color || (up ? CH.up : CH.down);
   const dd = z.dec ?? 2, p = [];
   niceTicks(lo, hi, 5).forEach((t) => p.push(`<line x1="${PL}" x2="${W - PR}" y1="${y(t)}" y2="${y(t)}" stroke="${CH.grid}"/><text x="${W - PR + 8}" y="${y(t) + 4}" font-size="12" fill="${CH.sub}">${fmtN(t, dd)}</text>`));
   (z.refs || []).forEach(([rv, lbl, rc]) => { if (rv < lo || rv > hi) return; const col = rc || CH.high; p.push(`<line x1="${PL}" x2="${W - PR}" y1="${y(rv)}" y2="${y(rv)}" stroke="${col}" stroke-width="${rc ? 1.4 : 1}" stroke-dasharray="4 3"/><text x="${PL + 4}" y="${y(rv) - 4}" font-size="12" font-weight="${rc ? 700 : 400}" fill="${col}">${lbl}</text>`); });
-  if (!v2 && !cdl) p.push(`<path d="${path(v)}L${x(N - 1)},${PT + HP}L${x(0)},${PT + HP}Z" fill="${c1}" opacity=".08"/>`);
-  mas.slice().reverse().forEach((m) => p.push(`<path d="${path(m.a)}" fill="none" stroke="${m.col}" stroke-width="1.4"/>`));
+  if (!v2 && !cdl && !z.bars) p.push(`<path d="${path(v)}L${x(N - 1)},${PT + HP}L${x(0)},${PT + HP}Z" fill="${c1}" opacity=".08"/>`);
+  const drawMas = () => mas.slice().reverse().forEach((m) => p.push(`<path d="${path(m.a)}" fill="none" stroke="${m.col}" stroke-width="1.4"/>`));
+  if (!z.bars) drawMas();
   if (v2) p.push(`<path d="${path(v2)}" fill="none" stroke="${CH.sig}" stroke-width="2"/>`);
   if (cdl) {
     v.forEach((c, i) => {
@@ -559,6 +563,10 @@ function drawZoom(el, z, n) {
       const col = c >= o ? CH.up : CH.down, top = y(Math.max(o, c)), bh = Math.max(1, Math.abs(y(o) - y(c)));
       p.push(`<line x1="${x(i)}" x2="${x(i)}" y1="${y(Math.max(h, o, c))}" y2="${y(Math.min(l, o, c))}" stroke="${col}" stroke-width="1"/><rect x="${(x(i) - bw / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="${col}"/>`);
     });
+  } else if (z.bars) {
+    // 막대: 0부터 그날 값까지 (이동평균선이 잘 보이도록 옅은 색)
+    v.forEach((q, i) => { if (!ok(q) || q <= 0) return; const t = y(q); p.push(`<rect x="${(x(i) - bw / 2).toFixed(1)}" y="${t.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, y(0) - t).toFixed(1)}" fill="${z.barColor || "#F28B95"}"/>`); });
+    drawMas();  // 이동평균선은 막대 위에
   } else p.push(`<path d="${path(v)}" fill="none" stroke="${c1}" stroke-width="2.2" stroke-linejoin="round"/>`);
   // 거래대금 칸
   const vt = PT + HP + VG;
@@ -574,18 +582,19 @@ function drawZoom(el, z, n) {
   el.style.position = "relative";
   el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;touch-action:pan-y">${p.join("")}<rect id="zh" x="${PL}" y="0" width="${W - PL - PR}" height="${H}" fill="transparent"/></svg><div class="tip fixed" style="display:none"></div>`;
   const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), lx = el.querySelector("#zx"), cc = el.querySelector("#zc"), ly = el.querySelector("#zy");
-  const row = (lbl, val, col) => `<div class="r"><span>${col ? `<i style="background:${col}"></i>` : ""}${lbl}</span><b>${val}</b></div>`;
+  const row = (lbl, val, col) => `<div class="r${lbl.includes("·") || lbl.length > 12 ? " w" : ""}"><span>${col ? `<i style="background:${col}"></i>` : ""}${lbl}</span><b>${val}</b></div>`;
   const sgn = (q) => `<span class="${q > 0 ? "up" : q < 0 ? "down" : ""}">${q > 0 ? "+" : ""}${q.toFixed(2)}%</span>`;
   const show = (ev) => {
     const r = svg.getBoundingClientRect(), mx = (ev.clientX - r.left) * (W / r.width);
     const i = Math.max(0, Math.min(N - 1, Math.round(((mx - PL - bw / 2) / (W - PL - PR - bw)) * (N - 1))));
     lx.setAttribute("x1", x(i)); lx.setAttribute("x2", x(i)); lx.setAttribute("visibility", "visible");
     crossY(ly, (ev.clientY - r.top) * (H / r.height), PT, vol ? vt + VH : PT + HP);
-    if (ok(v[i]) && !cdl) { cc.setAttribute("cx", x(i)); cc.setAttribute("cy", y(v[i])); cc.setAttribute("visibility", "visible"); }
+    if (ok(v[i]) && !cdl && !z.bars) { cc.setAttribute("cx", x(i)); cc.setAttribute("cy", y(v[i])); cc.setAttribute("visibility", "visible"); }
     const chg = ok(v[i]) && ok(v[0]) && v[0] !== 0 && !z.noPct ? (v[i] / v[0] - 1) * 100 : null;
     const head = uk === "D" ? d[i] : `${d[i]} ${uk === "W" ? "주봉" : "월봉"} (마지막 거래일)`;
     tip.innerHTML = `<b>${head}</b>${cdl ? row("시가 · 종가", `${fmtN(cdl.o[i], dd)} · ${fmtN(v[i], dd)}${z.unit ? " " + z.unit : ""}`) + row("고가 · 저가", `${fmtN(cdl.h[i], dd)} · ${fmtN(cdl.l[i], dd)}`) + (i > 0 && ok(v[i - 1]) && v[i - 1] ? row(UNIT_PREV[uk], sgn((v[i] / v[i - 1] - 1) * 100)) : "") : row(z.name || z.title, `${fmtN(v[i], dd)}${z.unit ? " " + z.unit : ""}`, c1)}${v2 ? row(z.name2, fmtN(v2[i], dd), CH.sig) : ""}${mas.filter((m) => ok(m.a[i])).map((m) => row(`${m.k}${UNIT_MA[uk]}`, fmtN(m.a[i], dd), m.col)).join("")}${vol && ok(vol[i]) ? row(z.volLabel || "거래대금", fmtN(vol[i], 0)) : ""}${chg !== null ? row("기간 시작 대비", sgn(chg)) : ""}`;
-    tip.style.display = "flex";
+    tip.classList.toggle("at-r", ev.clientX - r.left < r.width / 2);
+    tip.style.display = "grid";
   };
   const hide = () => { tip.style.display = "none"; [lx, cc, ly].forEach((n) => n.setAttribute("visibility", "hidden")); };
   const hit = el.querySelector("#zh");

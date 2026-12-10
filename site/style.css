@@ -159,16 +159,21 @@ section.card.clickable:hover{box-shadow:0 0 0 2px var(--brand-bg),var(--shadow)}
 .zoom-x{margin-left:6px}
 .filters .fsep{width:1px;height:18px;background:var(--line,#E5E8EB);margin:0 4px;align-self:center}
 
-/* 차트 정보: 마우스를 따라다니지 않고 차트 왼쪽 위에 고정 (밝은 반투명, 가로로 이어 붙임) */
-.tip.fixed{left:6px!important;top:2px!important;max-width:min(78%,640px);min-width:0;background:rgba(255,255,255,.82);color:#191F28;border:1px solid #E5E8EB;box-shadow:0 2px 8px rgba(0,0,0,.06);border-radius:10px;padding:6px 10px;font-size:13px;line-height:1.5;display:flex;flex-wrap:wrap;column-gap:14px;row-gap:0;align-items:baseline}
+/* 차트 정보창: 차트 위쪽 모서리에 고정. 마우스가 차트 왼쪽 절반이면 오른쪽 위, 오른쪽 절반이면 왼쪽 위에 띄워 십자선 근처 봉을 가리지 않는다 */
+.tip.fixed{left:8px!important;right:auto!important;top:6px!important;width:max-content;max-width:min(46%,400px);min-width:0;background:rgba(255,255,255,.96);color:#191F28;border:1px solid #D1D6DB;box-shadow:0 6px 18px rgba(0,0,0,.14);border-radius:12px;padding:9px 12px 10px;font-size:13px;line-height:1.45;display:grid;grid-template-columns:repeat(2,minmax(0,auto));column-gap:18px;row-gap:2px;z-index:5}
+.tip.fixed.at-r{left:auto!important;right:8px!important}
 .tip.fixed[hidden]{display:none}
-.tip.fixed>b:first-child{width:100%}
-.tip.fixed .r{display:inline-flex;gap:5px;margin-top:0}
-.tip.fixed .r span:first-child{color:var(--sub)}
+.tip.fixed>b:first-child{grid-column:1/-1;font-size:14px;padding-bottom:5px;margin-bottom:3px;border-bottom:1px solid #E5E8EB}
+.tip.fixed .r{display:flex;justify-content:space-between;gap:10px;margin-top:0;white-space:nowrap;min-width:0}
+.tip.fixed .r span:first-child{color:#4E5968}
+.tip.fixed .r span:last-child{font-weight:600;text-align:right}
 .tip.fixed .up{color:var(--up)}.tip.fixed .down{color:var(--down)}
-.tip.fixed .faint{color:var(--faint)}
+.tip.fixed .faint{color:#6B7684;font-weight:400}
+.tip.fixed .sig,.tip.fixed .r.w{grid-column:1/-1}
+.tip.fixed.tw{width:430px;max-width:calc(100% - 16px);grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .tip.fixed .sig span{font-weight:700}
 .tip.fixed .sig span.up{color:var(--up)!important}.tip.fixed .sig span.down{color:var(--down)!important}
+@media (max-width:640px){.tip.fixed,.tip.fixed.tw{width:auto;max-width:calc(100% - 16px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);font-size:11.5px;line-height:1.4;column-gap:10px;padding:6px 8px;top:2px!important}.tip.fixed .r{gap:4px}.tip.fixed>b:first-child{font-size:12.5px;padding-bottom:3px}.tip.fixed .r.mw{grid-column:1/-1}}
 
 /* 판정 · 신호 열: 내용만큼만 차지 (신호가 많으면 줄바꿈) */
 td.vcol{white-space:normal;width:1%;min-width:72px;max-width:230px}
