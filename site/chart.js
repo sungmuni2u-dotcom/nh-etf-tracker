@@ -55,6 +55,10 @@ function drawEtfChart(el, c, n) {
   let facc = 0, fstarted = false;
   const flC = flD.map((v) => { if (v === null || v === undefined) return fstarted ? facc : null; fstarted = true; return (facc += v); });
   const flM = flC.map((_, i) => { const w = flC.slice(Math.max(0, i - 19), i + 1); return i < 19 || w.some((v) => v === null) ? null : w.reduce((a, b) => a + b, 0) / 20; });
+  // 유입 늘어나는 날: 누계가 20일 평균 위 (테마 자금흐름 차트와 같은 기준)
+  const flOn = flC.map((v, i) => v !== null && flM[i] !== null && v > flM[i]);
+  const flRuns = [];
+  { let a = null; flOn.concat([false]).forEach((v, i) => { if (v && a === null) a = i; if (!v && a !== null) { flRuns.push([a, i - 1]); a = null; } }); }
   const W = Math.max(320, el.clientWidth), PL = 6, PR = 58;
   const panels = [
     { key: "price", h: 250, title: "" },
@@ -179,6 +183,17 @@ function drawEtfChart(el, c, n) {
     const lineOf = (arr) => { let s = "", pen = false; arr.forEach((v, i) => { if (v === null) { pen = false; return; } s += `${pen ? "L" : "M"}${x(i).toFixed(1)},${FL.y(v).toFixed(1)}`; pen = true; }); return s; };
     parts.push(`<path d="${lineOf(flM)}" fill="none" stroke="${CH.sig}" stroke-width="1.4" stroke-dasharray="5 3"/>`);
     parts.push(`<path d="${lineOf(flC)}" fill="none" stroke="${CH.ink}" stroke-width="1.4"/>`);
+    // 유입 전환(누계가 평균을 위로 뚫은 날) ▲ · 유출 전환 ▼ — 긴 기간은 띠 색으로만
+    let lastLbl = -1e9;
+    if (step >= 4) flOn.forEach((v, i) => {
+      if (i === 0 || v === flOn[i - 1] || flM[i] === null || flM[i - 1] === null) return;
+      const cx = x(i).toFixed(1), yy = FL.y(flC[i]);
+      const tx = Math.min(W - PR - 24, Math.max(PL + 24, +cx));
+      const lbl = v && tx - lastLbl >= 60; if (lbl) lastLbl = tx;
+      const ly = yy + 26 <= FL.top + FL.h + 4 ? yy + 26 : Math.max(FL.top + 10, yy - 12);   // 아래에 자리가 없으면 선 위에
+      if (v) parts.push(`<path d="M${cx},${(yy + 5).toFixed(1)} l5,9 h-10 z" fill="${CH.up}" stroke="#fff" stroke-width="1.1"/>` + (lbl ? `<text x="${tx.toFixed(1)}" y="${ly.toFixed(1)}" font-size="12" font-weight="700" fill="${CH.upT}" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">유입 전환</text>` : ""));
+      else parts.push(`<path d="M${cx},${(yy - 5).toFixed(1)} l5,-9 h-10 z" fill="${CH.down}" stroke="#fff" stroke-width="1.1"/>`);
+    });
   }
 
   const Dp = pk("disp");
@@ -269,8 +284,20 @@ function drawEtfChart(el, c, n) {
 
   const bandSvg = runBands.map(([a, b]) => `<rect x="${(x(a) - step / 2).toFixed(1)}" y="${panels[0].top}" width="${(x(b) - x(a) + step).toFixed(1)}" height="${(M.top + M.h - panels[0].top).toFixed(1)}" fill="${CH.run}"/>`
     + `<text x="${(x(a) + 2).toFixed(1)}" y="${panels[0].top + 11}" font-size="12" font-weight="700" fill="${CH.upT}">250일 신고가</text>`).join("");
+  // 자금 유입 늘어나는 구간: 순매수 칸 배경 + 가격 칸 아래 띠
+  const FLp = pk("flow");
+  const flowSvg = FLp ? flRuns.map(([a, b]) => {
+    const x0 = Math.max(PL, x(a) - step / 2), w = Math.min(W - PR, x(b) + step / 2) - x0;
+    return `<rect x="${x0.toFixed(1)}" y="${FLp.top}" width="${w.toFixed(1)}" height="${FLp.h}" fill="rgba(240,68,82,.08)"/>`
+      + `<rect x="${x0.toFixed(1)}" y="${(P.top + P.h - 6).toFixed(1)}" width="${w.toFixed(1)}" height="6" rx="1" fill="rgba(240,68,82,.55)"/>`;
+  }).join("") : "";
+  const fb = document.getElementById("cflowbadge");
+  if (fb) {
+    let n = 0; for (let i = len - 1; i >= 0 && flOn[i] === flOn[len - 1]; i--) n++;
+    fb.innerHTML = hasFl && flM[len - 1] !== null ? (flOn[len - 1] ? `<span class="badge b-up">유입 늘어나는 중 · ${n}일째</span>` : `<span class="badge b-down">유입 줄어드는 중 · ${n}일째</span>`) : "";
+  }
   el.innerHTML = `<div class="chart-wrap" style="position:relative">
-    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${c.name} 가격 차트">${bandSvg}${parts.join("")}
+    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${c.name} 가격 차트">${bandSvg}${flowSvg}${parts.join("")}
       <line class="xh" x1="0" x2="0" y1="${panels[0].top}" y2="${M.top + M.h}" stroke="#191F28" stroke-opacity=".35" stroke-dasharray="3 3" visibility="hidden"/>
       <line class="yh" x1="${PL}" x2="${W - PR}" y1="0" y2="0" stroke="#191F28" stroke-opacity=".35" stroke-dasharray="3 3" visibility="hidden"/>
       <rect class="hit" x="${PL}" y="0" width="${W - PL - PR}" height="${H}" fill="transparent"/>
@@ -297,7 +324,7 @@ function drawEtfChart(el, c, n) {
       <div class="r"><span><i style="background:${CH.high}"></i>250일 고점</span><span>${fmtN(d.high250[i], 2)}${has(d.high250[i]) ? ` <span class="faint">(${(d.close[i] / d.high250[i] * 100 - 100).toFixed(1)}%)</span>` : ""}</span></div>
       <div class="r"><span>이격도${c.ma_long}</span><span>${fmtN(d.disp[i], 1)} <span class="faint">/ 저항 ${fmtN(lvl[i], 1)}${sup ? ` · 지지 ${fmtN(sup[i], 1)}` : ""}</span></span></div>
       <div class="r"><span>거래대금</span><span>${fmtN(d.value[i], 1)}억</span></div>
-      ${hasFl && flC[i] !== null ? `<div class="r"><span>구성종목 순매수 (하루)</span><span class="${flD[i] > 0 ? "up" : flD[i] < 0 ? "down" : ""}">${flD[i] > 0 ? "+" : ""}${fmtN(flD[i], 1)}억</span></div><div class="r"><span>순매수 누계 / 20일 평균</span><span>${fmtN(flC[i], 0)} / ${fmtN(flM[i], 0)}억</span></div>` : ""}
+      ${hasFl && flC[i] !== null ? `<div class="r"><span>구성종목 순매수 (하루)</span><span class="${flD[i] > 0 ? "up" : flD[i] < 0 ? "down" : ""}">${flD[i] > 0 ? "+" : ""}${fmtN(flD[i], 1)}억</span></div><div class="r"><span>순매수 누계 / 20일 평균</span><span>${fmtN(flC[i], 0)} / ${fmtN(flM[i], 0)}억</span></div>${flOn[i] ? '<div class="r"><span class="up">유입 늘어나는 중</span></div>' : ""}` : ""}
       <div class="r"><span>RSI</span><span>${fmtN(d.rsi[i], 1)}</span></div>
       <div class="r"><span>MACD / 시그널</span><span>${fmtN(d.macd[i], 2)} / ${fmtN(d.sig[i], 2)}</span></div>
       ${(ev[i] || []).map((e) => `<div class="r sig"><span class="${e.exit ? "down" : "up"}">${e.exit ? "↓ 약세 전환" : "↑ 강세 전환"} · ${e.label}</span></div>`).join("")}`;
