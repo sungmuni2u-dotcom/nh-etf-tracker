@@ -63,18 +63,25 @@ def yahoo(symbols: list[str], period: str = "2y") -> pd.DataFrame:
     return pd.concat(rows, ignore_index=True) if rows else pd.DataFrame(columns=["date", "symbol", "close", "volume"])
 
 
+_FRED_DOWN = False  # 한 번 접속이 막히면 이번 실행에서는 나머지 FRED 요청을 건너뜀
+
+
 def fred(series: str) -> pd.Series:
+    global _FRED_DOWN
+    if _FRED_DOWN:
+        raise requests.ConnectionError("FRED 접속 지연으로 건너뜀")
     last = None
     for attempt in range(2):
         try:
-            r = requests.get(FRED_CSV.format(series), timeout=40,
+            r = requests.get(FRED_CSV.format(series), timeout=15,
                              headers={"User-Agent": "Mozilla/5.0 (nh-etf-tracker)"})
             r.raise_for_status()
             break
         except requests.RequestException as e:
             last = e
-            time.sleep(5 * (attempt + 1))
+            time.sleep(3)
     else:
+        _FRED_DOWN = True
         raise last
     df = pd.read_csv(io.StringIO(r.text))
     df.columns = ["date", "value"]
