@@ -594,7 +594,7 @@ function route() {
   if (location.hash !== curHash) { prevHash = curHash; curHash = location.hash; }
   closeZoom();
   for (const z in ZOOM) delete ZOOM[z];
-  const k = decodeURIComponent((location.hash || "#global").slice(1));
+  const k = decodeURIComponent((location.hash || "#market").slice(1));
   const [page, arg] = [k.split("/")[0], k.slice(k.indexOf("/") + 1)];
   const tab = { theme: "themes", etf: "signals" }[page] || page;
   document.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + tab));
