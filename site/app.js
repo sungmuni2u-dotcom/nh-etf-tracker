@@ -279,7 +279,7 @@ function backtestBlock() {
 
 // ───────── 시장분석 ─────────
 const BRIEF_GROUPS = [["us", "미국 증시"], ["kr", "국내 증시"], ["fx", "환율 · 달러"], ["rate", "금리 · 신용"], ["oil", "원유"], ["gold", "금"]];
-const BRIEF_KEYS = { us: ["sp500", "ndx", "sox", "rut", "vix"], kr: ["kospi", "kosdaq"], fx: ["usdkrw", "dxy", "jpykrw", "cnykrw"], rate: ["us10y", "us2y", "t10y2y", "hyspread"], oil: ["wti"], gold: ["gold"] };
+const BRIEF_KEYS = { us: ["sp500", "ndx", "sox", "rut", "vix"], kr: ["kospi", "kosdaq"], fx: ["usdkrw", "dxy", "jpykrw"], rate: ["us10y", "us2y", "t10y2y", "hyspread"], oil: ["wti"], gold: ["gold"] };
 const stateBadge = (s) => {
   const t = String(s || "");
   const cls = /상승|강세|반등|회복/.test(t) && !/하락 추세/.test(t) ? "b-up" : /하락|약세|조정|급락/.test(t) ? "b-down" : "";
@@ -396,10 +396,15 @@ function globalPage() {
   const asofNote = (x) => (x.source === "FRED" ? " · FRED 공식, 하루~며칠 늦게 반영" : US_KEYS.has(x.key) ? " · 미국 장 마감 기준" : "");
   const box = (x, extra = "") => tile(esc(x.name), `${num2(x.last)}${x.unit === "%" || x.unit === "%p" ? `<span class="muted" style="font-size:14px;font-weight:600">${esc(x.unit)}</span>` : ""} <span style="font-size:14px">${x.chg_1d_bp !== undefined ? bpTxt(x.chg_1d_bp) : pct(x.chg_1d, 2)}</span>`, `20일 전 대비 ${x.chg_20d_bp !== undefined ? bpTxt(x.chg_20d_bp) : pct(x.chg_20d)} · 20일선 ${x.above_ma20 ? "위" : "아래"}${extra}<br><span class="faint">${esc(x.asof || "")}${asofNote(x)}</span>`, spark(x.spark, 160, 36), zkey(histZ(x)), "60일");
   const chk = (m) => (m.check === "일치" ? ' <span class="faint" title="FRED(공식) 값과 일치">✓FRED</span>' : m.check && m.check !== "교차 확인 못 함" ? ` <span class="badge b-event" title="FRED ${num(m.fred_last, 2)} (${esc(m.fred_asof || "")})">${esc(m.check)}</span>` : "");
-  const MORD = ["usdkrw", "jpykrw", "cnykrw", "us10y", "us2y", "t10y2y", "hyspread", "gold", "wti"];  // 환율 → 금리·신용 → 원자재
-  const macro = (g.macro || []).filter((m) => m.key !== "vix").sort((a, b) => (MORD.indexOf(a.key) + 99) % 99 - (MORD.indexOf(b.key) + 99) % 99).map((m) => box(m, chk(m))).join("");
+  // 왼쪽 환율·원자재 2×2, 오른쪽 금리·신용 2×2 (아직 못 받은 금리는 자리만 표시)
+  const mk = Object.fromEntries((g.macro || []).map((m) => [m.key, m]));
+  const RNAME = { us10y: "미국 10년 금리", us2y: "미국 2년 금리", t10y2y: "미국 금리차(10년-2년)", hyspread: "하이일드 스프레드" };
+  const mbox = (k) => (mk[k] ? box(mk[k], chk(mk[k])) : RNAME[k] ? tile(esc(RNAME[k]), '<span class="faint" style="font-size:15px">수집 대기</span>', '<span class="faint">FRED(공식) 응답 대기 · 매시간 재시도</span>') : "");
+  const fxGrid = ["usdkrw", "jpykrw", "gold", "wti"].map(mbox).join("");
+  const rtGrid = ["us10y", "us2y", "t10y2y", "hyspread"].map(mbox).join("");
+  const macro = (g.macro || []).length ? `<div class="mk2"><div><h3 class="mk2-h">환율 · 원자재</h3><div class="grid2">${fxGrid}</div></div><div><h3 class="mk2-h">금리 · 신용</h3><div class="grid2">${rtGrid}</div></div></div>` : "";
   $app.innerHTML = `<div class="page-head"><h1>글로벌 · 지표 ${help("menus/global")}</h1></div><section><div class="sec-title" style="margin-bottom:12px"><h2>미국·국내 지수 · 위험 지표</h2></div><div class="grid small">${(g.indices || []).map((x) => box(x)).join("") || empty("수집 전")}</div></section>
-  <section><div class="sec-title" style="margin-bottom:12px"><h2>매크로 · 금리 · 환율 · 금 · 원유</h2></div><div class="grid small">${macro || empty("수집 전")}</div><p class="muted">값은 Yahoo 기준이며 FRED(공식) 값과 맞으면 ✓FRED, 차이가 크면 '확인 필요'를 붙입니다. FRED 원유·금리는 하루~며칠 늦게 반영됩니다.</p></section>
+  <section><div class="sec-title" style="margin-bottom:12px"><h2>매크로 · 금리 · 환율 · 금 · 원유</h2></div>${macro || empty("수집 전")}<p class="muted">값은 Yahoo 기준이며 FRED(공식) 값과 맞으면 ✓FRED, 차이가 크면 '확인 필요'를 붙입니다. FRED 원유·금리는 하루~며칠 늦게 반영됩니다.</p></section>
   ${usThemeTable()}`;
 }
 

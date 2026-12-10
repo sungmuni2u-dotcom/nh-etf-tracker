@@ -26,7 +26,7 @@ MODEL = "claude-opus-5-5"
 GROUPS = [
     ("us", "미국 증시", ["sp500", "ndx", "sox", "rut", "vix"]),
     ("kr", "국내 증시", ["kospi", "kosdaq"]),
-    ("fx", "환율 · 달러", ["usdkrw", "dxy", "jpykrw", "cnykrw"]),
+    ("fx", "환율 · 달러", ["usdkrw", "dxy", "jpykrw"]),
     ("rate", "금리 · 신용", ["us10y", "us2y", "t10y2y", "hyspread"]),
     ("oil", "원유", ["wti"]),
     ("gold", "금", ["gold"]),

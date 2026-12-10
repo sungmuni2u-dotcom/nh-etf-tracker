@@ -293,3 +293,7 @@ details.more[open] summary{margin-bottom:6px}
 .mk-sub{font-size:15px;margin:10px 0 2px}.mk-arch{padding:10px 0;border-top:1px solid var(--line2)}.mk-arch>b{display:block;margin:2px 0}.kv.ev{font-size:14px}.kv.ev .badge{font-size:12px;padding:1px 7px;margin-right:4px}
 .welcome{border:1.5px solid var(--brand);background:var(--brand-bg);margin-bottom:16px}.welcome .wclose{border:0;background:#fff;color:var(--brand-ink);font-weight:700;font-size:13px;border-radius:999px;padding:5px 12px;cursor:pointer}.wsteps{margin:0;padding-left:22px;line-height:1.8;font-size:15px}.wsteps a{color:var(--brand-ink)}
 .lastsig{margin-top:3px;font-size:12.5px;white-space:nowrap}
+
+/* 글로벌: 환율·원자재 | 금리·신용 2×2 두 묶음 */
+.mk2{display:grid;grid-template-columns:1fr 1fr;gap:24px}.mk2-h{font-size:14px;font-weight:700;color:#4E5968;margin:0 0 8px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.mk2{grid-template-columns:1fr;gap:16px}}
