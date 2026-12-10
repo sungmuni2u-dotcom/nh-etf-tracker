@@ -153,7 +153,7 @@ function home() {
   const mtile = (k) => {
     const m = mac[k];
     if (!m) return tile(k, "–", "수집 전");
-    return tile(esc(m.name), `${num2(m.last)}<span class="muted" style="font-size:13px;font-weight:600"> ${esc(m.unit || "")}</span>`, `20일 ${pct(m.chg_20d)}${m.check && !["일치", "교차 확인 못 함"].includes(m.check) ? ` · <span class="faint">${esc(m.check)}</span>` : ""}`, spark(m.spark, 160, 36), zkey(histZ(m)));
+    return tile(esc(m.name), `${num2(m.last)}<span class="muted" style="font-size:13px;font-weight:600"> ${esc(m.unit || "")}</span>`, `20일 전 대비 ${pct(m.chg_20d)}${m.check && !["일치", "교차 확인 못 함"].includes(m.check) ? ` · <span class="faint">${esc(m.check)}</span>` : ""}`, spark(m.spark, 160, 36), zkey(histZ(m)));
   };
   const alerts = [];
   if (D.universe && D.universe.stale) alerts.push(`매매가능 ETF 목록이 ${D.universe.stale_days}일 지났습니다. 관리자가 목록을 갱신하기 전까지 일부 ETF가 빠지거나 남아 있을 수 있습니다.`);
@@ -355,7 +355,7 @@ function usThemeTable(limit) {
 
 function globalPage() {
   const g = D.global || {};
-  const box = (x, extra = "") => tile(esc(x.name), `${num2(x.last)} <span style="font-size:14px">${pct(x.chg_1d, 2)}</span>`, `20일 ${pct(x.chg_20d)} · 20일선 ${x.above_ma20 ? "위" : "아래"}${extra}<br><span class="faint">${esc(x.asof || "")}</span>`, spark(x.spark, 160, 36), zkey(histZ(x)));
+  const box = (x, extra = "") => tile(esc(x.name), `${num2(x.last)} <span style="font-size:14px">${pct(x.chg_1d, 2)}</span>`, `20일 전 대비 ${pct(x.chg_20d)} · 20일선 ${x.above_ma20 ? "위" : "아래"}${extra}<br><span class="faint">${esc(x.asof || "")}</span>`, spark(x.spark, 160, 36), zkey(histZ(x)));
   const chk = (m) => (m.check === "일치" ? ' <span class="faint" title="FRED(공식) 값과 일치">✓FRED</span>' : m.check && m.check !== "교차 확인 못 함" ? ` <span class="badge b-event" title="FRED ${num(m.fred_last, 2)} (${esc(m.fred_asof || "")})">${esc(m.check)}</span>` : "");
   const macro = (g.macro || []).filter((m) => m.key !== "vix").map((m) => box(m, chk(m))).join("");
   $app.innerHTML = `<div class="page-head"><h1>글로벌 · 지표 ${help("menus/global")}</h1></div><section><div class="sec-title" style="margin-bottom:12px"><h2>미국·국내 지수 · 위험 지표</h2></div><div class="grid small">${(g.indices || []).map((x) => box(x)).join("") || empty("수집 전")}</div></section>
