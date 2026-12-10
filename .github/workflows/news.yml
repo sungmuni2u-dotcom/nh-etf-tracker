@@ -95,6 +95,29 @@ jobs:
         uses: actions/deploy-pages@v4
         continue-on-error: true
 
+      - name: 저녁 국내 갱신이 빠졌으면 대신 시작 (평일 18:50 이후, 오늘 아직 안 돌았을 때)
+        # GitHub 예약 실행이 늦거나 빠지는 일이 잦아, 이 15분 고리가 국내 갱신도 지켜본다
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          need=$(python - <<'PY'
+          import json, datetime as dt
+          n = dt.datetime.now()
+          try:
+              st = json.load(open("data/history/status.json"))
+          except Exception:
+              st = {}
+          last = max(st.get(k, {}).get("time", "") for k in ("kr", "all"))
+          today = n.strftime("%Y-%m-%d")
+          print("yes" if n.weekday() < 5 and n.hour * 60 + n.minute >= 18 * 60 + 50 and last < today + " 18:30" else "no")
+          PY
+          )
+          busy=$(gh run list -R "$REPO" -w update.yml -L 5 --json status -q '[.[]|select(.status!="completed")]|length')
+          echo "국내 갱신 필요: $need · 진행 중인 갱신: $busy"
+          if [ "$need" = yes ] && [ "$busy" = 0 ]; then gh workflow run update.yml -R "$REPO" --ref main -f mode=kr; fi
+
       - name: 다음 실행 예약 (시작 15분 뒤)
         if: always()
         env:

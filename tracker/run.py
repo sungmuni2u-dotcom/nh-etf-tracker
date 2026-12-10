@@ -58,6 +58,11 @@ def collect_kr(cfg, mk, uni, errors):
     sleep = lambda: krx._sleep(cfg)  # noqa: E731
     bench = mk["benchmarks"]["domestic"]
     bdays = krx.business_days(bench, max(400, int(cfg["data"]["flow_history_bdays"] * 1.5)))
+    # 장중(또는 마감 직후 자료가 확정되기 전)에 돌면 오늘 값은 아직 종가가 아니므로 직전 거래일까지만 쓴다
+    now = datetime.now(KST)
+    if len(bdays) > 1 and bdays[-1].date() == now.date() and now.hour * 60 + now.minute < 16 * 60 + 30:
+        log.info("장 마감 자료 확정 전(%s) → 오늘(%s)은 빼고 직전 거래일까지", now.strftime("%H:%M"), bdays[-1].date())
+        bdays = bdays[:-1]
     latest = bdays[-1]
     log.info("최근 거래일 %s", latest.date())
 
