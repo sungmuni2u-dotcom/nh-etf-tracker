@@ -300,9 +300,9 @@
    "key": "vix",
    "name": "VIX",
    "symbol": "^VIX",
-   "last": 21.7,
-   "chg_1d": 4.68,
-   "chg_20d": 16.04,
+   "last": 21.52,
+   "chg_1d": 3.81,
+   "chg_20d": 15.08,
    "above_ma20": false,
    "above_ma60": true,
    "asof": "2026-12-10",
@@ -366,7 +366,7 @@
     23.26,
     21.83,
     20.73,
-    21.7
+    21.52
    ],
    "hist": true
   },
@@ -374,9 +374,9 @@
    "key": "dxy",
    "name": "달러인덱스",
    "symbol": "DX-Y.NYB",
-   "last": 104.92,
-   "chg_1d": 0.26,
-   "chg_20d": 1.95,
+   "last": 104.801,
+   "chg_1d": 0.14,
+   "chg_20d": 1.84,
    "above_ma20": true,
    "above_ma60": true,
    "asof": "2026-12-10",
@@ -440,7 +440,7 @@
     104.64,
     104.74,
     104.65,
-    104.92
+    104.801
    ],
    "hist": true
   },
@@ -601,9 +601,9 @@
    "yahoo": "KRW=X",
    "fred": "DEXKOUS",
    "tolerance_pct": 1.0,
-   "last": 1320.83,
-   "chg_1d": 0.27,
-   "chg_20d": -1.15,
+   "last": 1321.29,
+   "chg_1d": 0.31,
+   "chg_20d": -1.12,
    "above_ma20": false,
    "above_ma60": false,
    "asof": "2026-12-10",
@@ -667,7 +667,7 @@
     1315.91,
     1311.71,
     1317.26,
-    1320.83
+    1321.29
    ],
    "hist": true,
    "source": "Yahoo",
@@ -757,9 +757,9 @@
    "name": "금",
    "unit": "$/oz",
    "yahoo": "GC=F",
-   "last": 3787.1001,
+   "last": 3786.8999,
    "chg_1d": -0.39,
-   "chg_20d": -5.33,
+   "chg_20d": -5.34,
    "above_ma20": true,
    "above_ma60": false,
    "asof": "2026-12-10",
@@ -823,7 +823,7 @@
     3784.8,
     3797.1001,
     3801.8,
-    3787.1001
+    3786.8999
    ],
    "hist": true,
    "source": "Yahoo",
@@ -836,9 +836,9 @@
    "yahoo": "CL=F",
    "fred": "DCOILWTICO",
    "tolerance_pct": 3.0,
-   "last": 81.73,
-   "chg_1d": -0.34,
-   "chg_20d": -5.55,
+   "last": 82.02,
+   "chg_1d": 0.01,
+   "chg_20d": -5.21,
    "above_ma20": false,
    "above_ma60": false,
    "asof": "2026-12-10",
@@ -902,7 +902,7 @@
     81.59,
     82.29,
     82.01,
-    81.73
+    82.02
    ],
    "hist": true,
    "source": "Yahoo",
@@ -915,9 +915,9 @@
    "yahoo": "^VIX",
    "fred": "VIXCLS",
    "tolerance_pct": 5.0,
-   "last": 21.7,
-   "chg_1d": 4.68,
-   "chg_20d": 16.04,
+   "last": 21.52,
+   "chg_1d": 3.81,
+   "chg_20d": 15.08,
    "above_ma20": false,
    "above_ma60": true,
    "asof": "2026-12-10",
@@ -981,7 +981,7 @@
     23.26,
     21.83,
     20.73,
-    21.7
+    21.52
    ],
    "hist": true,
    "source": "Yahoo",
@@ -1352,9 +1352,9 @@
   {
    "name": "독일",
    "symbol": "^GDAXI",
-   "last": 25893.1895,
-   "chg_1d": -0.32,
-   "chg_20d": -3.28,
+   "last": 25878.2793,
+   "chg_1d": -0.37,
+   "chg_20d": -3.34,
    "above_ma20": true,
    "above_ma60": true,
    "asof": "2026-12-10",
@@ -1418,7 +1418,7 @@
     25799.3594,
     25758.9902,
     25975.2598,
-    25893.1895
+    25878.2793
    ]
   }
  ],
@@ -1623,5 +1623,5 @@
    "asof": "2026-12-09"
   }
  ],
- "updated": "2026-12-10 17:39"
+ "updated": "2026-12-10 18:40"
 }
