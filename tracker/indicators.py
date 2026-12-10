@@ -7,9 +7,9 @@
                     하락 후 다시 30 이하로 내려왔지만 RSI가 전저점보다 높음(주가는 전저점 아래) → 상승 다이버전스 = 진입 신호
   이탈 ③ RSI 과매수: RSI 70 이상 → 매도 검토
                     눌림 후 다시 70을 넘었지만 RSI가 전고점을 넘지 못함(주가는 전고점 위) → 하락 다이버전스 = 이탈 신호
-  진입 ⑤ 신고가 직전: 최근 25일 250일 신고가 없음 + 종가가 250일 고점 -3% 이내 + 75일선 25일 이상 연속 상승 (조건이 처음 갖춰진 날)
-  진입 ⑥ 첫 250일 신고가: 최근 25일 신고가 없다가 오늘 처음 250일 신고가 + 75일선 25일 이상 연속 상승
-  참고 (판정에 쓰지 않음): 20·60일선 위, RSI 50~65, 거래대금 5일 평균 > 10일 또는 20일 평균
+  진입 ⑤ 신고가 직전: 최근 25일 250일 신고가 없음 + 종가가 250일 고점 -3% 이내 + 60일선 25일 이상 연속 상승 (조건이 처음 갖춰진 날)
+  진입 ⑥ 첫 250일 신고가: 최근 25일 신고가 없다가 오늘 처음 250일 신고가 + 60일선 25일 이상 연속 상승
+  참고 (판정에 쓰지 않음): 정배열(20 > 60 > 120일선), 거래대금 5일 평균 > 10일 또는 20일 평균
 """
 from __future__ import annotations
 
@@ -59,7 +59,7 @@ def compute(df: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     out["high_gap"] = (close / out["high250"] - 1) * 100                    # 250일 고점 대비 %
     tm = out[f"ma{cfg.get('trend_ma', 75)}"]
     up = (tm > tm.shift(1)).astype(int)
-    out["trend_days"] = up.groupby((up == 0).cumsum()).cumsum()          # 75일선 연속 상승 일수
+    out["trend_days"] = up.groupby((up == 0).cumsum()).cumsum()          # 추세 이평선(trend_ma) 연속 상승 일수
     out = out.join(macd(close, cfg["macd_fast"], cfg["macd_slow"], cfg["macd_signal"]))
     if "value" in out:
         v = out["value"].astype(float)
@@ -323,7 +323,7 @@ def divergence_lines(ind: pd.DataFrame, cfg: dict) -> list[dict]:
 
 
 def _high_flags(ind: pd.DataFrame, cfg: dict):
-    """신고가 관련 상태: (오늘 250일 신고가, 최근 25일 안에 신고가 있었음, 고점 근처, 75일선 추세)."""
+    """신고가 관련 상태: (오늘 250일 신고가, 최근 25일 안에 신고가 있었음, 고점 근처, 추세 이평선 상승)."""
     c, hi = ind["close"], ind["high250"]
     is_new = (c >= hi) & hi.notna()
     q = cfg.get("high_quiet_days", 25)
@@ -342,7 +342,7 @@ def _high_near_events(ind: pd.DataFrame, cfg: dict) -> np.ndarray:
 
 
 def _high_first_events(ind: pd.DataFrame, cfg: dict) -> np.ndarray:
-    """⑥ 최근 25일간 없던 250일 신고가가 오늘 처음 + 75일선 상승 추세."""
+    """⑥ 최근 25일간 없던 250일 신고가가 오늘 처음 + 추세 이평선 상승."""
     is_new, recent, near, trend = _high_flags(ind, cfg)
     return (is_new & ~recent & trend).to_numpy()
 
@@ -424,12 +424,8 @@ def judge(ind: pd.DataFrame, cfg: dict) -> dict:
     if oversold:
         reasons.append(f"RSI {r:.0f} ≤ {cfg['rsi_oversold']} 매수 검토")
 
-    longest = max(cfg["ma_periods"])
-    ref = {
-        "ma": bool(last["close"] > last["ma20"] and last["close"] > last["ma60"]),
-        "rsi": bool(cfg["rsi_min"] <= r <= cfg["rsi_max"]),
-        "value": _value_up(last, cfg),
-    }
+    mp = sorted(cfg["ma_periods"])
+    ref = {"value": _value_up(last, cfg)}
     return {
         "close": float(last["close"]),
         "disparity": round(float(last["disparity"]), 1),
@@ -448,7 +444,7 @@ def judge(ind: pd.DataFrame, cfg: dict) -> dict:
         "high_gap": None if pd.isna(last["high_gap"]) else round(float(last["high_gap"]), 1),
         "trend_days": int(last["trend_days"]),
         "aux": ref,
-        "ma_order": "정배열" if last["ma5"] > last["ma20"] > last["ma60"] > last[f"ma{longest}"] else "혼조",
+        "ma_order": "정배열" if all(last[f"ma{a}"] > last[f"ma{b}"] for a, b in zip(mp, mp[1:])) else "혼조",
         "verdict": verdict,
         "level": level,
         "reasons": reasons,

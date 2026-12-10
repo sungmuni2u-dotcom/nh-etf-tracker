@@ -26,11 +26,11 @@ function spark(vals, w = 110, h = 28, color = null, fill = true) {
 }
 
 const verdictBadge = (v) => {
-  const cls = { "진입 신호": "b-up-s", "매수 검토": "b-down", "매도 검토": "b-event", "이탈 신호": "b-down-s" }[v] || "";
+  const cls = { "진입 신호": "b-up-s", "매수 검토": "b-down", "매도 검토": "b-event", "이탈 신호": "b-event-s" }[v] || "";
   return `<span class="badge ${cls}">${esc(vl(v))}</span>`;
 };
 // 화면 표시용 이름: 매매 권유로 읽히지 않게 '상태'로 표시 (내부 값은 그대로)
-const VL = { "진입 신호": "강세 전환", "매수 검토": "과매도", "매도 검토": "과매수", "이탈 신호": "약세 전환" };
+const VL = { "진입 신호": "강세 전환", "매수 검토": "과매도", "매도 검토": "과매수", "이탈 신호": "과열 경계" };
 const vl = (v) => VL[v] || v;
 const vtxt = (t) => String(t).replace(/매수 검토/g, "과매도 구간").replace(/매도 검토/g, "과매수 구간");
 const statusBadge = (s) => {
@@ -38,7 +38,7 @@ const statusBadge = (s) => {
   return `<span class="badge ${cls}">${esc(s || "–")}</span>`;
 };
 const ox = (b) => (b === null || b === undefined ? '<span class="no">–</span>' : b ? '<span class="ok">O</span>' : '<span class="no">X</span>');
-const sigBadges = (e) => (e.signals || []).map((x) => `<span class="badge ${x.startsWith("③") ? "b-down" : "b-up"}">${esc(x)}</span>`).join(" ");
+const sigBadges = (e) => (e.signals || []).map((x) => `<span class="badge ${x.startsWith("③") ? "b-event" : "b-up"}">${esc(x)}</span>`).join(" ");
 // 순매수 누계 그래프: 0선을 점선으로 그리고, 누계가 + 면 빨강, - 면 파랑
 function flowSpark(vals, w = 110, h = 28) {
   const v = (vals || []).filter((x) => x !== null && x !== undefined);
@@ -231,7 +231,7 @@ function signalsPage() {
     <div class="muted">각 신호를 따로 판단합니다 (최근 ${D.settings.signal.signal_recent_days}거래일 안에 난 신호 표시).<br>
     강세 ① MACD 0선 위 눌림 후 시그널선 상향 돌파 · ② ${D.settings.signal.disparity_ma}일 이격도가 ETF별 저항값 -${D.settings.signal.disparity_band || 1} 아래에서 저항값 이상으로 확산 (저항값을 못 찾으면 ${D.settings.signal.disparity_base} → ${D.settings.signal.disparity_break}) · ④ RSI ${D.settings.signal.rsi_oversold} 이하 과매도, 상승 다이버전스면 강세 전환<br>
     강세 ⑤ 신고가 직전: 최근 ${D.settings.signal.high_quiet_days}일 신고가 없이 ${D.settings.signal.high_days}일 고점 -${D.settings.signal.high_near_pct}% 이내 + ${D.settings.signal.trend_ma}일선 ${D.settings.signal.trend_ma_days}일 이상 상승 · ⑥ 첫 ${D.settings.signal.high_days}일 신고가 + ${D.settings.signal.trend_ma}일선 상승<br>
-    약세 ③ RSI ${D.settings.signal.rsi_overbought} 이상 과매수, 하락 다이버전스면 약세 전환 · 이평·거래대금은 참고</div>
+    과열 경계 ③ RSI ${D.settings.signal.rsi_overbought} 이상 과매수에서 하락 다이버전스 (하락 예고가 아니라 과열 경계) · 이평 배열·거래대금은 참고</div>
     <div class="filters">${groups.map((g) => `<button class="${g === sigFilter ? "on" : ""}" data-f="${esc(g)}">${esc(vl(g))}</button>`).join("")}</div>
     <div class="tbl"><table><thead><tr><th>ETF · 테마</th><th>시가총액</th><th>판정 · 신호</th><th>종가 · 60일</th><th>이격도${D.settings.signal.disparity_ma}</th><th>250일 고점 대비</th><th>MACD 0선</th><th>RSI</th><th>이평 배열 <span class="faint">참고</span></th><th>거래대금 <span class="faint">참고</span></th></tr></thead><tbody>${body || `<tr><td colspan="10">${empty("해당 ETF 없음")}</td></tr>`}</tbody></table></div></section>
     ${backtestBlock()}`;
@@ -250,10 +250,10 @@ function backtestBlock() {
     const diff = bv ? v.avg - bv.avg : null;
     return `<td>${pct(v.avg, 2)} <span class="muted">· 상승 ${num(v.win, 0)}%</span>${diff === null ? "" : `<div class="muted">기준 대비 ${diff >= 0 ? "+" : ""}${num(diff, 2)}%p</div>`}</td>`;
   };
-  const rows = types.map((t) => `<tr${t === base ? ' style="background:var(--line2)"' : ""}><td><b>${esc(t.name)}</b>${t === base ? "" : ` <span class="muted">${esc({ "진입": "강세 전환", "이탈": "약세 전환" }[t.kind] || t.kind)}</span>`}</td><td>${num(t.signals, 0)}</td>${H.map((k) => cell(t, k)).join("")}</tr>`).join("");
+  const rows = types.map((t) => `<tr${t === base ? ' style="background:var(--line2)"' : ""}><td><b>${esc(t.name)}</b>${t === base ? "" : ` <span class="muted">${esc({ "진입": "강세 전환", "이탈": "과열 경계" }[t.kind] || t.kind)}</span>`}</td><td>${num(t.signals, 0)}</td>${H.map((k) => cell(t, k)).join("")}</tr>`).join("");
   return `<section class="card"><h2>신호별 과거 검증 ${help("limits/backtest")}</h2><span class="muted">${esc(b.period_from || "")} ~ ${esc(b.period_to || "")} · 추적 대상 ETF 전체 · 신호가 난 날 종가 기준 이후 평균 수익률과 상승 확률 · <b>기준</b>은 같은 기간 아무 날에나 샀을 때로, 신호가 평소보다 나았는지 비교하는 잣대입니다 · 과거 결과가 미래를 보장하지 않습니다</span>
   <div class="tbl"><table><thead><tr><th>신호</th><th>횟수</th><th>5일 뒤</th><th>10일 뒤</th><th>20일 뒤</th></tr></thead><tbody>${rows || `<tr><td colspan="5">${empty("검증할 데이터가 아직 부족합니다")}</td></tr>`}</tbody></table></div>
-  ${types.some((t) => t.kind === "이탈") ? `<div class="bt-note"><b>③ 약세 전환을 읽는 법:</b> ③은 과열(RSI ${D.settings.signal.rsi_overbought} 이상) 뒤 오르는 힘이 약해지는 모양을 표시합니다. 위 표처럼 과거에는 신호 뒤에도 평균적으로 올랐습니다. '곧 떨어진다'는 예고가 아니라 '과열 구간이니 추격은 조심'하라는 경계 표시로 보세요.</div>` : ""}</section>`;
+  ${types.some((t) => t.kind === "이탈") ? `<div class="bt-note"><b>③ 과열 경계를 읽는 법:</b> ③은 과열(RSI ${D.settings.signal.rsi_overbought} 이상) 뒤 오르는 힘이 약해지는 모양을 표시합니다. 위 표처럼 과거에는 신호 뒤에도 평균적으로 올랐습니다. '곧 떨어진다'는 예고가 아니라 '과열 구간이니 추격은 조심'하라는 경계 표시로 보세요.</div>` : ""}</section>`;
 }
 
 // ───────── 시장분석 ─────────
@@ -387,20 +387,23 @@ function universePage() {
 function settingsView(st) {
   const s = st.signal, t = st.theme, r = st.regime, w = t.weights;
   const kv = (a, b) => `<div class="kv"><span>${a}</span><span><b>${b}</b></span></div>`;
-  return `<h3>강세 · 약세 전환 (각각 따로 판단)</h3>
-    ${kv("강세 ① MACD", `0선 위에서 눌림(MACD &lt; 시그널) 후 MACD선이 시그널선 상향 돌파 · MACD ${s.macd_fast}·${s.macd_slow}·${s.macd_signal}`)}
-    ${kv(`강세 ② 이격도 (${s.disparity_ma}일)`, `${s.disparity_base_days}일간 (저항값 - ${s.disparity_band || 1}) 아래 → 저항값 이상으로 확산`)}
+  return `<h3>강세 전환 · 과열 경계 (각각 따로 판단)</h3>
+    ${kv("강세 ① MACD", `MACD선이 0선 위에서 시그널선 아래로 눌렸다가(최근 ${s.macd_pullback_days}거래일 안, 눌림 동안 MACD 0선 위 유지) 시그널선을 상향 돌파한 날 · MACD ${s.macd_fast}·${s.macd_slow}·${s.macd_signal}`)}
+    ${kv(`강세 ② 이격도 (${s.disparity_ma}일)`, `이격도(종가 ÷ ${s.disparity_ma}일선 × 100)가 최근 ${s.disparity_base_days}거래일 동안 (저항값 - ${s.disparity_band || 1}) 아래에 있다가 저항값 이상으로 올라선 날. 돌파 직전 ${s.disparity_approach_days || 3}일은 저항값 바로 아래까지 다가와도 인정`)}
     ${kv("② 저항값 (ETF별)", s.disparity_auto ? `이격도 고점(앞뒤 ${s.disparity_peak_window}일 중 최고)이 ${s.disparity_peak_range.join("~")} 사이에서 폭 ${s.disparity_cluster_width} 안에 ${s.disparity_cluster_min}번 이상 몰린 값의 평균. 없으면 기본값 ${s.disparity_base} → ${s.disparity_break}. 그날까지 확인된 고점만 사용` : `모든 ETF 공통 ${s.disparity_base} → ${s.disparity_break}`)}
-    ${kv(`약세 ③ RSI 과매수 (${s.rsi_period}일)`, `${s.rsi_overbought} 이상 과매수 · 눌림(${s.rsi_reset_high} 이하) 후 다시 ${s.rsi_overbought} 이상 돌파했지만 RSI 전고점 못 넘고 주가는 전고점 위 → 약세 전환`)}
-    ${kv(`강세 ④ RSI 과매도 (${s.rsi_period}일)`, `${s.rsi_oversold} 이하 과매도 · 반등(${s.rsi_reset_low} 이상) 후 다시 ${s.rsi_oversold} 이하인데 RSI 전저점보다 높고 주가는 전저점 아래 → 강세 전환`)}
-    ${kv("다이버전스 비교 기간", `최근 ${s.rsi_div_lookback}거래일 안의 직전 고점·저점`)}
+    ${kv(`과열 경계 ③ RSI 과매수 (${s.rsi_period}일)`, `${s.rsi_overbought} 이상 과매수 · 눌림(${s.rsi_reset_high} 이하) 후 다시 ${s.rsi_overbought} 이상인데 RSI 고점은 전고점보다 낮고 주가 고점은 전고점과 같거나 높음(하락 다이버전스). 과거 검증상 하락 예고가 아니라 '과열 구간이니 추격 조심' 표시`)}
+    ${kv(`강세 ④ RSI 과매도 (${s.rsi_period}일)`, `${s.rsi_oversold} 이하 과매도 · 반등(${s.rsi_reset_low} 이상) 후 다시 ${s.rsi_oversold} 이하인데 RSI 저점은 전저점보다 높고 주가 저점은 전저점과 같거나 낮음(상승 다이버전스) → 강세 전환`)}
+    ${kv("③④ 비교 기간", `최근 ${s.rsi_div_lookback}거래일 안에 시작한 이전 과매수·과매도 구간의 고점·저점`)}
+    ${kv("차트 · 다이버전스 추세선", `판정 ③④와 별개인 표시용 선: 과매수(RSI ${s.rsi_overbought} 이상 · 이격도 저항값 이상) 또는 과매도(RSI ${s.rsi_oversold} 이하 · 이격도 ${s.div_disp_low} 이하) 고점·저점 뒤 ${s.div_lookback}거래일 안에 주가는 같거나(${s.div_price_tol_pct}% 이내) 더 높은데(낮은데) RSI는 ${s.div_rsi_margin} 이상, 이격도는 ${s.div_disp_margin} 이상 어긋나면 그림. 그래서 추세선이 있어도 ③④ 신호는 없을 수 있음`)}
     ${kv("신호 표시 기간", `최근 ${s.signal_recent_days}거래일 안에 난 신호`)}
-    ${kv(`강세 ⑤ 신고가 직전`, `최근 ${s.high_quiet_days}일간 ${s.high_days}일 신고가 없음 · 종가가 ${s.high_days}일 고점 -${s.high_near_pct}% 이내 · ${s.trend_ma}일선 ${s.trend_ma_days}일 이상 연속 상승 (조건이 처음 갖춰진 날)`)}
+    ${kv(`강세 ⑤ 신고가 직전`, `최근 ${s.high_quiet_days}일간 ${s.high_days}일 신고가 없음 · 종가가 ${s.high_days}일 최고 종가 -${s.high_near_pct}% 이내 · ${s.trend_ma}일선 ${s.trend_ma_days}일 이상 연속 상승 (조건이 새로 갖춰진 날)`)}
     ${kv(`강세 ⑥ 첫 ${s.high_days}일 신고가`, `최근 ${s.high_quiet_days}일간 신고가 없다가 오늘 처음 ${s.high_days}일 신고가 · ${s.trend_ma}일선 ${s.trend_ma_days}일 이상 연속 상승`)}
-    ${kv("차트 · 돌파 실패 구간", `첫 신고가 뒤 ${s.high_trap_days}일 안에 돌파 전 고점 -${s.high_near_pct}% 아래로 밀린 구간`)}
-    ${kv("참고 · 이동평균", `종가가 20일선과 60일선 위 (정배열 ${s.ma_periods.join("·")}일)`)}
-    ${kv("참고 · RSI", `${s.rsi_min} ~ ${s.rsi_max}`)}
+    ${kv("⑤⑥ 신고가 기준", `장중 고가가 아니라 종가 기준 (차트의 '${s.high_days}일 고점' 점선도 최고 종가). 상장 ${s.high_days}거래일 미만 ETF는 ⑤⑥ 신호가 나오지 않음`)}
+    ${kv("차트 · 돌파 실패 구간", `첫 신고가 뒤 ${s.high_trap_days}일 안에 종가가 돌파 전 고점 -${s.high_near_pct}% 아래로 밀린 구간`)}
+    ${kv("차트 · 이동평균선", `${(s.chart_ma || []).join(" · ")}일선 (이격도 계산은 ${s.disparity_ma}일선 기준)`)}
+    ${kv("참고 · 이평 배열", `정배열 = ${s.ma_periods.slice().sort((a, b) => a - b).join("일선 > ")}일선. 아니면 혼조`)}
     ${kv("참고 · 거래대금 증가", `최근 ${s.value_short || 5}일 평균 > 최근 ${(s.value_compare || [10, 20]).join("일 또는 ")}일 평균`)}
+    ${kv("자금 유입 늘어나는 구간", `구성종목(테마는 테마 종목) 외국인+기관 순매수 누계가 20일 평균 위 · 최근 20일 순매수가 평소 하루 규모(최근 120일 하루 순매수 절댓값 평균)의 2배 초과 · 3일 이상 지속. 개별 ETF는 구성종목 순매수에 ETF 안 비중을 곱해 더한 값 (국내 주식 비중 20% 미만 ETF는 계산 안 함)`)}
     <h3>테마 자금유입</h3>
     ${kv("가중치", `거래대금 ${w.value_trend} · 수급 ${w.flow} · 초과수익 ${w.excess_return} · 확산 ${w.breadth}`)}
     ${kv("거래대금 증가", `20일/60일 평균 ${t.value_ratio_min}배 이상, ${t.value_weeks_min}주 이상 연속`)}
@@ -539,9 +542,9 @@ function etfDetail(code) {
   <section class="card">
     <div class="card-head"><h2>가격 차트 ${help("trend")} <span id="cflowbadge"></span></h2>${periodBar("c", chartUnit, chartRange)}</div>
     <div class="legend" id="clegend-alt" style="display:none"></div>
-    <div class="legend" id="clegend">${(D.settings.signal.chart_ma || [20, 60]).map((m, k) => `<span><i style="background:${CH.ma[k]}"></i>${m}일선</span>`).join("")}<span><i style="background:${CH.ma[2]}"></i>${D.settings.signal.disparity_ma}일선</span><span><i style="background:repeating-linear-gradient(90deg,${CH.high} 0 2px,transparent 2px 4px)"></i>250일 고점</span><span><i style="background:rgba(240,68,82,.18);width:12px;height:10px"></i>250일 신고가 돌파 구간</span><span><i style="background:#E5E8EB;width:12px;height:10px"></i>돌파 실패 구간</span><span><b style="color:${CH.upT}">↑</b> 강세 전환</span><span><b style="color:${CH.downT}">↓</b> 약세 전환</span><span><b style="color:${CH.upT}">▲</b> 유입 전환 <b style="color:${CH.downT}">▼</b> 유입 둔화</span><span><i style="background:${CH.down}"></i>과매수 하락 다이버전스</span><span><i style="background:${CH.up}"></i>과매도 상승 다이버전스</span></div>
+    <div class="legend" id="clegend">${(D.settings.signal.chart_ma || [20, 60, 120]).map((m, k) => `<span><i style="background:${CH.ma[k]}"></i>${m}일선</span>`).join("")}<span><i style="background:repeating-linear-gradient(90deg,${CH.high} 0 2px,transparent 2px 4px)"></i>250일 고점</span><span><i style="background:rgba(240,68,82,.18);width:12px;height:10px"></i>250일 신고가 돌파 구간</span><span><i style="background:#E5E8EB;width:12px;height:10px"></i>돌파 실패 구간</span><span><b style="color:${CH.upT}">↑</b> 강세 전환</span><span><b style="color:${CH.downT}">↓</b> 테마 이탈</span><span><b style="color:${CH.upT}">▲</b> 유입 전환 <b style="color:${CH.downT}">▼</b> 유입 둔화</span><span><i style="background:${CH.down}"></i>과매수 하락 다이버전스</span><span><i style="background:${CH.up}"></i>과매도 상승 다이버전스</span></div>
     <div id="chart"><div class="empty">차트를 불러오는 중…</div></div>
-    <details class="more"><summary>범례 · 신호 설명 보기</summary><span class="muted">↑ 강세 전환: ① MACD 눌림 후 돌파 · ② 이격도 확산 · ⑤ 신고가 직전 · ⑥ 첫 250일 신고가 · 테마 자금흐름 기준 통과 시작 &nbsp;|&nbsp; ↓ 약세 전환: 테마 자금흐름 기준 통과 종료 &nbsp;|&nbsp; 다이버전스 추세선: 과매수(RSI ${D.settings.signal.rsi_overbought} 이상 · 이격도 저항값 이상) 주가 고점 뒤 ${D.settings.signal.div_lookback}거래일 안에 주가는 같거나 높은데 RSI·이격도 고점은 낮으면 청색, 과매도(RSI ${D.settings.signal.rsi_oversold} 이하 · 이격도 ${D.settings.signal.div_disp_low} 이하) 저점 뒤 주가는 같거나 낮은데 지표 저점은 높으면 적색 (실선 지표, 점선 종가) &nbsp;|&nbsp; 자금 유입 늘어나는 구간: 이 ETF 구성종목의 외국인+기관 순매수(ETF 안 비중으로 가중) 누계가 20일 평균 위에 있고, 최근 20일 순매수가 평소 하루 규모의 2배를 넘게 플러스인 날이 3일 이상 이어진 구간 (누계가 평평한데 평균 바로 위에 걸친 경우는 제외). 시작한 날 ▲ 유입 전환, 끝난 날 ▼ 유입 둔화로 순매수 칸에 표시 (250일 신고가 구간과 헷갈리지 않게 배경색은 칠하지 않음) &nbsp;|&nbsp; 차트 위에 손가락이나 마우스를 올리면 그날의 값과 신호 이름이 보입니다.</span></details>
+    <details class="more"><summary>범례 · 신호 설명 보기</summary><span class="muted">↑ 강세 전환: ① MACD 눌림 후 돌파 · ② 이격도 확산 · ⑤ 신고가 직전 · ⑥ 첫 250일 신고가 · 테마 자금흐름 기준 통과 시작 &nbsp;|&nbsp; ↓ 테마 이탈: 테마 자금흐름 기준 통과 종료 &nbsp;|&nbsp; ③ 과열 경계는 화살표 대신 아래 다이버전스 추세선으로 표시 &nbsp;|&nbsp; 다이버전스 추세선: 과매수(RSI ${D.settings.signal.rsi_overbought} 이상 · 이격도 저항값 이상) 주가 고점 뒤 ${D.settings.signal.div_lookback}거래일 안에 주가는 같거나 높은데 RSI·이격도 고점은 낮으면 청색, 과매도(RSI ${D.settings.signal.rsi_oversold} 이하 · 이격도 ${D.settings.signal.div_disp_low} 이하) 저점 뒤 주가는 같거나 낮은데 지표 저점은 높으면 적색 (실선 지표, 점선 종가) &nbsp;|&nbsp; 자금 유입 늘어나는 구간: 이 ETF 구성종목의 외국인+기관 순매수(ETF 안 비중으로 가중) 누계가 20일 평균 위에 있고, 최근 20일 순매수가 평소 하루 규모의 2배를 넘게 플러스인 날이 3일 이상 이어진 구간 (누계가 평평한데 평균 바로 위에 걸친 경우는 제외). 시작한 날 ▲ 유입 전환, 끝난 날 ▼ 유입 둔화로 순매수 칸에 표시 (250일 신고가 구간과 헷갈리지 않게 배경색은 칠하지 않음) &nbsp;|&nbsp; 차트 위에 손가락이나 마우스를 올리면 그날의 값과 신호 이름이 보입니다.</span></details>
   </section>`;
   $app.querySelectorAll("[data-cu],[data-cr]").forEach((b) => b.addEventListener("click", () => {
     if (b.dataset.cu) { chartUnit = b.dataset.cu; $app.querySelectorAll("[data-cu]").forEach((x) => x.classList.toggle("on", x === b)); }
@@ -554,7 +557,7 @@ function etfDetail(code) {
     .then((c) => { if (!location.hash.endsWith(code)) return; chartData = c; drawEtfNow(); })
     .catch(() => { const el = document.getElementById("chart"); if (el) el.innerHTML = empty("차트 자료가 아직 없습니다. 다음 국내 갱신 뒤에 표시됩니다."); });
 }
-// 개별 ETF 차트: 일봉은 신호·보조지표 포함 전체 차트, 주봉·월봉은 캔들 · 25/75/100봉 이동평균 · 거래대금만
+// 개별 ETF 차트: 일봉은 신호·보조지표 포함 전체 차트, 주봉·월봉은 캔들 · 20/60/120봉 이동평균 · 거래대금만
 function drawEtfNow() {
   const el = document.getElementById("chart"), c = chartData;
   if (!el || !c) return;
@@ -563,10 +566,10 @@ function drawEtfNow() {
   if (lg) lg.style.display = daily ? "" : "none";
   if (alt) alt.style.display = daily ? "none" : "";
   if (daily) return drawEtfChart(el, c, c.dates.length - rangeStart(c.dates, chartRange));
-  const mas = [...(c.chart_ma || [20, 60]), c.ma_long].map((m, k) => [m, CH.ma[k]]);
+  const mas = (c.chart_ma || [20, 60, 120]).map((m, k) => [m, CH.ma[k]]);
   const a = { ...aggregate({ title: c.name, d: c.dates, v: c.close, o: c.open, h: c.high, l: c.low, vol: c.value }, chartUnit),
     unit: "원", dec: 0, mas, unitKey: chartUnit, volLabel: "거래대금 (억원)" };
-  if (alt) alt.innerHTML = `${mas.map(([m, col]) => `<span><i style="background:${col}"></i>${m}${UNIT_MA[chartUnit]}</span>`).join("")}<span class="muted">· 강세·약세 전환 신호와 보조지표는 일봉에서 보입니다</span>`;
+  if (alt) alt.innerHTML = `${mas.map(([m, col]) => `<span><i style="background:${col}"></i>${m}${UNIT_MA[chartUnit]}</span>`).join("")}<span class="muted">· 강세 전환·과열 경계 신호와 보조지표는 일봉에서 보입니다</span>`;
   drawZoom(el, a, a.d.length - rangeStart(a.d, chartRange));
 }
 window.addEventListener("resize", () => {

@@ -4,7 +4,7 @@
 
 const CH = {
   ink: "#191F28", sub: "#5B6573", upT: "#CC2B3A", downT: "#1B64DA", grid: "#EEF0F3", line: "#E5E8EB",
-  ma: ["#257de0", "#f47230", "#00b894"],          // 이동평균 단기(25) · 중기(75) · 장기(100)
+  ma: ["#D4A017", "#1B7F3B", "#4B5563"],          // 이동평균 20 · 60 · 120일선
   high: "#6B7684", trap: "rgba(139,149,161,.16)", run: "rgba(240,68,82,.09)",
   up: "#F04452", down: "#3182F6", bar: "#C9CED6",
   rsi: "#257de0", macd: "#257de0", sig: "#f47230", disp: "#7b5cd6",
@@ -59,7 +59,7 @@ function drawEtfChart(el, c, n) {
   const sl = (a) => (a || []).slice(s);
   const d = {
     dates: sl(c.dates), open: sl(c.open), high: sl(c.high), low: sl(c.low), close: sl(c.close), value: sl(c.value), rsi: sl(c.rsi), macd: sl(c.macd), sig: sl(c.macd_signal),
-    ma: [...(c.chart_ma || [20, 60]).map((m) => sl(c["ma" + m])), sl(c["ma" + c.ma_long])], disp: sl(c.disparity),
+    ma: (c.chart_ma || [20, 60, 120]).map((m) => sl(c["ma" + m])).filter((a) => a.length), mal: sl(c["ma" + c.ma_long]), disp: sl(c.disparity),
     high250: sl(c.high250), lvl: c.disp_level && c.disp_level.length ? sl(c.disp_level) : null, sup: c.disp_sup && c.disp_sup.length ? sl(c.disp_sup) : null,
   };
   const len = d.dates.length;
@@ -333,15 +333,15 @@ function drawEtfChart(el, c, n) {
       <div class="r"><span>고가</span><span>${fmtN(Hi(i), 2)}</span></div>
       <div class="r"><span>저가</span><span>${fmtN(Lo(i), 2)}</span></div>` : ""}
       <div class="r"><span>종가</span><span><b>${fmtN(d.close[i], 2)}</b> ${chg === null ? "" : `<span class="${chg > 0 ? "up" : chg < 0 ? "down" : ""}">${chg > 0 ? "+" : ""}${chg.toFixed(2)}%</span>`}</span></div>
-      ${(c.chart_ma || [20, 60]).map((m, k) => `<div class="r"><span><i style="background:${CH.ma[k]}"></i>${m}일선</span><span>${fmtN(d.ma[k][i], 2)}</span></div>`).join("")}
-      <div class="r"><span><i style="background:${CH.ma[2]}"></i>${c.ma_long}일선</span><span>${fmtN(d.ma[2][i], 2)}</span></div>
+      ${(c.chart_ma || [20, 60, 120]).map((m, k) => d.ma[k] ? `<div class="r"><span><i style="background:${CH.ma[k]}"></i>${m}일선</span><span>${fmtN(d.ma[k][i], 2)}</span></div>` : "").join("")}
+      <div class="r"><span>${c.ma_long}일선 <span class="faint">이격도 기준</span></span><span>${fmtN(d.mal[i], 2)}</span></div>
       <div class="r"><span><i style="background:${CH.high}"></i>250일 고점</span><span>${fmtN(d.high250[i], 2)}${has(d.high250[i]) ? ` <span class="faint">(${(d.close[i] / d.high250[i] * 100 - 100).toFixed(1)}%)</span>` : ""}</span></div>
       <div class="r"><span>이격도${c.ma_long}</span><span>${fmtN(d.disp[i], 1)} <span class="faint">/ 저항 ${fmtN(lvl[i], 1)}${sup ? ` · 지지 ${fmtN(sup[i], 1)}` : ""}</span></span></div>
       <div class="r"><span>거래대금</span><span>${fmtN(d.value[i], 1)}억</span></div>
       ${hasFl && flC[i] !== null ? `<div class="r"><span>구성종목 순매수 (하루)</span><span class="${flD[i] > 0 ? "up" : flD[i] < 0 ? "down" : ""}">${flD[i] > 0 ? "+" : ""}${fmtN(flD[i], 1)}억</span></div><div class="r"><span>순매수 누계 / 20일 평균</span><span>${fmtN(flC[i], 0)} / ${fmtN(flM[i], 0)}억</span></div>${flOn[i] ? '<div class="r"><span class="up">유입 늘어나는 중</span></div>' : ""}` : ""}
       <div class="r"><span>RSI</span><span>${fmtN(d.rsi[i], 1)}</span></div>
       <div class="r"><span>MACD / 시그널</span><span>${fmtN(d.macd[i], 2)} / ${fmtN(d.sig[i], 2)}</span></div>
-      ${(ev[i] || []).map((e) => `<div class="r sig"><span class="${e.exit ? "down" : "up"}">${e.exit ? "↓ 약세 전환" : "↑ 강세 전환"} · ${e.label}</span></div>`).join("")}`;
+      ${(ev[i] || []).map((e) => `<div class="r sig"><span class="${e.exit ? "down" : "up"}">${e.exit ? "↓ 테마 이탈" : "↑ 강세 전환"} · ${e.label}</span></div>`).join("")}`;
     tip.hidden = false;
   };
   const hide = () => { tip.hidden = true; xh.setAttribute("visibility", "hidden"); yh.setAttribute("visibility", "hidden"); };
@@ -527,7 +527,7 @@ function rangeStart(dates, months) {
 
 // 확대 차트: 캔들(또는 선 1~2개) + 이동평균 + 기준선 + (있으면) 거래대금, 십자선 툴팁.
 // z = {title, unit, dec, d, v, o?, h?, l?, v2?, vol?, name?, name2?, ma?:bool, mas?:[[기간,색]], refs?, unitKey?:"D"|"W"|"M"}
-const ZMA = [[20, "#257de0"], [60, "#f47230"], [120, "#00b894"], [200, "#8B5CF6"]];
+const ZMA = [[20, "#D4A017"], [60, "#1B7F3B"], [120, "#4B5563"], [200, "#1E4FD8"]];
 function drawZoom(el, z, n) {
   const W = Math.max(320, el.clientWidth || 800), HP = W < 560 ? 260 : 340;
   const VH = z.vol ? 64 : 0, VG = z.vol ? 22 : 0;

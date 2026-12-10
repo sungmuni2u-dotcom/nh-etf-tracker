@@ -266,3 +266,4 @@ details.more[open] summary{margin-bottom:6px}
 .mk-tbl td{padding-top:11px;padding-bottom:11px}
 .mk-tbl .pos1y{width:52px}
 @media (max-width:640px){.mk-tbl th:nth-child(3),.mk-tbl td:nth-child(3),.mk-tbl th:nth-child(6),.mk-tbl td:nth-child(6){display:none}}
+.b-event-s{background:var(--warn);color:#fff}

@@ -480,7 +480,7 @@ def kr_alerts(prev: dict, cur: dict, cfg: dict) -> list[str]:
         if n.get("entry_signal", True) and entries:
             out.append(f"🟦 강세 전환 | {e['name']} ({e['code']})\n   {' · '.join(entries)}\n   {info}")
         if n.get("exit_signal", True) and exits:
-            out.append(f"🟥 약세 전환 | {e['name']} ({e['code']})\n   {' · '.join(exits)}\n   {info}")
+            out.append(f"🟧 과열 경계 | {e['name']} ({e['code']})\n   {' · '.join(exits)}\n   {info}")
     return out
 
 
