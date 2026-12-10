@@ -80,8 +80,6 @@ function drawEtfChart(el, c, n) {
   const flM = flC.map((_, i) => { const w = flC.slice(Math.max(0, i - 19), i + 1); return i < 19 || w.some((v) => v === null) ? null : w.reduce((a, b) => a + b, 0) / 20; });
   // 유입 늘어나는 날: 누계가 20일 평균 위 (테마 자금흐름 차트와 같은 기준)
   const flOn = flowOnArr(flC, flM);
-  const flRuns = [];
-  { let a = null; flOn.concat([false]).forEach((v, i) => { if (v && a === null) a = i; if (!v && a !== null) { flRuns.push([a, i - 1]); a = null; } }); }
   const W = Math.max(320, el.clientWidth), PL = 6, PR = 58;
   const panels = [
     { key: "price", h: 250, title: "" },
@@ -307,19 +305,13 @@ function drawEtfChart(el, c, n) {
 
   const bandSvg = runBands.map(([a, b]) => `<rect x="${(x(a) - step / 2).toFixed(1)}" y="${panels[0].top}" width="${(x(b) - x(a) + step).toFixed(1)}" height="${(M.top + M.h - panels[0].top).toFixed(1)}" fill="${CH.run}"/>`
     + `<text x="${(x(a) + 2).toFixed(1)}" y="${panels[0].top + 11}" font-size="12" font-weight="700" fill="${CH.upT}">250일 신고가</text>`).join("");
-  // 자금 유입 늘어나는 구간: 순매수 칸 배경
-  const FLp = pk("flow");
-  const flowSvg = FLp ? flRuns.map(([a, b]) => {
-    const x0 = Math.max(PL, x(a) - step / 2), w = Math.min(W - PR, x(b) + step / 2) - x0;
-    return `<rect x="${x0.toFixed(1)}" y="${FLp.top}" width="${w.toFixed(1)}" height="${FLp.h}" fill="rgba(240,68,82,.08)"/>`;
-  }).join("") : "";
   const fb = document.getElementById("cflowbadge");
   if (fb) {
     let n = 0; for (let i = len - 1; i >= 0 && flOn[i] === flOn[len - 1]; i--) n++;
     fb.innerHTML = hasFl && flM[len - 1] !== null ? (flOn[len - 1] ? `<span class="badge b-up">유입 늘어나는 중 · ${n}일째</span>` : `<span class="badge">유입 둔화 · ${n}일째</span>`) : "";
   }
   el.innerHTML = `<div class="chart-wrap" style="position:relative">
-    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${c.name} 가격 차트">${bandSvg}${flowSvg}${parts.join("")}
+    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${c.name} 가격 차트">${bandSvg}${parts.join("")}
       <line class="xh" x1="0" x2="0" y1="${panels[0].top}" y2="${M.top + M.h}" stroke="#191F28" stroke-opacity=".35" stroke-dasharray="3 3" visibility="hidden"/>
       <line class="yh" x1="${PL}" x2="${W - PR}" y1="0" y2="0" stroke="#191F28" stroke-opacity=".35" stroke-dasharray="3 3" visibility="hidden"/>
       <rect class="hit" x="${PL}" y="0" width="${W - PL - PR}" height="${H}" fill="transparent"/>
