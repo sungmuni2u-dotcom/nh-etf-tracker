@@ -289,3 +289,4 @@ details.more[open] summary{margin-bottom:6px}
 .tip.fixed.tg .hr{grid-column:1/-1;height:1px;background:#E5E8EB;margin:3px 0}
 .tip.fixed.tg .sig{grid-column:1/-1}
 @media (max-width:640px){.tip.fixed.tg{column-gap:8px;row-gap:1px}.tip.fixed.tg .v{white-space:normal}}
+.spw{position:relative;padding-top:13px}.spl{position:absolute;right:0;top:0;font-size:11px;line-height:1;color:var(--sub);pointer-events:none}
