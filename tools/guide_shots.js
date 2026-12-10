@@ -143,7 +143,7 @@ const OUT = path.join(__dirname, "..", "site", "guide");
   // 개별 ETF
   await go("etf/305540", 2200);
   const lg = p.locator("#clegend");
-  await markIn(lg.locator(":scope > span", { hasText: "25일선" }), 1);
+  await markIn(lg.locator(":scope > span", { hasText: "20일선" }), 1);
   await markIn(lg.locator(":scope > span", { hasText: "250일 고점" }), 2);
   await markIn(lg.locator(":scope > span", { hasText: "신고가 돌파" }), 3);
   await markIn(lg.locator(":scope > span", { hasText: "돌파 실패" }), 4);
