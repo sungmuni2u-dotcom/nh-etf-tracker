@@ -374,9 +374,9 @@
    "key": "dxy",
    "name": "달러인덱스",
    "symbol": "DX-Y.NYB",
-   "last": 105.578,
-   "chg_1d": 0.89,
-   "chg_20d": 2.59,
+   "last": 105.611,
+   "chg_1d": 0.92,
+   "chg_20d": 2.62,
    "above_ma20": true,
    "above_ma60": true,
    "asof": "2026-12-10",
@@ -440,7 +440,7 @@
     104.64,
     104.74,
     104.65,
-    105.578
+    105.611
    ],
    "hist": true
   },
@@ -448,9 +448,9 @@
    "key": "kospi",
    "name": "코스피",
    "symbol": "^KS11",
-   "last": 5139.6201,
-   "chg_1d": -3.95,
-   "chg_20d": -2.85,
+   "last": 5109.25,
+   "chg_1d": -4.52,
+   "chg_20d": -3.43,
    "above_ma20": true,
    "above_ma60": false,
    "asof": "2026-12-11",
@@ -514,7 +514,7 @@
     5328.4102,
     5260.8799,
     5351.0898,
-    5139.6201
+    5109.25
    ],
    "hist": true
   },
@@ -522,9 +522,9 @@
    "key": "kosdaq",
    "name": "코스닥",
    "symbol": "^KQ11",
-   "last": 713.99,
-   "chg_1d": -2.7,
-   "chg_20d": 2.05,
+   "last": 712.41,
+   "chg_1d": -2.91,
+   "chg_20d": 1.82,
    "above_ma20": true,
    "above_ma60": false,
    "asof": "2026-12-11",
@@ -588,7 +588,7 @@
     729.53,
     724.63,
     733.78,
-    713.99
+    712.41
    ],
    "hist": true
   }
@@ -599,11 +599,9 @@
    "name": "원/달러",
    "unit": "원",
    "yahoo": "KRW=X",
-   "fred": "DEXKOUS",
-   "tolerance_pct": 1.0,
-   "last": 1333.1801,
-   "chg_1d": 1.22,
-   "chg_20d": -0.04,
+   "last": 1334.48,
+   "chg_1d": 1.32,
+   "chg_20d": 0.05,
    "above_ma20": true,
    "above_ma60": false,
    "asof": "2026-12-11",
@@ -667,19 +665,17 @@
     1311.71,
     1317.26,
     1317.1,
-    1333.1801
+    1334.48
    ],
    "hist": true,
    "source": "Yahoo",
-   "check": "교차 확인 못 함"
+   "check": null
   },
   {
    "key": "us10y",
    "name": "미국 10년 금리",
    "unit": "%",
    "yahoo": "^TNX",
-   "fred": "DGS10",
-   "tolerance_abs": 0.15,
    "last": 4.929,
    "chg_1d": -0.16,
    "chg_20d": -1.38,
@@ -752,16 +748,16 @@
    "chg_20d_bp": -6.9,
    "hist": true,
    "source": "Yahoo",
-   "check": "교차 확인 못 함"
+   "check": null
   },
   {
    "key": "gold",
    "name": "금",
    "unit": "$/oz",
    "yahoo": "GC=F",
-   "last": 3687.8999,
-   "chg_1d": -3.0,
-   "chg_20d": -7.81,
+   "last": 3667.8999,
+   "chg_1d": -3.52,
+   "chg_20d": -8.31,
    "above_ma20": false,
    "above_ma60": false,
    "asof": "2026-12-10",
@@ -825,7 +821,7 @@
     3784.8,
     3797.1001,
     3801.8,
-    3687.8999
+    3667.8999
    ],
    "hist": true,
    "source": "Yahoo",
@@ -836,11 +832,9 @@
    "name": "원유(WTI)",
    "unit": "$/bbl",
    "yahoo": "CL=F",
-   "fred": "DCOILWTICO",
-   "tolerance_pct": 3.0,
-   "last": 81.02,
-   "chg_1d": -1.21,
-   "chg_20d": -6.37,
+   "last": 80.32,
+   "chg_1d": -2.06,
+   "chg_20d": -7.18,
    "above_ma20": false,
    "above_ma60": false,
    "asof": "2026-12-10",
@@ -904,19 +898,17 @@
     81.59,
     82.29,
     82.01,
-    81.02
+    80.32
    ],
    "hist": true,
    "source": "Yahoo",
-   "check": "교차 확인 못 함"
+   "check": null
   },
   {
    "key": "vix",
    "name": "VIX",
    "unit": "",
    "yahoo": "^VIX",
-   "fred": "VIXCLS",
-   "tolerance_pct": 5.0,
    "last": 26.23,
    "chg_1d": 26.53,
    "chg_20d": 40.27,
@@ -987,7 +979,7 @@
    ],
    "hist": true,
    "source": "Yahoo",
-   "check": "교차 확인 못 함"
+   "check": null
   },
   {
    "key": "jpykrw",
@@ -995,9 +987,9 @@
    "unit": "원",
    "yahoo": "JPYKRW=X",
    "scale": 100,
-   "last": 822.9,
-   "chg_1d": 0.65,
-   "chg_20d": -1.37,
+   "last": 823.7,
+   "chg_1d": 0.75,
+   "chg_20d": -1.27,
    "above_ma20": false,
    "above_ma60": false,
    "asof": "2026-12-11",
@@ -1061,7 +1053,7 @@
     818.122,
     819.4718,
     817.5602,
-    822.9
+    823.7
    ],
    "hist": true,
    "source": "Yahoo",
@@ -1382,9 +1374,9 @@
   {
    "name": "한국",
    "symbol": "^KS11",
-   "last": 5139.6201,
-   "chg_1d": -3.95,
-   "chg_20d": -2.85,
+   "last": 5109.25,
+   "chg_1d": -4.52,
+   "chg_20d": -3.43,
    "above_ma20": true,
    "above_ma60": false,
    "asof": "2026-12-11",
@@ -1448,15 +1440,15 @@
     5328.4102,
     5260.8799,
     5351.0898,
-    5139.6201
+    5109.25
    ]
   },
   {
    "name": "일본",
    "symbol": "^N225",
-   "last": 57953.6406,
-   "chg_1d": -3.11,
-   "chg_20d": -4.71,
+   "last": 57888.1211,
+   "chg_1d": -3.22,
+   "chg_20d": -4.82,
    "above_ma20": false,
    "above_ma60": false,
    "asof": "2026-12-11",
@@ -1520,15 +1512,15 @@
     60012.3281,
     59354.9883,
     59814.0391,
-    57953.6406
+    57888.1211
    ]
   },
   {
    "name": "중국·홍콩",
    "symbol": "^HSI",
-   "last": 21895.1797,
-   "chg_1d": -2.36,
-   "chg_20d": -7.37,
+   "last": 22094.1699,
+   "chg_1d": -1.47,
+   "chg_20d": -6.53,
    "above_ma20": false,
    "above_ma60": false,
    "asof": "2026-12-11",
@@ -1592,15 +1584,15 @@
     22552.7793,
     22443.2891,
     22424.4297,
-    21895.1797
+    22094.1699
    ]
   },
   {
    "name": "대만",
    "symbol": "^TWII",
-   "last": 37063.8594,
-   "chg_1d": -4.67,
-   "chg_20d": -15.14,
+   "last": 36790.6289,
+   "chg_1d": -5.37,
+   "chg_20d": -15.76,
    "above_ma20": false,
    "above_ma60": false,
    "asof": "2026-12-11",
@@ -1664,7 +1656,7 @@
     38976.8086,
     38633.2891,
     38880.1211,
-    37063.8594
+    36790.6289
    ]
   },
   {
@@ -1859,7 +1851,7 @@
     "QTUM"
    ],
    "theme": "보안·양자",
-   "excess_20d": -0.7,
+   "excess_20d": -0.69,
    "value_ratio": 0.92,
    "weeks_up": 1,
    "above_ma20_pct": 0.0,
@@ -1941,5 +1933,5 @@
    "asof": "2026-12-10"
   }
  ],
- "updated": "2026-12-11 10:56"
+ "updated": "2026-12-11 11:56"
 }

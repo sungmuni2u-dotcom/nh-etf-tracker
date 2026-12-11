@@ -20,14 +20,10 @@
   "warnings": []
  },
  "global": {
-  "time": "2026-12-11 10:57",
+  "time": "2026-12-11 11:57",
   "ok": true,
   "errors": [],
   "warnings": [
-   "FRED DEXKOUS 교차 확인 생략(접속 지연): ReadTimeout",
-   "FRED DGS10 교차 확인 생략(접속 지연): ConnectionError",
-   "FRED DCOILWTICO 교차 확인 생략(접속 지연): ConnectionError",
-   "FRED VIXCLS 교차 확인 생략(접속 지연): ConnectionError",
    "시황 AI 해설을 만들지 못해 이전 해설(또는 규칙 문장)을 표시"
   ]
  }
