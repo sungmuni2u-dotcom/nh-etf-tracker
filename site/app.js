@@ -350,7 +350,11 @@ function marketPage() {
   const B = D.brief || {};
   const F = B.facts || {}, S = F.series || {};
   if (!S || !Object.keys(S).length) { $app.innerHTML = pageHead("시장분석") + empty("다음 자동 갱신 뒤 표시됩니다."); return; }
-  const ai = B.ai && B.ai.sections ? B.ai : null;
+  // AI 해설이 숫자보다 3시간 넘게 오래됐으면(키 중단·실패 등) 문장과 숫자가 어긋나므로 규칙 문장으로 대신한다
+  const hrs = (a, b) => (new Date(b.replace(" ", "T")) - new Date(a.replace(" ", "T"))) / 36e5;
+  const aiRaw = B.ai && B.ai.sections ? B.ai : null;
+  const aiOld = aiRaw && B.updated && aiRaw.time && hrs(aiRaw.time, B.updated) > 3;
+  const ai = aiOld ? null : aiRaw;
   const txt = ai || B.rule || {};
   const secText = (k) => (txt.sections || []).find((s) => s.key === k) || ((B.rule || {}).sections || []).find((s) => s.key === k) || {};
   const card = ([k, title]) => {
@@ -371,7 +375,7 @@ function marketPage() {
   const list = (a) => (a || []).map((x) => `<li>${esc(x)}</li>`).join("");
   const countries = (F.countries || []).map((c) => `<tr><td><b>${esc(c.name)}</b></td><td>${pct(c.chg_1d, 2)}</td><td>${pct(c.chg_20d)}</td><td>${c.above_ma60 === null || c.above_ma60 === undefined ? "–" : c.above_ma60 ? '<span class="badge b-up">60일선 위</span>' : '<span class="badge b-down">60일선 아래</span>'}</td></tr>`).join("");
   const src = ai ? `AI 해설 · ${esc(ai.time)} 작성` : "자동 요약 (규칙 문장)";
-  const stale = ai && B.updated && ai.time < B.updated ? `<span class="faint">숫자는 ${esc(B.updated)} 기준으로 다시 계산됐고, 해설 문장은 ${esc(ai.time)}에 쓴 것입니다.</span>` : "";
+  const stale = aiOld ? `<span class="faint">AI 해설이 ${esc(aiRaw.time)} 이후 갱신되지 않아, 최신 숫자(${esc(B.updated)})로 자동으로 만든 문장을 보여줍니다.</span>` : ai && B.updated && ai.time < B.updated ? `<span class="faint">숫자는 ${esc(B.updated)} 기준으로 다시 계산됐고, 해설 문장은 ${esc(ai.time)}에 쓴 것입니다.</span>` : "";
   $app.innerHTML = `${welcomeBox()}<div class="page-head"><h1>시장분석 ${help("menus/market")}</h1><span class="muted">국내 ${esc(F.kr_asof || "–")} · 글로벌 ${esc((F.global_updated || "–").slice(5))} 갱신 자료 기준</span></div>
   <section class="card mk-hero"><div class="card-head"><h2>한눈에 보기</h2><span class="badge ${ai ? "b-brand" : ""}">${src}</span></div>
     <p class="mk-headline">${esc(txt.headline || "")}</p>
