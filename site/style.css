@@ -25,9 +25,9 @@ a{color:var(--brand-ink);text-decoration:none}a:hover{text-decoration:underline}
 .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--sub)}
 .meta span{background:var(--gray-bg);padding:4px 10px;border-radius:999px;white-space:nowrap}
 .meta .bad{background:var(--up-bg);color:var(--up);font-weight:700}
-.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 -4px}
+.tabs{display:flex;flex-wrap:wrap;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 -4px}
 .tabs::-webkit-scrollbar{display:none}
-.tabs a{white-space:nowrap;padding:10px 14px 12px;color:var(--sub);font-weight:600;font-size:15px;border-bottom:2px solid transparent;text-decoration:none}
+.tabs a{white-space:nowrap;padding:10px 14px 12px;color:var(--sub);font-weight:600;font-size:17px;border-bottom:2px solid transparent;text-decoration:none}
 .tabs a:hover{color:var(--ink)}
 .tabs a.on{color:var(--ink);border-bottom-color:var(--ink)}
 .tabs a.g1{color:#0B7A66}.tabs a.g2{color:#3949AB}.tabs a.g3{color:#8A5300}
@@ -238,7 +238,7 @@ details.more[open] summary{margin-bottom:6px}
 @media (max-width:640px){
   /* 상단 메뉴: 휴대폰에서는 두 줄로 모두 보이게 */
   .tabs{flex-wrap:wrap;overflow:visible;gap:2px 0;margin:0 -6px}
-  .tabs a{padding:7px 9px 9px;font-size:14px}
+  .tabs a{padding:7px 9px 9px;font-size:15px}
   .m-only{display:block}
   .zoom-ov{padding:10px}
   .zoom-card{padding:16px 14px;max-height:94vh}
