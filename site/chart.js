@@ -60,7 +60,7 @@ function drawEtfChart(el, c, n) {
   const d = {
     dates: sl(c.dates), open: sl(c.open), high: sl(c.high), low: sl(c.low), close: sl(c.close), value: sl(c.value), rsi: sl(c.rsi), macd: sl(c.macd), sig: sl(c.macd_signal),
     ma: (c.chart_ma || [20, 60, 120]).map((m) => sl(c["ma" + m])).filter((a) => a.length), mal: sl(c["ma" + c.ma_long]), disp: sl(c.disparity),
-    high250: sl(c.high250), lvl: c.disp_level && c.disp_level.length ? sl(c.disp_level) : null, sup: c.disp_sup && c.disp_sup.length ? sl(c.disp_sup) : null,
+    high250: sl(c.high250), gap: sl(c.high_gap), lvl: c.disp_level && c.disp_level.length ? sl(c.disp_level) : null, sup: c.disp_sup && c.disp_sup.length ? sl(c.disp_sup) : null,
   };
   const len = d.dates.length;
   if (len < 2) { el.innerHTML = '<div class="empty">차트 자료가 없습니다.</div>'; return; }
@@ -85,6 +85,7 @@ function drawEtfChart(el, c, n) {
     { key: "price", h: 250, title: "" },
     { key: "value", h: 56, title: "거래대금 (억원)" },
     ...(hasFl ? [{ key: "flow", h: 104, title: "구성종목 순매수 누계 (외국인+기관, 이 ETF 비중 반영 · 억원) · 빨강 = 누계가 20일 평균 위 (유입 늘어나는 중)" }] : []),
+    ...((c.high_gap || []).length ? [{ key: "gap", h: 80, title: "250일 고점 대비 (%) · 0에 가까워질수록 신고가 근처, 선이 올라가면 괴리가 줄어드는 중(수렴)" }] : []),
     { key: "disp", h: 96, title: `이격도 (${c.ma_long}일선 대비 %) · ${c.disp_level_auto ? `이 ETF 저항 이격도 ${fmtN(c.disp_level ? c.disp_level[c.disp_level.length - 1] : c.disparity_break, 1)} (과거 고점 ${c.disp_level_n}번이 몰린 값의 평균)` : `저항 이격도 기본값 ${c.disparity_break} (고점이 몰린 값을 아직 못 찾음)`}${c.disp_sup ? ` · 지지 이격도 ${fmtN(c.disp_sup[c.disp_sup.length - 1], 1)} ${c.disp_sup_auto ? `(과거 저점 ${c.disp_sup_n}번이 몰린 값의 평균)` : "(기본값)"}` : ""}` },
     { key: "rsi", h: 84, title: "RSI" },
     { key: "macd", h: 92, title: "MACD" },
@@ -184,6 +185,26 @@ function drawEtfChart(el, c, n) {
     const yy = V.y(v);
     parts.push(`<rect x="${(x(i) - bw / 2).toFixed(1)}" y="${yy.toFixed(1)}" width="${bw.toFixed(1)}" height="${(V.top + V.h - yy).toFixed(1)}" rx="${bw > 3 ? 1.5 : 0}" fill="${i === len - 1 ? CH.ink : CH.bar}"/>`);
   });
+
+  // 250일 고점 대비 괴리(%): 0선 = 신고가, 점선 = 근접 기준
+  const G = pk("gap");
+  if (G) {
+    const gv = d.gap.filter(has);
+    const nh = -((typeof D !== "undefined" && D.settings && D.settings.signal.near_high_pct) || 10);
+    if (gv.length) {
+      scale(G, Math.min(nh, ...gv), 0, 0.08);
+      title(G);
+      yAxis(G, niceTicks(G.lo, G.hi, 3).filter((t) => t < -0.5 && Math.abs(G.y(t) - G.y(nh)) >= 12), (t) => fmtN(t, 0));
+      let a = "", pen = false, first = null, lastI = null;
+      d.gap.forEach((v, i) => { if (!has(v)) return; if (first === null) first = i; lastI = i; a += `${pen ? "L" : "M"}${x(i).toFixed(1)},${G.y(v).toFixed(1)}`; pen = true; });
+      if (first !== null) parts.push(`<path d="${a}L${x(lastI).toFixed(1)},${G.y(0)}L${x(first).toFixed(1)},${G.y(0)}Z" fill="rgba(123,92,214,.10)"/>`);
+      parts.push(`<line x1="${PL}" x2="${W - PR}" y1="${G.y(0)}" y2="${G.y(0)}" stroke="${CH.up}" stroke-width="1.2"/>`);
+      parts.push(`<text x="${W - PR + 8}" y="${G.y(0) + 4}" font-size="12" fill="${CH.upT}">0</text>`);
+      parts.push(`<line x1="${PL}" x2="${W - PR}" y1="${G.y(nh)}" y2="${G.y(nh)}" stroke="#B0B8C1" stroke-dasharray="3 3"/>`);
+      parts.push(`<text x="${W - PR + 8}" y="${G.y(nh) + 4}" font-size="12" fill="${CH.sub}">${nh}</text>`);
+      parts.push(`<path d="${path(d.gap, G.y)}" fill="none" stroke="${CH.disp}" stroke-width="1.5"/>`);
+    }
+  }
 
   // 이격도
   // 구성종목 순매수 누계 (테마 자금흐름 차트와 같은 방식)
@@ -337,7 +358,8 @@ function drawEtfChart(el, c, n) {
       ${k("저가", null, " mx")}<span class="v mx">${fmtN(Lo(i), 2)}</span>` : ""}${k("종가")}<span class="v${candle ? " s3m" : " s3"}"><b>${fmtN(d.close[i], 2)}</b>${chg === null ? "" : ` <span class="${cl(chg)}">${chg > 0 ? "+" : ""}${chg.toFixed(2)}%</span>`}</span>
       <span class="hr"></span>
       ${(c.chart_ma || [20, 60, 120]).map((m, j) => d.ma[j] ? one(`${m}일선`, fmtN(d.ma[j][i], 2), CH.ma[j]) : "").join("")}
-      ${one("250일 고점", `${fmtN(d.high250[i], 2)}${has(d.high250[i]) ? ` <span class="faint">(${(d.close[i] / d.high250[i] * 100 - 100).toFixed(1)}%)</span>` : ""}`, CH.high, " mx")}
+      ${one("250일 고점", `${fmtN(d.high250[i], 2)}`, CH.high, " mx")}
+      ${has(d.gap[i]) ? one("250일 고점 대비", `<b>${fmtN(d.gap[i], 1)}%</b>${i >= 20 && has(d.gap[i - 20]) ? ` <span class="faint">(20일 전 ${fmtN(d.gap[i - 20], 1)}%)</span>` : ""}`) : ""}
       ${one("거래대금", `${fmtN(d.value[i], 1)}억`, null, " mx")}
       ${hasFl && flC[i] !== null ? one("순매수 (하루)", `<span class="${cl(flD[i])}">${flD[i] > 0 ? "+" : ""}${fmtN(flD[i], 1)}억</span>`) + one("순매수 (누계 / 20일 평균)", `${fmtN(flC[i], 0)} / ${fmtN(flM[i], 0)}억${flOn[i] ? ' <span class="up">· 유입 늘어나는 중</span>' : ""}`, null, " mx") : ""}
       <span class="hr"></span>

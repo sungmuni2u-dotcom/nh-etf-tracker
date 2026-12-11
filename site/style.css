@@ -297,3 +297,11 @@ details.more[open] summary{margin-bottom:6px}
 /* 글로벌: 환율·원자재 | 금리·신용 2×2 두 묶음 */
 .mk2{display:grid;grid-template-columns:1fr 1fr;gap:24px}.mk2-h{font-size:14px;font-weight:700;color:#4E5968;margin:0 0 8px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media (max-width:900px){.mk2{grid-template-columns:1fr;gap:16px}}
+
+/* 시장분석: ETF 신고가 흐름 */
+.hs-row{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}.hs-row .big{font-size:28px;font-weight:700;margin:2px 0}
+.tile.hs-sp{padding:8px 10px;min-width:240px;box-shadow:none;border:1px solid var(--line2)}
+.phbar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;margin:8px 0}.phbar span{display:block;min-width:4px}
+.phleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;margin-bottom:8px}.phleg a{color:var(--text);text-decoration:none}.phleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.ph-f{margin-top:6px;align-items:center}.ph-f>.muted{margin-right:4px;font-size:13px}
+table.gwrap td,table.gwrap th{white-space:normal}table.gwrap td:first-child{white-space:nowrap}

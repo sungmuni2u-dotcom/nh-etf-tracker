@@ -270,6 +270,7 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
     # ETF 신호
     sc = cfg["signal"]
     etf_rows = []
+    gaps = {}   # 시장 신고가 비율용: ETF별 250일 고점 대비 %
     for u in uni:
         if u["code"] not in etf_close:
             continue
@@ -281,6 +282,7 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
         for k, tbl in ohlc.items():
             if u["code"] in tbl:
                 ind[k] = tbl[u["code"]].reindex(ind.index)
+        gaps[u["code"]] = ind["high_gap"]
         write_etf_chart(u, ind, sc, theme_ev, etf_flow(u["code"], pdf, flow_net))
         st = [theme_status.get(t) for t in u["themes"] if t in theme_status]
         etf_rows.append({
@@ -296,6 +298,26 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
 
     # 국내 시장 요약
     dom = {}
+    if gaps:
+        gp = pd.DataFrame(gaps).iloc[-500:]
+        cnt = gp.notna().sum(axis=1)
+        ok = cnt >= max(10, int(len(gaps) * 0.5))
+        newh = ((gp >= -0.01).sum(axis=1) / cnt * 100)[ok]
+        near = ((gp >= -sc.get("near_high_pct", 10)).sum(axis=1) / cnt * 100)[ok]
+        if len(newh):
+            ph = {}
+            for e in etf_rows:
+                if e.get("phase"):
+                    ph[e["phase"]] = ph.get(e["phase"], 0) + 1
+            dom["highs"] = {
+                "total": int(cnt.iloc[-1]), "new": int((gp.iloc[-1] >= -0.01).sum()),
+                "near": int((gp.iloc[-1] >= -sc.get("near_high_pct", 10)).sum()),
+                "new_pct": round(float(newh.iloc[-1]), 1), "near_pct": round(float(near.iloc[-1]), 1),
+                "near_pct_20d": round(float(near.iloc[-21]), 1) if len(near) > 20 else None,
+                "phases": ph, "near_high_pct": sc.get("near_high_pct", 10),
+                "hist": {"d": [d.strftime("%Y-%m-%d") for d in near.index],
+                         "v": [round(float(x), 1) for x in near], "v2": [round(float(x), 1) for x in newh]},
+            }
     b = indicators.compute(pd.DataFrame({"close": bench_dom, "value": etf_value[mk["benchmarks"]["domestic"]]}).dropna(), sc)
     dom["benchmark"] = {"name": "KODEX 200", "last": float(b["close"].iloc[-1]),
                         "above_ma60": bool(b["close"].iloc[-1] > b["ma60"].iloc[-1]),
@@ -432,7 +454,7 @@ def write_etf_chart(u: dict, ind: pd.DataFrame, sc: dict, theme_ev: dict | None 
         "open": ohlc("open"), "high": ohlc("high"), "low": ohlc("low"),
         "close": col("close", 2), "value": [None if pd.isna(x) else round(float(x) / 1e8, 1) for x in tail["value"]],
         **{f"ma{m}": col(f"ma{m}") for m in [*sc.get("chart_ma", [20, 60]), sc["disparity_ma"]]},
-        "chart_ma": sc.get("chart_ma", [20, 60]), "high250": col("high250"),
+        "chart_ma": sc.get("chart_ma", [20, 60]), "high250": col("high250"), "high_gap": col("high_gap", 1),
         "high_runs": [{"from": max(0, r["from"] - off), "to": r["to"] - off} for r in indicators.high_runs(ind, sc) if r["to"] >= off],
         "traps": [{**t, "from": t["from"] - off, "to": t["to"] - off} for t in indicators.high_traps(ind, sc) if t["to"] >= off],
         "disparity": col("disparity", 1), "rsi": col("rsi", 1), "macd": col("macd", 4), "macd_signal": col("macd_signal", 4),

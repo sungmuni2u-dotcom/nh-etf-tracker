@@ -57,6 +57,7 @@ def compute(df: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     hd = cfg.get("high_days", 250)
     out["high250"] = close.rolling(hd, min_periods=hd).max()                # 250일 최고 종가 (오늘 포함)
     out["high_gap"] = (close / out["high250"] - 1) * 100                    # 250일 고점 대비 %
+    out["gap_chg"] = out["high_gap"] - out["high_gap"].shift(cfg.get("phase_gap_days", 20))  # +면 괴리 축소(수렴)
     tm = out[f"ma{cfg.get('trend_ma', 75)}"]
     up = (tm > tm.shift(1)).astype(int)
     out["trend_days"] = up.groupby((up == 0).cumsum()).cumsum()          # 추세 이평선(trend_ma) 연속 상승 일수
@@ -394,6 +395,44 @@ def events(ind: pd.DataFrame, cfg: dict) -> dict[str, np.ndarray]:
 
 # ───────────────────────── 판정 ─────────────────────────
 
+def base_days(close: pd.Series, band_pct: float = 12) -> int:
+    """오늘부터 거꾸로, 최고·최저 차이가 band_pct % 안에 머문 연속 거래일 수(횡보 기간)."""
+    c = close.dropna().to_numpy()
+    if not len(c):
+        return 0
+    lo = hi = c[-1]
+    n = 0
+    for x in c[::-1]:
+        lo, hi = min(lo, x), max(hi, x)
+        if (hi / lo - 1) * 100 > band_pct:
+            break
+        n += 1
+    return n
+
+
+def phase(ind: pd.DataFrame, cfg: dict) -> dict:
+    """250일 고점과의 괴리로 본 국면: 하락 / 반등 / 횡보 / 수렴 / 신고가권 (정보 표시용)."""
+    g = ind["high_gap"]
+    if g.isna().iloc[-1]:
+        return {"phase": None, "gap_chg": None, "base_days": None}
+    hd = cfg.get("phase_high_days", 20)
+    th = cfg.get("phase_gap_chg", 3)
+    chg = ind["gap_chg"].iloc[-1]
+    chg = None if pd.isna(chg) else float(chg)
+    bd = base_days(ind["close"], cfg.get("base_band_pct", 12))
+    if (g.iloc[-hd:] >= -0.01).any():
+        ph = "신고가권"
+    elif chg is not None and chg <= -th:
+        ph = "하락"
+    elif bd >= cfg.get("base_min_days", 40):
+        ph = "수렴"      # 충분히 오래 횡보 → 시간이 지나며 250일 고점이 내려와 괴리가 줄어드는 구간
+    elif chg is not None and chg >= th:
+        ph = "반등"      # 괴리는 줄었지만 횡보(바닥 다지기) 기간이 짧음
+    else:
+        ph = "횡보"
+    return {"phase": ph, "gap_chg": None if chg is None else round(chg, 1), "base_days": bd}
+
+
 def judge(ind: pd.DataFrame, cfg: dict) -> dict:
     """마지막 날 기준 판정. 각 신호는 최근 며칠(signal_recent_days) 안에 났으면 켜져 있는 것으로 본다."""
     if len(ind) < cfg["disparity_ma"] or ind["disparity"].isna().iloc[-1]:
@@ -456,6 +495,7 @@ def judge(ind: pd.DataFrame, cfg: dict) -> dict:
         "rsi_zone": "과매수" if overbought else "과매도" if oversold else None,
         "high_gap": None if pd.isna(last["high_gap"]) else round(float(last["high_gap"]), 1),
         "trend_days": int(last["trend_days"]),
+        **phase(ind, cfg),
         "aux": ref,
         "ma_order": "정배열" if all(last[f"ma{a}"] > last[f"ma{b}"] for a, b in zip(mp, mp[1:])) else "혼조",
         "verdict": verdict,
