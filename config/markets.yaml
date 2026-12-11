@@ -20,11 +20,12 @@ macro:
   - {key: vix, name: "VIX", unit: "", yahoo: "^VIX", fred: "VIXCLS", tolerance_pct: 5.0}
   - {key: jpykrw, name: "원/100엔", unit: "원", yahoo: "JPYKRW=X", scale: 100}
 
-# FRED(미국 연준 경제자료)에서만 받는 금리·신용 지표 (하루 늦게 반영)
-fred_series:
-  - {key: us2y, name: "미국 2년 금리", unit: "%", fred: "DGS2"}
-  - {key: t10y2y, name: "미국 금리차(10년-2년)", unit: "%p", fred: "T10Y2Y"}
-  - {key: hyspread, name: "하이일드 스프레드", unit: "%p", fred: "BAMLH0A0HYM2"}
+# (FRED 전용 지표 자리: GitHub 서버에서 접속이 막혀 현재 비움)
+# 미국 재무부 공식 국채 금리(일별). FRED는 GitHub 서버에서 접속이 막혀 재무부 자료를 씀
+treasury_series:
+  - {key: us2y, name: "미국 2년 금리", unit: "%", col: "2 Yr"}
+  - {key: t10y2y, name: "미국 금리차(10년-2년)", unit: "%p", col: "10 Yr", minus: "2 Yr"}
+  - {key: us3m, name: "미국 3개월 금리", unit: "%", col: "3 Mo"}
 
 # 국가별 흐름
 countries:

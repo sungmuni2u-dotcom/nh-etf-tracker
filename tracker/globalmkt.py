@@ -66,6 +66,27 @@ def yahoo(symbols: list[str], period: str = "2y") -> pd.DataFrame:
 _FRED_DOWN = False  # 한 번 접속이 막히면 이번 실행에서는 나머지 FRED 요청을 건너뜀
 
 
+TREASURY_CSV = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
+                "{y}/all?type=daily_treasury_yield_curve&field_tdr_date_value={y}&page&_format=csv")
+
+
+def treasury() -> pd.DataFrame:
+    """미국 재무부 일별 국채 금리(만기별 열). 처음엔 약 10년치, 이후엔 올해(1월엔 작년도)만 받아 캐시에 합침."""
+    old = store.load("treasury")
+    y = pd.Timestamp.now().year
+    years = range(y - 10, y + 1) if old.empty else ([y - 1, y] if pd.Timestamp.now().month == 1 else [y])
+    parts = []
+    for yy in years:
+        r = requests.get(TREASURY_CSV.format(y=yy), timeout=30, headers={"User-Agent": "Mozilla/5.0 (nh-etf-tracker)"})
+        r.raise_for_status()
+        d = pd.read_csv(io.StringIO(r.text))
+        d["date"] = pd.to_datetime(d["Date"], format="%m/%d/%Y")
+        parts.append(d.drop(columns=["Date"]))
+    new = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
+    df = store.upsert("treasury", new, ["date"])
+    return df.set_index("date").sort_index()
+
+
 def fred(series: str) -> pd.Series:
     global _FRED_DOWN
     if _FRED_DOWN:
@@ -244,6 +265,24 @@ def collect(mk: dict, cfg: dict, errors: list[str], warnings: list[str] | None =
         out["macro"].append(item)
 
     # FRED 전용 금리·신용 지표: 공식 출처 그대로, 확대 차트용 장기 시세도 함께
+    # 미국 재무부 공식 국채 금리: 2년, 10년-2년 금리차, 3개월
+    if mk.get("treasury_series"):
+        try:
+            tr = treasury()
+            for x in mk["treasury_series"]:
+                if x["col"] not in tr:
+                    continue
+                f = pd.to_numeric(tr[x["col"]], errors="coerce")
+                if x.get("minus"):
+                    f = f - pd.to_numeric(tr[x["minus"]], errors="coerce")
+                f = f.dropna().round(4)
+                if len(f) < 2:
+                    continue
+                _write_hist(x["key"], _hist(f, None, n=LONG_DATES))
+                out["macro"].append({**x, **_stats(f, bp=True), "hist": True, "source": "Treasury", "check": None})
+        except Exception as e:  # noqa: BLE001
+            warnings.append(f"미국 재무부 금리 수집 실패: {type(e).__name__}")
+
     try:
         prev = {m["key"]: m for m in json.loads((HISTORY / "global_latest.json").read_text(encoding="utf-8")).get("macro", [])}
     except Exception:  # noqa: BLE001
