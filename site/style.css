@@ -194,7 +194,7 @@ td.vcol .badge{margin:2px 0}
 .gtoc{position:sticky;top:110px;display:flex;flex-direction:column;gap:2px;background:#fff;border-radius:16px;padding:10px}
 .gtoc a{padding:9px 12px;border-radius:10px;color:var(--gray-ink,#4E5968);text-decoration:none;font-size:14px;font-weight:600}
 .gtoc a:hover{background:#F2F4F6}.gtoc a.on{background:#191F28;color:#fff}
-.gbody{line-height:1.75;font-size:15px;max-width:900px}
+.gbody{line-height:1.75;font-size:15px;min-width:0}
 .gbody h1{font-size:24px;margin:0 0 8px}
 .gbody h2{font-size:18px;margin:28px 0 6px;scroll-margin-top:110px}
 .gbody h3{font-size:15px;margin:0 0 6px}
