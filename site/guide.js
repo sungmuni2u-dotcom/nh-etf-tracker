@@ -554,7 +554,7 @@ function guidePage(arg) {
   const k = Math.max(0, GUIDE.findIndex((c) => c.id === cid));
   const c = GUIDE[k];
   const prev = GUIDE[k - 1], next = GUIDE[k + 1];
-  $app.innerHTML = `${pageHead("사용 가이드", "처음 사용하는 분을 위한 설명서")}
+  $app.innerHTML = `${pageHead("사용 가이드")}
   <div class="guide">
     <nav class="gtoc">${GUIDE.map((x, i) => `<a href="#guide/${x.id}" class="${i === k ? "on" : ""}">${esc(x.title)}</a>`).join("")}</nav>
     <article class="card gbody"><h1>${esc(c.title)}</h1>${c.body()}
