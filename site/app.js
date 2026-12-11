@@ -215,7 +215,7 @@ function themeTable(rows, title) {
   const w = D.settings.theme.weights;
   const GRP = { "유입 확인": "유입 확인 · 자금유입이 이어지는 테마", "유입 초기": "유입 초기 · 자금이 새로 들어오기 시작한 테마", "관찰": "관찰 · 아직 기준을 다 넘지 못한 테마", "이탈": "이탈 · 유입이 끝난 테마" };
   const body = rows.map((t, i) => `${i === 0 || rows[i - 1].status !== t.status ? `<tr class="grp"><td colspan="11"><span class="g-lab g-${{"유입 확인":"conf","유입 초기":"early","관찰":"watch","이탈":"out"}[t.status] || "watch"}">${esc(t.status)}</span> <span class="g-d">${esc((GRP[t.status] || t.status).split(" · ")[1] || "")} · 같은 판정 안에서 점수순</span></td></tr>` : ""}<tr class="clickable" data-href="#theme/${encodeURIComponent(t.theme)}">
-    <td class="rank">${t.rank}</td><td><b>${esc(t.theme)}</b><div class="muted">${esc(t.region)} · ${esc(t.basis)} 기준${t.n_stocks ? " " + t.n_stocks + "종목" : ""}</div><div class="m-only">${statusBadge(t.status)}</div></td>
+    <td class="rank">${t.rank}</td><td><b>${esc(t.theme)}</b><div class="muted">${esc(t.region)} · ${esc(t.basis)} 기준${t.n_stocks ? " " + t.n_stocks + "종목" : ""}</div>${attBadge(t.theme, true) ? `<div>${attBadge(t.theme, true)}</div>` : ""}<div class="m-only">${statusBadge(t.status)}</div></td>
     <td>${scoreBar(t.score)}</td>
     <td>${ox(t.criteria.value_trend)} ${num(t.value_ratio, 2)}배 · ${t.weeks_up}주</td>
     <td>${t.criteria.flow === undefined ? '<span class="no">자료 없음</span>' : ox(t.criteria.flow) + " " + eok(t.flow_amt)}</td>
@@ -450,6 +450,37 @@ function newsBlock(limit, more) {
   <div class="tbl"><table><thead><tr><th>시각</th><th>테마</th><th>제목 (출처)</th><th>관련 ETF</th><th>거래대금 1일 / 1주</th></tr></thead><tbody>${rows || `<tr><td colspan="5">${empty("뉴스 수집 전")}</td></tr>`}</tbody></table></div></section>`;
 }
 
+// ───────── 뉴스 관심도 (테마별 보도량을 자기 평소와 비교 · 신호 아님) ─────────
+const ATT_CLS = { "크게 늘어남": "att-hi", "늘어남": "att-up", "평소 수준": "", "줄어듦": "att-lo", "기준 쌓는 중": "att-lo" };
+const attOf = (th) => ((D.news || {}).attention || {})[th];
+function attBadge(th, onlyUp, short) {
+  const a = attOf(th);
+  if (!a) return "";
+  if (onlyUp && !["크게 늘어남", "늘어남"].includes(a.level)) return "";
+  const txt = a.ratio === null ? a.level : `${short ? "" : "뉴스 "}${a.level === "평소 수준" || a.level === "줄어듦" ? a.level : (short ? "" : "평소의 ") + num(a.ratio, 1) + "배"}`;
+  return `<span class="badge ${ATT_CLS[a.level] || ""}" title="뉴스 관심도: 최근 기사 수를 이 테마의 평소 기사 수와 비교 (매수·매도 신호 아님)">${esc(txt)}</span>`;
+}
+function attBars(a, w = 112, h = 24) {
+  if (!a || !a.v || !a.v.length) return "";
+  const mx = Math.max(1, ...a.v), bw = w / a.v.length;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-label="최근 하루별 기사 수">${a.v.map((v, i) => {
+    const bh = Math.max(1, (v / mx) * (h - 2)), last = i === a.v.length - 1;
+    return `<rect x="${(i * bw + 1).toFixed(1)}" y="${(h - bh).toFixed(1)}" width="${Math.max(1, bw - 2).toFixed(1)}" height="${bh.toFixed(1)}" rx="1" fill="${last ? "#C5CBD3" : "var(--brand)"}"><title>${esc(a.d[i])} · ${v}건${last ? " (오늘, 수집 중)" : ""}</title></rect>`;
+  }).join("")}</svg>`;
+}
+function attentionCard() {
+  const at = (D.news || {}).attention || {}, c = (D.news || {}).attention_cfg || {};
+  const names = new Set((D.themes || []).map((t) => t.theme));
+  const ord = { "크게 늘어남": 0, "늘어남": 1, "평소 수준": 2, "줄어듦": 3, "기준 쌓는 중": 4 };
+  const rows = Object.entries(at).filter(([th]) => !names.size || names.has(th))
+    .sort((a, b) => (ord[a[1].level] - ord[b[1].level]) || ((b[1].ratio || 0) - (a[1].ratio || 0)) || ((b[1].recent || 0) - (a[1].recent || 0)))
+    .map(([th, a]) => `<tr class="clickable" data-href="#theme/${encodeURIComponent(th)}"><td class="wrap"><b>${esc(th)}</b><div class="muted">최근 ${a.recent === null ? "–" : num(a.recent, 1) + "건"} · 평소 ${a.base === null ? "–" : num(a.base, 1) + "건"}${a.ratio === null ? ` · 기준 ${a.base_n}/${a.min_base}일` : ""}</div></td><td>${attBadge(th, false, true) || "–"}</td><td>${attBars(a, 70, 22)}</td></tr>`).join("");
+  if (!rows) return "";
+  const building = Object.values(at).some((a) => a.ratio === null);
+  return `<section class="card"><h2>테마별 뉴스 관심도 ${help("menus/news")}</h2><span class="muted">테마 뉴스 기사 수를 그 테마의 평소와 비교합니다 (최근 ${c.recent_days || 3}일 하루 평균 ÷ 그 전 최대 ${c.base_days || 60}일 하루 평균, 오늘은 수집 중이라 제외). 보도량 참고값이며 매수·매도 신호가 아닙니다.${building ? ` 비교 기준이 ${c.min_base_days || 5}일 쌓이기 전에는 '기준 쌓는 중'으로 표시합니다.` : ""}</span>
+  <div class="tbl"><table class="att"><thead><tr><th>테마 · 하루 평균 기사</th><th>평소 대비</th><th>최근 14일</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+}
+
 let person = "전체", personAll = false;
 function newsPage() {
   const n = D.news || {};
@@ -459,7 +490,7 @@ function newsPage() {
     `<div class="kv"><span class="wrap"><b>${esc(p.person)}</b> · <a href="${safeUrl(p.link)}" target="_blank" rel="noopener noreferrer">${newsTitle(p)}</a> <span class="muted">${esc(p.source)}</span></span><span class="muted" style="white-space:nowrap">${esc((p.time || "").slice(5))}</span></div>`).join("");
   const market = (n.market || []).slice(0, 20).map((p) => `<div class="kv"><span><span class="badge">${esc(p.label)}</span> <a href="${safeUrl(p.link)}" target="_blank" rel="noopener noreferrer">${newsTitle(p)}</a> <span class="muted">${esc(p.source)}</span></span><span class="muted" style="white-space:nowrap">${esc((p.time || "").slice(5))}</span></div>`).join("");
   const ev = evRows(12);
-  $app.innerHTML = `${pageHead("뉴스 · 발언", "해석 없이 제목·출처·링크만")}${newsBlock(80)}
+  $app.innerHTML = `${pageHead("뉴스 · 발언", "해석 없이 제목·출처·링크만")}${attentionCard()}${newsBlock(80)}
   <div class="row top"><section class="card"><h2>주요 인사 발언 (보도 제목) ${help("menus/news")}</h2><span class="muted">해석 없이 보도 제목과 출처만 보여줍니다.</span>
   <div class="filters">${people.map((g) => `<button class="${g === person ? "on" : ""}" data-p="${esc(g)}">${esc(g)}</button>`).join("")}</div>${plist || empty("수집 전")}${!personAll && pAll.length > 25 ? `<button class="more-btn" id="pmore">${pAll.length - 25 > 55 ? 55 : pAll.length - 25}개 더 보기</button>` : ""}</section>
   <section class="card"><h2>시장 뉴스</h2>${market || empty("수집 전")}<h2>주요 일정</h2>${ev || empty("등록된 주요 일정이 없습니다.")}</section></div>`;
@@ -511,6 +542,10 @@ function settingsView(st) {
     ${kv("유입 확인", `통과 상태가 ${t.confirm_days}거래일 이상 연속`)}
     ${kv("이탈", "오늘은 통과 못 했지만 최근 20거래일 안에 통과한 적 있음")}
     ${kv("이벤트성", `하루 거래대금 평소의 ${t.event_spike_x}배 급증 후 이어지지 않음`)}
+    <h3>뉴스 관심도 (참고)</h3>
+    ${kv("계산", "테마 뉴스 기사 수(제목 중복 제거): 최근 3일 하루 평균 ÷ 그 전 최대 60일 하루 평균 · 오늘은 수집 중이라 제외")}
+    ${kv("표시", "2배 이상 크게 늘어남 · 1.3배 이상 늘어남 · 0.7배 이하 줄어듦 · 비교 기간 5일 미만이면 기준 쌓는 중")}
+    ${kv("주의", "자기 평소와만 비교 (테마끼리 비교 안 함) · 기사 내용은 해석하지 않음 · 자금유입 판정과 별개인 보도량 참고값")}
     <h3>시장 국면</h3>
     ${kv("환율 경계", `20일 ${r.usdkrw_20d_change_pct}% 이상 상승`)}
     ${kv("미국 10년 금리 경계", `20일 ${r.us10y_20d_change_bp}bp 이상 상승`)}
@@ -619,8 +654,10 @@ function themeNews(name) {
     .filter((x) => x.themes && x.themes[name]).sort((a, b) => (b.time > a.time ? 1 : -1)).slice(0, 15).map((x) =>
       `<div class="kv"><span class="wrap"><span class="badge ${x.cls}">${esc(x.tagLbl)}</span> ${link(x)} <span class="faint">· '${esc(x.themes[name])}'</span></span><span class="muted" style="white-space:nowrap">${esc(x.time.slice(5))}</span></div>`).join("");
   const kws = ((n.theme_kw || {})[name] || []).slice(0, 12).map(esc).join(", ");
+  const a = attOf(name);
+  const att = a ? `<div class="kv"><span>뉴스 관심도 ${attBadge(name)} <span class="muted">${a.ratio === null ? `비교 기준 쌓는 중 (${a.base_n}/${a.min_base}일)` : `최근 하루 ${num(a.recent, 1)}건 · 평소 ${num(a.base, 1)}건`} · 보도량 참고값</span></span><span>${attBars(a)}</span></div>` : "";
   if (!tn && !rel) return `<section class="card"><h2>테마 관련 뉴스</h2>${empty("최근 14일 이 테마와 연결된 뉴스·발언이 없습니다.")}</section>`;
-  return `<div class="row top">${tn ? `<section class="card"><h2>테마 관련 뉴스</h2><span class="muted">최근 14일 · 최신순. 해석 없이 보도 제목과 출처만 보여줍니다.</span>${tn}</section>` : ""}
+  return `<div class="row top">${tn ? `<section class="card"><h2>테마 관련 뉴스</h2>${att}<span class="muted">최근 14일 · 최신순. 해석 없이 보도 제목과 출처만 보여줍니다.</span>${tn}</section>` : ""}
   ${rel ? `<section class="card"><h2>주요 인사 발언 · 시장 뉴스</h2><span class="muted">제목에 이 테마 키워드가 든 것만 추렸습니다${kws ? ` (키워드: ${kws})` : ""}.</span>${rel}</section>` : ""}</div>`;
 }
 

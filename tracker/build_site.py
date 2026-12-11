@@ -8,6 +8,7 @@ import re
 from datetime import datetime, timedelta, timezone
 
 from .config import DATA, HISTORY, SITE_DATA, calendar, markets, settings, universe
+from . import news
 
 KST = timezone(timedelta(hours=9))
 EARLY = ("유입 초기", "유입 확인")
@@ -135,6 +136,10 @@ def build() -> dict:
             people.append(tag(dict(n)))
     market_news = [tag(dict(n)) for n in nw.get("market", [])[:60]]
 
+    # 뉴스 관심도 (테마별 보도량을 자기 평소와 비교)
+    acfg = (markets().get("news") or {}).get("attention", {})
+    attn = news.attention(_read(news.COUNTS), today, acfg) if news.COUNTS.exists() else {}
+
     events = [e for e in calendar() if str(e.get("date", "")) >= today]
     events.sort(key=lambda e: str(e["date"]))
 
@@ -162,7 +167,7 @@ def build() -> dict:
         "global": {k: gl.get(k, []) for k in ("indices", "macro", "countries", "us_themes")},
         "themes": themes,
         "etfs": sorted(etfs, key=lambda e: (-e.get("level", 0), e.get("disparity") or 999)),
-        "news": {"themes": news_themes, "market": market_news, "people": people, "theme_kw": kw},
+        "news": {"attention": attn, "attention_cfg": acfg, "themes": news_themes, "market": market_news, "people": people, "theme_kw": kw},
         "events": events[:20],
         "universe": {"asof": asof, "count": len(uni), "by_region": counts, "stale_days": stale_days,
                      "stale": stale_days is not None and stale_days > cfg["data"]["universe_stale_days"],

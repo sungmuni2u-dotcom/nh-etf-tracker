@@ -65,7 +65,7 @@ jobs:
           git config user.name "etf-tracker-bot"
           git config user.email "actions@users.noreply.github.com"
           K="$RUNNER_TEMP/keep"; mkdir -p "$K"
-          files="data/history/news.json"
+          files="data/history/news.json data/history/news_counts.json"
           [ "$MODE" = global ] && files="$files data/history/brief.json data/history/global_latest.json data/cache/global.csv.gz data/cache/global_long.csv.gz site/data/hist"
           for f in $files; do [ -e "$f" ] && cp -r --parents "$f" "$K/"; done
           python -c "import json,os;print(json.dumps(json.load(open('data/history/status.json'))[os.environ['MODE']]))" > "$RUNNER_TEMP/st.json"

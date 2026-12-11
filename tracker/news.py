@@ -20,6 +20,7 @@ RSS = {
     "en": "https://news.google.com/rss/search?q={q}+when:{d}d&hl=en-US&gl=US&ceid=US:en",
 }
 FILE = HISTORY / "news.json"
+COUNTS = HISTORY / "news_counts.json"  # 테마별 하루 기사 수 누적 (뉴스 관심도 기준값용, 90일 보관)
 KST = timezone(timedelta(hours=9))
 
 
@@ -135,4 +136,58 @@ def collect(mk: dict, errors: list[str]) -> dict:
         log.info("영문 제목 %d건 번역", n_tr)
     FILE.parent.mkdir(parents=True, exist_ok=True)
     FILE.write_text(json.dumps(merged, ensure_ascii=False, indent=1), encoding="utf-8")
+    update_counts(merged)
     return merged
+
+
+def update_counts(merged: dict) -> dict:
+    """테마별 · 날짜별 중복 제거 기사 수를 쌓는다. 14일 보관분에서 다시 세므로 같은 날은 늘기만 한다.
+    start 이전(연속 수집 전) 날짜는 기사 일부만 잡혀 기준값을 왜곡하므로 세지 않는다."""
+    today = datetime.now(KST).strftime("%Y-%m-%d")
+    c = json.loads(COUNTS.read_text(encoding="utf-8")) if COUNTS.exists() else {}
+    start = c.get("start") or today
+    days = c.get("days", {})
+    new: dict[str, dict[str, int]] = {}
+    for n in merged.get("themes", []):
+        d = n["time"][:10]
+        if start <= d <= today:
+            new.setdefault(d, {}).setdefault(n["theme"], 0)
+            new[d][n["theme"]] += 1
+    for d, m in new.items():
+        old = days.get(d, {})
+        days[d] = {t: max(v, old.get(t, 0)) for t, v in {**old, **m}.items()}
+    cut = (datetime.now(KST) - timedelta(days=90)).strftime("%Y-%m-%d")
+    out = {"start": start, "days": {d: days[d] for d in sorted(days) if d >= cut}}
+    COUNTS.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return out
+
+
+def attention(counts: dict, today: str, cfg: dict) -> dict:
+    """테마별 뉴스 관심도: 최근 N일(오늘 제외) 하루 평균 기사 수 ÷ 그 이전 기간 하루 평균. 자기 평소와만 비교한다
+    (테마마다 검색어 수가 달라 테마끼리 기사 수를 비교하지 않음). 기사 제목 수만 세며 내용 해석은 하지 않는다."""
+    rd, bd, mn = cfg.get("recent_days", 3), cfg.get("base_days", 60), cfg.get("min_base_days", 5)
+    days = counts.get("days", {})
+    start = counts.get("start", today)
+    full = [d for d in sorted(days) if start <= d < today]  # 오늘은 수집 중이라 제외
+    themes = {t for m in days.values() for t in m}
+    recent, base = full[-rd:], full[:-rd][-bd:]
+    out = {}
+    for t in sorted(themes):
+        r = sum(days[d].get(t, 0) for d in recent) / len(recent) if recent else None
+        b = sum(days[d].get(t, 0) for d in base) / len(base) if base else None
+        ratio = round(r / b, 2) if (r is not None and b and len(base) >= mn) else None
+        if ratio is None:
+            level = "기준 쌓는 중"
+        elif ratio >= cfg.get("high", 2.0):
+            level = "크게 늘어남"
+        elif ratio >= cfg.get("up", 1.3):
+            level = "늘어남"
+        elif ratio <= cfg.get("down", 0.7):
+            level = "줄어듦"
+        else:
+            level = "평소 수준"
+        last14 = [d for d in sorted(days) if start <= d <= today][-14:]
+        out[t] = {"recent": None if r is None else round(r, 1), "base": None if b is None else round(b, 1),
+                  "ratio": ratio, "level": level, "base_n": len(base), "min_base": mn,
+                  "d": last14, "v": [days[d].get(t, 0) for d in last14]}
+    return out

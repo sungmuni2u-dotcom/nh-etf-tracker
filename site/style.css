@@ -314,3 +314,8 @@ table.gwrap td,table.gwrap th{white-space:normal}table.gwrap td:first-child{whit
 .filters button .fn{font-size:12.5px;font-weight:600;opacity:.6;margin-left:2px}
 .filters button.on .fn{opacity:.85}
 @media (max-width:640px){.frow{flex-direction:column;align-items:flex-start;gap:6px}.flabel{flex:none}}
+/* 뉴스 관심도 */
+.att-hi{background:var(--brand);color:#fff}
+.att-up{background:var(--brand-bg);color:var(--brand-ink)}
+.att-lo{background:var(--line2);color:var(--faint)}
+table.att td.wrap{min-width:0}table.att td,table.att th{padding-left:6px;padding-right:6px}
