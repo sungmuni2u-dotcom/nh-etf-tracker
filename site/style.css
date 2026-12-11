@@ -305,3 +305,5 @@ details.more[open] summary{margin-bottom:6px}
 .phleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;margin-bottom:8px}.phleg a{color:var(--text);text-decoration:none}.phleg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .ph-f{margin-top:6px;align-items:center}.ph-f>.muted{margin-right:4px;font-size:13px}
 table.gwrap td,table.gwrap th{white-space:normal}table.gwrap td:first-child{white-space:nowrap}
+/* 가이드 표: 가로 스크롤 없이 칸 안에서 줄바꿈 (첫 칸·배지는 그대로) */
+.gbody .tbl table{width:100%;table-layout:auto}.gbody .tbl td,.gbody .tbl th{white-space:normal;word-break:keep-all}.gbody .tbl td:first-child{min-width:5.5em}
