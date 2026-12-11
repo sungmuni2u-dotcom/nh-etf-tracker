@@ -370,7 +370,7 @@ function marketPage() {
       ? `<div class="mk-flows"><span>외국인 20일 <b>${eok(fl.foreign_20d_eok * 1e8)}</b></span><span>기관 20일 <b>${eok(fl.inst_20d_eok * 1e8)}</b></span><span>ADR 코스피 <b>${num(fl.adr_kospi)}</b> · 코스닥 <b>${num(fl.adr_kosdaq)}</b></span></div>` : "";
     return `<section class="card mk-card"><div class="card-head"><h2>${esc(title)}</h2>${stateBadge(st.state || fs[0].trend)}</div>
       <p class="mk-text">${esc(st.text || "")}</p>${flows}
-      <div class="tbl"><table class="mk-tbl"><thead><tr><th>지표</th><th class="r">현재</th><th>1주</th><th>1개월</th><th>3개월</th><th>1년</th><th>1년 범위</th></tr></thead><tbody>${rows}</tbody></table></div><span class="faint">기준일 ${esc(fs[0].asof)} · 줄을 누르면 확대 차트 · 1년 범위: 최근 1년 최저(왼쪽)~최고(오른쪽) 중 지금 위치</span></section>`;
+      <div class="tbl"><table class="mk-tbl"><thead><tr><th>지표</th><th class="r">현재</th><th>1주</th><th>1개월</th><th>3개월</th><th>1년</th><th>1년 범위</th></tr></thead><tbody>${rows}</tbody></table></div><span class="faint">기준일 ${esc(fs[0].asof)} · 줄을 누르면 확대 차트 · 1년 범위 = 최근 1년 최저~최고 중 지금 위치</span></section>`;
   };
   const list = (a) => (a || []).map((x) => `<li>${esc(x)}</li>`).join("");
   const countries = (F.countries || []).map((c) => `<tr><td><b>${esc(c.name)}</b></td><td>${pct(c.chg_1d, 2)}</td><td>${pct(c.chg_20d)}</td><td>${c.above_ma60 === null || c.above_ma60 === undefined ? "–" : c.above_ma60 ? '<span class="badge b-up">60일선 위</span>' : '<span class="badge b-down">60일선 아래</span>'}</td></tr>`).join("");

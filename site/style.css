@@ -330,3 +330,6 @@ table.att td.wrap{min-width:0}table.att td,table.att th{padding-left:6px;padding
 @media (max-width:960px){.att-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.att-g{grid-template-columns:1fr}}
 @media (max-width:640px){table.gwrap td:first-child{white-space:normal}table.gwrap td,table.gwrap th{padding:8px 5px;font-size:13px;word-break:keep-all;overflow-wrap:anywhere}}
+/* 줄바꿈 때 마지막 줄에 한두 글자만 남지 않게 (전체) */
+p,.muted,.faint,li,td.wrap,.gbody{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
