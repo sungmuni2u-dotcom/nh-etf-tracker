@@ -21,6 +21,7 @@ RSS = {
 }
 FILE = HISTORY / "news.json"
 COUNTS = HISTORY / "news_counts.json"  # 테마별 하루 기사 수 누적 (뉴스 관심도 기준값용, 90일 보관)
+COUNTS_MIN_START = "2026-12-12"  # 수집 방식(검색 1일·30건) 변경일: 이전 날짜는 기사 수 기준이 달라 세지 않음
 KST = timezone(timedelta(hours=9))
 
 
@@ -145,8 +146,8 @@ def update_counts(merged: dict) -> dict:
     start 이전(연속 수집 전) 날짜는 기사 일부만 잡혀 기준값을 왜곡하므로 세지 않는다."""
     today = datetime.now(KST).strftime("%Y-%m-%d")
     c = json.loads(COUNTS.read_text(encoding="utf-8")) if COUNTS.exists() else {}
-    start = c.get("start") or today
-    days = c.get("days", {})
+    start = max(c.get("start") or today, COUNTS_MIN_START)
+    days = {d: m for d, m in c.get("days", {}).items() if d >= start}
     new: dict[str, dict[str, int]] = {}
     for n in merged.get("themes", []):
         d = n["time"][:10]
@@ -167,7 +168,7 @@ def attention(counts: dict, today: str, cfg: dict) -> dict:
     (테마마다 검색어 수가 달라 테마끼리 기사 수를 비교하지 않음). 기사 제목 수만 세며 내용 해석은 하지 않는다."""
     rd, bd, mn = cfg.get("recent_days", 3), cfg.get("base_days", 60), cfg.get("min_base_days", 5)
     days = counts.get("days", {})
-    start = counts.get("start", today)
+    start = max(counts.get("start", today), COUNTS_MIN_START)
     full = [d for d in sorted(days) if start <= d < today]  # 오늘은 수집 중이라 제외
     themes = {t for m in days.values() for t in m}
     recent, base = full[-rd:], full[:-rd][-bd:]
