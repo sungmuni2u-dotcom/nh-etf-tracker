@@ -488,7 +488,9 @@ function attentionCard() {
 let person = "전체", personAll = false;
 function newsPage() {
   const n = D.news || {};
-  const people = ["전체", ...new Set((n.people || []).map((p) => p.person))];
+  const PORDER = ["트럼프", "워시", "머스크", "젠슨 황"];  // 버튼 순서 (목록에 없는 인물은 뒤에)
+  const po = (x) => (PORDER.indexOf(x) + 1 || 99);
+  const people = ["전체", ...[...new Set((n.people || []).map((p) => p.person))].sort((a, b) => po(a) - po(b))];
   const pAll = (n.people || []).filter((p) => person === "전체" || p.person === person);
   const plist = pAll.slice(0, personAll ? 80 : 25).map((p) =>
     `<div class="kv"><span class="wrap"><b>${esc(p.person)}</b> · <a href="${safeUrl(p.link)}" target="_blank" rel="noopener noreferrer">${newsTitle(p)}</a> <span class="muted">${esc(p.source)}</span></span><span class="muted" style="white-space:nowrap">${esc((p.time || "").slice(5))}</span></div>`).join("");
