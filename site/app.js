@@ -418,9 +418,12 @@ function usThemeTable(limit) {
 
 function globalPage() {
   const g = D.global || {};
-  // 기준일 설명: 미국 시장 지표는 한국보다 하루 늦은 날짜, FRED 지표는 하루~며칠 늦게 반영
+  // 기준일 설명: 미국 시장 지표는 한국보다 하루 늦은 날짜. 한국 장중(09:00~15:30)에는 국내 지수·환율이 장중 값
   const US_KEYS = new Set(["sp500", "ndx", "sox", "rut", "vix", "dxy", "us10y", "us3m", "gold", "wti"]);
-  const asofNote = (x) => (x.source === "FRED" ? " · FRED 공식, 하루~며칠 늦게 반영" : x.source === "Treasury" ? " · 미국 재무부 공식" : US_KEYS.has(x.key) ? ` · 미국 장 마감 기준` : "");
+  const KR_LIVE = new Set(["kospi", "kosdaq", "usdkrw", "jpykrw"]);
+  const kst = new Date(Date.now() + 9 * 3600e3), kToday = kst.toISOString().slice(0, 10), kMin = kst.getUTCHours() * 60 + kst.getUTCMinutes();
+  const live = (x) => KR_LIVE.has(x.key) && x.asof === kToday && kMin >= 540 && kMin < 930 && kst.getUTCDay() % 6 !== 0;
+  const asofNote = (x) => (live(x) ? " · 장중 값(마감 전)" : x.source === "FRED" ? " · FRED 공식, 하루~며칠 늦게 반영" : x.source === "Treasury" ? " · 미국 재무부 공식" : US_KEYS.has(x.key) ? ` · 미국 장 마감 기준` : "");
   const box = (x, extra = "") => tile(esc(x.name), `${num2(x.last)}${x.unit === "%" || x.unit === "%p" ? `<span class="muted" style="font-size:14px;font-weight:600">${esc(x.unit)}</span>` : ""} <span style="font-size:14px">${x.chg_1d_bp !== undefined ? bpTxt(x.chg_1d_bp) : pct(x.chg_1d, 2)}</span>`, `20일 전 대비 ${x.chg_20d_bp !== undefined ? bpTxt(x.chg_20d_bp) : pct(x.chg_20d)} · 20일선 ${x.above_ma20 ? "위" : "아래"}${extra}<br><span class="faint">${esc(x.asof || "")}${asofNote(x)}</span>`, spark(x.spark, 160, 36), zkey(histZ(x)), "60일");
   const chk = (m) => (m.check === "일치" ? ' <span class="faint" title="FRED(공식) 값과 일치">✓FRED</span>' : m.check && m.check !== "교차 확인 못 함" ? ` <span class="badge b-event" title="FRED ${num(m.fred_last, 2)} (${esc(m.fred_asof || "")})">${esc(m.check)}</span>` : "");
   // 왼쪽 환율·원자재 2×2, 오른쪽 미국 금리 2×2 (아직 못 받은 금리는 자리만 표시)
@@ -431,7 +434,7 @@ function globalPage() {
   const rtGrid = ["us10y", "us2y", "t10y2y", "us3m"].map(mbox).join("");
   const macro = (g.macro || []).length ? `<div class="mk2"><div><h3 class="mk2-h">환율 · 원자재</h3><div class="grid2">${fxGrid}</div></div><div><h3 class="mk2-h">미국 금리</h3><div class="grid2">${rtGrid}</div></div></div>` : "";
   $app.innerHTML = `<div class="page-head"><h1>글로벌 · 지표 ${help("menus/global")}</h1></div><section><div class="sec-title" style="margin-bottom:12px"><h2>미국·국내 지수 · 위험 지표</h2></div><div class="grid small">${(g.indices || []).map((x) => box(x)).join("") || empty("수집 전")}</div></section>
-  <section><div class="sec-title" style="margin-bottom:12px"><h2>매크로 · 금리 · 환율 · 금 · 원유</h2></div>${macro || empty("수집 전")}<p class="muted">값은 Yahoo 기준이며 FRED(공식) 값과 맞으면 ✓FRED, 차이가 크면 '확인 필요'를 붙입니다. FRED 원유·금리는 하루~며칠 늦게 반영됩니다.</p></section>
+  <section><div class="sec-title" style="margin-bottom:12px"><h2>매크로 · 금리 · 환율 · 금 · 원유</h2></div>${macro || empty("수집 전")}<p class="muted">환율·금·원유·10년·3개월 금리는 Yahoo 시세, 2년 금리와 금리차는 미국 재무부 공식 값입니다. 미국 지표는 한국보다 하루 늦은 날짜(미국 장 마감)입니다.</p></section>
   ${usThemeTable()}`;
 }
 
@@ -492,16 +495,19 @@ function settingsView(st) {
     ${kv("차트 · 돌파 실패 구간", `첫 신고가 뒤 ${s.high_trap_days}일 안에 종가가 돌파 전 고점 -${s.high_near_pct}% 아래로 밀린 구간`)}
     ${kv("차트 · 이동평균선", `${(s.chart_ma || []).join(" · ")}일선 (이격도 계산은 ${s.disparity_ma}일선 기준)`)}
     ${kv("참고 · 이평 배열", `정배열 = ${s.ma_periods.slice().sort((a, b) => a - b).join("일선 > ")}일선. 아니면 혼조`)}
+    ${kv("국면 (250일 고점 기준)", `신고가권: 최근 ${s.phase_high_days}거래일 안에 250일 신고가 · 하락: 고점과의 괴리가 ${s.phase_gap_days}거래일 전보다 ${s.phase_gap_chg}%p 넘게 커짐 · 수렴: 최고·최저 차이 ${s.base_band_pct}% 안에서 ${s.base_min_days}거래일 이상 횡보 · 반등: 괴리가 ${s.phase_gap_chg}%p 넘게 줄었지만 횡보가 짧음 · 횡보: 그 밖 (신호가 아닌 상태 표시)`)}
+    ${kv("ETF 신고가 흐름", `전체 ETF 중 250일 고점 -${s.near_high_pct}% 이내 비율 (시장분석)`)}
     ${kv("참고 · 거래대금 증가", `최근 ${s.value_short || 5}일 평균 > 최근 ${(s.value_compare || [10, 20]).join("일 또는 ")}일 평균`)}
     ${kv("자금 유입 늘어나는 구간", `구성종목(테마는 테마 종목) 외국인+기관 순매수 누계가 20일 평균 위 · 최근 20일 순매수가 평소 하루 규모(최근 120일 하루 순매수 절댓값 평균)의 2배 초과 · 3일 이상 지속. 개별 ETF는 구성종목 순매수에 ETF 안 비중을 곱해 더한 값 (국내 주식 비중 20% 미만 ETF는 계산 안 함)`)}
     <h3>테마 자금유입</h3>
     ${kv("가중치", `거래대금 ${w.value_trend} · 수급 ${w.flow} · 초과수익 ${w.excess_return} · 확산 ${w.breadth}`)}
     ${kv("거래대금 증가", `20일/60일 평균 ${t.value_ratio_min}배 이상, ${t.value_weeks_min}주 이상 연속`)}
-    ${kv("외국인·기관 순매수", `${t.flow_days}일 누적`)}
-    ${kv("초과수익", `${t.excess_days}일 기준`)}
+    ${kv("외국인·기관 순매수", `구성종목 ${t.flow_days}일 누적과 최근 5일 누적이 모두 순매수(+)`)}
+    ${kv("초과수익", `테마 ETF ${t.excess_days}일 수익률이 기준지수(국내 KODEX 200) 수익률보다 높음`)}
     ${kv("종목 확산", `${t.breadth_ma}일선 위 종목 ${t.breadth_min_pct}% 이상`)}
     ${kv("유입 초기", `4개 기준 중 ${Math.round(t.pass_ratio * 4)}개 이상 통과`)}
-    ${kv("유입 확인", `${t.confirm_days}거래일 이상 지속`)}
+    ${kv("유입 확인", `통과 상태가 ${t.confirm_days}거래일 이상 연속`)}
+    ${kv("이탈", "오늘은 통과 못 했지만 최근 20거래일 안에 통과한 적 있음")}
     ${kv("이벤트성", `하루 거래대금 평소의 ${t.event_spike_x}배 급증 후 이어지지 않음`)}
     <h3>시장 국면</h3>
     ${kv("환율 경계", `20일 ${r.usdkrw_20d_change_pct}% 이상 상승`)}

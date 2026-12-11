@@ -84,9 +84,9 @@ function drawEtfChart(el, c, n) {
   const panels = [
     { key: "price", h: 250, title: "" },
     { key: "value", h: 56, title: "거래대금 (억원)" },
-    ...(hasFl ? [{ key: "flow", h: 104, title: "구성종목 순매수 누계 (외국인+기관, 이 ETF 비중 반영 · 억원) · 빨강 = 누계가 20일 평균 위 (유입 늘어나는 중)" }] : []),
-    ...((c.high_gap || []).length ? [{ key: "gap", h: 80, title: "250일 고점 대비 (%) · 0에 가까워질수록 신고가 근처, 선이 올라가면 괴리가 줄어드는 중(수렴)" }] : []),
-    { key: "disp", h: 96, title: `이격도 (${c.ma_long}일선 대비 %) · ${c.disp_level_auto ? `이 ETF 저항 이격도 ${fmtN(c.disp_level ? c.disp_level[c.disp_level.length - 1] : c.disparity_break, 1)} (과거 고점 ${c.disp_level_n}번이 몰린 값의 평균)` : `저항 이격도 기본값 ${c.disparity_break} (고점이 몰린 값을 아직 못 찾음)`}${c.disp_sup ? ` · 지지 이격도 ${fmtN(c.disp_sup[c.disp_sup.length - 1], 1)} ${c.disp_sup_auto ? `(과거 저점 ${c.disp_sup_n}번이 몰린 값의 평균)` : "(기본값)"}` : ""}` },
+    ...(hasFl ? [{ key: "flow", h: 104, short: "구성종목 순매수 누계 (억원) · 빨강 = 유입 늘어나는 중", title: "구성종목 순매수 누계 (외국인+기관, 이 ETF 비중 반영 · 억원) · 빨강 = 누계가 20일 평균 위 (유입 늘어나는 중)" }] : []),
+    ...((c.high_gap || []).length ? [{ key: "gap", h: 80, short: "250일 고점 대비 (%) · 0 = 신고가", title: "250일 고점 대비 (%) · 0에 가까워질수록 신고가 근처, 선이 올라가면 괴리가 줄어드는 중(수렴)" }] : []),
+    { key: "disp", h: 96, short: `이격도 (${c.ma_long}일선 대비 %) · 저항 ${fmtN(c.disp_level && c.disp_level.length ? c.disp_level[c.disp_level.length - 1] : c.disparity_break, 1)}${c.disp_sup ? ` · 지지 ${fmtN(c.disp_sup[c.disp_sup.length - 1], 1)}` : ""}`, title: `이격도 (${c.ma_long}일선 대비 %) · ${c.disp_level_auto ? `이 ETF 저항 이격도 ${fmtN(c.disp_level ? c.disp_level[c.disp_level.length - 1] : c.disparity_break, 1)} (과거 고점 ${c.disp_level_n}번이 몰린 값의 평균)` : `저항 이격도 기본값 ${c.disparity_break} (고점이 몰린 값을 아직 못 찾음)`}${c.disp_sup ? ` · 지지 이격도 ${fmtN(c.disp_sup[c.disp_sup.length - 1], 1)} ${c.disp_sup_auto ? `(과거 저점 ${c.disp_sup_n}번이 몰린 값의 평균)` : "(기본값)"}` : ""}` },
     { key: "rsi", h: 84, title: "RSI" },
     { key: "macd", h: 92, title: "MACD" },
   ];
@@ -119,7 +119,7 @@ function drawEtfChart(el, c, n) {
     parts.push(`<line x1="${PL}" x2="${W - PR}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}" stroke="${CH.grid}"/>`);
     parts.push(`<text x="${W - PR + 8}" y="${(yy + 4).toFixed(1)}" font-size="12" fill="${CH.sub}">${fmt(t)}</text>`);
   });
-  const title = (p) => p.title && parts.push(`<text x="${PL}" y="${p.top - 5}" font-size="12.5" font-weight="600" fill="${CH.sub}">${p.title}</text>`);
+  const title = (p) => p.title && parts.push(`<text x="${PL}" y="${p.top - 5}" font-size="12.5" font-weight="600" fill="${CH.sub}">${W < 640 && p.short ? p.short : p.title}</text>`);
 
   // 가격
   const P = panels[0];
@@ -441,7 +441,7 @@ function drawThemeFlow(el, t) {
     });
   }
   // ③ 아래 칸: 순매수 누계 · 20일 평균 · 사이 채움
-  ttl(FP, `외국인·기관 순매수 누계 (억원) · 빨강 = 누계가 ${t.flow_ma_days || 20}${t.ma_word || "일"} 평균 위 (유입 늘어나는 중)`);
+  ttl(FP, W < 640 ? "외국인·기관 순매수 누계 (억원) · 빨강 = 유입 늘어나는 중" : `외국인·기관 순매수 누계 (억원) · 빨강 = 누계가 ${t.flow_ma_days || 20}${t.ma_word || "일"} 평균 위 (유입 늘어나는 중)`);
   axis(FP, flo, fhi, fy, (v) => `${fmtN(v)}억`);
   parts.push(`<line x1="${PL}" x2="${W - PR}" y1="${fy(0).toFixed(1)}" y2="${fy(0).toFixed(1)}" stroke="#9AA3B2" stroke-dasharray="3 3"/>`);
   if (hasM) for (let i = 0; i < len - 1; i++) {

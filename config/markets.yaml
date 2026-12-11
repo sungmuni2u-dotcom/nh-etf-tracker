@@ -13,11 +13,12 @@ us_indices:
 
 # 매크로 지표: 주 출처와 교차 확인 출처
 macro:
-  - {key: usdkrw, name: "원/달러", unit: "원", yahoo: "KRW=X", fred: "DEXKOUS", tolerance_pct: 1.0}
-  - {key: us10y, name: "미국 10년 금리", unit: "%", yahoo: "^TNX", fred: "DGS10", tolerance_abs: 0.15}
+  # (FRED 교차 확인은 GitHub 서버에서 FRED 접속이 막혀 뺌)
+  - {key: usdkrw, name: "원/달러", unit: "원", yahoo: "KRW=X"}
+  - {key: us10y, name: "미국 10년 금리", unit: "%", yahoo: "^TNX"}
   - {key: gold, name: "금", unit: "$/oz", yahoo: "GC=F"}
-  - {key: wti, name: "원유(WTI)", unit: "$/bbl", yahoo: "CL=F", fred: "DCOILWTICO", tolerance_pct: 3.0}
-  - {key: vix, name: "VIX", unit: "", yahoo: "^VIX", fred: "VIXCLS", tolerance_pct: 5.0}
+  - {key: wti, name: "원유(WTI)", unit: "$/bbl", yahoo: "CL=F"}
+  - {key: vix, name: "VIX", unit: "", yahoo: "^VIX"}
   - {key: jpykrw, name: "원/100엔", unit: "원", yahoo: "JPYKRW=X", scale: 100}
   - {key: us3m, name: "미국 3개월 금리", unit: "%", yahoo: "^IRX"}
 
