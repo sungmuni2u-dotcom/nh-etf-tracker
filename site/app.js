@@ -393,7 +393,7 @@ function marketPage() {
   </div>
   ${highsCard()}
   <div class="mk-grid">${BRIEF_GROUPS.map(card).join("")}</div>
-  <div class="row top">${countries ? `<section class="card"><h2>주요국 증시</h2><div class="tbl"><table><thead><tr><th>국가</th><th>1일</th><th>1개월(20일)</th><th>추세</th></tr></thead><tbody>${countries}</tbody></table></div></section>` : ""}
+  <div class="row">${countries ? `<section class="card"><h2>주요국 증시</h2><div class="tbl"><table><thead><tr><th>국가</th><th>1일</th><th>1개월(20일)</th><th>추세</th></tr></thead><tbody>${countries}</tbody></table></div></section>` : ""}
   ${flowGuide()}</div>`;
 }
 
