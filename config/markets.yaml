@@ -19,13 +19,13 @@ macro:
   - {key: wti, name: "원유(WTI)", unit: "$/bbl", yahoo: "CL=F", fred: "DCOILWTICO", tolerance_pct: 3.0}
   - {key: vix, name: "VIX", unit: "", yahoo: "^VIX", fred: "VIXCLS", tolerance_pct: 5.0}
   - {key: jpykrw, name: "원/100엔", unit: "원", yahoo: "JPYKRW=X", scale: 100}
+  - {key: us2y, name: "미국 2년 금리", unit: "%", yahoo: "2YY=F"}
+  - {key: us3m, name: "미국 3개월 금리", unit: "%", yahoo: "^IRX"}
 
 # (FRED 전용 지표 자리: GitHub 서버에서 접속이 막혀 현재 비움)
-# 미국 재무부 공식 국채 금리(일별). FRED는 GitHub 서버에서 접속이 막혀 재무부 자료를 씀
+# 미국 재무부 공식 국채 금리(일별, 종가만 있음). 금리차는 캔들이 의미 없어 공식 값 그대로 씀
 treasury_series:
-  - {key: us2y, name: "미국 2년 금리", unit: "%", col: "2 Yr"}
   - {key: t10y2y, name: "미국 금리차(10년-2년)", unit: "%p", col: "10 Yr", minus: "2 Yr"}
-  - {key: us3m, name: "미국 3개월 금리", unit: "%", col: "3 Mo"}
 
 # 국가별 흐름
 countries:

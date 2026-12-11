@@ -392,8 +392,8 @@ function usThemeTable(limit) {
 function globalPage() {
   const g = D.global || {};
   // 기준일 설명: 미국 시장 지표는 한국보다 하루 늦은 날짜, FRED 지표는 하루~며칠 늦게 반영
-  const US_KEYS = new Set(["sp500", "ndx", "sox", "rut", "vix", "dxy", "us10y", "gold", "wti"]);
-  const asofNote = (x) => (x.source === "FRED" ? " · FRED 공식, 하루~며칠 늦게 반영" : x.source === "Treasury" ? " · 미국 재무부 공식" : US_KEYS.has(x.key) ? " · 미국 장 마감 기준" : "");
+  const US_KEYS = new Set(["sp500", "ndx", "sox", "rut", "vix", "dxy", "us10y", "us2y", "us3m", "gold", "wti"]);
+  const asofNote = (x) => (x.source === "FRED" ? " · FRED 공식, 하루~며칠 늦게 반영" : x.source === "Treasury" ? " · 미국 재무부 공식" : US_KEYS.has(x.key) ? ` · 미국 장 마감 기준${x.key === "us2y" ? " · 선물 기준" : ""}` : "");
   const box = (x, extra = "") => tile(esc(x.name), `${num2(x.last)}${x.unit === "%" || x.unit === "%p" ? `<span class="muted" style="font-size:14px;font-weight:600">${esc(x.unit)}</span>` : ""} <span style="font-size:14px">${x.chg_1d_bp !== undefined ? bpTxt(x.chg_1d_bp) : pct(x.chg_1d, 2)}</span>`, `20일 전 대비 ${x.chg_20d_bp !== undefined ? bpTxt(x.chg_20d_bp) : pct(x.chg_20d)} · 20일선 ${x.above_ma20 ? "위" : "아래"}${extra}<br><span class="faint">${esc(x.asof || "")}${asofNote(x)}</span>`, spark(x.spark, 160, 36), zkey(histZ(x)), "60일");
   const chk = (m) => (m.check === "일치" ? ' <span class="faint" title="FRED(공식) 값과 일치">✓FRED</span>' : m.check && m.check !== "교차 확인 못 함" ? ` <span class="badge b-event" title="FRED ${num(m.fred_last, 2)} (${esc(m.fred_asof || "")})">${esc(m.check)}</span>` : "");
   // 왼쪽 환율·원자재 2×2, 오른쪽 미국 금리 2×2 (아직 못 받은 금리는 자리만 표시)
