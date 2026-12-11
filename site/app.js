@@ -312,6 +312,16 @@ function evRows(n) {
 }
 // 테마 강약: 1주·1개월 테마 가격 변화(구성 ETF 평균)와 자금흐름 판정
 // 시장 신고가 흐름: 85개 ETF 중 250일 신고가·근접 비율과 국면 분포
+// ETF 신고가 흐름 미니 차트: 0~100% 고정 축, 두 선(고점 10% 이내 · 오늘 신고가), 폭은 칸에 맞춰 늘어남
+function hsMini(hist, n = 250) {
+  const v = (hist.v || []).slice(-n), v2 = (hist.v2 || []).slice(-n), d = (hist.d || []).slice(-n);
+  if (v.length < 2) return "";
+  const W = 600, H = 110, x = (i) => (i / (v.length - 1)) * W, y = (a) => H - (Math.max(0, Math.min(100, a)) / 100) * H;
+  const path = (a) => a.map((q, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(q || 0).toFixed(1)}`).join("");
+  const grid = [0, 50, 100].map((g) => `<line x1="0" x2="${W}" y1="${y(g)}" y2="${y(g)}" stroke="#E5E8EB" stroke-dasharray="${g ? "3 3" : ""}" vector-effect="non-scaling-stroke"/>`).join("");
+  return `<div class="hs-mini"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="최근 1년 고점 10% 이내 ETF 비율">${grid}<path d="${path(v2)}" fill="none" stroke="#F97316" stroke-width="1.5" opacity=".8" vector-effect="non-scaling-stroke"/><path d="${path(v)}" fill="none" stroke="#191F28" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+    <div class="hs-ax"><span>100</span><span>50</span><span>0</span></div><div class="hs-dt"><span>${esc((d[0] || "").slice(2).replaceAll("-", "."))}</span><span>${esc((d[d.length - 1] || "").slice(2).replaceAll("-", "."))}</span></div></div>`;
+}
 function highsCard() {
   const h = (D.domestic || {}).highs;
   if (!h) return "";
@@ -324,7 +334,7 @@ function highsCard() {
   const z = zkey({ title: `250일 고점 ${h.near_high_pct}% 이내 ETF 비율 (%)`, name: `고점 ${h.near_high_pct}% 이내`, name2: "오늘 신고가", dec: 1, noPct: true, color: "#191F28", ...h.hist });
   return `<section class="card"><div class="card-head"><h2>ETF 신고가 흐름 ${help("trend/structure")}</h2><a href="#signals" class="muted">기술적 신호 ›</a></div>
     <div class="hs-row"><div><div class="muted">250일 고점 ${h.near_high_pct}% 이내</div><div class="big">${num(h.near_pct, 0)}%${d20}</div><div class="muted">${h.near}개 / ${h.total}개 · 오늘 250일 신고가 ${h.new}개</div></div>
-    <div class="tile zoomable hs-sp" data-zoom="${z}" role="button" tabindex="0" title="클릭하면 확대 차트">${spark(h.hist.v.slice(-120), 220, 46)}<span class="faint">최근 6개월 · 누르면 확대</span></div></div>
+    <div class="tile zoomable hs-sp" data-zoom="${z}" role="button" tabindex="0" title="클릭하면 확대 차트">${hsMini(h.hist)}<span class="faint"><i class="hs-k" style="background:#191F28"></i>고점 ${h.near_high_pct}% 이내 비율 <i class="hs-k" style="background:#F97316"></i>오늘 신고가 비율 · 최근 1년 · 누르면 확대</span></div></div>
     <div class="mk-sub"><b>국면 분포</b> <span class="muted" style="font-size:13px">250일 고점과의 괴리로 본 상태 · 누르면 해당 ETF 목록</span></div>${bar}
     <span class="faint">비율이 높을수록 많은 ETF가 1년 고점 가까이에 있다는 뜻(시장 전반이 강함). 매수·매도 신호가 아닌 상태 정보입니다.</span></section>`;
 }
