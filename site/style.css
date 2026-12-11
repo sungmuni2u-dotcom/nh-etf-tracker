@@ -319,3 +319,13 @@ table.gwrap td,table.gwrap th{white-space:normal}table.gwrap td:first-child{whit
 .att-up{background:var(--brand-bg);color:var(--brand-ink)}
 .att-lo{background:var(--line2);color:var(--faint)}
 table.att td.wrap{min-width:0}table.att td,table.att th{padding-left:6px;padding-right:6px}
+.att-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.att-c{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.att-c:hover{background:var(--line2)}
+.att-t,.att-b{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0}
+.att-t b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.att-t .badge{flex:none}
+.att-b .muted{font-size:13px;min-width:0}
+.att-b svg{flex:none}
+@media (max-width:960px){.att-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.att-g{grid-template-columns:1fr}}
