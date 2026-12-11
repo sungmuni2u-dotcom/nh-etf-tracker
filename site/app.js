@@ -183,12 +183,12 @@ function home() {
       <div>${parts || empty("지표 수집 전")}</div>
     </section>
     <section class="card">
-      <div class="card-head"><span class="eyebrow"><span class="n">2</span>새로 떠오르는 테마 ${help("flow")}</span><a href="#themes" class="muted">전체 보기 ›</a></div>
+      <div class="card-head"><span class="eyebrow"><span class="n">2</span>새로 떠오르는 테마 ${help("flow")}</span><a href="#themes" class="muted">테마 전체 보기 ›</a></div>
       <div class="list">${rising || empty("돈이 새로 들어오는 테마가 없습니다.", "조용한 날")}</div>
       <span class="muted">오른쪽 선: 외국인·기관 순매수 ${D.settings.theme.flow_chart_days || 20}일 누계 (빨강 유입 · 파랑 유출)</span>
     </section>
     <section class="card focus fit">
-      <div class="card-head"><span class="eyebrow" style="color:var(--brand-ink)"><span class="n" style="background:var(--brand)">3</span>강세 전환 ETF ${help("process")}</span><a href="#signals" class="muted">전체 보기 ›</a></div>
+      <div class="card-head"><span class="eyebrow" style="color:var(--brand-ink)"><span class="n" style="background:var(--brand)">3</span>강세 전환 ETF ${help("process")}</span><a href="#signals" class="muted">신호 전체 보기 ›</a></div>
       <div class="fbody">
       <div class="list">${picks || empty("강세 전환과 테마 자금유입을 함께 갖춘 ETF가 없습니다. 하락장이나 횡보장에서는 강세 전환 신호가 드문 것이 정상입니다.", "오늘 해당 ETF 없음")}</div>
       ${watch ? `<span class="muted">신호는 났지만 테마 자금유입이 없는 ETF</span><div class="list">${watch}</div>` : ""}
