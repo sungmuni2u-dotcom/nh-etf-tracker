@@ -14,11 +14,9 @@
   ]
  },
  "news": {
-  "time": "2026-12-11 18:03",
+  "time": "2026-12-11 18:17",
   "ok": true,
-  "errors": [
-   "뉴스 수집 실패(양자컴퓨터): 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%EC%96%91%EC%9E%90%EC%BB%B4%ED%93%A8%ED%84%B0+when:7d&hl=ko&gl=KR&ceid=KR:ko"
-  ],
+  "errors": [],
   "warnings": []
  },
  "global": {
