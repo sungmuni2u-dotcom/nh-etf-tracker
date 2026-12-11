@@ -1,0 +1,13 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2" \
+                   "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2&cosd=2026-01-01" \
+                   "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv" \
+                   "https://query1.finance.yahoo.com/v8/finance/chart/2YY=F?range=5d&interval=1d"; do
+            echo "== $u"; curl -s -m 25 -A "Mozilla/5.0" -o out -w "%{http_code} %{size_download} %{time_total}\n" "$u"; head -c 250 out; echo; tail -c 150 out; echo
+          done
