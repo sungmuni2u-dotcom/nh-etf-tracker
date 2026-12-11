@@ -446,8 +446,8 @@ const newsTitle = (x) => (x.title_ko ? `<span title="${esc(x.title)}">${esc(x.ti
 function newsBlock(limit, more) {
   const n = D.news || {};
   const rows = (n.themes || []).slice(0, limit).map((x) => `<tr><td>${esc((x.time || "").slice(5))}</td><td>${esc(x.theme)}</td><td class="wrap"><a href="${safeUrl(x.link)}" target="_blank" rel="noopener noreferrer">${newsTitle(x)}</a> <span class="muted">${esc(x.source)}</span></td><td>${x.nh_etfs}개</td><td>${x.after && x.after.d1 !== undefined ? pct(x.after.d1) : "–"} / ${x.after && x.after.w1 !== undefined ? pct(x.after.w1) : "–"}</td></tr>`).join("");
-  return `<section class="card"><div class="card-head"><h2>돈의 흐름 관련 뉴스 ${help("menus/news")}</h2>${more ? '<a href="#news" class="muted">뉴스 전체 보기 ›</a>' : ""}</div><span class="muted">테마 키워드 기준 · 제목과 링크만 · 오른쪽은 뉴스 뒤 테마 거래대금 변화(직전 20일 평균 대비, 당일 / 5일 평균)</span>
-  <div class="tbl"><table><thead><tr><th>시각</th><th>테마</th><th>제목 (출처)</th><th>관련 ETF</th><th>거래대금 1일 / 1주</th></tr></thead><tbody>${rows || `<tr><td colspan="5">${empty("뉴스 수집 전")}</td></tr>`}</tbody></table></div></section>`;
+  return `<section class="card"><div class="card-head"><h2>돈의 흐름 관련 뉴스 ${help("menus/news")}</h2>${more ? '<a href="#news" class="muted">뉴스 전체 보기 ›</a>' : ""}</div><span class="muted">테마 키워드 기준 · 제목과 링크만 · 오른쪽은 뉴스가 나온 뒤 그 테마 ETF 거래대금이 평소(뉴스 직전 20거래일 평균)보다 얼마나 늘었나·줄었나입니다. 1일 = 뉴스 뒤 첫 거래일, 1주 = 첫 5거래일 평균. 장 마감(15:30) 뒤 기사는 다음 거래일부터 세며, 아직 거래일이 오지 않았으면 –로 표시합니다</span>
+  <div class="tbl"><table><thead><tr><th>시각</th><th>테마</th><th>제목 (출처)</th><th>관련 ETF</th><th>뉴스 뒤 거래대금 <span class="faint">1일 / 1주</span></th></tr></thead><tbody>${rows || `<tr><td colspan="5">${empty("뉴스 수집 전")}</td></tr>`}</tbody></table></div></section>`;
 }
 
 // ───────── 뉴스 관심도 (테마별 보도량을 자기 평소와 비교 · 신호 아님) ─────────

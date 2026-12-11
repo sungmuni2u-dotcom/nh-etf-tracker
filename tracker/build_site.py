@@ -18,11 +18,14 @@ def _read(p):
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
 
 
-def _after_effect(series: dict[str, float], day: str) -> dict:
-    """뉴스가 나온 날 이후 테마 거래대금 변화 (직전 20거래일 평균 대비 %)."""
+def _after_effect(series: dict[str, float], when: str) -> dict:
+    """뉴스가 나온 뒤 첫 거래일부터의 테마 거래대금 변화 (뉴스 직전 20거래일 평균 대비 %).
+    장 마감(15:30) 뒤 기사는 그날 거래가 기사보다 먼저 끝났으므로 다음 거래일부터 센다."""
+    day = when[:10]
+    after_close = len(when) >= 16 and when[11:16] >= "15:30"
     dates = sorted(series)
-    before = [series[d] for d in dates if d < day][-20:]
-    after = [series[d] for d in dates if d >= day]
+    before = [series[d] for d in dates if (d <= day if after_close else d < day)][-20:]
+    after = [series[d] for d in dates if (d > day if after_close else d >= day)]
     if len(before) < 5 or not after:
         return {}
     base = sum(before) / len(before)
@@ -126,7 +129,7 @@ def build() -> dict:
     news_themes = []
     for n in picked:
         n = dict(n)
-        n["after"] = _after_effect(series.get(n["theme"], {}), n["time"][:10])
+        n["after"] = _after_effect(series.get(n["theme"], {}), n["time"])
         n["nh_etfs"] = sum(1 for x in uni if n["theme"] in x["themes"])
         news_themes.append(n)
     people = []
