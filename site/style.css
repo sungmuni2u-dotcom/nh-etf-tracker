@@ -361,3 +361,10 @@ a.brand,a.brand:hover{text-decoration:none}
 .hitem{white-space:nowrap}.hchg{font-weight:500;margin-left:2px}
 .stats.s5{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto auto;grid-auto-flow:column}
 @media (max-width:900px){.stats.s5{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-flow:row}}
+/* 카드 값 줄: 화면이 좁아져도 등락률이 다음 줄로 내려가지 않게 → 카드마다 차트 위치·크기가 같게 */
+.grid.small .tile,.mk2 .tile{container-type:inline-size}
+.grid.small .tile .v,.mk2 .tile .v{white-space:nowrap;font-size:clamp(17px,10.5cqi,24px)}
+.grid.small .tile .v>span:first-child,.mk2 .tile .v>span:first-child{overflow:hidden;text-overflow:clip;min-width:0}
+.grid.small .tile .v span[style*="font-size:14px"],.mk2 .tile .v span[style*="font-size:14px"]{font-size:clamp(12px,6.2cqi,14px)!important}
+.nw{white-space:nowrap}
+.grid.small .tile .t,.mk2 .tile .t{white-space:nowrap;font-size:clamp(12px,8.2cqi,14px)}
