@@ -126,4 +126,9 @@ jobs:
         run: |
           wait=$(( 900 - ($(date +%s) - START) ))
           [ "$wait" -gt 0 ] && sleep "$wait"
-          gh workflow run news.yml --ref main -R "${{ github.repository }}"
+          # GitHub API가 가끔 500을 돌려줘 고리가 끊긴 적이 있음(12.12 06:55) → 30초 간격으로 최대 8번 다시 시도
+          for i in 1 2 3 4 5 6 7 8; do
+            gh workflow run news.yml --ref main -R "${{ github.repository }}" && exit 0
+            echo "다음 실행 예약 실패 ($i/8), 30초 뒤 다시 시도"; sleep 30
+          done
+          exit 1

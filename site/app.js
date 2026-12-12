@@ -478,10 +478,14 @@ function attentionCard() {
   const ord = { "크게 늘어남": 0, "늘어남": 1, "평소 수준": 2, "줄어듦": 3, "기준 쌓는 중": 4 };
   const rows = Object.entries(at).filter(([th]) => !names.size || names.has(th))
     .sort((a, b) => (ord[a[1].level] - ord[b[1].level]) || ((b[1].ratio || 0) - (a[1].ratio || 0)) || ((b[1].recent || 0) - (a[1].recent || 0)))
-    .map(([th, a]) => `<div class="att-c clickable" data-href="#theme/${encodeURIComponent(th)}"><div class="att-t"><b>${esc(th)}</b>${attBadge(th, false, true) || ""}</div><div class="att-b"><span class="muted">최근 ${a.recent === null ? "–" : num(a.recent, 1) + "건"} · 평소 ${a.base === null ? "–" : num(a.base, 1) + "건"}${a.ratio === null ? ` · 기준 ${a.base_n}/${a.min_base}일` : ""}</span>${attBars(a, 84, 22)}</div></div>`).join("");
+    .map(([th, a]) => { const today = a.v && a.v.length ? a.v[a.v.length - 1] : 0;
+      const info = a.recent === null ? `오늘 ${today}건 (수집 중)` : `최근 ${num(a.recent, 1)}건 · 평소 ${a.base === null ? "–" : num(a.base, 1) + "건"}${a.ratio === null ? ` · 기준 ${a.base_n}/${a.min_base}일` : ""}`;
+      return `<div class="att-c clickable" data-href="#theme/${encodeURIComponent(th)}"><div class="att-t"><b>${esc(th)}</b>${attBadge(th, false, true) || ""}</div><div class="att-b"><span class="muted">${info}</span>${(a.v || []).length >= 2 ? attBars(a, 84, 22) : ""}</div></div>`; }).join("");
   if (!rows) return "";
   const building = Object.values(at).some((a) => a.ratio === null);
-  return `<section class="card"><h2>테마별 뉴스 관심도 ${help("menus/news")}</h2><span class="muted">테마 뉴스 기사 수를 그 테마의 평소와 비교합니다 (최근 ${c.recent_days || 3}일 하루 평균 ÷ 그 전 최대 ${c.base_days || 60}일 하루 평균, 오늘은 수집 중이라 제외). 보도량 참고값이며 매수·매도 신호가 아닙니다.${building ? ` 비교 기준이 ${c.min_base_days || 5}일 쌓이기 전에는 '기준 쌓는 중'으로 표시합니다.` : ""}</span>
+  // 배수가 처음 나오는 날 = 시작일 + (최근 일수 + 기준 최소 일수) 일
+  const firstDay = (() => { if (!c.start) return ""; const d = new Date(c.start + "T00:00:00"); d.setDate(d.getDate() + (c.recent_days || 3) + (c.min_base_days || 5)); return `${d.getMonth() + 1}월 ${d.getDate()}일`; })();
+  return `<section class="card"><h2>테마별 뉴스 관심도 ${help("menus/news")}</h2><span class="muted">테마 뉴스 기사 수를 그 테마의 평소와 비교합니다 (최근 ${c.recent_days || 3}일 하루 평균 ÷ 그 전 최대 ${c.base_days || 60}일 하루 평균, 오늘은 수집 중이라 제외). 보도량 참고값이며 매수·매도 신호가 아닙니다.${building ? ` 비교 기준이 ${c.min_base_days || 5}일 쌓이기 전에는 '기준 쌓는 중'으로 표시합니다.` : ""}</span>${building && c.start ? `<div class="gbox gtip" style="margin:0"><b>기준 쌓는 중</b>${esc(c.start.slice(5).replace("-", "월 "))}일부터 하루 기사 수를 새로 모으고 있습니다(수집 방식 개선). 평소 대비 배수는 <b>${firstDay}경</b>부터 표시됩니다. 그때까지는 오늘 모인 기사 수만 보여줍니다.</div>` : ""}
   <div class="att-g">${rows}</div></section>`;
 }
 

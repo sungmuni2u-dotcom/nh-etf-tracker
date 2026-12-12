@@ -49,6 +49,8 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then m="${{ inputs.mode }}";
           elif [ "${{ github.event.schedule }}" = "37 9 * * 1-5" ]; then m=kr; else m=global; fi
+          # 예약 실행이 늦게 도착해 주말에 시작하면 국내 수집은 건너뜀 (장이 없음)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$m" = kr ] && [ "$(date +%u)" -ge 6 ]; then m=global; fi
           echo "mode=$m" >> "$GITHUB_OUTPUT"
 
       - name: 수집 · 분석

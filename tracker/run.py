@@ -507,6 +507,19 @@ def kr_alerts(prev: dict, cur: dict, cfg: dict) -> list[str]:
 
 
 # ───────────────────────── 실행 ─────────────────────────
+def _kr_current(kr: dict) -> bool:
+    """국내 자료 기준일이 최근 거래일(평일, 18시 이전이면 전 거래일)과 같거나 이후면 True. 공휴일은 무시(보수적으로 False 쪽)."""
+    from datetime import datetime, timedelta
+    asof = (kr or {}).get("asof")
+    if not asof:
+        return False
+    now = datetime.now(timezone(timedelta(hours=9)))
+    d = now.date() if now.hour >= 18 else now.date() - timedelta(days=1)
+    while d.weekday() >= 5:
+        d -= timedelta(days=1)
+    return str(asof)[:10] >= d.isoformat()
+
+
 def main(mode: str) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg, mk, uni = settings(), markets(), universe()
@@ -540,8 +553,12 @@ def main(mode: str) -> int:
             write_json(KR_FILE, cur)
         except Exception as e:  # noqa: BLE001
             log.exception("국내 수집 실패")
-            errors.append(f"국내 수집 실패: {e}")
-            ok = False
+            if _kr_current(read_json(KR_FILE)):
+                # 주말·늦게 도착한 예약 실행 등: 최근 거래일 자료는 이미 있으므로 화면에 실패로 띄우지 않음
+                warnings.append(f"국내 재수집 실패(최근 거래일 자료는 이미 있음): {e}")
+            else:
+                errors.append(f"국내 수집 실패: {e}")
+                ok = False
         if mode == "kr":
             news.collect(mk, errors)
 

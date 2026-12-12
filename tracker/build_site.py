@@ -142,6 +142,7 @@ def build() -> dict:
     # 뉴스 관심도 (테마별 보도량을 자기 평소와 비교)
     acfg = (markets().get("news") or {}).get("attention", {})
     attn = news.attention(_read(news.COUNTS), today, acfg) if news.COUNTS.exists() else {}
+    acfg = {**acfg, "start": max(_read(news.COUNTS).get("start", today), news.COUNTS_MIN_START)}
 
     events = [e for e in calendar() if str(e.get("date", "")) >= today]
     events.sort(key=lambda e: str(e["date"]))
