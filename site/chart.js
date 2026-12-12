@@ -646,7 +646,7 @@ function rangeStart(dates, months) {
 // z = {title, unit, dec, d, v, o?, h?, l?, v2?, vol?, name?, name2?, ma?:bool, mas?:[[기간,색]], refs?, unitKey?:"D"|"W"|"M"}
 const ZMA = [[20, "#D4A017"], [60, "#1B7F3B"], [120, "#4B5563"], [200, "#1E4FD8"]];
 function drawZoom(el, z, n) {
-  const W = Math.max(320, el.clientWidth || 800), HP = W < 560 ? 260 : 340;
+  const W = Math.max(280, el.clientWidth || 800), HP = z.hp || (W < 560 ? 260 : 340);
   const VH = z.vol ? 64 : 0, VG = z.vol ? 22 : 0;
   const ov = !!(z.sub && z.sub.overlay);   // overlay: 같은 칸에 겹쳐 그림(왼쪽 눈금), 아니면 아래 칸
   const SH = z.sub && !ov ? (W < 560 ? 110 : 140) : 0, SG = z.sub && !ov ? 30 : 0;

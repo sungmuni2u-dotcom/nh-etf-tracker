@@ -325,11 +325,19 @@ function highsCard() {
     <div class="phleg">${PH.map((p) => `<a href="#signals" onclick="phFilter='${p}';sigFilter='전체'"><i style="background:${COL[p]}"></i>${p} <b>${h.phases[p] || 0}</b></a>`).join("")}${(D.etfs || []).length > tot ? `<span class="faint">1년 미만 ${(D.etfs || []).length - tot}개</span>` : ""}</div>`;
   const d20 = h.near_pct_20d === null || h.near_pct_20d === undefined ? "" : ` <span class="muted" style="font-size:14px">20일 전 ${num(h.near_pct_20d, 0)}%</span>`;
   const z = zkey({ title: `250일 고점 ${h.near_high_pct}% 이내 ETF 비율 (%)`, name: `고점 ${h.near_high_pct}% 이내`, name2: "오늘 신고가", dec: 1, noPct: true, color: "#191F28", ...h.hist });
+  HS_Z = z;
   return `<section class="card"><div class="card-head"><h2>ETF 신고가 흐름 ${help("trend/structure")}</h2><a href="#signals" class="muted">기술적 신호 ›</a></div>
-    <div class="hs-row"><div><div class="muted">250일 고점 ${h.near_high_pct}% 이내</div><div class="big">${num(h.near_pct, 0)}%${d20}</div><div class="muted">${h.near}개 / ${h.total}개 · 오늘 250일 신고가 ${h.new}개</div></div>
-    <div class="tile zoomable hs-sp" data-zoom="${z}" role="button" tabindex="0" title="클릭하면 확대 차트">${spark(h.hist.v.slice(-120), 220, 46)}<span class="faint">최근 6개월 · 누르면 확대</span></div></div>
+    <div class="hs2"><div class="hs-l">
+    <div><div class="muted">250일 고점 ${h.near_high_pct}% 이내</div><div class="big">${num(h.near_pct, 0)}%${d20}</div><div class="muted">${h.near}개 / ${h.total}개 · 오늘 250일 신고가 ${h.new}개</div></div>
     <div class="mk-sub"><b>국면 분포</b> <span class="muted" style="font-size:13px">250일 고점과의 괴리로 본 상태 · 누르면 해당 ETF 목록</span></div>${bar}
-    <span class="faint">비율이 높을수록 많은 ETF가 1년 고점 가까이에 있다는 뜻(시장 전반이 강함). 매수·매도 신호가 아닌 상태 정보입니다.</span></section>`;
+    <span class="faint">비율이 높을수록 많은 ETF가 1년 고점 가까이에 있다는 뜻(시장 전반이 강함). 매수·매도 신호가 아닌 상태 정보입니다.</span></div>
+    <div class="hs-r"><div class="hs-rh"><span class="legend"><span><i style="background:#191F28"></i>고점 ${h.near_high_pct}% 이내 비율</span><span><i style="background:${CH.sig}"></i>오늘 신고가 비율</span></span><button class="hzbtn" data-zoom="${z}">최근 6개월 · 크게 보기 ⤢</button></div><div id="hschart"></div></div></div></section>`;
+}
+let HS_Z = null;
+function drawHighs() {
+  const el = document.getElementById("hschart"), z = HS_Z && ZOOM[HS_Z];
+  if (!el || !z || !z.d) return;
+  drawZoom(el, { ...z, unitKey: "D", hp: 200 }, Math.min(120, z.d.length));
 }
 function themeStrength(n) {
   const ch = (p, k) => (p && p.length > k ? ((1 + p[p.length - 1] / 100) / (1 + p[p.length - 1 - k] / 100) - 1) * 100 : null);
@@ -398,6 +406,7 @@ function marketPage() {
   <div class="mk-grid">${BRIEF_GROUPS.map(card).join("")}</div>
   <div class="row">${countries ? `<section class="card"><h2>주요국 증시</h2><div class="tbl"><table><thead><tr><th>국가</th><th>1일</th><th>1개월(20일)</th><th>추세</th></tr></thead><tbody>${countries}</tbody></table></div></section>` : ""}
   ${flowGuide()}</div>`;
+  drawHighs();
 }
 
 // 시장 흐름 이해하기: 자산 사이의 일반적인 연결 고리 (고정 설명)
@@ -803,6 +812,7 @@ window.addEventListener("resize", () => {
   if (el && chartData) drawEtfNow();
   const zc = document.getElementById("zchart");
   if (zc) drawZoomNow();
+  if (document.getElementById("hschart")) drawHighs();
   if (document.getElementById("tflow") || document.getElementById("tvalue")) drawThemeNow();
 });
 document.addEventListener("click", (ev) => {
