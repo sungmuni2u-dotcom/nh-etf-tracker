@@ -21,7 +21,7 @@ RSS = {
 }
 FILE = HISTORY / "news.json"
 COUNTS = HISTORY / "news_counts.json"  # 테마별 하루 기사 수 누적 (뉴스 관심도 기준값용, 90일 보관)
-COUNTS_MIN_START = "2026-12-12"  # 수집 방식(검색 1일·30건) 변경일: 이전 날짜는 기사 수 기준이 달라 세지 않음
+COUNTS_MIN_START = "2026-12-12"  # 수집 방식(검색 1일·30건) 변경일: 이전 날짜는 하루 기사 수가 약 3배 적게 잡혀 섞으면 관심도가 틀어짐
 KST = timezone(timedelta(hours=9))
 
 
@@ -88,9 +88,24 @@ def _norm(t: str) -> str:
     return re.sub(r"\W+", "", t.lower())[:60]
 
 
+def _catchup_days(base: int) -> int:
+    """갱신이 멈췄다 다시 시작하면, 멈춘 기간만큼 검색 기간을 늘려 빠진 기사를 채운다 (최대 7일).
+    그래서 갱신이 잠시 끊겨도 하루 기사 수(뉴스 관심도 기준)는 초기화되지 않고 이어진다."""
+    try:
+        last = json.loads(COUNTS.read_text(encoding="utf-8")).get("last_collect")
+        gap_h = (datetime.now(KST) - datetime.strptime(last, "%Y-%m-%d %H:%M").replace(tzinfo=KST)).total_seconds() / 3600
+    except Exception:  # noqa: BLE001
+        return base
+    return max(base, min(7, int(gap_h // 24) + 2)) if gap_h > 6 else base
+
+
 def collect(mk: dict, errors: list[str]) -> dict:
     cfg = mk["news"]
     days, lim = cfg["days"], cfg["max_per_query"]
+    cd = _catchup_days(days)
+    if cd > days:
+        log.info("뉴스 갱신 공백 → 최근 %d일치로 넓혀 다시 받음", cd)
+        days, lim = cd, lim * cd
     out = {"themes": [], "market": [], "people": []}
     for theme, qs in cfg["theme_queries"].items():
         for q in qs:
@@ -158,7 +173,8 @@ def update_counts(merged: dict) -> dict:
         old = days.get(d, {})
         days[d] = {t: max(v, old.get(t, 0)) for t, v in {**old, **m}.items()}
     cut = (datetime.now(KST) - timedelta(days=90)).strftime("%Y-%m-%d")
-    out = {"start": start, "days": {d: days[d] for d in sorted(days) if d >= cut}}
+    out = {"start": start, "last_collect": datetime.now(KST).strftime("%Y-%m-%d %H:%M"),
+           "days": {d: days[d] for d in sorted(days) if d >= cut}}
     COUNTS.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     return out
 
