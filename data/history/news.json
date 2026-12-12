@@ -123,7 +123,7 @@
    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8xVG42aDNvam5mLW1tS1ZZYTVZZEg0QWQ2OFZObFhMM2l0ZGZZd1JoMzJCMV9fVUlNSG4xOFNSVUI5Uzg2NnhIamZKWE5fellaYk1acUZSOC04b0VGQW5sMDF4enlyR0N4ZTh0NU9R?oc=5",
    "time": "2026-12-13 01:14",
    "lang": "ko",
-   "theme": "AI·소프트웨어",
+   "theme": "로봇·휴머노이드",
    "kind": "국내"
   },
   {
@@ -132,7 +132,7 @@
    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE8xVG42aDNvam5mLW1tS1ZZYTVZZEg0QWQ2OFZObFhMM2l0ZGZZd1JoMzJCMV9fVUlNSG4xOFNSVUI5Uzg2NnhIamZKWE5fellaYk1acUZSOC04b0VGQW5sMDF4enlyR0N4ZTh0NU9R?oc=5",
    "time": "2026-12-13 01:14",
    "lang": "ko",
-   "theme": "로봇·휴머노이드",
+   "theme": "AI·소프트웨어",
    "kind": "국내"
   },
   {
@@ -604,6 +604,15 @@
    "kind": "국내"
   },
   {
+   "title": "SCFI(상하이발 컨운임지수)12/11",
+   "source": "쉬핑뉴스넷",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9wS3lfd25PNXBmRWZJLTBSRjVyMEo1WFFoTE5ITVJTZXJSOVNyVXpPbXJwYm9NMnVRVWZRVDlrYXU3MTAxOWZtWWZhN01mTjRWX29nUFRiajc3M1N4YVpieTY1WHFDbm5jSlJBWVpsOHRGeWc?oc=5",
+   "time": "2026-12-12 21:19",
+   "lang": "ko",
+   "theme": "조선·해운",
+   "kind": "국내"
+  },
+  {
    "title": "아이소이, 애프터 더마 솔루션 브랜드 ‘인시토랩’ 론칭",
    "source": "주간신문씨엠엔",
    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5QdUV1WHVVYUFtVFhYMEhGQVl4b09WbWtYU0poZUZ1RTZMVGp2TTdmTUx0WUpRSzFBbHlqemZBaTdFd1RJd09kNk5qQXBHVVF4dnJLYXE3VWNfY1lXWGJtWFdiYUZBZ3pvQTNr?oc=5",
@@ -632,7 +641,7 @@
   },
   {
    "title": "[특별칼럼] 국방부에 AICT 전문차관을 두자",
-   "source": "www.climatepol.com",
+   "source": "https://www.climatepol.com/",
    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1fMXhJYXhPdmh0RTN1Z2k3Qi1MN201MlQ4Y19GZ25yT0Rjb1B4X3JMQXoxLUNSRkQ0SFh6dm1jb21CTDFNazItQ2k2SE11MlYtYkJaem8zQTJOcUZKVTdvcFZhWmhkSTdkeHVYYg?oc=5",
    "time": "2026-12-12 21:14",
    "lang": "ko",
@@ -883,21 +892,21 @@
    "kind": "국내"
   },
   {
-   "title": "트럼프 관세·통화·AI투자 우려...美증시↓·코스피 5064 추락",
-   "source": "브레이크뉴스",
-   "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE1pcWlFRkc1cm5iekd4cE54TzVlSmpRdG01SG5OMGpmay1lbE1icXo0TFJzUnJNTl9nb3BpNDRUVGQtUQ?oc=5",
-   "time": "2026-12-12 20:08",
-   "lang": "ko",
-   "theme": "AI·소프트웨어",
-   "kind": "국내"
-  },
-  {
    "title": "중국산 부품 쓴다며 '원산지 세탁'‥美, 25% 관세 카드로 한국에 중국 견제까지 압박",
    "source": "MBC 뉴스",
    "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTFA5N3BwRGgwZm1SdmRYWGdnSW5GYnpwQklpU3BnS1JzcTlTQ2oyMGNNMzlvYjFXR0Fua0k1Unk4UW42M1oweDVsSjVqU0J6T0RtVFFhV0pVWGNrM0p6Y2FwMEo0SHU0SWYyOF9WaUNhbFBqWG1FZ09FSU5B0gF6QVVfeXFMTWZmZ1NBNUQyYUFyTzRaTmVyMG15NjRId1FHRExmUW1HYWU2YlU4anpyb19LZkNDX2lKcENzZm1SU0tHWTFYRm9FdG42WUI2RnMyeVFPdy1SSXNQcnNPQXB5aE00d2pGU1Y4R2wtclNwazEtUkVGWFZaNnc?oc=5",
    "time": "2026-12-12 20:08",
    "lang": "ko",
    "theme": "자동차",
+   "kind": "국내"
+  },
+  {
+   "title": "트럼프 관세·통화·AI투자 우려...美증시↓·코스피 5064 추락",
+   "source": "브레이크뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE1pcWlFRkc1cm5iekd4cE54TzVlSmpRdG01SG5OMGpmay1lbE1icXo0TFJzUnJNTl9nb3BpNDRUVGQtUQ?oc=5",
+   "time": "2026-12-12 20:08",
+   "lang": "ko",
+   "theme": "AI·소프트웨어",
    "kind": "국내"
   },
   {
@@ -1189,21 +1198,21 @@
    "kind": "국내"
   },
   {
-   "title": "고려아연, '2026 한국ESG대상' 대기업 환경 부문 대상 선정",
-   "source": "머니투데이",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE96QUFnNTIwOW5vSnlQak42OXhhTWppcnFNZWF1a0lQS2pndUMxUmx5ZXRnOFpPTGd6TXYzcm1VZTBnc3d2dGdMdzNwYjdxdE4zd0MzQWYwSTQxYUxBb3dyWElCS3VDbVgzc08tctIBckFVX3lxTFBtWlB1Uk1qVTR0c1Y4ZTNWOTN3VXM4LURjaUNLNFJpUjVjclBiVWhxVkE2WnpXUllPN0hCSzFXMHNzLWszYkN4S2d4YXdwaFJVcm0tSzZ3bFdwWW1Bc1kyQjl6TDUwalRUM0c2TDZkNF9YUQ?oc=5",
-   "time": "2026-12-12 17:25",
-   "lang": "ko",
-   "theme": "친환경·수소",
-   "kind": "국내"
-  },
-  {
    "title": "양자컴퓨터 위협에 비트코인 보안 강화 필요…업그레이드 합의가 관건",
    "source": "토큰포스트",
    "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9GMXdzSXZMN2RTc1RqajJvUWtIdXVwRlhqQmJzYk5YZTV5LVBrR3Z5UGl0dXNGeks3QXlFWnJONEY3dHh6aloyMlBiUnRHbHRJTUQtZTVkcW5acnRNa2V5SdIBZkFVX3lxTE5xM2JEdmRxZ1J5S2djai1heHVUNHFhYXN0WFAtcktXTTctODNPRUY4ZXlXZE1tQ3dYNW4xRzh3OG1XWjd6aFphZFhQb01ITmJyNHNxUklMa0I1ZEpwSWE1WXJnZk9ydw?oc=5",
    "time": "2026-12-12 17:25",
    "lang": "ko",
    "theme": "보안·양자",
+   "kind": "국내"
+  },
+  {
+   "title": "고려아연, '2026 한국ESG대상' 대기업 환경 부문 대상 선정",
+   "source": "머니투데이",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE96QUFnNTIwOW5vSnlQak42OXhhTWppcnFNZWF1a0lQS2pndUMxUmx5ZXRnOFpPTGd6TXYzcm1VZTBnc3d2dGdMdzNwYjdxdE4zd0MzQWYwSTQxYUxBb3dyWElCS3VDbVgzc08tctIBckFVX3lxTFBtWlB1Uk1qVTR0c1Y4ZTNWOTN3VXM4LURjaUNLNFJpUjVjclBiVWhxVkE2WnpXUllPN0hCSzFXMHNzLWszYkN4S2d4YXdwaFJVcm0tSzZ3bFdwWW1Bc1kyQjl6TDUwalRUM0c2TDZkNF9YUQ?oc=5",
+   "time": "2026-12-12 17:25",
+   "lang": "ko",
+   "theme": "친환경·수소",
    "kind": "국내"
   },
   {
@@ -1486,21 +1495,21 @@
    "kind": "국내"
   },
   {
-   "title": "[12월 2주 화장품 주가] 화장품, 아마존 블프·사이버먼데이 실적 호조... ‘검은 금요일’ 상승 반납",
-   "source": "코스인코리아닷컴",
-   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1YcmNWbE8tbEk4TkdqTWNEWWQ4UXA0M1dDQVB0U0EwYmgyaWcxTWJ4RHJLWFQ3MVlJM3lLbVZidVZoYWdtYjQ2SHk2T3lDbzNCRXB5X3VpeVlNUlRYaDFkN0ZwUQ?oc=5",
-   "time": "2026-12-12 15:51",
-   "lang": "ko",
-   "theme": "화장품·소비",
-   "kind": "국내"
-  },
-  {
    "title": "‘1만피’는커녕 ‘7천피’도 장담 못 한다?…글로벌 IB들 전망 줄하향",
    "source": "경기일보",
    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBJUFNHWnJPaEpDclZPeXJSem95bTJodGZ2UnVwN2dpT2h1TnZfaFZEVTJZVmJESk9TOXEtdDhZSUNsNWZDc2EwWU5Eczl2bzJPSU1UZnpENWp0TU0?oc=5",
    "time": "2026-12-12 15:51",
    "lang": "ko",
    "theme": "반도체",
+   "kind": "국내"
+  },
+  {
+   "title": "[12월 2주 화장품 주가] 화장품, 아마존 블프·사이버먼데이 실적 호조... ‘검은 금요일’ 상승 반납",
+   "source": "코스인코리아닷컴",
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1YcmNWbE8tbEk4TkdqTWNEWWQ4UXA0M1dDQVB0U0EwYmgyaWcxTWJ4RHJLWFQ3MVlJM3lLbVZidVZoYWdtYjQ2SHk2T3lDbzNCRXB5X3VpeVlNUlRYaDFkN0ZwUQ?oc=5",
+   "time": "2026-12-12 15:51",
+   "lang": "ko",
+   "theme": "화장품·소비",
    "kind": "국내"
   },
   {
@@ -1568,8 +1577,8 @@
   },
   {
    "title": "美무역대표 \"한국, 중국산 부품 세탁…美에 피해\"",
-   "source": "연합뉴스 한민족센터",
-   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5obGUyTnhyZ2xHQ3E0WE40RzUwRGJBcFlKZDNHNDNvSUlnOTZvbklzeGpBWWg1a1ZOWFVpc0RicVg2WFhyTkdTakJad1hqWUNlT1NDUmNHRHp5WXZvQnFjNHhrWlR4MzlDNk0tYTN5bkdlOEVI?oc=5",
+   "source": "연합뉴스TV",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE8yLVMzZEo3Wk00TGhYX3VVQXQtdzVYNzZqcTUzZTVRU09PQkk5N08tcUxwa252MXdfclIxWjJ2SEw2X0RqenhPZG9BaFRfMXhzb2Z6ckEwSUVxWFdzN1JCWWV0eEh6Rlk?oc=5",
    "time": "2026-12-12 15:29",
    "lang": "ko",
    "theme": "자동차",
@@ -2143,21 +2152,21 @@
    "kind": "국내"
   },
   {
-   "title": "남양주시, 친환경 수소 생산부터 활용·안전까지…미래형 수소도시 조성",
-   "source": "경기신문",
-   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE8waW5ZcWlGcUJjZERYTVBwc0dsR044QTYzVl9tTHJXRk0tNnE0MmV4eS1lcHlHVEIxeHUtSXVZZU44c0FpbW5lNDUxYS11eG0xMGhOYXBtZlVuQm94aG1KazFn?oc=5",
-   "time": "2026-12-12 12:10",
-   "lang": "ko",
-   "theme": "친환경·수소",
-   "kind": "국내"
-  },
-  {
    "title": "[서학!스타] 아이온큐, 양자컴퓨터 ‘병목’ 풀었다…일반 CPU 1개로 실시간 오류 정정",
    "source": "CBC뉴스",
    "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9wTHpJNk8zN2E4VmctUGlGbjBORF8wRWw4RE1kZ3V1c1prZHRGRFZEbV83dk1EMnRldDdrT0dFdnlxYk9fQTVZT2NUSE9vNEhaSGUyYWgySUVrRm9QdW14bzctWQ?oc=5",
    "time": "2026-12-12 12:10",
    "lang": "ko",
    "theme": "보안·양자",
+   "kind": "국내"
+  },
+  {
+   "title": "남양주시, 친환경 수소 생산부터 활용·안전까지…미래형 수소도시 조성",
+   "source": "경기신문",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE8waW5ZcWlGcUJjZERYTVBwc0dsR044QTYzVl9tTHJXRk0tNnE0MmV4eS1lcHlHVEIxeHUtSXVZZU44c0FpbW5lNDUxYS11eG0xMGhOYXBtZlVuQm94aG1KazFn?oc=5",
+   "time": "2026-12-12 12:10",
+   "lang": "ko",
+   "theme": "친환경·수소",
    "kind": "국내"
   },
   {
@@ -2370,7 +2379,7 @@
   {
    "title": "낸드 가격 한 주 새 20% 급락…삼성·SK하이닉스 증설 축소 검토설",
    "source": "KPI뉴스",
-   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9CdnlvWG4tdzdNRkJxczZaNmtWUUlEelVtVmRsTlUzR1hZaDBNTVZwY1dQR0lQYW56M2dkekxZUXpsUzlkYlg4SVJOejY1TWU4ay1F0gFTQVVfeXFMT0J2eW9Ybi13N01GQnFzNlo2a1ZRSUR6VW1WZGxOVTNHWFloME1NVnBjV1BHSVBhbnozZ2R6TFlRemxTOWRiWDhJUk56NjVNZThrLUU?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE8zVWlvZUFMMXpfODNOLXRUREpES0FwVlFDYWJrNXFmejlUWVIyMGNqUFBvV21fRHFZVnU2cVV5TGRiNFN5TnI4RThTODFJS2RMWUZydUVtSkZaeGVI0gFTQVVfeXFMT0J2eW9Ybi13N01GQnFzNlo2a1ZRSUR6VW1WZGxOVTNHWFloME1NVnBjV1BHSVBhbnozZ2R6TFlRemxTOWRiWDhJUk56NjVNZThrLUU?oc=5",
    "time": "2026-12-12 11:27",
    "lang": "ko",
    "theme": "반도체",
@@ -2775,7 +2784,7 @@
   {
    "title": "트럼프 행정부 \"한국이 중국산 부품 세탁...표적 관세 필요\"",
    "source": "YTN",
-   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9pWnNWbEpHYk0xNWJCbHNxaTBQUUNXbm5zSDlMSHd5UU8yd25aZ3g3QW9PcDdYbE9XX1lpM3c5bWRCUFNITnBVRV9tNTljTGc5Si1kNF83aTY0aUFwOEtua1hjdzV3UHlvcTEwdmk5QkVzU3NtZnc?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ZTm1adUk0cEpGMUZaVmtsTGlZUnhubURyVEM3TEZGX1dKajluSVVNRno3eURRcGprRi1ydDdja3JCTGl5YXR6cU1TdEZ6TklCVGs3WkZHX3pOX3dxd241M21tMGlqaTBUZVJIOE1EM3hxdFRUbkE?oc=5",
    "time": "2026-12-12 10:43",
    "lang": "ko",
    "theme": "자동차",
@@ -3306,7 +3315,7 @@
   {
    "title": "亞-유럽 '컨' 2주 연속 상승…춘절 전 운임 인상",
    "source": "해양통신",
-   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5MN2hNWVVqbnEzQ2ZJTEZuckpkUzdyZDBhdHRfY1loTHdXVTZFOXFINEExQkRnWDMxVk4wQkM0OHZJU3lMeVlwZ19laldYTUFQU3cwU0FCNzVZSGFEX1BsSw?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5pb2pGeHNhbXZXS0tJSmh3anJIemd6U2VraGlSY1NEZGRra3Z6RXlMeG9Gb3I1VnFsWTRDb0R2OWpyQ05vamFWVXpORFZRRUcyZ0dvNUpuWU1jOVNCemhWcGFPN0tXUQ?oc=5",
    "time": "2026-12-12 09:13",
    "lang": "ko",
    "theme": "조선·해운",
@@ -3421,6 +3430,15 @@
    "kind": "국내"
   },
   {
+   "title": "AI 투자 불안에 구리값 급락…전기차·배터리 핵심광물 리튬·니켈은 상승 전망",
+   "source": "에너지경제신문",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1PTENlVXVwLVN0MHVhU0JVWWhtVWZuR2RJYW9QekhxczNSeDdDV3FlMXlmdFYxeTV2RTNSSHQtQTlkcDVTV3hncUV6LWlibTJLQnZBS2JIUW1hVUE?oc=5",
+   "time": "2026-12-12 09:00",
+   "lang": "ko",
+   "theme": "AI·소프트웨어",
+   "kind": "국내"
+  },
+  {
    "title": "中 군용 휴머노이드 로봇 첫 공개…美와 AI 분쟁 심화되나[시사쇼]",
    "source": "아시아경제",
    "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE51Rm5kbEs4ZF9NR3c3OWJMc0FFN2djeVg5dnFDeVVLSTE0SUN4enUxZnB3dFVRYWNSUnNEUHFiM3V3QnJ0MTdNcUUyWEpZNlU5cmtfTGdfQlVrTlkyd1pfMA?oc=5",
@@ -3511,15 +3529,6 @@
    "kind": "국내"
   },
   {
-   "title": "AI 투자 불안에 구리값 급락…전기차·배터리 핵심광물 리튬·니켈은 상승 전망",
-   "source": "에너지경제신문",
-   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1PTENlVXVwLVN0MHVhU0JVWWhtVWZuR2RJYW9QekhxczNSeDdDV3FlMXlmdFYxeTV2RTNSSHQtQTlkcDVTV3hncUV6LWlibTJLQnZBS2JIUW1hVUE?oc=5",
-   "time": "2026-12-12 09:00",
-   "lang": "ko",
-   "theme": "AI·소프트웨어",
-   "kind": "국내"
-  },
-  {
    "title": "호주 정부가 주목한 고려아연…최윤범 회장 친환경 투자, 한·호주 산업협력 모범사례로",
    "source": "중앙이코노미뉴스",
    "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFA3Zl9XMkhEeU9nY0t4VGh6SkdVUGY3Ykk3QzVGdGRTTjNrdlNoNFY4Z1dkX01udjJacUhuM3l6RXN6T1VIaW8zdXZjczZkNV93elpraGhSdF9KcG1RSlVmVTBlZ0lIZWI4S2tXZHJnZ1lYZw?oc=5",
@@ -3592,15 +3601,6 @@
    "kind": "국내"
   },
   {
-   "title": "스타트업과 함께 성장한 디엘지...다음 목표는 글로벌[부티크펌 스토리]",
-   "source": "한경매거진",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBKVm5xcC16TzNHTC0xS0NfSVJWaVpBTG1GYS1HTUxsREVRMTJ2RmpvZE1MMGhPUl9MVERJUFF4NGdsUndMem1pNWcxV01TQzAxdmlLcmhTVmM4ZHdOSXkxSmxaZEMtOHBUNm9Tcg?oc=5",
-   "time": "2026-12-12 08:54",
-   "lang": "ko",
-   "theme": "로봇·휴머노이드",
-   "kind": "국내"
-  },
-  {
    "title": "HD현대중공업, 초대형 가스운반선 2척 수주 초읽기",
    "source": "더구루",
    "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE85eXVna0ZxYUJxR0NBakcxN1BUbk1jTzJjbnhmcWQ1X00yNlBwc3FzSlZjUjNPU0NqOEhZZW84QWk3bVNZR0E4Q0pOMzZvYjJfSk9yVlhvOUMwWE1TU3c?oc=5",
@@ -3616,6 +3616,15 @@
    "time": "2026-12-12 08:54",
    "lang": "ko",
    "theme": "건설·산업재",
+   "kind": "국내"
+  },
+  {
+   "title": "스타트업과 함께 성장한 디엘지...다음 목표는 글로벌[부티크펌 스토리]",
+   "source": "한경매거진",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBKVm5xcC16TzNHTC0xS0NfSVJWaVpBTG1GYS1HTUxsREVRMTJ2RmpvZE1MMGhPUl9MVERJUFF4NGdsUndMem1pNWcxV01TQzAxdmlLcmhTVmM4ZHdOSXkxSmxaZEMtOHBUNm9Tcg?oc=5",
+   "time": "2026-12-12 08:54",
+   "lang": "ko",
+   "theme": "로봇·휴머노이드",
    "kind": "국내"
   },
   {
@@ -3759,7 +3768,7 @@
    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5hZmxXMjlQc1BIeG54eVNlSTBkbjRwWC10VnZCZVA1ZHBfNENVaFVKWUM2MTFSVXNieFBVTW81dTdiYUttb1R5SS1yeVVCRXl4bm01QmdkUkw0Uy00NEtNcXJUMjh0MXBhSXZZLVNZWW4?oc=5",
    "time": "2026-12-12 08:29",
    "lang": "ko",
-   "theme": "전력설비·인프라",
+   "theme": "AI·소프트웨어",
    "kind": "국내"
   },
   {
@@ -3768,7 +3777,7 @@
    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5hZmxXMjlQc1BIeG54eVNlSTBkbjRwWC10VnZCZVA1ZHBfNENVaFVKWUM2MTFSVXNieFBVTW81dTdiYUttb1R5SS1yeVVCRXl4bm01QmdkUkw0Uy00NEtNcXJUMjh0MXBhSXZZLVNZWW4?oc=5",
    "time": "2026-12-12 08:29",
    "lang": "ko",
-   "theme": "AI·소프트웨어",
+   "theme": "전력설비·인프라",
    "kind": "국내"
   },
   {
@@ -3943,21 +3952,21 @@
    "kind": "국내"
   },
   {
-   "title": "美무역대표, 한국이 중국산 부품 세탁…미국에 해 끼쳐",
-   "source": "SBS Biz",
-   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5lNnVfN2RQOVlFcjBGSmZ6Q3RLRlZyQkpveWtrZnpVcktKUm1xRHNSWVk5TjJHUzEzcThreDFzOGNhQ2MtZGJjeVhhMUpBZDRFRW96YkVhQXPSAVhBVV95cUxOZTZ1XzdkUDlZRXIwRkpmekN0S0ZWckJKb3lra2Z6VXJLSlJtcURzUllZOU4yR1MxM3E4a3gxczhjYUNjLWRiY3lYYTFKQWQ0RUVvemJFYUFz?oc=5",
-   "time": "2026-12-12 08:05",
-   "lang": "ko",
-   "theme": "자동차",
-   "kind": "국내"
-  },
-  {
    "title": "12월 12일 오전 금 시세 업데이트: 국제 금 가격 회복, 국내 거래소 적색",
    "source": "Laodong.vn",
    "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQSXlJY2NDOUlDc21HeERWWnBpeUdueTE5UVl3aER5Zi1lOVRWUUdaNjd5RC0zWjVtdUV0bkZpTEFsZWxocUhUMm5UVDh4ZGNSSzVYdkVoSEhXZWlfM0J3V2pjRVgwLThucC1vTG9WdU9LYjRpd1RtNGdZaDNOa0sxVEFCT2dHMm1xS3o3eVJsWWdiZVhCdU5Qcms3c0pIUFl6dEI0cExiR0Y4aVN4WDhqVll3YXkzd05BWDFuSy1Ka0FhbmkxMkE?oc=5",
    "time": "2026-12-12 08:05",
    "lang": "ko",
    "theme": "금",
+   "kind": "국내"
+  },
+  {
+   "title": "美무역대표, 한국이 중국산 부품 세탁…미국에 해 끼쳐",
+   "source": "SBS Biz",
+   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5lNnVfN2RQOVlFcjBGSmZ6Q3RLRlZyQkpveWtrZnpVcktKUm1xRHNSWVk5TjJHUzEzcThreDFzOGNhQ2MtZGJjeVhhMUpBZDRFRW96YkVhQXPSAVhBVV95cUxOZTZ1XzdkUDlZRXIwRkpmekN0S0ZWckJKb3lra2Z6VXJLSlJtcURzUllZOU4yR1MxM3E4a3gxczhjYUNjLWRiY3lYYTFKQWQ0RUVvemJFYUFz?oc=5",
+   "time": "2026-12-12 08:05",
+   "lang": "ko",
+   "theme": "자동차",
    "kind": "국내"
   },
   {
@@ -4249,21 +4258,21 @@
    "kind": "국내"
   },
   {
-   "title": "현대건설, 잠실 장미아파트 재건축 수주 본격 행보…한강변 랜드마크 노린다",
-   "source": "뉴스티앤티",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE83ZEp6a1BnU2tZYkhaWXdySWpHYy0yZFI2M2l5V3ZiUmc0NEJ0Rmh4bXc3SGlwWllsSVdLMUtkV1FxS0pZdnFhRFAwc1Foc3QwR2ZnOGdwTEJOazhIOC1VM2I4U2plYXAwX3c?oc=5",
-   "time": "2026-12-12 07:45",
-   "lang": "ko",
-   "theme": "건설·산업재",
-   "kind": "국내"
-  },
-  {
    "title": "중국 클라우드 대기업 4사의 AI 반도체 전략 비교: ByteDance, Tencent, Alibaba, Baidu가 추진하는 국산 칩 조달과 NVIDIA 의존 탈피｜Semiconductor Geek",
    "source": "note",
    "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5Qb3RIYnRHV3lzTFM5ZGVRV0QwZ19ON1piV0h6VGRlVndzSjFYUU9BdHdBWklsYklDVDN0WjFWcmhfemJqVG9YZmlpMy12eUoyT042OHd1NU42UDNaUWZDdXdUTTBxQQ?oc=5",
    "time": "2026-12-12 07:45",
    "lang": "ko",
    "theme": "반도체",
+   "kind": "국내"
+  },
+  {
+   "title": "현대건설, 잠실 장미아파트 재건축 수주 본격 행보…한강변 랜드마크 노린다",
+   "source": "뉴스티앤티",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE83ZEp6a1BnU2tZYkhaWXdySWpHYy0yZFI2M2l5V3ZiUmc0NEJ0Rmh4bXc3SGlwWllsSVdLMUtkV1FxS0pZdnFhRFAwc1Foc3QwR2ZnOGdwTEJOazhIOC1VM2I4U2plYXAwX3c?oc=5",
+   "time": "2026-12-12 07:45",
+   "lang": "ko",
+   "theme": "건설·산업재",
    "kind": "국내"
   },
   {
@@ -23790,6 +23799,16 @@
    "kind": "국내"
   },
   {
+   "title": "Investor Focus: 2027 UK Interest Rate Outlook, Top Active ETFs, and an Undervalued Bank Stock",
+   "source": "Morningstar",
+   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOZ3pUdGVDaGhLRDV3OWdsNUFRaEx6aUhMN1hEaC1TRnRDNzRVWWw4cThCX1M1ZGROUUFGNjg4Mzh3cmVwUEx5aVdCR3NxM0k1d05KUl84d2dacG5PdVpYTmtWLVl6UTdXaXYwR1BZM0dSZE1hYkFJS3M2eHE4eTU1eGhHV1BlWU96V2JMVXgzVjdFb0liSlJ5NlJEOWN4NHlRMXBnTWUzc0dJR2ZmNHFfN2V4NjVtc21oRUFlQWhUZzR2cW9wVG10TndZdw?oc=5",
+   "time": "2026-12-12 17:06",
+   "lang": "en",
+   "label": "해외 증시",
+   "kind": "해외",
+   "title_ko": "투자자 중심: 2027년 영국 금리 전망, 상위 활성 ETF 및 저평가된 은행 주식"
+  },
+  {
    "title": "[코스피 3%대 급락] 외국인·기관 동반 매도 폭격…삼성전자 4%·SK하이닉스 5% 하락하며 지수 끌어내려",
    "source": "CBC뉴스",
    "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1yQlhqT2RpVEJnU3dTbnhfaklsNU1fLWRjYXl3VlN6ZDZQT2NxSlBPbTUtbHhlUnNlQnFtMS1vREV5ZTFaWVEwQVFUcXBmWU5wZkFGYjF2c2s5dnZ5WTNUMkNVcw?oc=5",
@@ -24031,6 +24050,16 @@
    "title_ko": "연준의 인상 이후 유가 하락으로 압력이 완화되면서 S&P 500은 0.32% 상승"
   },
   {
+   "title": "Wall Street’s Great Money Machine Cracks as Fed Turns the Screws",
+   "source": "Bloomberg.com",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOT1FOTmlYSE4xbU9KLTg1dkFUS2pqak9qRU04dTM1cmFfODAyc0xwWW4tVFlBQllzVU9nYzFHVzY5aXM3bmozSWlGWkdoT0ZHd2J1NTltQURiajVQQ1prZDU2ZGlqMTJfblh6Rmk5MmtwLV9ZeG9zSlk3QlFIUDllX0sxcHdBVEVlQ1Z6Z1FMeE1EUHFSYUpCcV96UFRDZS12ckNNLWo2WHRsMUVzNUlrRmdsbHlCQQ?oc=5",
+   "time": "2026-12-12 06:12",
+   "lang": "en",
+   "label": "해외 증시",
+   "kind": "해외",
+   "title_ko": "Fed가 나사를 돌리면서 월스트리트의 위대한 자금 조달 기계가 깨졌습니다."
+  },
+  {
    "title": "Weekly market drivers: Fed hikes and AI funding doubts drag indexes 3% lower",
    "source": "Yahoo Finance",
    "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOUG9yVk5keFZfRE8ta1N0S3BqbWhOUjVYOHNIOWFQR29MbUJVbTI1MkNmRzlKdXhaeE9MYWplQUJlbmN0WWxPWm5VRVZ6X0UwTFFwZ1ppWm1rcU1WdXlvTnU0TmhBMlhtSlg0LUUzQ3VfbmhXM09rTTFNU2VaMFdqcnZENm1UVUU5T0NCclR1SG0zS2M?oc=5",
@@ -24089,6 +24118,16 @@
    "label": "해외 증시",
    "kind": "해외",
    "title_ko": "JPMorgan Chase (JPM)는 연준이 2027년에 단 한 번만 금리를 인상할 가능성이 있다고 말했습니다."
+  },
+  {
+   "title": "XRP falls 3.1% as Fed rate hike and tech sell-off weigh on crypto",
+   "source": "PrimeXBT",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQRjdPdGx5ZlI2TkdoT29kTFVNeWN6SFRLamRUaW43NnZLcU9tUFYwXzZuUVVJY2lSUG5GTUFKNlJMQ1RxVFhlMGcycWtXejRCam5Zd1EtM0l3NEIxRk52dTFyYkJ3N2RTdDA0UnFPVTF4aGhBeUxlNVVwaWV6cm5xYm1oQ29OenZNNU9DYjNaa3VvQ25lN1E?oc=5",
+   "time": "2026-12-12 05:02",
+   "lang": "en",
+   "label": "해외 증시",
+   "kind": "해외",
+   "title_ko": "연준 금리 인상과 기술 매도가 암호화폐에 부담을 주면서 XRP는 3.1% 하락"
   },
   {
    "title": "A Sea of Economic Troubles",
@@ -26573,6 +26612,15 @@
  ],
  "people": [
   {
+   "title": "Canadian PM Mark Carney said the US and Canada had made no progress in trade negotiations since his meeti",
+   "source": "The Times of India",
+   "link": "https://news.google.com/rss/articles/CBMi0wNBVV95cUxONWlWMDBlWW9GQXZka0hnSlZwZmlkZGp4aVRsS1NVS0JKeXB0d2VjQVdNZFpTNktEejg2eXpYV05qN0dpekJXX3FSMEJtWlJnN0JFbC1GN2RKWkJORkplYU1Mb05xWkp3VEtEeTdFZ00wR2R0U09lWnNlZzk0TDhkdzNSZjZQVTVvcVdUNFdpOEZTLUNmV3A4TVBTaTdBNkJYT2I2eWZEaF9QVDBucHJlNkZqdkVkQ2NvT3R4M1VseWUzd3Uya0xtV1dZal8zRXU4NGE0R0JWZXdlN2NacGxreXNsY3M4LUg4OUVkQ25VLWNvcDZBbmlGOXA3Qk9lUGtVbnZVZXZJSUN5N0dlYmxrTVF3QklwR29RblJuNWVDS2ZfRHFRTU1vYU1vNEEzbFZtOVhEcUxmN2Q3MjFBVU1xRTc4a0EySnl0dlBfY001Q29PYzIya1Q0TUpqY0F4d1ZmWExieXRCQnVBYzd6blc1V296eUdadHZFcXQxV21PYkJsRzBOVU5nR0VPclRoaUJnbmpTeVBuZ2F3YVh0all3VjNQYVE0VkIzVXJ5dUlJNVFoY05xamp3NldSblRHbkc2TW52b1Q1U3M4bS1zNjdwSkh1Y9IB2ANBVV95cUxOYXFyWTVJUXkwNFo3VEx2cUJYMEVqV2VIX0lwUTdjZ050S2hJLVRwcjJTZVgzYWFLWTRqazdTSlRMRmxVY21XVlR1MWl6MEJxdzZzdWJIRDRlQ0FwZGt1Yi1HV2xKdlJaSGV5RHRXTTdVcjV5RTRTYTE3QVlOOW93d3gyYUxPNWtSQi1iMW1WX2dVOVVQTU5kTkE4UUlCaXZIQkZOVUVtdmhqVFNHRUhKd0h6QmZnRGVjaU14M19FaEUyTEdESTZHLXVYcGxWT1ZvTXdBY3VhTS1TZnoxcERQaVVpZ0dtc1Q2U0dIM3RGOUo0MTZtNVBTSE1Zemt3LVA2cDVCa3ZNLTFTZ01oSTdYUGYtTnlxYzZTOWhfV0l3MTBSbDV1T3A0cWVialJBbEpNRHFoS3h3NUthVGU0Mk9ac1Z4ekRET3F2UG04cEJpUTRrRndSc2lEV2E3aFlNOVlRSjRJY0VuQUp4VHdER3FaVzBWekRUTWc5ek9ldkNueURxNUt3R2Z1QUVUcTBZM2Vac2lhTlRoeU5ITHA3b08xWjczRURHMzdQc1R1VENwbGNwekRkd2R3ZHM1T3g0WDRuZlhaMkplQkNTTmRoMUUydlpxVFU1VjUx?oc=5",
+   "time": "2026-12-13 03:23",
+   "lang": "en",
+   "person": "트럼프",
+   "title_ko": "캐나다 총리 마크 카니는 미국과 캐나다가 회담 이후 무역 협상에서 진전을 이루지 못했다고 말했습니다."
+  },
+  {
    "title": "“Fake News”: Musk Attacks Merger Report. And Now Tesla’s Slide Has Shrunk the Gap That Killed the SpaceX Deal",
    "source": "TIKR.com",
    "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNRzJ2Slk1M2ZiRXlmWVZXWjBCYmhYZkpZUnhhMmRtREwxS1UtZVl1WUVNRms2MWNHX2lyeUwzRHZNVHVnb0djRTgydGU3Y2JsYXBfV1BxcGxmbWt1QkU2ZThIYlRaeEFNTUk2eWRNWHltb3pvZmF6N2kyVlk3c1FYNDJGNlNrVTZnY2lTYV92dEdmRGZISVdONDgyZzY5TUxxSEl4aEdyQ3VwbDVTRnB0bmpqY0RRcUp4RXFYbEVmSkp5dkVxZ3lnQWRhUXJfUQ?oc=5",
@@ -26590,6 +26638,15 @@
    "title_ko": "머스크는 자신이 그렇게 부자가 아니며 공화당은 AOC 때문에 패배했다고 말했습니다."
   },
   {
+   "title": "US calls Mexico's manufacturing practices unreasonable, but defers new tariffs",
+   "source": "Reuters",
+   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQeDdyRnJWYk9NM3h5ZFpJRmlydVBHdUg2SWhJQWpoU3VWN1djYWp4R3pYT0lNR3YxN1ZoZk5jSTlzcWUyZGNZNnV1eVUzcmwyYW42dDlIcjI5b3p4ZDFnalFNSTNKaDd3anZZQ0RORHB0ZUhYNUt6OFhFeDJyTHR3MWpyRlhJTE1nbXphTFFid0ZMQ20tbGdQU0V5OU5aZGxQYlZXMUg3cFZQWWN2amtFODdlQ1FGcXZKWUxMMlRVVk5LUzN5YVRUV1hVM2k2c2gtRWNXUVZ3VmZDdw?oc=5",
+   "time": "2026-12-13 02:55",
+   "lang": "en",
+   "person": "트럼프",
+   "title_ko": "미국은 멕시코의 제조 관행이 비합리적이라고 비난했지만 새로운 관세를 연기했습니다."
+  },
+  {
    "title": "Is Elon Musk Starting To Think That the Universe Shows Intelligent Design?",
    "source": "Walter Bradley Center for Natural and Artificial Intelligence",
    "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVU9oanp1dklTSGRmZjZ6SFpJWU5ZZjUwQXpENmFFZlRaTGd5YjZpdUdCNXRsZmRxd3RHWDY1cWl5SjdnUDFPalBhcVI2VGJ5U2R0UzZzNnpXWG1tNjNhcHNoaVJMVG13RzJYa19NZ0I3ZEQzc0YzNUNYS2RmV3hvYmhTUXhFTjFLRnU4Tm45REVCZnNpaURfMzVJd2wxT2NJSnVIcFRFaHA?oc=5",
@@ -26605,6 +26662,15 @@
    "time": "2026-12-13 02:02",
    "lang": "ko",
    "person": "젠슨 황"
+  },
+  {
+   "title": "Trump is betting that Democrats take the bait",
+   "source": "Washington Examiner",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOYV95RVdCOVFyM0xxMTYzZlh2NS1oX2QwQ1lSSXhvOWg4Qmg4Qm4tYTMxaE9uRkdvZGlzUE5SeUVnc2EtOVVETWpmekNPbWxzdmloNC13QnBPdkYtdFBONUtRbmRXUmVXeDcybnY4SFJ3YUN6SEh2MkM3aHE0NWJ6dnVNczhzVWpJWmthQ0lGRnJOVW1BeFRRdllMVlJxRFNCQkE?oc=5",
+   "time": "2026-12-13 02:00",
+   "lang": "en",
+   "person": "트럼프",
+   "title_ko": "트럼프는 민주당이 미끼를 잡을 것이라고 장담하고 있다"
   },
   {
    "title": "Elon Musk and Ashley St. Clair's Bitter Custody War Finally Brings Them Face-to-Face in Court",
@@ -26667,6 +26733,15 @@
    "lang": "en",
    "person": "워시",
    "title_ko": "연준은 미국 건축업자들이 '정책 실수'를 경고함에 따라 두 번의 추가 상승 신호를 보냈습니다."
+  },
+  {
+   "title": "Elon Musk and Ashley St. Clair’s Custody Case Is ‘Resolved,’ Her Lawyer Says",
+   "source": "AOL.com",
+   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5NaVltaDYxWVlFQk5KSW9WYUV0NTJlS0tMTDJoNWdkTmJnX05FR1ZDbDBxRThiLVFWblI2dUlid3VzZE5vZEdYbDJiR0t6QU1BTndhSktleUhnMGx6cmlOcndyQWh0NXY1YjBna1FTdk5fUWVTVHVpTA?oc=5",
+   "time": "2026-12-13 00:30",
+   "lang": "en",
+   "person": "머스크",
+   "title_ko": "Elon Musk와 Ashley St. Clair의 양육권 사건은 '해결'되었다고 그녀의 변호사는 말합니다."
   },
   {
    "title": "U.S. Proposes Raising Tariffs on Most E.U. Wines and Spirits to 15%",
@@ -26739,8 +26814,8 @@
   },
   {
    "title": "‘You don’t need capital’: Elon Musk says anyone could run a 20-car robotaxi fleet. Here’s the catch landlords know",
-   "source": "AOL.com",
-   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5QNk5UMDVzb3l5YTZUWFl2Y0g0THdkVWlrelRfRVhVNGYxc0YyUjhNaDVLNHpaNXgycDM5dlFUMlJPLVpfZnFubzNTcVhkeVNSc2o5WlQ4ckV5bjdGekstc0lEUi0yeGswRzlBckRlcGlqYURtRnc?oc=5",
+   "source": "Yahoo Finance",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNYWVyZnJJTUgwc3lUYnQ5YmhFM0lnTHE3NnlRUGF6ZlJlTi02VnlzTzZLQllnQjhqSXBtVkF6c3kya2QySVFfdGxiU1AyU2NBQk55bTA4S1pSTTY1TWs5YVFEWnN6TjdZaVJwT3daOVdBVTJkQnlwOWJpbW82Z2FJSzNyTzVZbHRUWkhIVkFZMWpWUQ?oc=5",
    "time": "2026-12-12 22:15",
    "lang": "en",
    "person": "머스크",
@@ -26763,6 +26838,15 @@
    "lang": "en",
    "person": "머스크",
    "title_ko": "머스크 다큐멘터리 감독은 엘론 머스크가 자신이 MAGA임을 부인한 것에 응답했다."
+  },
+  {
+   "title": "Trump's approval rating on inflation just hit a new all-time low, CNBC survey shows",
+   "source": "CNBC",
+   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE93UzJreHhXb1ZIdXNFaXlxUV8wMjdlQmVDWktKYjBlSHJEQjMwWlZ0MEJXRkJWWURJZ2EwUk9zWGVFLTUzaHk1UWI2bU1NTU45Rm5ld1ctaVBJcFI3VnRza0RncjdpeGxEVTBTQk41X3FpcktvdzBnYWhhU0hMZ9IBgwFBVV95cUxNMGw1YmZGMk95bmw5WjRqMVFVMURkT2ZtUTdmQnBOS1dIRmVKcUxkaGUzNkxsejNBUXhhOXZWUThUeHp0bW1fMFdTTFAyYVFTZEZhdjVPZUNwZ2pNN09HRWdpRkhheTZkY0dLaXZEdEFkOFFuOXpGTGtxdEtYVi1ab1hRdw?oc=5",
+   "time": "2026-12-12 22:01",
+   "lang": "en",
+   "person": "트럼프",
+   "title_ko": "CNBC 조사에 따르면 트럼프의 인플레이션 지지율은 사상 최저치를 기록했다."
   },
   {
    "title": "Gates Says AI Can Break Bitcoin's Cryptography as Musk Feud Boils Over",
@@ -26817,6 +26901,15 @@
    "lang": "en",
    "person": "젠슨 황",
    "title_ko": "엔비디아 CEO 젠슨 황의 사과는 국회 의사당을 진정시키는 데 거의 도움이 되지 않습니다."
+  },
+  {
+   "title": "SoftBank bought then sold company praised by Huang, WSJ says",
+   "source": "TipRanks",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOTEJnZGpNMUViNXVscFRDajVrTG0yQUowVjZiZmhlZlJDYUl4X1lnZmlncVRhNjdqaklvTXM4VUZsak9haVhzMFJ3UXZqd3k3dWh2Z3h4YVpHMTBYSEhqVWRTQmJfZ2V3RXJieUR6ajYtTG5nNDNBNmpYNzd3dU9PYzZGM3RxckNPN2tSOHdLTEVHRW9fcWNPSmZqd0pRbDdiMHp0ZUpVQ3dEdXlkblE?oc=5",
+   "time": "2026-12-12 21:30",
+   "lang": "en",
+   "person": "젠슨 황",
+   "title_ko": "SoftBank는 Huang이 칭찬 한 회사를 샀다가 팔았다고 WSJ는 말합니다."
   },
   {
    "title": "Jensen Huang Faces Congress, Elon Musk Mocks SPCX-TSLA Merger Collapse, Sundar Pichai Bets On Quantum: Mag 7 Voices This Week",
@@ -27098,6 +27191,15 @@
    "person": "젠슨 황"
   },
   {
+   "title": "How Boring Millionaires Have Transformed the U.S. Economy",
+   "source": "WSJ",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPQnpXRTJHd3V2WExxN2xPWm41M2JPQmNIdExSbVlTY3lDVnRZTl91NTZHWGcxTmxCNjhsYVNMT0NlLWtWTEQ3WFM1em1TcndYT1h3UzNLRk5CbzNXTUdFZE43WjFXem80S1ZWTmhMU1lqUXNWSHI3SlVWRnVsbFhEb3V1OUJTMnMwMUhYTmhaWVhCRW1hZWxFRHFXUDBVYVhmb0t5MjY3MUVHNENWa1BwYTF6c3BBdmY0c0E?oc=5",
+   "time": "2026-12-12 17:32",
+   "lang": "en",
+   "person": "워시",
+   "title_ko": "지루한 백만장자들이 미국 경제를 어떻게 변화시켰는가"
+  },
+  {
    "title": "다음 주 금 가격: 경기 회복 기대감과 금리 인상 전망으로 인한 압력이 맞물려 있습니다.",
    "source": "Vietnam.vn",
    "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOeG5vQi0tNjRvVVZHSkpULWdIZEZLZWE0SFdPYVMtcUwzZUNER21OU2tZdlAtclprSUtKclJuQi1HTHlGZk45eHkxbUh4VkZManZkdFRpaU11TDdZdHg5U1pCUUV2MUtDVDVjWTFMUDMtVGI1dDNJNWZPUElrQjhoZlZ0dUNwZE8wa3N6NXlDOGFxY2VUN3JEcm9xQ2NxNjRQS1piNQ?oc=5",
@@ -27248,15 +27350,6 @@
    "title_ko": "엘론 머스크는 미국 부채 위기가 \"이미 닥쳤다\"고 말했다. 비트코인 채굴자들은 열기를 느낀다"
   },
   {
-   "title": "How Boring Millionaires Have Transformed the U.S. Economy",
-   "source": "WSJ",
-   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPQnpXRTJHd3V2WExxN2xPWm41M2JPQmNIdExSbVlTY3lDVnRZTl91NTZHWGcxTmxCNjhsYVNMT0NlLWtWTEQ3WFM1em1TcndYT1h3UzNLRk5CbzNXTUdFZE43WjFXem80S1ZWTmhMU1lqUXNWSHI3SlVWRnVsbFhEb3V1OUJTMnMwMUhYTmhaWVhCRW1hZWxFRHFXUDBVYVhmb0t5MjY3MUVHNENWa1BwYTF6c3BBdmY0c0E?oc=5",
-   "time": "2026-12-12 16:02",
-   "lang": "en",
-   "person": "워시",
-   "title_ko": "지루한 백만장자들이 미국 경제를 어떻게 변화시켰는가"
-  },
-  {
    "title": "비트코인, 10만6000달러 붕괴 시 롱포지션 8억달러 청산",
    "source": "TradingView",
    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE51bzByeHRiUE1WTUdINkJzR3VHdGtOYlMwdmlqVFN1WE9fYkZXdXJfbmRVaTRtVGJWNzJMS0dneTRoWGtrdnRkRzJXQk5FWjJCMEpzVUJzNHlJaE9rTkZyOUxSS3pqR2NzOXNQNw?oc=5",
@@ -27304,6 +27397,15 @@
    "time": "2026-12-12 15:30",
    "lang": "ko",
    "person": "워시"
+  },
+  {
+   "title": "US Says Mexico’s Excess Capacity, Output Warrant Trade Action",
+   "source": "Bloomberg.com",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOMTE3a2pBYmY0ZTR0SjQxb0pncE1MbGhFeHIxLUZjaTFzSnc4Z0xDV0NNLWllQVUwYUpudDUwOFlwdzJobzNDdl9mekpHZHJDLUpMZ2RSMzZ4cEhCd3M4aW1FdVFXTHN1eVBadlBoQ2lLcE4zNzZwY20tQUVZUmx0Rkg1S2RCQjhHeXBIdE81U1dGZXVMbmFyRXZYZENHZ0ZCWnZyVlFlOEthdzNfNHV3bw?oc=5",
+   "time": "2026-12-12 15:28",
+   "lang": "en",
+   "person": "트럼프",
+   "title_ko": "미국, 멕시코의 과잉 생산 능력과 생산량이 무역 조치를 영장"
   },
   {
    "title": "Can A 64-Foot Wall Stop The Noise? Elon Musk's SpaceX Data Centre Faces Residents' Fury",
@@ -27444,6 +27546,14 @@
    "title_ko": "투기 시대의 종말: 투자는 새로운 체제로 진입하고 있는가? | 주간 랩 | Real Eisman 플레이북"
   },
   {
+   "title": "세계 금 가격이 일주일 내내 계속해서 변동성을 보였습니다.",
+   "source": "Vietnam.vn",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOa1VSd1NLSzctSU9NTkdNZE03RTY0WERsek5Ja1BKU0VaLWVqZ0xfM3Fyay1Kc3E3Qm9uMlIwQWFCaGhrMFUwaUc4TFlOMVY3Rkl4bEVZRkFSOVBTSkluSE10NmJqWDdRZWhaV0pjMWtQdnRISlpxZFhJRUxSaE85QQ?oc=5",
+   "time": "2026-12-12 13:16",
+   "lang": "ko",
+   "person": "워시"
+  },
+  {
    "title": "Coinbase CEO Brian Armstrong Says Bitcoin Could Become AI's Preferred Currency — Echoes Elon Musk's Energy Thesis",
    "source": "Stocktwits",
    "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPM2NUM0tFd0JqbTFhTlhhRVo5d3k3NXBuVmhRU2JxUzJYUlBhUzNwLXAwa2Uwdk9XRlJPclZXQ1hCZ0sxNWNMNko0THU4MGhTcVd2UHhITzhtYTN6WGhHWkhabkFPRGpzd3ppNnZ0bVRxZmx1bnlYUWdia0wtMlZZcFE0SE9vN2s4NlpoT0piVWtGTllLY1RrNVFTMjRrbEJsU0s4MHdYNW5pVVROMnJ1emRrLWdkTGdTX0NFZQ?oc=5",
@@ -27451,14 +27561,6 @@
    "lang": "en",
    "person": "머스크",
    "title_ko": "코인베이스 CEO 브라이언 암스트롱(Brian Armstrong)은 비트코인이 AI가 선호하는 통화가 될 수 있다고 말합니다 — 엘론 머스크(Elon Musk)의 에너지 이론을 반영합니다"
-  },
-  {
-   "title": "세계 금 가격이 일주일 내내 계속해서 변동성을 보였습니다.",
-   "source": "Vietnam.vn",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOa1VSd1NLSzctSU9NTkdNZE03RTY0WERsek5Ja1BKU0VaLWVqZ0xfM3Fyay1Kc3E3Qm9uMlIwQWFCaGhrMFUwaUc4TFlOMVY3Rkl4bEVZRkFSOVBTSkluSE10NmJqWDdRZWhaV0pjMWtQdnRISlpxZFhJRUxSaE85QQ?oc=5",
-   "time": "2026-12-12 13:16",
-   "lang": "ko",
-   "person": "워시"
   },
   {
    "title": "Bets on Trump tariff U-turn slash cost of aluminum for US buyers",
@@ -27663,14 +27765,6 @@
    "person": "젠슨 황"
   },
   {
-   "title": "[김대호 인물] 러트닉 상무장관...젠슨황 청문회 관전포인트",
-   "source": "글로벌이코노믹",
-   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOSkc2dGtBOXo2Vkc2dDd4bUV0LXhuZnpRdWhpMm1qQVVqREJZOHE2aEdOR3hTbDQxQmpjaFBXOWFydXh2U3JiWllIM18zR1IxZFlBNWxEbVJZMU9pV2FKVUg3SDNqZDNGVzlEWm1rTG9UNkJsLWN0VUJDZUtJZnRnMmFB?oc=5",
-   "time": "2026-12-12 09:29",
-   "lang": "ko",
-   "person": "젠슨 황"
-  },
-  {
    "title": "US Trade Representative defends Trump's targeted tariff policy",
    "source": "New India Abroad",
    "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQVlFyN08wUU5ldXdXU3hHekVqVmtTcS1pRDJ1Y1Z6RkJLMnR4enUwdHNiOVFkR09jTV9yUWp2aWdSdEc1b0RDRnhuWm1rSWZHMWRUWTczaDBxRmppZ1JjQktLcWZ2Yy1fQS1XX2xVZXJNbEZTZ2dDVnllSU13WFRUSGRyRVhKb3AxQzhUaVJVZ19lS2RpNFJOeXBKREkwdWdRRzhmNEdRQQ?oc=5",
@@ -27678,6 +27772,14 @@
    "lang": "en",
    "person": "트럼프",
    "title_ko": "미 무역대표부는 트럼프의 목표 관세 정책을 옹호했다."
+  },
+  {
+   "title": "[김대호 인물] 러트닉 상무장관...젠슨황 청문회 관전포인트",
+   "source": "글로벌이코노믹",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOSkc2dGtBOXo2Vkc2dDd4bUV0LXhuZnpRdWhpMm1qQVVqREJZOHE2aEdOR3hTbDQxQmpjaFBXOWFydXh2U3JiWllIM18zR1IxZFlBNWxEbVJZMU9pV2FKVUg3SDNqZDNGVzlEWm1rTG9UNkJsLWN0VUJDZUtJZnRnMmFB?oc=5",
+   "time": "2026-12-12 09:29",
+   "lang": "ko",
+   "person": "젠슨 황"
   },
   {
    "title": "After Trump Email Saying ‘Cut Interest Rates,’ Fed Governor Says, ‘Deleted It Right After Reading’",
@@ -27720,6 +27822,15 @@
    "lang": "en",
    "person": "젠슨 황",
    "title_ko": "싱가포르, 젠슨 황의 애인으로 추정되는 앨리스 황 조사 후 재입국 금지"
+  },
+  {
+   "title": "Inflation lingers at uncomfortable levels, challenging consumers and the Fed",
+   "source": "巴士的報",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPRkRraDBQRWppdGRUcWJRUDVtcWJNNFhDMjNqX3JrakZ6MGpSczM0aUx6eU14N3IxNFVpaHdqendQQ0pYSE5keFZFd2NaVWpTZm9nZWxrTllDV0FUaG55OUJEQjZURnZMZGdjeGhUNlZKdzdSS1JPX0FMMjdGWUgxRERxVzdhMmFnb2o2MzBhblUyNTFKbE5uZzEwX2pRWVhrQmlBY05Gc3p3X09fZWhDUHlwSXpWQQ?oc=5",
+   "time": "2026-12-12 09:17",
+   "lang": "en",
+   "person": "워시",
+   "title_ko": "인플레이션이 불편한 수준에 머물면서 소비자와 연준에 어려움을 겪고 있습니다."
   },
   {
    "title": "\"불타는 차에 갇혀 14세 아들 숨졌다\"…합병 무산 테슬라, 설상가상 피소",
@@ -27866,15 +27977,6 @@
    "person": "워시"
   },
   {
-   "title": "States Sue Over Latest Trump Tariff Attempt - Energy News, Top Headlines, Commentaries, Features & Events",
-   "source": "EnergyNow.com",
-   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBuZFZGNjRycXRRS3BFX1FUMi1VTk5icTlUYlJzWE1JS01NT2NCZl9aajJ6VmtZcElZcGQtekx5SmxkMFA0a0hUamlIUzl4UDhDMGJSTk1JaXhWa19GSnI4RFc1Ull4ZUtkRTV5VUJNRGMwaG90a3BFRFZjVnE1LVE?oc=5",
-   "time": "2026-12-12 08:15",
-   "lang": "en",
-   "person": "트럼프",
-   "title_ko": "최근 트럼프 관세 시도에 대해 주정부가 소송을 제기했습니다 - 에너지 뉴스, 주요 헤드라인, 논평, 특집 및 이벤트"
-  },
-  {
    "title": "Nvidia CEO Huang Cuts Salary to $1 After Probe",
    "source": "Briefs Finance",
    "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPYjJZelhqVjFnRkhNeHRtWkpsTzN6MXRyd0RqWUo1ajUwaXVkMDNxbmJEaURyQV9wQ0w0UFZ6WWJUSkRTWFM4SlpEMGZkNVJXa0VoTzhTdWc0WWRSY3NicjZkTjl5RFljb285dHgzZW5vQVNaX2ZLMW9HNGZXVVVIU21BS3ZWbW0wSWU3U21lRVc?oc=5",
@@ -27882,6 +27984,15 @@
    "lang": "en",
    "person": "젠슨 황",
    "title_ko": "Nvidia CEO 황, 조사 후 급여를 1달러로 삭감"
+  },
+  {
+   "title": "States Sue Over Latest Trump Tariff Attempt - Energy News, Top Headlines, Commentaries, Features & Events",
+   "source": "EnergyNow.com",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBuZFZGNjRycXRRS3BFX1FUMi1VTk5icTlUYlJzWE1JS01NT2NCZl9aajJ6VmtZcElZcGQtekx5SmxkMFA0a0hUamlIUzl4UDhDMGJSTk1JaXhWa19GSnI4RFc1Ull4ZUtkRTV5VUJNRGMwaG90a3BFRFZjVnE1LVE?oc=5",
+   "time": "2026-12-12 08:15",
+   "lang": "en",
+   "person": "트럼프",
+   "title_ko": "최근 트럼프 관세 시도에 대해 주정부가 소송을 제기했습니다 - 에너지 뉴스, 주요 헤드라인, 논평, 특집 및 이벤트"
   },
   {
    "title": "Democrats Eye Ways to Repeal Trump’s Tariffs and Restrict Trade War",
@@ -27895,7 +28006,7 @@
   {
    "title": "트럼프 행정부 \"한국이 중국산 부품 세탁...표적 관세 필요\"",
    "source": "YTN",
-   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFA5SXdTejFDX19kQmJ2Zm5jNlRMMzlJMWoxZF9haGg4WUtJSDFNeFdnQ3dfSURweDFwN3plLXJNVW85aVFLWVU3LU4zcEtuNkt2cm1UT01xVFdqV3N6bFE?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1hWDIxMzRmMFFuOE5Kc1hFeFBocUlXUFRQTkpNSWcyVDd3VGFTUG1CRjR4SUc2LTY2c1ByMF80ZWRMb2x5a2V4d2V3S3VoVE1BZDZPcWxIXzdrajh1RFBKR05May1VWTcyR0pJWlpOSWZuZk83Mnc?oc=5",
    "time": "2026-12-12 08:05",
    "lang": "ko",
    "person": "트럼프"
@@ -28171,6 +28282,15 @@
    "title_ko": "Waller는 백악관 요금 인하 이메일을 삭제했습니다. 워시 연준의장은 자신은 하나도 받지 못했다고 말했습니다 - 뉴스 및 통계"
   },
   {
+   "title": "USA-FED/",
+   "source": "Roanoke Times",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA0aXU4VEl3b1dkTFFTbTQzQmxYM0N1QVVTUG41bFpSTnk1RUx5RUtZckowdjNORmZ4amR0SUR5elZ4WjMyaU5zcS1SREZqVWFFb2J5N2x5cTlmNW5kTTdNMWxzdHhKT3RaQTd4SXBYMUVtQTZsV2c?oc=5",
+   "time": "2026-12-12 06:24",
+   "lang": "en",
+   "person": "워시",
+   "title_ko": "미국-FED/"
+  },
+  {
    "title": "연준 긴축에 AI 수익률 의구심 겹쳐 증시 압박",
    "source": "데일리바이트(DAILY BYTE)",
    "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOTThmcWhNTU1HRGJwMlhBWVZGTnFBYVlQbVZpM3pHVlFVbklRMHJwd2JacVM5RTNLNnRzNjdobEZBUjlQRGJ4c1ExVXZHWFpKaWFkTG1nRDlkSG95REZWWW9DR1dMZzY2RWJKOG9UdEhBVTg5dS04bWpUTmxJdDlWalEyTFRjLWtTUlo0RndJX0tXTFJpeWdncg?oc=5",
@@ -28248,15 +28368,6 @@
    "time": "2026-12-12 05:48",
    "lang": "ko",
    "person": "젠슨 황"
-  },
-  {
-   "title": "USA-FED/",
-   "source": "WBKB11.com",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOa1hGcTROR1ZKaHJvMnBFdFR6WHVHQ2RSZTU0eS1EZnpwQUpYOGY1TDdYYW5FeDNXenVYZlRwVDlRUTFOSjFQY21ETnFwZUdwODdVdHpyUTNjWlk4LUQ5NFN4QW5xRmNwSVZEbklNcVF6OERfa0p2Mm5JYWtfUEtQQ2dKdHRvRFFPTzlGNjNzYjRaWmQyRWx3?oc=5",
-   "time": "2026-12-12 05:47",
-   "lang": "en",
-   "person": "워시",
-   "title_ko": "미국-FED/"
   },
   {
    "title": "Fed's Waller says he read rate-demand email from Trump, 'deleted it'",
