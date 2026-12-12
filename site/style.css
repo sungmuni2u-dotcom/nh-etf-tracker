@@ -354,3 +354,6 @@ h1,h2,h3{text-wrap-style:balance}
 @media (max-width:640px){#tetfs{scroll-margin-top:185px}.filters.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.filters.chips a.chip{white-space:nowrap}}
 @media (max-width:640px){.grid2.gaux{grid-template-columns:1fr}}
 a.brand,a.brand:hover{text-decoration:none}
+
+.hcap{display:inline-block;margin-left:12px;font-size:15px;font-weight:500;color:var(--sub);vertical-align:middle;white-space:nowrap}.hcap b{color:var(--ink);font-weight:700}
+@media(max-width:640px){.hcap{display:block;margin:4px 0 0;font-size:13.5px}}
