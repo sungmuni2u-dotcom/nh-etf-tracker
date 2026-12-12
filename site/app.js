@@ -532,7 +532,7 @@ function newsThemePage(name) {
       <div class="btns"><a class="btn" href="#theme/${e}">② 테마 자금흐름 보기 ›</a><a class="btn" href="#theme/${e}/etfs">③ ETF 기술적 신호 보기 ›</a></div></section>`;
   const names = Object.keys((D.news || {}).attention || {});
   const chips = names.length ? `<div class="filters chips">${names.map((th) => `<a class="chip${th === name ? " on" : ""}" href="#news/${encodeURIComponent(th)}">${esc(th)}</a>`).join("")}</div>` : "";
-  $app.innerHTML = `<a href="#news" class="muted">‹ 뉴스 · 발언</a>${pageHead(`${esc(name)} 뉴스 · 발언`, "해석 없이 제목·출처·링크만")}${chips}
+  $app.innerHTML = `<a href="#news" class="muted">‹ 뉴스 · 발언</a>${pageHead(`${esc(name)} 뉴스 · 발언`, "해석 없이 제목·출처·링크만")}${flowSteps(name, "news")}${chips}
   <div class="row">${att}${flow}</div>${themeNews(name, 40, true)}`;
 }
 
