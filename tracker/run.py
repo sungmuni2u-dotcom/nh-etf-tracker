@@ -245,6 +245,21 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
     if not flows.empty and "name" in flows:
         names = flows.dropna(subset=["name"]).drop_duplicates("ticker", keep="last").set_index("ticker")["name"].to_dict()
 
+    # 구성종목(비중 순) + 당일 등락률
+    hold = {}
+    if not pdf.empty:
+        chg = {}
+        if not stocks.empty and "chg" in stocks:
+            last = stocks[stocks["date"] == stocks["date"].max()]
+            chg = last.set_index("ticker")["chg"].to_dict()
+        for code, g in pdf[pdf["date"] == pdf["date"].max()].groupby("code"):
+            g = g.groupby("ticker")["weight"].sum().sort_values(ascending=False)
+            g = g[g > 0]
+            hold[code] = {"n": int(len(g)), "items": [
+                {"t": t, "name": names.get(t, t), "w": round(float(w), 2),
+                 "chg": (round(float(chg[t]), 2) if t in chg and pd.notna(chg[t]) else None)}
+                for t, w in g.head(10).items()]}
+
     bench_dom = etf_close[mk["benchmarks"]["domestic"]]
     bench_ovs = etf_close[mk["benchmarks"]["overseas"]]
 
@@ -322,6 +337,7 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
             "spark": _spark(df["close"]),
             "asof": df.index[-1].strftime("%Y-%m-%d"),
             "mktcap": mktcap.get(u["code"]),
+            **({"holdings": hold[u["code"]]} if u["code"] in hold else {}),
             **({"premium": prem} if prem else {}),
             **{k: v for k, v in j.items()},
         })
