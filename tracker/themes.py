@@ -198,8 +198,25 @@ def theme_series(
         # 테마 주가 흐름: 테마 ETF 종가를 각각 첫날 1로 맞춘 뒤 평균 (순매수 누계 그래프와 겹쳐 보기용)
         "price_daily": _theme_price(etf_close[er_codes].reindex(value.index).iloc[-(t.get("flow_chart_days", 20) + 1):], etf_ohlc),
         # 테마 화면 기간 선택용: 순매수 자료가 있는 모든 날의 하루 순매수(원)와 테마 주가 봉 (저장 전 별도 파일로 뺀다)
+        # 순매수 자료가 없는 테마(금 등): 거래대금 · 20/60일 평균 · 테마 주가 봉 (최근 60일)
+        "vp_hist": None if flow_available else _value_hist(value, etf_close[er_codes], etf_ohlc),
         "flow_hist": _flow_hist(flow_net, list(stocks) if use_stocks else [], etf_close[er_codes], etf_ohlc) if flow_available else None,
     }
+
+
+def _value_hist(value: pd.Series, close: pd.DataFrame, ohlc: dict | None, n: int = 60) -> dict | None:
+    a20, a60 = value.rolling(20).mean(), value.rolling(60, min_periods=40).mean()
+    idx = value.index[-n:]
+    if len(idx) < 2:
+        return None
+    px = _theme_price(close.reindex(value.index[-(n + 1):]), ohlc)
+    if len(px) != len(idx) + 1:
+        return None
+    c0 = float(px["c"].iloc[0])
+    r = lambda x: None if pd.isna(x) else round(float(x) / 1e8, 1)  # noqa: E731
+    return {"d": [d.strftime("%Y-%m-%d") for d in idx],
+            "v": [r(value[d]) for d in idx], "a20": [r(a20[d]) for d in idx], "a60": [r(a60[d]) for d in idx],
+            "p": [[round((float(px.loc[d, k]) / c0 - 1) * 100, 2) for k in ("o", "h", "l", "c")] for d in idx]}
 
 
 def _flow_hist(flow_net: pd.DataFrame, tick: list, close: pd.DataFrame, ohlc: dict | None) -> dict | None:

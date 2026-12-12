@@ -502,6 +502,63 @@ function drawThemeFlow(el, t) {
   hit.addEventListener("pointerleave", () => { tip.hidden = true; [xh, d1, yh].forEach((n) => n.setAttribute("visibility", "hidden")); });
 }
 
+// 순매수 자료가 없는 테마(금 등): 위 = 테마 주가 봉(%), 아래 = 하루 거래대금 막대 + 20일 · 60일 평균
+const TV = { bar: "#C9CED6", a20: "#f47230", a60: "#3182F6" };
+function drawThemeValue(el, h) {
+  const len = h.d.length, ok = (v) => v !== null && v !== undefined;
+  const W = Math.max(320, el.clientWidth), PL = 8, PR = 76, XAX = 22;
+  const PP = { top: 18, h: 150 }, VP = { top: 18 + 150 + 30, h: 150 }, H = VP.top + VP.h + XAX;
+  const step = (W - PL - PR) / (len - 1), x = (i) => PL + i * step;
+  const rng = (arr, zero) => { arr = arr.filter(ok); let lo = Math.min(...(zero ? [0] : []), ...arr), hi = Math.max(...(zero ? [0] : []), ...arr); const r = hi - lo || 1; return [zero && lo >= 0 ? 0 : lo - r * 0.08, hi + r * 0.08]; };
+  const [plo, phi] = rng(h.p.flat(), true), [vlo, vhi] = rng([...h.v, ...h.a20, ...h.a60], true);
+  const py = (v) => PP.top + (1 - (v - plo) / (phi - plo)) * PP.h, vy = (v) => VP.top + (1 - (v - vlo) / (vhi - vlo)) * VP.h;
+  const parts = [];
+  const axis = (P, lo, hi, y, fmt) => niceTicks(lo, hi, 3).forEach((v) => {
+    const yy = y(v); if (yy < P.top - 1 || yy > P.top + P.h + 1) return;
+    parts.push(`<line x1="${PL}" x2="${W - PR}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}" stroke="${CH.grid}"/><text x="${W - PR + 8}" y="${(yy + 4).toFixed(1)}" font-size="12" fill="${CH.sub}">${fmt(v)}</text>`);
+  });
+  const ttl = (P, txt) => parts.push(`<text x="${PL}" y="${P.top - 6}" font-size="12.5" font-weight="600" fill="${CH.sub}">${txt}</text>`);
+  ttl(PP, "테마 주가 (60일 전 대비 %)");
+  axis(PP, plo, phi, py, (v) => `${v > 0 ? "+" : ""}${fmtN(v, 1)}%`);
+  parts.push(`<line x1="${PL}" x2="${W - PR}" y1="${py(0).toFixed(1)}" y2="${py(0).toFixed(1)}" stroke="#9AA3B2" stroke-dasharray="3 3"/>`);
+  const cw = Math.max(1.5, Math.min(9, step * 0.62));
+  h.p.forEach(([o, hi, lo, c], i) => {
+    const prev = i > 0 ? h.p[i - 1][3] : o, col = c > o || (c === o && c >= prev) ? CH.up : CH.down, cx = x(i);
+    const a = py(Math.max(o, c)), b = py(Math.min(o, c));
+    parts.push(`<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${py(hi).toFixed(1)}" y2="${py(lo).toFixed(1)}" stroke="${col}"/><rect x="${(cx - cw / 2).toFixed(1)}" y="${a.toFixed(1)}" width="${cw.toFixed(1)}" height="${Math.max(1, b - a).toFixed(1)}" fill="${col}"/>`);
+  });
+  ttl(VP, W < 640 ? "하루 거래대금 (억원) · 20일 · 60일 평균" : "하루 거래대금 (억원) · 20일 평균이 60일 평균 위면 거래가 늘어나는 중");
+  axis(VP, vlo, vhi, vy, (v) => `${fmtN(v)}억`);
+  h.v.forEach((v, i) => { if (!ok(v)) return; const t = vy(v); parts.push(`<rect x="${(x(i) - cw / 2).toFixed(1)}" y="${t.toFixed(1)}" width="${cw.toFixed(1)}" height="${Math.max(0, vy(0) - t).toFixed(1)}" fill="${TV.bar}" rx="1"/>`); });
+  const line = (arr, col, dash) => { let d = "", pen = false; arr.forEach((v, i) => { if (!ok(v)) { pen = false; return; } d += `${pen ? "L" : "M"}${x(i).toFixed(1)},${vy(v).toFixed(1)}`; pen = true; }); if (d) parts.push(`<path d="${d}" fill="none" stroke="${col}" stroke-width="2"${dash ? ' stroke-dasharray="5 3"' : ""}/>`); };
+  line(h.a60, TV.a60, true); line(h.a20, TV.a20, false);
+  const xt = Math.min(5, Math.floor((W - PL - PR) / 90));
+  for (let k = 0; k <= xt; k++) {
+    const i = Math.round((k / xt) * (len - 1)), ds = h.d[i];
+    parts.push(`<text x="${x(i).toFixed(1)}" y="${H - 6}" font-size="12" fill="${CH.sub}" text-anchor="${k === 0 ? "start" : k === xt ? "end" : "middle"}">${ds.slice(2, 4)}.${ds.slice(5, 7)}.${ds.slice(8, 10)}</text>`);
+  }
+  el.innerHTML = `<div class="chart-wrap" style="position:relative">
+    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="테마 거래대금과 주가">${parts.join("")}
+      <line class="xh" x1="0" x2="0" y1="${PP.top}" y2="${VP.top + VP.h}" stroke="#191F28" stroke-opacity=".35" stroke-dasharray="3 3" visibility="hidden"/>
+      <rect class="hit" x="${PL}" y="0" width="${W - PL - PR}" height="${H}" fill="transparent"/>
+    </svg><div class="tip fixed tw" hidden></div></div>`;
+  const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), xh = el.querySelector(".xh");
+  const sg = (v, d) => (ok(v) ? `${v > 0 ? "+" : ""}${fmtN(v, d)}` : "–"), cls = (v) => (v > 0 ? "up" : v < 0 ? "down" : "");
+  const show = (evt) => {
+    const r = svg.getBoundingClientRect(), i = Math.max(0, Math.min(len - 1, Math.round((evt.clientX - r.left - PL) / step))), p = h.p[i];
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    tip.innerHTML = `<b>${h.d[i]}</b>
+      <div class="r"><span><i style="background:${TV.bar}"></i>거래대금</span><span>${ok(h.v[i]) ? fmtN(h.v[i]) + "억" : "–"}</span></div>
+      <div class="r"><span><i style="background:${TV.a20}"></i>20일 평균</span><span>${ok(h.a20[i]) ? fmtN(h.a20[i]) + "억" : "–"}</span></div>
+      <div class="r"><span><i style="background:${TV.a60}"></i>60일 평균</span><span>${ok(h.a60[i]) ? fmtN(h.a60[i]) + "억" : "–"}</span></div>
+      <div class="r mw"><span>테마 종가</span><span class="${cls(p[3])}">${sg(p[3], 2)}%</span></div>`;
+    tip.classList.toggle("at-r", evt.clientX - r.left < r.width / 2); tip.hidden = false;
+  };
+  const hit = el.querySelector(".hit");
+  hit.addEventListener("pointermove", show); hit.addEventListener("pointerdown", show);
+  hit.addEventListener("pointerleave", () => { tip.hidden = true; xh.setAttribute("visibility", "hidden"); });
+}
+
 // ───────── 기간 · 일/주/월 (지표 확대 차트와 개별 ETF 차트 공통) ─────────
 const RANGES = [[1, "1개월"], [3, "3개월"], [6, "6개월"], [12, "1년"], [24, "2년"], [36, "3년"], [0, "전체"]];
 const UNITS = [["D", "일"], ["W", "주"], ["M", "월"]];
