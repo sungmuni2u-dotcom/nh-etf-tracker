@@ -648,7 +648,8 @@ const ZMA = [[20, "#D4A017"], [60, "#1B7F3B"], [120, "#4B5563"], [200, "#1E4FD8"
 function drawZoom(el, z, n) {
   const W = Math.max(320, el.clientWidth || 800), HP = W < 560 ? 260 : 340;
   const VH = z.vol ? 64 : 0, VG = z.vol ? 22 : 0;
-  const PL = 12, PR = 64, PT = 16, PB = 28, H = PT + HP + VG + VH + PB;
+  const SH = z.sub ? (W < 560 ? 110 : 140) : 0, SG = z.sub ? 30 : 0;   // 아래 비교 칸(같은 날짜축, 자기 눈금)
+  const PL = 12, PR = 64, PT = 16, PB = 28, H = PT + HP + VG + VH + SG + SH + PB;
   const all = z.v.length, s0 = Math.max(0, all - n), uk = z.unitKey || "D";
   const d = z.d.slice(s0), v = z.v.slice(s0), v2 = z.v2 ? z.v2.slice(s0) : null, vol = z.vol ? z.vol.slice(s0) : null;
   const ok = (x) => x !== null && x !== undefined && isFinite(x);
@@ -690,10 +691,25 @@ function drawZoom(el, z, n) {
     p.push(`<text x="${PL}" y="${vt - 6}" font-size="12" fill="${CH.sub}">${esc(z.volLabel || "거래대금")}</text><text x="${W - PR + 8}" y="${vt + 10}" font-size="12" fill="${CH.sub}">${fmtN(vmax, 0)}</text>`);
     vol.forEach((q, i) => { if (!ok(q) || q <= 0) return; const hh = (q / vmax) * VH; p.push(`<rect x="${(x(i) - vw / 2).toFixed(1)}" y="${(vt + VH - hh).toFixed(1)}" width="${vw.toFixed(1)}" height="${hh.toFixed(1)}" fill="${CH.bar}"/>`); });
   }
+  // 비교 칸: 각 봉의 날짜(주·월봉은 마지막 거래일) 또는 그 직전 값
+  const st = vt + VH + SG;
+  let sv = null;
+  if (z.sub) {
+    const sd = z.sub.d, sa = z.sub.v; let j = 0; sv = d.map((ds) => { while (j + 1 < sd.length && sd[j + 1] <= ds) j++; return sd[j] <= ds ? sa[j] : null; });
+    const fv = sv.filter(ok);
+    if (fv.length > 1) {
+      let a0 = Math.min(...fv), a1 = Math.max(...fv); const pd = (a1 - a0) * 0.08 || 1; a0 -= pd; a1 += pd;
+      const sy = (q) => st + (1 - (q - a0) / (a1 - a0)) * SH;
+      p.push(`<text x="${PL}" y="${st - 8}" font-size="12.5" font-weight="600" fill="${CH.sub}">${esc(z.sub.label)}</text>`);
+      niceTicks(a0, a1, 3).forEach((t) => { const yy = sy(t); if (yy < st - 1 || yy > st + SH + 1) return; p.push(`<line x1="${PL}" x2="${W - PR}" y1="${yy}" y2="${yy}" stroke="${CH.grid}"/><text x="${W - PR + 8}" y="${yy + 4}" font-size="12" fill="${CH.sub}">${fmtN(t, z.sub.dec ?? 0)}</text>`); });
+      let sp = "", pen = false; sv.forEach((q, i) => { if (!ok(q)) { pen = false; return; } sp += `${pen ? "L" : "M"}${x(i).toFixed(1)},${sy(q).toFixed(1)}`; pen = true; });
+      p.push(`<path d="${sp}" fill="none" stroke="${z.sub.color}" stroke-width="1.8" stroke-linejoin="round"/>`);
+    }
+  }
   const xt = Math.min(6, Math.floor((W - PL - PR) / 90));
   const dl = (s) => (uk === "M" ? s.slice(2, 7) : s.slice(2)).replace(/-/g, ".");
   for (let k = 0; k <= xt; k++) { const i = Math.round((k / xt) * (N - 1)); p.push(`<text x="${x(i)}" y="${H - 8}" font-size="12" fill="${CH.sub}" text-anchor="${k === 0 ? "start" : k === xt ? "end" : "middle"}">${dl(d[i] || "")}</text>`); }
-  p.push(`<line id="zx" y1="${PT}" y2="${vol ? vt + VH : PT + HP}" stroke="${CH.sub}" stroke-dasharray="3 3" visibility="hidden"/><line id="zy" x1="${PL}" x2="${W - PR}" stroke="${CH.sub}" stroke-dasharray="3 3" visibility="hidden"/><circle id="zc" r="4" fill="#fff" stroke="${c1}" stroke-width="2" visibility="hidden"/>`);
+  p.push(`<line id="zx" y1="${PT}" y2="${z.sub ? st + SH : vol ? vt + VH : PT + HP}" stroke="${CH.sub}" stroke-dasharray="3 3" visibility="hidden"/><line id="zy" x1="${PL}" x2="${W - PR}" stroke="${CH.sub}" stroke-dasharray="3 3" visibility="hidden"/><circle id="zc" r="4" fill="#fff" stroke="${c1}" stroke-width="2" visibility="hidden"/>`);
   el.style.position = "relative";
   el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;touch-action:pan-y">${p.join("")}<rect id="zh" x="${PL}" y="0" width="${W - PL - PR}" height="${H}" fill="transparent"/></svg><div class="tip fixed" style="display:none"></div>`;
   const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), lx = el.querySelector("#zx"), cc = el.querySelector("#zc"), ly = el.querySelector("#zy");
@@ -703,11 +719,11 @@ function drawZoom(el, z, n) {
     const r = svg.getBoundingClientRect(), mx = (ev.clientX - r.left) * (W / r.width);
     const i = Math.max(0, Math.min(N - 1, Math.round(((mx - PL - bw / 2) / (W - PL - PR - bw)) * (N - 1))));
     lx.setAttribute("x1", x(i)); lx.setAttribute("x2", x(i)); lx.setAttribute("visibility", "visible");
-    crossY(ly, (ev.clientY - r.top) * (H / r.height), PT, vol ? vt + VH : PT + HP);
+    crossY(ly, (ev.clientY - r.top) * (H / r.height), PT, z.sub ? st + SH : vol ? vt + VH : PT + HP);
     if (ok(v[i]) && !cdl && !z.bars) { cc.setAttribute("cx", x(i)); cc.setAttribute("cy", y(v[i])); cc.setAttribute("visibility", "visible"); }
     const chg = ok(v[i]) && ok(v[0]) && v[0] !== 0 && !z.noPct ? (v[i] / v[0] - 1) * 100 : null;
     const head = uk === "D" ? d[i] : `${d[i]} ${uk === "W" ? "주봉" : "월봉"} (마지막 거래일)`;
-    tip.innerHTML = `<b>${head}</b>${cdl ? row("시가 · 종가", `${fmtN(cdl.o[i], dd)} · ${fmtN(v[i], dd)}${z.unit ? " " + z.unit : ""}`) + row("고가 · 저가", `${fmtN(cdl.h[i], dd)} · ${fmtN(cdl.l[i], dd)}`) + (i > 0 && ok(v[i - 1]) && v[i - 1] ? row(UNIT_PREV[uk], sgn((v[i] / v[i - 1] - 1) * 100)) : "") : row(z.name || z.title, `${fmtN(v[i], dd)}${z.unit ? " " + z.unit : ""}`, c1)}${v2 ? row(z.name2, fmtN(v2[i], dd), CH.sig) : ""}${mas.filter((m) => ok(m.a[i])).map((m) => row(`${m.k}${UNIT_MA[uk]}`, fmtN(m.a[i], dd), m.col)).join("")}${vol && ok(vol[i]) ? row(z.volLabel || "거래대금", fmtN(vol[i], 0)) : ""}${chg !== null ? row("기간 시작 대비", sgn(chg)) : ""}`;
+    tip.innerHTML = `<b>${head}</b>${cdl ? row("시가 · 종가", `${fmtN(cdl.o[i], dd)} · ${fmtN(v[i], dd)}${z.unit ? " " + z.unit : ""}`) + row("고가 · 저가", `${fmtN(cdl.h[i], dd)} · ${fmtN(cdl.l[i], dd)}`) + (i > 0 && ok(v[i - 1]) && v[i - 1] ? row(UNIT_PREV[uk], sgn((v[i] / v[i - 1] - 1) * 100)) : "") : row(z.name || z.title, `${fmtN(v[i], dd)}${z.unit ? " " + z.unit : ""}`, c1)}${v2 ? row(z.name2, fmtN(v2[i], dd), CH.sig) : ""}${mas.filter((m) => ok(m.a[i])).map((m) => row(`${m.k}${UNIT_MA[uk]}`, fmtN(m.a[i], dd), m.col)).join("")}${vol && ok(vol[i]) ? row(z.volLabel || "거래대금", fmtN(vol[i], 0)) : ""}${sv && ok(sv[i]) ? row(z.sub.label, fmtN(sv[i], z.sub.dec ?? 0), z.sub.color) : ""}${chg !== null ? row("기간 시작 대비", sgn(chg)) : ""}`;
     tip.classList.toggle("at-r", ev.clientX - r.left < r.width / 2);
     tip.style.display = "grid";
   };

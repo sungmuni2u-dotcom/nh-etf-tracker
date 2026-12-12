@@ -101,8 +101,11 @@ function openZoom(k) {
     if (bu) { zoomUnit = bu.dataset.zu; o.querySelectorAll("[data-zu]").forEach((x) => x.classList.toggle("on", x === bu)); drawZoomNow(); }
     if (br) { zoomRange = +br.dataset.zr; o.querySelectorAll("[data-zr]").forEach((x) => x.classList.toggle("on", x === br)); drawZoomNow(); }
   });
+  // 아래 칸에 함께 그릴 비교 선(z.sub.src)도 같이 받는다. {d,v} 또는 개별 ETF 차트 형식 {dates, close}
+  const subP = z.sub && z.sub.src && !z.sub.d ? fetch(z.sub.src).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+    .then((h) => { if (h) { z.sub.d = h.d || h.dates; z.sub.v = h.v || h.close; } delete z.sub.src; }) : Promise.resolve();
   if (z.src && !z.d) {
-    fetch(z.src).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((h) => { Object.assign(z, h); delete z.src; if (document.getElementById("zoom")?.dataset.k === k) drawZoomNow(); })
+    Promise.all([fetch(z.src).then((r) => (r.ok ? r.json() : Promise.reject(r.status))), subP]).then(([h]) => { Object.assign(z, h); delete z.src; if (document.getElementById("zoom")?.dataset.k === k) drawZoomNow(); })
       .catch(() => { const el = document.getElementById("zchart"); if (el) el.innerHTML = empty("확대 차트 자료를 아직 받지 못했습니다. 다음 갱신 뒤 다시 열어 보세요."); });
   } else drawZoomNow();
 }
@@ -110,9 +113,9 @@ function openZoom(k) {
 function drawZoomNow() {
   const o = document.getElementById("zoom"); if (!o) return;
   const z = ZOOM[o.dataset.k]; if (!z || !z.d) return;
-  const a = { ...aggregate(z, zoomUnit), unitKey: zoomUnit };
+  const a = { ...aggregate(z, zoomUnit), unitKey: zoomUnit, sub: z.sub && z.sub.d ? z.sub : null };
   const n = a.d.length - rangeStart(a.d, zoomRange);
-  const lg = [...(a.o ? [] : [[a.color || "#F04452", a.name || a.title]]), ...(a.v2 ? [[CH.sig, a.name2]] : []), ...(a.ma ? ZMA.map(([m, c]) => [c, `${m}${UNIT_MA[zoomUnit]}`]) : [])];
+  const lg = [...(a.o ? [] : [[a.color || "#F04452", a.name || a.title]]), ...(a.v2 ? [[CH.sig, a.name2]] : []), ...(a.ma ? ZMA.map(([m, c]) => [c, `${m}${UNIT_MA[zoomUnit]}`]) : []), ...(a.sub ? [[a.sub.color, a.sub.label]] : [])];
   o.querySelector("#zlegend").innerHTML = lg.map(([c, l]) => `<span><i style="background:${c}"></i>${esc(l)}</span>`).join("");
   o.querySelector("#znote").textContent = `보관 데이터 ${z.d[0]} ~ ${z.d[z.d.length - 1]} · ${zoomUnit === "D" ? "일봉" : zoomUnit === "W" ? "주봉" : "월봉"} ${n}개 · 선 위에 마우스를 올리거나 눌러 값을 확인하세요`;
   drawZoom(o.querySelector("#zchart"), a, n);
@@ -495,10 +498,12 @@ function goldAux(name, etfs) {
   const sg = (x, d = 2, u = "") => (x === null || x === undefined ? "–" : `<span class="${x > 0 ? "up" : x < 0 ? "down" : ""}">${x > 0 ? "+" : ""}${num(x, d)}${u}</span>`);
   const prem = etfs.filter((e) => e.premium).map((e) => tile(`괴리율 · ${esc(e.name)}`, sg(e.premium.now, 2, "%"),
     `20일 평균 ${sg(e.premium.avg20, 2, "%")} · + = 시장가가 NAV보다 비쌈`, spark(e.premium.spark, 160, 36),
-    zkey({ title: `괴리율 (종가 ÷ NAV − 1, %) · ${e.name}`, unit: "%", dec: 2, noPct: true, color: "#191F28", refs: [[0, "0"]], src: `data/prem/${encodeURIComponent(e.code)}.json?v=${v}` })));
+    zkey({ title: `괴리율 (종가 ÷ NAV − 1, %) · ${e.name}`, unit: "%", dec: 2, noPct: true, color: "#191F28", refs: [[0, "0"]], src: `data/prem/${encodeURIComponent(e.code)}.json?v=${v}`,
+      sub: { src: `data/etf/${encodeURIComponent(e.code)}.json?v=${v}`, label: `${e.name} 가격 (원)`, unit: "원", dec: 0, color: "#B8860B" } })));
   const g = name === "금" ? ((D.global || {}).gld || null) : null;
   const gl = g ? tile("GLD 금 보유량 (세계 최대 금 ETF)", `${num(g.tonnes, 1)}톤`, `20일 ${sg(g.chg20, 1, "톤")} · 60일 ${sg(g.chg60, 1, "톤")} · ${esc(g.asof)}`, spark(g.spark, 160, 36),
-    zkey({ title: "GLD 금 보유량 (톤) · SPDR Gold Shares 공식 자료", unit: "톤", dec: 1, color: "#B8860B", src: `data/hist/gld_tonnes.json?v=${encodeURIComponent(D.global_updated || "")}` })) : "";
+    zkey({ title: "GLD 금 보유량 (톤) · SPDR Gold Shares 공식 자료", unit: "톤", dec: 1, color: "#B8860B", src: `data/hist/gld_tonnes.json?v=${encodeURIComponent(D.global_updated || "")}`,
+      sub: { src: `data/hist/gold.json?v=${encodeURIComponent(D.global_updated || "")}`, label: "국제 금 가격 ($/oz)", unit: "$", dec: 0, color: "#191F28" } })) : "";
   if (!prem.length && !gl) return "";
   return `<section class="card"><div class="card-head"><h2>${name === "금" ? "금 자금 보조 지표" : "ETF 보조 지표"} ${help("flow/etf")}</h2><span class="muted">카드를 누르면 확대 차트</span></div>
     <div class="grid2 gaux">${prem.join("")}${gl}</div>
