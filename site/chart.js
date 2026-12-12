@@ -84,7 +84,9 @@ function drawEtfChart(el, c, n) {
   const panels = [
     { key: "price", h: 250, title: "" },
     { key: "value", h: 56, title: "거래대금 (억원)" },
-    ...(hasFl ? [{ key: "flow", h: 104, short: "구성종목 순매수 누계 (억원) · 빨강 = 유입 늘어나는 중", title: "구성종목 순매수 누계 (외국인+기관, 이 ETF 비중 반영 · 억원) · 빨강 = 누계가 20일 평균 위 (유입 늘어나는 중)" }] : []),
+    ...(hasFl ? [c.flow_obv
+      ? { key: "flow", h: 104, short: "거래대금 방향 누계 (OBV 방식 · 억원) · 빨강 = 유입 늘어나는 중", title: "거래대금 방향 누계 (OBV 방식: 오른 날 +거래대금 · 내린 날 −거래대금 · 억원, 순매수 자료가 없어 대신 추정) · 빨강 = 누계가 20일 평균 위" }
+      : { key: "flow", h: 104, short: "구성종목 순매수 누계 (억원) · 빨강 = 유입 늘어나는 중", title: "구성종목 순매수 누계 (외국인+기관, 이 ETF 비중 반영 · 억원) · 빨강 = 누계가 20일 평균 위 (유입 늘어나는 중)" }] : []),
     ...((c.high_gap || []).length ? [{ key: "gap", h: 80, short: "250일 고점 대비 (%) · 0 = 신고가", title: "250일 고점 대비 (%) · 0에 가까워질수록 신고가 근처, 선이 올라가면 괴리가 줄어드는 중(수렴)" }] : []),
     { key: "disp", h: 96, short: `이격도 (${c.ma_long}일선 대비 %) · 저항 ${fmtN(c.disp_level && c.disp_level.length ? c.disp_level[c.disp_level.length - 1] : c.disparity_break, 1)}${c.disp_sup ? ` · 지지 ${fmtN(c.disp_sup[c.disp_sup.length - 1], 1)}` : ""}`, title: `이격도 (${c.ma_long}일선 대비 %) · ${c.disp_level_auto ? `이 ETF 저항 이격도 ${fmtN(c.disp_level ? c.disp_level[c.disp_level.length - 1] : c.disparity_break, 1)} (과거 고점 ${c.disp_level_n}번이 몰린 값의 평균)` : `저항 이격도 기본값 ${c.disparity_break} (고점이 몰린 값을 아직 못 찾음)`}${c.disp_sup ? ` · 지지 이격도 ${fmtN(c.disp_sup[c.disp_sup.length - 1], 1)} ${c.disp_sup_auto ? `(과거 저점 ${c.disp_sup_n}번이 몰린 값의 평균)` : "(기본값)"}` : ""}` },
     { key: "rsi", h: 84, title: "RSI" },
@@ -365,7 +367,7 @@ function drawEtfChart(el, c, n) {
       ${one("250일 고점", `${fmtN(d.high250[i], 2)}`, CH.high, " mx")}
       ${has(d.gap[i]) ? one("250일 고점 대비", `<b>${fmtN(d.gap[i], 1)}%</b>${i >= 20 && has(d.gap[i - 20]) ? ` <span class="faint">(20일 전 ${fmtN(d.gap[i - 20], 1)}%)</span>` : ""}`) : ""}
       ${one("거래대금", `${fmtN(d.value[i], 1)}억`, null, " mx")}
-      ${hasFl && flC[i] !== null ? one("순매수 (하루)", `<span class="${cl(flD[i])}">${flD[i] > 0 ? "+" : ""}${fmtN(flD[i], 1)}억</span>`) + one("순매수 (누계 / 20일 평균)", `${fmtN(flC[i], 0)} / ${fmtN(flM[i], 0)}억${flOn[i] ? ' <span class="up">· 유입 늘어나는 중</span>' : ""}`, null, " mx") : ""}
+      ${hasFl && flC[i] !== null ? one(c.flow_obv ? "거래대금 방향 (하루)" : "순매수 (하루)", `<span class="${cl(flD[i])}">${flD[i] > 0 ? "+" : ""}${fmtN(flD[i], 1)}억</span>`) + one(c.flow_obv ? "방향 누계 / 20일 평균" : "순매수 (누계 / 20일 평균)", `${fmtN(flC[i], 0)} / ${fmtN(flM[i], 0)}억${flOn[i] ? ' <span class="up">· 유입 늘어나는 중</span>' : ""}`, null, " mx") : ""}
       <span class="hr"></span>
       ${one(`이격도 기준 (${c.ma_long}일선)`, fmtN(d.mal[i], 2), null, " mx")}
       ${one(`이격도`, `${fmtN(d.disp[i], 1)} <span class="faint">/ 저항 ${fmtN(lvl[i], 1)}${sup ? ` · 지지 ${fmtN(sup[i], 1)}` : ""}</span>`)}
@@ -506,10 +508,32 @@ function drawThemeFlow(el, t) {
   hit.addEventListener("pointerleave", () => { tip.hidden = true; [xh, d1, yh].forEach((n) => n.setAttribute("visibility", "hidden")); });
 }
 
+// 순매수 없는 테마: 전체 이력(d, v, p) → 일/주/월로 묶고 20·60봉 평균을 낸 뒤 고른 기간만 (주가는 기간 시작 전 봉 종가 = 0%)
+function themeValueWin(h0, months, unit) {
+  let d = h0.d, v = h0.v, p = h0.p;
+  if (unit !== "D") {
+    const D2 = [], V2 = [], P2 = []; let cur = null;
+    h0.d.forEach((ds, i) => {
+      const k = periodKey(ds, unit), q = h0.p[i];
+      if (k !== cur) { cur = k; D2.push(ds); V2.push(h0.v[i] || 0); P2.push([...q]); return; }
+      const j = D2.length - 1; D2[j] = ds; V2[j] += h0.v[i] || 0;
+      const r = P2[j]; r[1] = Math.max(r[1], q[1]); r[2] = Math.min(r[2], q[2]); r[3] = q[3];
+    });
+    d = D2; v = V2; p = P2;
+  }
+  const avg = (n, min) => v.map((_, i) => { const a = v.slice(Math.max(0, i - n + 1), i + 1); return a.length < min ? null : a.reduce((x, y) => x + y, 0) / a.length; });
+  const a20 = avg(20, 20), a60 = avg(60, 40);
+  const s = rangeStart(d, months), c0 = p[s > 0 ? s - 1 : 0][3];
+  const r = (x) => Math.round(x * 10) / 10;
+  return { d: d.slice(s), v: v.slice(s).map(r), a20: a20.slice(s).map((x) => (x === null ? null : r(x))), a60: a60.slice(s).map((x) => (x === null ? null : r(x))),
+    p: p.slice(s).map((q) => q.map((x) => Math.round((x / c0 - 1) * 10000) / 100)), word: { D: "일", W: "주", M: "개월" }[unit] };
+}
 // 순매수 자료가 없는 테마(금 등): 위 = 테마 주가 봉(%), 아래 = 하루 거래대금 막대 + 20일 · 60일 평균
 const TV = { bar: "#C9CED6", a20: "#f47230", a60: "#3182F6" };
 function drawThemeValue(el, h) {
-  const len = h.d.length, ok = (v) => v !== null && v !== undefined;
+  const len = h.d.length;
+  if (len < 2) { el.innerHTML = '<div class="empty">차트 자료가 없습니다.</div>'; return; }
+  const ok = (v) => v !== null && v !== undefined;
   const W = Math.max(320, el.clientWidth), PL = 8, PR = 76, XAX = 22;
   const PP = { top: 18, h: 150 }, VP = { top: 18 + 150 + 30, h: 150 }, H = VP.top + VP.h + XAX;
   const step = (W - PL - PR) / (len - 1), x = (i) => PL + i * step;
@@ -522,7 +546,7 @@ function drawThemeValue(el, h) {
     parts.push(`<line x1="${PL}" x2="${W - PR}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}" stroke="${CH.grid}"/><text x="${W - PR + 8}" y="${(yy + 4).toFixed(1)}" font-size="12" fill="${CH.sub}">${fmt(v)}</text>`);
   });
   const ttl = (P, txt) => parts.push(`<text x="${PL}" y="${P.top - 6}" font-size="12.5" font-weight="600" fill="${CH.sub}">${txt}</text>`);
-  ttl(PP, "테마 주가 (60일 전 대비 %)");
+  ttl(PP, "테마 주가 (기간 시작 대비 %)");
   axis(PP, plo, phi, py, (v) => `${v > 0 ? "+" : ""}${fmtN(v, 1)}%`);
   parts.push(`<line x1="${PL}" x2="${W - PR}" y1="${py(0).toFixed(1)}" y2="${py(0).toFixed(1)}" stroke="#9AA3B2" stroke-dasharray="3 3"/>`);
   const cw = Math.max(1.5, Math.min(9, step * 0.62));
@@ -531,7 +555,8 @@ function drawThemeValue(el, h) {
     const a = py(Math.max(o, c)), b = py(Math.min(o, c));
     parts.push(`<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${py(hi).toFixed(1)}" y2="${py(lo).toFixed(1)}" stroke="${col}"/><rect x="${(cx - cw / 2).toFixed(1)}" y="${a.toFixed(1)}" width="${cw.toFixed(1)}" height="${Math.max(1, b - a).toFixed(1)}" fill="${col}"/>`);
   });
-  ttl(VP, W < 640 ? "하루 거래대금 (억원) · 20일 · 60일 평균" : "하루 거래대금 (억원) · 20일 평균이 60일 평균 위면 거래가 늘어나는 중");
+  const u = h.word || "일";
+  ttl(VP, W < 640 ? `거래대금 (억원) · 20${u} · 60${u} 평균` : `거래대금 (억원) · 20${u} 평균이 60${u} 평균 위면 거래가 늘어나는 중`);
   axis(VP, vlo, vhi, vy, (v) => `${fmtN(v)}억`);
   h.v.forEach((v, i) => { if (!ok(v)) return; const t = vy(v); parts.push(`<rect x="${(x(i) - cw / 2).toFixed(1)}" y="${t.toFixed(1)}" width="${cw.toFixed(1)}" height="${Math.max(0, vy(0) - t).toFixed(1)}" fill="${TV.bar}" rx="1"/>`); });
   const line = (arr, col, dash) => { let d = "", pen = false; arr.forEach((v, i) => { if (!ok(v)) { pen = false; return; } d += `${pen ? "L" : "M"}${x(i).toFixed(1)},${vy(v).toFixed(1)}`; pen = true; }); if (d) parts.push(`<path d="${d}" fill="none" stroke="${col}" stroke-width="2"${dash ? ' stroke-dasharray="5 3"' : ""}/>`); };
@@ -553,8 +578,8 @@ function drawThemeValue(el, h) {
     xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
     tip.innerHTML = `<b>${h.d[i]}</b>
       <div class="r"><span><i style="background:${TV.bar}"></i>거래대금</span><span>${ok(h.v[i]) ? fmtN(h.v[i]) + "억" : "–"}</span></div>
-      <div class="r"><span><i style="background:${TV.a20}"></i>20일 평균</span><span>${ok(h.a20[i]) ? fmtN(h.a20[i]) + "억" : "–"}</span></div>
-      <div class="r"><span><i style="background:${TV.a60}"></i>60일 평균</span><span>${ok(h.a60[i]) ? fmtN(h.a60[i]) + "억" : "–"}</span></div>
+      <div class="r"><span><i style="background:${TV.a20}"></i>20${h.word || "일"} 평균</span><span>${ok(h.a20[i]) ? fmtN(h.a20[i]) + "억" : "–"}</span></div>
+      <div class="r"><span><i style="background:${TV.a60}"></i>60${h.word || "일"} 평균</span><span>${ok(h.a60[i]) ? fmtN(h.a60[i]) + "억" : "–"}</span></div>
       <div class="r mw"><span>테마 종가</span><span class="${cls(p[3])}">${sg(p[3], 2)}%</span></div>`;
     tip.classList.toggle("at-r", evt.clientX - r.left < r.width / 2); tip.hidden = false;
   };

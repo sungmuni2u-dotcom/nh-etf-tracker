@@ -204,19 +204,17 @@ def theme_series(
     }
 
 
-def _value_hist(value: pd.Series, close: pd.DataFrame, ohlc: dict | None, n: int = 60) -> dict | None:
-    a20, a60 = value.rolling(20).mean(), value.rolling(60, min_periods=40).mean()
-    idx = value.index[-n:]
-    if len(idx) < 2:
+def _value_hist(value: pd.Series, close: pd.DataFrame, ohlc: dict | None) -> dict | None:
+    """순매수 없는 테마의 기간 선택용 전체 이력: 하루 거래대금(억원)과 테마 주가 봉(첫날 종가 = 100)."""
+    value = value.dropna()
+    if len(value) < 2:
         return None
-    px = _theme_price(close.reindex(value.index[-(n + 1):]), ohlc)
-    if len(px) != len(idx) + 1:
+    px = _theme_price(close.reindex(value.index), ohlc)
+    if len(px) != len(value):
         return None
-    c0 = float(px["c"].iloc[0])
-    r = lambda x: None if pd.isna(x) else round(float(x) / 1e8, 1)  # noqa: E731
-    return {"d": [d.strftime("%Y-%m-%d") for d in idx],
-            "v": [r(value[d]) for d in idx], "a20": [r(a20[d]) for d in idx], "a60": [r(a60[d]) for d in idx],
-            "p": [[round((float(px.loc[d, k]) / c0 - 1) * 100, 2) for k in ("o", "h", "l", "c")] for d in idx]}
+    return {"d": [d.strftime("%Y-%m-%d") for d in value.index],
+            "v": [round(float(x) / 1e8, 1) for x in value],
+            "p": [[round(float(r[k]) * 100, 3) for k in ("o", "h", "l", "c")] for _, r in px.iterrows()]}
 
 
 def _flow_hist(flow_net: pd.DataFrame, tick: list, close: pd.DataFrame, ohlc: dict | None) -> dict | None:

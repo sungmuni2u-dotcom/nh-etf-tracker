@@ -588,10 +588,10 @@ function themeDetail(name) {
   $app.innerHTML = `<a href="#themes" class="muted">‹ 테마 자금흐름</a>
   <div class="page-head"><div><h1>${esc(name)}</h1><div class="muted" style="margin-top:4px">${t ? `${statusBadge(t.status)} 점수 ${t.score} · ${t.streak_days}일 연속 · ${esc(t.basis)} 기준${t.n_stocks ? " " + t.n_stocks + "종목" : ""}` : ""}</div></div></div>
   ${t ? `<div class="grid small">${crit.map(([k, ok, v]) => tile(`${k} ${ox(ok)}`, v, `비중 ${w[{ "거래대금 지속": "value_trend", "외국인·기관": "flow", "4주 초과수익": "excess_return", "종목 확산": "breadth" }[k]]}%`)).join("")}</div>
-  <section class="card"><div class="card-head"><h2>${t.flow_cum || !t.vp_hist ? "순매수 자금 흐름과 테마 주가" : "거래대금과 테마 주가"} ${help("flow/chart")} ${t.flow_cum_ma ? (() => { const st = themeFlowState(t); return st.now ? `<span class="badge b-up">유입 늘어나는 중 · ${st.days}일째</span>` : `<span class="badge">유입 둔화 · ${st.days}일째</span>`; })() : ""}</h2>${t.flow_cum ? periodBar("t", tfUnit, tfRange) : ""}</div>
+  <section class="card"><div class="card-head"><h2>${t.flow_cum || !t.vp_hist ? "순매수 자금 흐름과 테마 주가" : "거래대금과 테마 주가"} ${help("flow/chart")} ${t.flow_cum_ma ? (() => { const st = themeFlowState(t); return st.now ? `<span class="badge b-up">유입 늘어나는 중 · ${st.days}일째</span>` : `<span class="badge">유입 둔화 · ${st.days}일째</span>`; })() : ""}</h2>${t.flow_cum || t.vp_hist ? periodBar("t", tfUnit, tfRange) : ""}</div>
     ${t.flow_cum ? `<div class="legend"><span><i style="background:${TF.inBand.replace(".08", ".25")};width:12px;height:10px"></i>유입 늘어나는 구간 (누계 &gt; <span class="tf-ma">${D.settings.theme.flow_ma_days || 20}일</span> 평균)</span><span><b style="color:${CH.upT}">▲</b> 유입 전환</span><span><i style="background:${TF.flow}"></i>순매수 누계</span>${t.flow_cum_ma ? `<span><i style="background:repeating-linear-gradient(90deg,${TF.ma} 0 5px,transparent 5px 8px)"></i>누계 <span class="tf-ma">${D.settings.theme.flow_ma_days || 20}일</span> 이동평균</span>` : ""}${t.price_pct ? `<span><i style="background:${CH.up};width:7px;height:12px"></i><i style="background:${CH.down};width:7px;height:12px"></i>테마 주가 봉</span>` : ""}</div>
-    <div id="tflow"></div><span class="muted" id="tflow-sum"></span>` : t.vp_hist ? `<div class="legend"><span><i style="background:${CH.up};width:7px;height:12px"></i><i style="background:${CH.down};width:7px;height:12px"></i>테마 주가 봉</span><span><i style="background:${TV.bar};width:12px;height:10px"></i>하루 거래대금</span><span><i style="background:${TV.a20}"></i>20일 평균</span><span><i style="background:repeating-linear-gradient(90deg,${TV.a60} 0 5px,transparent 5px 8px)"></i>60일 평균</span></div>
-    <div id="tvalue"></div><span class="muted">주식이 아닌 자산을 담은 테마라 외국인·기관 순매수 자료가 없습니다. 대신 <b>거래대금 지속 · 4주 초과수익 · ${t.n_criteria === 3 && t.etf_codes.length === 1 ? "ETF가 20일선 위인지" : "종목 확산"}</b> ${t.n_criteria}가지를 모두 통과해야 '유입'으로 봅니다. 위 차트는 그중 거래대금(20일 평균 ÷ 60일 평균 ${D.settings.theme.value_ratio_min}배 이상 + 주간 거래대금이 ${D.settings.theme.value_weeks_min}주 연속 평소 이상)과 주가 흐름을 보여줍니다.</span>` : empty("이 테마는 순매수 자료가 없습니다.")}
+    <div id="tflow"></div><span class="muted" id="tflow-sum"></span>` : t.vp_hist ? `<div class="legend"><span><i style="background:${CH.up};width:7px;height:12px"></i><i style="background:${CH.down};width:7px;height:12px"></i>주가 봉</span><span><i style="background:${TV.bar};width:12px;height:10px"></i>거래대금</span><span><i style="background:${TV.a20}"></i>20<span class="tv-u">일</span> 평균</span><span><i style="background:repeating-linear-gradient(90deg,${TV.a60} 0 5px,transparent 5px 8px)"></i>60<span class="tv-u">일</span> 평균</span></div>
+    <div id="tvalue"></div><span class="muted" id="tvalue-sum"></span><span class="muted" style="display:block;margin-top:8px">주식이 아닌 자산을 담은 테마라 외국인·기관 순매수 자료가 없습니다. 대신 <b>거래대금 지속 · 4주 초과수익 · ${t.n_criteria === 3 && t.etf_codes.length === 1 ? "ETF가 20일선 위인지" : "종목 확산"}</b> ${t.n_criteria}가지를 모두 통과해야 '유입'으로 봅니다. 위 차트는 그중 거래대금(20일 평균 ÷ 60일 평균 ${D.settings.theme.value_ratio_min}배 이상 + 주간 거래대금이 ${D.settings.theme.value_weeks_min}주 연속 평소 이상)과 주가 흐름을 보여줍니다.</span>` : empty("이 테마는 순매수 자료가 없습니다.")}
     ${(t.top_stocks || []).length ? `<span class="muted">주요 구성종목: ${t.top_stocks.map((x) => esc(x.name)).join(", ")}</span>` : ""}</section>` : ""}
   <section class="card"><div class="card-head"><h2>이 테마의 ETF ${etfs.length}개 ${help("flow/etf")}</h2><span class="muted">행을 누르면 가격 차트</span></div>
     <div class="tbl"><table><thead><tr><th>ETF</th><th>시가총액</th><th>종가 · 1일</th><th>60일</th><th>판정 · 신호</th><th>이격도${D.settings.signal.disparity_ma}</th><th>RSI</th><th></th></tr></thead>
@@ -604,11 +604,10 @@ function themeDetail(name) {
     drawThemeNow();
   }));
   drawThemeNow();
-  const tv = document.getElementById("tvalue"); if (tv && t.vp_hist) drawThemeValue(tv, t.vp_hist);
-  if (t && t.flow_cum && themeHist === null) {
+  if (t && (t.flow_cum || t.vp_hist) && themeHist === null) {
     themeHist = false;   // 받는 중
     fetch(`data/theme_flow.json?v=${encodeURIComponent(D.kr_updated || "")}`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
-      .then((h) => { themeHist = h || {}; if (document.getElementById("tflow")) drawThemeNow(); });
+      .then((h) => { themeHist = h || {}; if (document.getElementById("tflow") || document.getElementById("tvalue")) drawThemeNow(); });
   }
 }
 // 테마 순매수 흐름: 일/주/월 · 기간 선택. 누계는 고른 기간 시작 전 봉 = 0, 테마 주가는 그 봉 종가 = 0%
@@ -646,7 +645,17 @@ function themeWindow(t, h0, months, unit) {
   return out;
 }
 function drawThemeNow() {
-  const tf = document.getElementById("tflow"), t = themeBase;
+  const tv = document.getElementById("tvalue"), t = themeBase;
+  if (tv && t && t.vp_hist) {      // 순매수 없는 테마(금 등): 거래대금 · 주가 봉
+    const full = themeHist && themeHist[t.theme] && themeHist[t.theme].kind === "value" ? themeHist[t.theme] : null;
+    const w = themeValueWin(full || t.vp_hist, tfRange, tfUnit);
+    document.querySelectorAll(".tv-u").forEach((x) => { x.textContent = w.word; });
+    drawThemeValue(tv, w);
+    const sm = document.getElementById("tvalue-sum");
+    if (sm && w.d.length) sm.innerHTML = `${w.d[0]} ~ ${w.d[w.d.length - 1]} · 테마 주가 ${pct(w.p[w.p.length - 1][3], 2)}${full ? "" : " · 최근 자료만 (전체 이력 불러오는 중)"}`;
+    return;
+  }
+  const tf = document.getElementById("tflow");
   if (!tf || !t) return;
   const h = themeHist && themeHist[t.theme];
   themeData = h && h.d.length > 1 ? themeWindow(t, h, tfRange, tfUnit) : t;
@@ -701,8 +710,16 @@ function etfDetail(code) {
   chartData = null;
   fetch(`data/etf/${encodeURIComponent(code)}.json?v=${encodeURIComponent(D.kr_updated || "")}`)
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((c) => { if (!location.hash.endsWith(code)) return; chartData = c; drawEtfNow(); })
+    .then((c) => { if (!location.hash.endsWith(code)) return; chartData = withObv(c); drawEtfNow(); })
     .catch(() => { const el = document.getElementById("chart"); if (el) el.innerHTML = empty("차트 자료가 아직 없습니다. 다음 국내 갱신 뒤에 표시됩니다."); });
+}
+// 구성종목 순매수가 없는 ETF(금·해외 등): 가격·거래대금으로 만든 자금흐름 추정(OBV 방식) — 오른 날 +거래대금, 내린 날 −거래대금
+function withObv(c) {
+  if ((c.flow || []).some((v) => v !== null && v !== undefined) || !(c.close || []).length) return c;
+  const cl = c.close, v = c.value || [];
+  c.flow = cl.map((x, i) => (i === 0 || x === null || cl[i - 1] === null || v[i] === null || v[i] === undefined ? null : x > cl[i - 1] ? v[i] : x < cl[i - 1] ? -v[i] : 0));
+  c.flow_obv = true;
+  return c;
 }
 // 개별 ETF 차트: 일봉은 신호·보조지표 포함 전체 차트, 주봉·월봉은 캔들 · 20/60/120봉 이동평균 · 거래대금만
 function drawEtfNow() {
@@ -724,7 +741,7 @@ window.addEventListener("resize", () => {
   if (el && chartData) drawEtfNow();
   const zc = document.getElementById("zchart");
   if (zc) drawZoomNow();
-  if (document.getElementById("tflow")) drawThemeNow();
+  if (document.getElementById("tflow") || document.getElementById("tvalue")) drawThemeNow();
 });
 document.addEventListener("click", (ev) => {
   const zt = ev.target.closest("[data-zoom]");

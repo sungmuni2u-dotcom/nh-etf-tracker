@@ -65,6 +65,10 @@ def build() -> dict:
         fh = t.pop("flow_hist", None)
         if fh:
             flow_hist[t["theme"]] = fh
+        vh = t.pop("vp_hist", None)      # 순매수 없는 테마(금 등): 전체는 theme_flow.json, 화면 첫 표시용 최근 130일만 여기에
+        if vh:
+            flow_hist[t["theme"]] = {**vh, "kind": "value"}
+            t["vp_hist"] = {k: vh[k][-130:] for k in ("d", "v", "p")}
         fdd = t.pop("flow_daily", None) or {}
         allf = list(fdd.values())
         fd = allf[-n:]
