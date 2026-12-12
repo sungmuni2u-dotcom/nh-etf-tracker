@@ -125,8 +125,23 @@ def build() -> dict:
         return n
 
     # 테마 뉴스는 테마마다 최근 25건까지 (한 테마가 전체를 차지하지 않게)
+    # 관련성: 제목에 테마 이름 조각·검색어·주요 구성종목·관련 단어가 하나도 없으면 숨김 (검색 결과에 섞인 무관 기사 제거)
+    extra = (markets().get("news") or {}).get("theme_extra_keywords", {})
+    rel_stop = {"투자", "수출", "판매", "발사", "소비", "인프라", "헬스케어", "소프트웨어", "기타", "ETF"}
+    rel_kw = {}
+    for t in themes:
+        ws = set(t["theme"].split("·")) | {w for q in queries.get(t["theme"], []) for w in q.split()}
+        ws |= set(extra.get(t["theme"], [])) | {x["name"] for x in (t.get("top_stocks") or [])}
+        rel_kw[t["theme"]] = {w.lower() for w in ws if len(w) >= 2 and w not in rel_stop}
+
+    def relevant(n):
+        ws = rel_kw.get(n["theme"])
+        return not ws or any(w in n.get("title", "").lower() for w in ws)
+
     per, picked = {}, []
     for n in nw.get("themes", []):
+        if not relevant(n):
+            continue
         if per.get(n["theme"], 0) < 25:
             per[n["theme"]] = per.get(n["theme"], 0) + 1
             picked.append(n)
