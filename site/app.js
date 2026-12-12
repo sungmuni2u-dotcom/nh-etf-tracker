@@ -824,8 +824,15 @@ function route() {
   else if (page === "etf") etfDetail(arg);
   else if (page === "guide" && k.includes("/")) guidePage(arg);
   else (pages[k] || home)();
-  window.scrollTo(0, 0);
+  toTop();
 }
+// 화면을 바꾸면 맨 위부터: 브라우저가 예전 스크롤 위치를 늦게 되살리거나(차트가 늦게 그려질 때) 끌어내리는 것을
+// 잠깐(0.8초) 동안 막는다. 그사이 사용자가 직접 스크롤하면 바로 풀어 준다.
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+let topUntil = 0;
+function toTop() { window.scrollTo(0, 0); topUntil = performance.now() + 800; }
+window.addEventListener("scroll", () => { if (performance.now() < topUntil && window.scrollY > 0) window.scrollTo(0, 0); }, { passive: true });
+["wheel", "touchstart", "keydown", "mousedown"].forEach((t) => window.addEventListener(t, () => { topUntil = 0; }, { passive: true }));
 
 fetch("data/latest.json", { cache: "no-store" })
   .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })

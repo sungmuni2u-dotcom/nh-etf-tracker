@@ -19,7 +19,7 @@ a{color:var(--brand-ink);text-decoration:none}a:hover{text-decoration:underline}
 .top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
 .top-in{max-width:1360px;margin:0 auto;padding:12px 20px 0;display:flex;flex-direction:column;gap:8px}
 .top-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{display:flex;gap:10px;align-items:center;font-weight:800;font-size:18px;letter-spacing:-.03em;color:var(--ink)}
+.brand{display:flex;gap:10px;align-items:center;font-weight:800;font-size:18px;letter-spacing:-.03em;color:var(--ink);text-decoration:none;cursor:pointer}a.brand:hover{color:var(--ink);opacity:.85}
 .logo{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#4593FC 0%,#1B64DA 100%);display:inline-flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 4px 10px rgba(49,130,246,.35)}
 .logo svg{width:18px;height:18px}
 .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--sub)}
@@ -353,3 +353,4 @@ h1,h2,h3{text-wrap-style:balance}
 #tetfs{scroll-margin-top:120px}
 @media (max-width:640px){#tetfs{scroll-margin-top:185px}.filters.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.filters.chips a.chip{white-space:nowrap}}
 @media (max-width:640px){.grid2.gaux{grid-template-columns:1fr}}
+a.brand,a.brand:hover{text-decoration:none}
