@@ -54,21 +54,25 @@ def _col(df: pd.DataFrame, *names: str) -> str | None:
 
 
 def etf_ohlcv(code: str, start, end) -> pd.DataFrame:
-    df = stock().get_etf_ohlcv_by_date(ymd(start), ymd(end), code)
-    if df is None or df.empty:
+    """ETF 일별 시세 + NAV + 상장좌수 (KRX [13103] 개별종목 시세 추이, 요청 1번)."""
+    stock()  # 로그인
+    from pykrx.website.krx.etx.core import 개별종목시세_ETF
+    from pykrx.website.krx.etx.ticker import get_etx_isin
+
+    df = 개별종목시세_ETF().fetch(ymd(start), ymd(end), get_etx_isin(code))
+    if df is None or df.empty or "TRD_DD" not in df:
         return pd.DataFrame()
+    num = lambda c: pd.to_numeric(df[c].astype(str).str.replace(",", ""), errors="coerce") if c in df else float("nan")  # noqa: E731
     out = pd.DataFrame({
-        "date": pd.to_datetime(df.index),
+        "date": pd.to_datetime(df["TRD_DD"].astype(str).str.replace("/", "-")),
         "code": code,
-        "open": df[_col(df, "시가")].astype(float).to_numpy(),
-        "high": df[_col(df, "고가")].astype(float).to_numpy(),
-        "low": df[_col(df, "저가")].astype(float).to_numpy(),
-        "close": df[_col(df, "종가")].astype(float).to_numpy(),
-        "volume": df[_col(df, "거래량")].astype(float).to_numpy(),
-        "value": df[_col(df, "거래대금")].astype(float).to_numpy(),
+        "open": num("TDD_OPNPRC"), "high": num("TDD_HGPRC"), "low": num("TDD_LWPRC"), "close": num("TDD_CLSPRC"),
+        "volume": num("ACC_TRDVOL"), "value": num("ACC_TRDVAL"), "nav": num("LST_NAV"),
+        "shares": num("LIST_SHRS"),
     })
-    nav = _col(df, "NAV")
-    out["nav"] = df[nav].astype(float).to_numpy() if nav else float("nan")
+    out = out.dropna(subset=["close"]).sort_values("date").reset_index(drop=True)
+    for c in ("open", "high", "low", "close", "volume", "value", "nav", "shares"):
+        out[c] = out[c].astype(float)
     return out
 
 

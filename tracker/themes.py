@@ -75,6 +75,7 @@ def theme_series(
     bench_ovs: pd.Series,
     cfg: dict,
     etf_ohlc: dict | None = None,
+    etf_cr: pd.DataFrame | None = None,
 ) -> dict | None:
     """테마 하나의 지표 시계열과 최신 판정."""
     t = cfg["theme"]
@@ -119,6 +120,18 @@ def theme_series(
         flow = flow_5d = flow_amt = None
         flow_available = False
         basis = "ETF"
+        # 주식이 아닌 ETF(금 등)·해외 ETF: 상장좌수 변화 × NAV = 설정·환매 자금을 자금흐름으로 쓴다
+        if etf_cr is not None and not etf_cr.empty:
+            cr = etf_cr.reindex(index=idx, columns=codes)
+            have = cr.notna().any(axis=1)
+            if have.sum() >= 5:
+                fl = cr.fillna(0).sum(axis=1).where(have)
+                fl_sum = fl.rolling(t["flow_days"], min_periods=5).sum()
+                val_sum = value.rolling(t["flow_days"], min_periods=5).sum()
+                flow = fl_sum / val_sum.replace(0, np.nan) * 100
+                flow_5d = fl.rolling(5, min_periods=3).sum()
+                flow_amt = fl_sum
+                flow_available = True
 
     value = value.dropna()
     if len(value) < 61:
@@ -174,6 +187,7 @@ def theme_series(
     return {
         "theme": theme,
         "basis": basis,
+        "flow_src": "stock" if use_stocks else ("cr" if flow_available else None),
         "region": "국내" if region_dom else "해외",
         "etf_codes": codes,
         "n_stocks": len(stocks) if use_stocks else 0,
@@ -200,7 +214,8 @@ def theme_series(
         # 테마 화면 기간 선택용: 순매수 자료가 있는 모든 날의 하루 순매수(원)와 테마 주가 봉 (저장 전 별도 파일로 뺀다)
         # 순매수 자료가 없는 테마(금 등): 거래대금 · 20/60일 평균 · 테마 주가 봉 (최근 60일)
         "vp_hist": None if flow_available else _value_hist(value, etf_close[er_codes], etf_ohlc),
-        "flow_hist": _flow_hist(flow_net, list(stocks) if use_stocks else [], etf_close[er_codes], etf_ohlc) if flow_available else None,
+        "flow_hist": (_flow_hist(flow_net, list(stocks), etf_close[er_codes], etf_ohlc) if use_stocks
+                      else _series_hist(fl, etf_close[er_codes], etf_ohlc)) if flow_available else None,
     }
 
 
@@ -215,6 +230,18 @@ def _value_hist(value: pd.Series, close: pd.DataFrame, ohlc: dict | None) -> dic
     return {"d": [d.strftime("%Y-%m-%d") for d in value.index],
             "v": [round(float(x) / 1e8, 1) for x in value],
             "p": [[round(float(r[k]) * 100, 3) for k in ("o", "h", "l", "c")] for _, r in px.iterrows()]}
+
+
+def _series_hist(f: pd.Series, close: pd.DataFrame, ohlc: dict | None) -> dict | None:
+    """하루 자금흐름(원) 시리즈 → 기간 선택용 이력 (자료 있는 날만)."""
+    f = f.dropna()
+    f = f[f.index.isin(close.index)]
+    if len(f) < 2:
+        return None
+    px = _theme_price(close.reindex(f.index), ohlc)
+    return {"d": [d.strftime("%Y-%m-%d") for d in f.index],
+            "f": [round(float(x) / 1e8, 1) for x in f],
+            "p": [[round(float(r[k]) * 100, 3) for k in ("o", "h", "l", "c")] for _, r in px.iterrows()] if len(px) == len(f) else None}
 
 
 def _flow_hist(flow_net: pd.DataFrame, tick: list, close: pd.DataFrame, ohlc: dict | None) -> dict | None:

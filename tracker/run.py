@@ -73,6 +73,11 @@ def collect_kr(cfg, mk, uni, errors):
     ohlc_ok = set()
     if not prices.empty and "open" in prices:
         ohlc_ok = set(prices.groupby("code")["open"].apply(lambda s: s.notna().all()).loc[lambda s: s].index)
+    # 상장좌수(설정·환매 추적용)가 없던 예전 자료도 처음부터 다시 받는다
+    if not prices.empty and "shares" in prices:
+        ohlc_ok &= set(prices.groupby("code")["shares"].apply(lambda s: s.notna().mean() > 0.9).loc[lambda s: s].index)
+    elif not prices.empty:
+        ohlc_ok = set()
     codes = sorted({u["code"] for u in uni} | {bench, mk["benchmarks"]["overseas"]})
     # 보관 기간을 늘리면(예: 주봉·월봉용 5년) 종목마다 한 번만 처음부터 다시 받는다
     bf_file = HISTORY / "etf_backfill.json"
@@ -218,6 +223,13 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
     etf_value = prices.pivot_table(index="date", columns="code", values="value").sort_index()
     ohlc = {k: prices.pivot_table(index="date", columns="code", values=k).sort_index()
             for k in ("open", "high", "low") if k in prices}
+    # ETF 설정·환매 자금(원) = 상장좌수 변화 × NAV(없으면 종가). 좌수 자료가 없는 날은 비워 둔다
+    etf_cr = pd.DataFrame()
+    if "shares" in prices and prices["shares"].notna().any():
+        sh = prices.pivot_table(index="date", columns="code", values="shares").sort_index()
+        nav = prices.pivot_table(index="date", columns="code", values="nav").sort_index() if "nav" in prices else pd.DataFrame()
+        px = nav.reindex_like(sh).where(lambda x: x > 0).fillna(etf_close.reindex_like(sh)) if not nav.empty else etf_close.reindex_like(sh)
+        etf_cr = sh.diff() * px
     if not stocks.empty:
         stock_close = stocks.pivot_table(index="date", columns="ticker", values="close").sort_index()
         stock_value = stocks.pivot_table(index="date", columns="ticker", values="value").sort_index()
@@ -247,7 +259,7 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
         try:
             r = themes.theme_series(theme=t, etfs=etfs, etf_close=etf_close, etf_value=etf_value, pdf=pdf,
                                     stock_close=stock_close, stock_value=stock_value, flow_net=flow_net,
-                                    bench_dom=bench_dom, bench_ovs=bench_ovs, cfg=cfg, etf_ohlc=ohlc)
+                                    bench_dom=bench_dom, bench_ovs=bench_ovs, cfg=cfg, etf_ohlc=ohlc, etf_cr=etf_cr)
         except Exception as e:  # noqa: BLE001
             log.exception("테마 계산 실패 %s", t)
             r = None
@@ -283,7 +295,11 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
             if u["code"] in tbl:
                 ind[k] = tbl[u["code"]].reindex(ind.index)
         gaps[u["code"]] = ind["high_gap"]
-        write_etf_chart(u, ind, sc, theme_ev, etf_flow(u["code"], pdf, flow_net))
+        fl = etf_flow(u["code"], pdf, flow_net)
+        fl_kind = "stock"
+        if fl is None and u["code"] in etf_cr and etf_cr[u["code"]].notna().sum() >= 5:   # 금·해외 등: 설정·환매
+            fl, fl_kind = etf_cr[u["code"]].dropna(), "cr"
+        write_etf_chart(u, ind, sc, theme_ev, fl, flow_kind=fl_kind)
         st = [theme_status.get(t) for t in u["themes"] if t in theme_status]
         etf_rows.append({
             "code": u["code"], "name": u["name"], "region": u["region"], "grade": u["risk_grade"],
@@ -430,7 +446,7 @@ def etf_flow(code: str, pdf: pd.DataFrame, flow_net: pd.DataFrame) -> pd.Series 
 
 
 def write_etf_chart(u: dict, ind: pd.DataFrame, sc: dict, theme_ev: dict | None = None, flow: pd.Series | None = None,
-                    days: int | None = None) -> None:
+                    days: int | None = None, flow_kind: str = "stock") -> None:
     """ETF 상세 화면용 차트 데이터 (site/data/etf/코드.json). 보관 기간 전체(약 5년): 화면에서 기간·일/주/월을 고른다."""
     ev = indicators.events(ind, sc)
     tail = ind.iloc[-days:] if days else ind
@@ -472,6 +488,7 @@ def write_etf_chart(u: dict, ind: pd.DataFrame, sc: dict, theme_ev: dict | None 
     if flow is not None and len(flow):
         fl = flow.reindex(tail.index)
         out["flow"] = [None if pd.isna(x) else round(float(x) / 1e8, 1) for x in fl]
+        out["flow_kind"] = flow_kind
     path = SITE_DATA / "etf" / f"{u['code']}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

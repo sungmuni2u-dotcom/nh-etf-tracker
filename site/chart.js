@@ -84,7 +84,9 @@ function drawEtfChart(el, c, n) {
   const panels = [
     { key: "price", h: 250, title: "" },
     { key: "value", h: 56, title: "거래대금 (억원)" },
-    ...(hasFl ? [c.flow_obv
+    ...(hasFl ? [c.flow_kind === "cr"
+      ? { key: "flow", h: 104, short: "설정·환매 누계 (억원) · 빨강 = 유입 늘어나는 중", title: "설정·환매 누계 (상장좌수 증감 × NAV · 억원, 늘면 새 돈 유입) · 빨강 = 누계가 20일 평균 위 (유입 늘어나는 중)" }
+      : c.flow_obv
       ? { key: "flow", h: 104, short: "거래대금 방향 누계 (OBV 방식 · 억원) · 빨강 = 유입 늘어나는 중", title: "거래대금 방향 누계 (OBV 방식: 오른 날 +거래대금 · 내린 날 −거래대금 · 억원, 순매수 자료가 없어 대신 추정) · 빨강 = 누계가 20일 평균 위" }
       : { key: "flow", h: 104, short: "구성종목 순매수 누계 (억원) · 빨강 = 유입 늘어나는 중", title: "구성종목 순매수 누계 (외국인+기관, 이 ETF 비중 반영 · 억원) · 빨강 = 누계가 20일 평균 위 (유입 늘어나는 중)" }] : []),
     ...((c.high_gap || []).length ? [{ key: "gap", h: 80, short: "250일 고점 대비 (%) · 0 = 신고가", title: "250일 고점 대비 (%) · 0에 가까워질수록 신고가 근처, 선이 올라가면 괴리가 줄어드는 중(수렴)" }] : []),
@@ -367,7 +369,7 @@ function drawEtfChart(el, c, n) {
       ${one("250일 고점", `${fmtN(d.high250[i], 2)}`, CH.high, " mx")}
       ${has(d.gap[i]) ? one("250일 고점 대비", `<b>${fmtN(d.gap[i], 1)}%</b>${i >= 20 && has(d.gap[i - 20]) ? ` <span class="faint">(20일 전 ${fmtN(d.gap[i - 20], 1)}%)</span>` : ""}`) : ""}
       ${one("거래대금", `${fmtN(d.value[i], 1)}억`, null, " mx")}
-      ${hasFl && flC[i] !== null ? one(c.flow_obv ? "거래대금 방향 (하루)" : "순매수 (하루)", `<span class="${cl(flD[i])}">${flD[i] > 0 ? "+" : ""}${fmtN(flD[i], 1)}억</span>`) + one(c.flow_obv ? "방향 누계 / 20일 평균" : "순매수 (누계 / 20일 평균)", `${fmtN(flC[i], 0)} / ${fmtN(flM[i], 0)}억${flOn[i] ? ' <span class="up">· 유입 늘어나는 중</span>' : ""}`, null, " mx") : ""}
+      ${hasFl && flC[i] !== null ? one(c.flow_kind === "cr" ? "설정·환매 (하루)" : c.flow_obv ? "거래대금 방향 (하루)" : "순매수 (하루)", `<span class="${cl(flD[i])}">${flD[i] > 0 ? "+" : ""}${fmtN(flD[i], 1)}억</span>`) + one(c.flow_kind === "cr" ? "설정·환매 (누계 / 20일 평균)" : c.flow_obv ? "방향 누계 / 20일 평균" : "순매수 (누계 / 20일 평균)", `${fmtN(flC[i], 0)} / ${fmtN(flM[i], 0)}억${flOn[i] ? ' <span class="up">· 유입 늘어나는 중</span>' : ""}`, null, " mx") : ""}
       <span class="hr"></span>
       ${one(`이격도 기준 (${c.ma_long}일선)`, fmtN(d.mal[i], 2), null, " mx")}
       ${one(`이격도`, `${fmtN(d.disp[i], 1)} <span class="faint">/ 저항 ${fmtN(lvl[i], 1)}${sup ? ` · 지지 ${fmtN(sup[i], 1)}` : ""}</span>`)}
@@ -447,7 +449,8 @@ function drawThemeFlow(el, t) {
     });
   }
   // ③ 아래 칸: 순매수 누계 · 20일 평균 · 사이 채움
-  ttl(FP, W < 640 ? "외국인·기관 순매수 누계 (억원) · 빨강 = 유입 늘어나는 중" : `외국인·기관 순매수 누계 (억원) · 빨강 = 누계가 ${t.flow_ma_days || 20}${t.ma_word || "일"} 평균 위 (유입 늘어나는 중)`);
+  const fnm = t.flow_src === "cr" ? "설정·환매 누계" : "외국인·기관 순매수 누계";
+  ttl(FP, W < 640 ? `${fnm} (억원) · 빨강 = 유입 늘어나는 중` : `${fnm}${t.flow_src === "cr" ? " (상장좌수 증감 × NAV" + ", 억원)" : " (억원)"} · 빨강 = 누계가 ${t.flow_ma_days || 20}${t.ma_word || "일"} 평균 위 (유입 늘어나는 중)`);
   axis(FP, flo, fhi, fy, (v) => `${fmtN(v)}억`);
   parts.push(`<line x1="${PL}" x2="${W - PR}" y1="${fy(0).toFixed(1)}" y2="${fy(0).toFixed(1)}" stroke="#9AA3B2" stroke-dasharray="3 3"/>`);
   if (hasM) for (let i = 0; i < len - 1; i++) {
@@ -495,7 +498,7 @@ function drawThemeFlow(el, t) {
     crossY(yh, evt.clientY - r.top, PP.top, FP.top + FP.h);
     const p = hasP ? ohlc[i] : null;
     tip.innerHTML = `<b>${dates[i] || ""}</b> ${st.on[i] ? '<span class="up">유입 늘어나는 중</span>' : ""}
-      <div class="r"><span><i style="background:${TF.flow}"></i>순매수 누계</span><span class="${cls(f[i])}">${sg(f[i], 0)}억</span></div>
+      <div class="r"><span><i style="background:${TF.flow}"></i>${t.flow_src === "cr" ? "설정·환매 누계" : "순매수 누계"}</span><span class="${cls(f[i])}">${sg(f[i], 0)}억</span></div>
       ${hasM ? `<div class="r"><span><i style="background:${TF.ma}"></i>누계 ${t.flow_ma_days || 20}${t.ma_word || "일"} 평균</span><span>${sg(fm[i], 0)}억</span></div>` : ""}
       ${p ? `<div class="r mw"><span>테마 시가 · 종가</span><span>${sg(p[0], 2)}% · <span class="${cls(p[3])}">${sg(p[3], 2)}%</span></span></div>
       <div class="r mw"><span>테마 고가 · 저가</span><span>${sg(p[1], 2)}% · ${sg(p[2], 2)}%</span></div>` : ""}`;
