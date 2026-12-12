@@ -556,6 +556,12 @@ def main(mode: str) -> int:
             if _kr_current(read_json(KR_FILE)):
                 # 주말·늦게 도착한 예약 실행 등: 최근 거래일 자료는 이미 있으므로 화면에 실패로 띄우지 않음
                 warnings.append(f"국내 재수집 실패(최근 거래일 자료는 이미 있음): {e}")
+                # 테마 분류 등 설정 변경은 저장된 자료로 다시 계산해 반영
+                try:
+                    data = tuple(store.load(k) for k in ("etf_prices", "pdf", "stocks", "flows"))
+                    write_json(KR_FILE, analyze_kr(cfg, mk, uni, *data, read_json(GL_FILE)))
+                except Exception:  # noqa: BLE001
+                    log.exception("저장 자료로 국내 재계산 실패")
             else:
                 errors.append(f"국내 수집 실패: {e}")
                 ok = False
