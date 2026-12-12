@@ -6,11 +6,10 @@
   "warnings": []
  },
  "kr": {
-  "time": "2026-12-12 13:29",
+  "time": "2026-12-12 18:58",
   "ok": true,
   "errors": [],
   "warnings": [
-   "국내 재수집 실패(최근 거래일 자료는 이미 있음): HTTPSConnectionPool(host='data.krx.co.kr', port=443): Read timed out. (read timeout=15)",
    "시황 AI 해설을 만들지 못해 이전 해설(또는 규칙 문장)을 표시"
   ]
  },
