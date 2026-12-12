@@ -333,3 +333,22 @@ table.att td.wrap{min-width:0}table.att td,table.att th{padding-left:6px;padding
 /* 줄바꿈 때 마지막 줄에 한두 글자만 남지 않게 (전체) */
 p,.muted,.faint,li,td.wrap,.gbody{text-wrap-style:pretty}
 h1,h2,h3{text-wrap-style:balance}
+/* 테마 살펴보기 흐름 (뉴스 → 자금흐름 → ETF 신호 → 차트) */
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin:4px 0 14px}
+.steps .step{display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 6px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink2);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.steps a.step:hover{background:var(--brand-bg);border-color:var(--brand-bg)}
+.steps .step i{font-style:normal;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--gray-bg);color:var(--gray-ink);font-size:12.5px}
+.steps .step.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.steps .step.on i{background:#fff;color:var(--brand)}
+.steps .step.dim{color:var(--faint);background:transparent}
+.steps .sarr{color:var(--faint);font-weight:700}
+.filters a.chip{font-size:14px;font-weight:600;padding:7px 13px;border-radius:999px;background:var(--gray-bg);color:var(--gray-ink);text-decoration:none}
+.filters a.chip:hover{background:#E5E8EB}
+.filters a.chip.on{background:var(--ink);color:#fff}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+.btns .btn{flex:1 1 180px;text-align:center;padding:10px 14px;border-radius:12px;background:var(--brand);color:#fff;font-weight:700;text-decoration:none}
+.btns .btn+.btn{background:var(--brand-bg);color:var(--brand-ink)}
+.btns .btn:hover{filter:brightness(.95)}
+@media (max-width:640px){.steps .step{font-size:13px;padding:5px 10px 5px 5px}.steps .step i{width:20px;height:20px}}
+#tetfs{scroll-margin-top:120px}
+@media (max-width:640px){#tetfs{scroll-margin-top:185px}.filters.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.filters.chips a.chip{white-space:nowrap}}

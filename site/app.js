@@ -449,7 +449,7 @@ function globalPage() {
 const newsTitle = (x) => (x.title_ko ? `<span title="${esc(x.title)}">${esc(x.title_ko)}</span> <span class="badge" style="font-size:12px;padding:1px 6px">번역</span>` : esc(x.title));
 function newsBlock(limit, more) {
   const n = D.news || {};
-  const rows = (n.themes || []).slice(0, limit).map((x) => `<tr><td>${esc((x.time || "").slice(5))}</td><td>${esc(x.theme)}</td><td class="wrap"><a href="${safeUrl(x.link)}" target="_blank" rel="noopener noreferrer">${newsTitle(x)}</a> <span class="muted">${esc(x.source)}</span></td><td>${x.nh_etfs}개</td><td>${x.after && x.after.d1 !== undefined ? pct(x.after.d1) : "–"} / ${x.after && x.after.w1 !== undefined ? pct(x.after.w1) : "–"}</td></tr>`).join("");
+  const rows = (n.themes || []).slice(0, limit).map((x) => `<tr><td>${esc((x.time || "").slice(5))}</td><td><a href="#news/${encodeURIComponent(x.theme)}">${esc(x.theme)}</a></td><td class="wrap"><a href="${safeUrl(x.link)}" target="_blank" rel="noopener noreferrer">${newsTitle(x)}</a> <span class="muted">${esc(x.source)}</span></td><td>${x.nh_etfs}개</td><td>${x.after && x.after.d1 !== undefined ? pct(x.after.d1) : "–"} / ${x.after && x.after.w1 !== undefined ? pct(x.after.w1) : "–"}</td></tr>`).join("");
   return `<section class="card"><div class="card-head"><h2>돈의 흐름 관련 뉴스 ${help("menus/news")}</h2>${more ? '<a href="#news" class="muted">뉴스 전체 보기 ›</a>' : ""}</div><span class="muted">테마 키워드 기준 · 제목과 링크만 · 오른쪽은 뉴스가 나온 뒤 그 테마 ETF 거래대금이 평소(뉴스 직전 20거래일 평균)보다 얼마나 늘었나·줄었나입니다. 1일 = 뉴스 뒤 첫 거래일, 1주 = 첫 5거래일 평균. 장 마감(15:30) 뒤 기사는 다음 거래일부터 세며, 아직 거래일이 오지 않았으면 –로 표시합니다</span>
   <div class="tbl"><table><thead><tr><th>시각</th><th>테마</th><th>제목 (출처)</th><th>관련 ETF</th><th>뉴스 뒤 거래대금 <span class="faint">1일 / 1주</span></th></tr></thead><tbody>${rows || `<tr><td colspan="5">${empty("뉴스 수집 전")}</td></tr>`}</tbody></table></div></section>`;
 }
@@ -480,13 +480,44 @@ function attentionCard() {
     .sort((a, b) => (ord[a[1].level] - ord[b[1].level]) || ((b[1].ratio || 0) - (a[1].ratio || 0)) || ((b[1].recent || 0) - (a[1].recent || 0)))
     .map(([th, a]) => { const today = a.v && a.v.length ? a.v[a.v.length - 1] : 0;
       const info = a.recent === null ? `오늘 ${today}건 (수집 중)` : `최근 ${num(a.recent, 1)}건 · 평소 ${a.base === null ? "–" : num(a.base, 1) + "건"}${a.ratio === null ? ` · 기준 ${a.base_n}/${a.min_base}일` : ""}`;
-      return `<div class="att-c clickable" data-href="#theme/${encodeURIComponent(th)}"><div class="att-t"><b>${esc(th)}</b>${attBadge(th, false, true) || ""}</div><div class="att-b"><span class="muted">${info}</span>${(a.v || []).length >= 2 ? attBars(a, 84, 22) : ""}</div></div>`; }).join("");
+      return `<div class="att-c clickable" data-href="#news/${encodeURIComponent(th)}" title="${esc(th)} 관련 뉴스·발언 모아 보기"><div class="att-t"><b>${esc(th)}</b>${attBadge(th, false, true) || ""}</div><div class="att-b"><span class="muted">${info}</span>${(a.v || []).length >= 2 ? attBars(a, 84, 22) : ""}</div></div>`; }).join("");
   if (!rows) return "";
   const building = Object.values(at).some((a) => a.ratio === null);
   // 배수가 처음 나오는 날 = 시작일 + (최근 일수 + 기준 최소 일수) 일
   const firstDay = (() => { if (!c.start) return ""; const d = new Date(c.start + "T00:00:00"); d.setDate(d.getDate() + (c.recent_days || 3) + (c.min_base_days || 5)); return `${d.getMonth() + 1}월 ${d.getDate()}일`; })();
-  return `<section class="card"><h2>테마별 뉴스 관심도 ${help("menus/news")}</h2><span class="muted">테마 뉴스 기사 수를 그 테마의 평소와 비교합니다 (최근 ${c.recent_days || 3}일 하루 평균 ÷ 그 전 최대 ${c.base_days || 60}일 하루 평균, 오늘은 수집 중이라 제외). 보도량 참고값이며 매수·매도 신호가 아닙니다.${building ? ` 비교 기준이 ${c.min_base_days || 5}일 쌓이기 전에는 '기준 쌓는 중'으로 표시합니다.` : ""}</span>${building && c.start ? `<div class="gbox gtip" style="margin:0"><b>기준 쌓는 중</b>${esc(c.start.slice(5).replace("-", "월 "))}일부터 하루 기사 수를 새로 모으고 있습니다(수집 방식 개선). 평소 대비 배수는 <b>${firstDay}경</b>부터 표시됩니다. 그때까지는 오늘 모인 기사 수만 보여줍니다.</div>` : ""}
+  return `<section class="card"><h2>테마별 뉴스 관심도 ${help("menus/news")}</h2><span class="muted">테마를 누르면 그 테마 뉴스·발언을 모아 보고, 이어서 자금흐름·기술적 신호로 넘어갈 수 있습니다. 테마 뉴스 기사 수를 그 테마의 평소와 비교합니다 (최근 ${c.recent_days || 3}일 하루 평균 ÷ 그 전 최대 ${c.base_days || 60}일 하루 평균, 오늘은 수집 중이라 제외). 보도량 참고값이며 매수·매도 신호가 아닙니다.${building ? ` 비교 기준이 ${c.min_base_days || 5}일 쌓이기 전에는 '기준 쌓는 중'으로 표시합니다.` : ""}</span>${building && c.start ? `<div class="gbox gtip" style="margin:0"><b>기준 쌓는 중</b>${esc(c.start.slice(5).replace("-", "월 "))}일부터 하루 기사 수를 새로 모으고 있습니다(수집 방식 개선). 평소 대비 배수는 <b>${firstDay}경</b>부터 표시됩니다. 그때까지는 오늘 모인 기사 수만 보여줍니다.</div>` : ""}
   <div class="att-g">${rows}</div></section>`;
+}
+
+// 테마 살펴보기 흐름: ① 뉴스·발언 → ② 테마 자금흐름 → ③ ETF 기술적 신호 → ④ 개별 차트
+function flowSteps(th, cur, etfName) {
+  const e = encodeURIComponent(th);
+  const st = [["news", "뉴스·발언", `#news/${e}`], ["flow", "테마 자금흐름", `#theme/${e}`], ["etfs", "ETF 기술적 신호", `#theme/${e}/etfs`], ["chart", etfName ? `개별 차트 · ${etfName}` : "개별 차트", ""]];
+  return `<nav class="steps" aria-label="테마 살펴보기 순서">${st.map(([k, l, h], i) => {
+    const inner = `<i>${i + 1}</i>${esc(l)}`;
+    return `${i ? '<span class="sarr">›</span>' : ""}${k === cur ? `<b class="step on" aria-current="step">${inner}</b>` : h ? `<a class="step" href="${h}">${inner}</a>` : `<span class="step dim">${inner}</span>`}`;
+  }).join("")}</nav>`;
+}
+
+function newsThemePage(name) {
+  const t = (D.themes || []).find((x) => x.theme === name), a = attOf(name), e = encodeURIComponent(name);
+  const etfs = (D.etfs || []).filter((x) => (x.themes || []).includes(name));
+  const sig = etfs.filter((x) => x.verdict === "진입 신호");
+  const today = a && a.v && a.v.length ? a.v[a.v.length - 1] : null;
+  const att = a ? `<section class="card"><h2>뉴스 관심도 ${attBadge(name) || ""}</h2>
+      <div class="kv"><span>${a.ratio === null ? `오늘 ${today ?? 0}건 (수집 중) · 비교 기준 쌓는 중 (${a.base_n}/${a.min_base}일)` : `최근 하루 ${num(a.recent, 1)}건 · 평소 ${num(a.base, 1)}건`}</span>${(a.v || []).length >= 2 ? `<span>${attBars(a, 160, 32)}</span>` : ""}</div>
+      <span class="muted">보도량을 이 테마의 평소와 비교한 참고값입니다. 기사 내용(호재·악재)은 판단하지 않으니, 아래 제목을 직접 읽고 분위기를 보세요.</span></section>`
+    : `<section class="card"><h2>뉴스 관심도</h2>${empty("관심도 자료가 없습니다.")}</section>`;
+  const crit = t ? [["거래대금", t.criteria.value_trend], [t.flow_src === "cr" ? "설정·환매" : "외국인·기관", t.criteria.flow], ["초과수익", t.criteria.excess_return], [t.basis === "ETF" && (t.etf_codes || []).length === 1 ? "20일선" : "확산", t.criteria.breadth]]
+    .filter(([, v]) => v !== undefined).map(([k, v]) => `${k} ${ox(v)}`).join(" · ") : "";
+  const flow = `<section class="card" style="display:flex;flex-direction:column"><h2>다음 단계: 자금이 실제로 들어오나?</h2>
+      ${t ? `<div class="kv"><span>테마 판정</span><span>${statusBadge(t.status)} 점수 ${t.score}</span></div><div class="kv"><span>기준 통과</span><span>${crit}</span></div>` : `<div class="kv"><span>테마 판정</span><span class="muted">판정 자료 없음</span></div>`}
+      <div class="kv"><span>이 테마 ETF</span><span>${etfs.length}개${sig.length ? ` · 진입 신호 ${sig.length}개` : ""}</span></div>
+      <div class="btns"><a class="btn" href="#theme/${e}">② 테마 자금흐름 보기 ›</a><a class="btn" href="#theme/${e}/etfs">③ ETF 기술적 신호 보기 ›</a></div></section>`;
+  const names = Object.keys((D.news || {}).attention || {});
+  const chips = names.length ? `<div class="filters chips">${names.map((th) => `<a class="chip${th === name ? " on" : ""}" href="#news/${encodeURIComponent(th)}">${esc(th)}</a>`).join("")}</div>` : "";
+  $app.innerHTML = `<a href="#news" class="muted">‹ 뉴스 · 발언</a>${pageHead(`${esc(name)} 뉴스 · 발언`, "해석 없이 제목·출처·링크만")}${flowSteps(name, "news")}${chips}
+  <div class="row">${att}${flow}</div>${themeNews(name, 40, true)}`;
 }
 
 let person = "전체", personAll = false;
@@ -587,13 +618,14 @@ function themeDetail(name) {
     <td class="faint">차트 ›</td></tr>`).join("");
   $app.innerHTML = `<a href="#themes" class="muted">‹ 테마 자금흐름</a>
   <div class="page-head"><div><h1>${esc(name)}</h1><div class="muted" style="margin-top:4px">${t ? `${statusBadge(t.status)} 점수 ${t.score} · ${t.streak_days}일 연속 · ${esc(t.basis)} 기준${t.n_stocks ? " " + t.n_stocks + "종목" : ""}` : ""}</div></div></div>
+  ${flowSteps(name, "flow")}
   ${t ? `<div class="grid small">${crit.map(([k, ok, v]) => tile(`${k} ${ox(ok)}`, v, `비중 ${w[{ "거래대금 지속": "value_trend", "외국인·기관": "flow", "설정·환매": "flow", "4주 초과수익": "excess_return", "종목 확산": "breadth", "20일선": "breadth" }[k]]}%`)).join("")}</div>
   <section class="card"><div class="card-head"><h2>${t.flow_src === "cr" ? "설정·환매 자금 흐름과 테마 주가" : t.flow_cum || !t.vp_hist ? "순매수 자금 흐름과 테마 주가" : "거래대금과 테마 주가"} ${help("flow/chart")} ${t.flow_cum_ma ? (() => { const st = themeFlowState(t); return st.now ? `<span class="badge b-up">유입 늘어나는 중 · ${st.days}일째</span>` : `<span class="badge">유입 둔화 · ${st.days}일째</span>`; })() : ""}</h2>${t.flow_cum || t.vp_hist ? periodBar("t", tfUnit, tfRange) : ""}</div>
     ${t.flow_cum ? `<div class="legend"><span><i style="background:${TF.inBand.replace(".08", ".25")};width:12px;height:10px"></i>유입 늘어나는 구간 (누계 &gt; <span class="tf-ma">${D.settings.theme.flow_ma_days || 20}일</span> 평균)</span><span><b style="color:${CH.upT}">▲</b> 유입 전환</span><span><i style="background:${TF.flow}"></i>${t.flow_src === "cr" ? "설정·환매 누계" : "순매수 누계"}</span>${t.flow_cum_ma ? `<span><i style="background:repeating-linear-gradient(90deg,${TF.ma} 0 5px,transparent 5px 8px)"></i>누계 <span class="tf-ma">${D.settings.theme.flow_ma_days || 20}일</span> 이동평균</span>` : ""}${t.price_pct ? `<span><i style="background:${CH.up};width:7px;height:12px"></i><i style="background:${CH.down};width:7px;height:12px"></i>테마 주가 봉</span>` : ""}</div>
     <div id="tflow"></div><span class="muted" id="tflow-sum"></span>${t.flow_src === "cr" ? `<span class="muted" style="display:block;margin-top:8px">주식이 아닌 자산(금 등)을 담은 테마라 구성종목 순매수 대신 <b>ETF 설정·환매</b>로 자금흐름을 봅니다. 상장좌수가 늘면(설정) 새 돈이 들어온 것, 줄면(환매) 빠져나간 것이며, 금액 = 좌수 증감 × 그날 NAV입니다. 유입 판단도 이 값의 ${D.settings.theme.flow_days}일 · 5일 누적이 모두 플러스인지로 봅니다.</span>` : ""}` : t.vp_hist ? `<div class="legend"><span><i style="background:${CH.up};width:7px;height:12px"></i><i style="background:${CH.down};width:7px;height:12px"></i>주가 봉</span><span><i style="background:${TV.bar};width:12px;height:10px"></i>거래대금</span><span><i style="background:${TV.a20}"></i>20<span class="tv-u">일</span> 평균</span><span><i style="background:repeating-linear-gradient(90deg,${TV.a60} 0 5px,transparent 5px 8px)"></i>60<span class="tv-u">일</span> 평균</span></div>
     <div id="tvalue"></div><span class="muted" id="tvalue-sum"></span><span class="muted" style="display:block;margin-top:8px">주식이 아닌 자산을 담은 테마라 외국인·기관 순매수 자료가 없습니다. 대신 <b>거래대금 지속 · 4주 초과수익 · ${t.n_criteria === 3 && t.etf_codes.length === 1 ? "ETF가 20일선 위인지" : "종목 확산"}</b> ${t.n_criteria}가지를 모두 통과해야 '유입'으로 봅니다. 위 차트는 그중 거래대금(20일 평균 ÷ 60일 평균 ${D.settings.theme.value_ratio_min}배 이상 + 주간 거래대금이 ${D.settings.theme.value_weeks_min}주 연속 평소 이상)과 주가 흐름을 보여줍니다.</span>` : empty("이 테마는 순매수 자료가 없습니다.")}
     ${(t.top_stocks || []).length ? `<span class="muted">주요 구성종목: ${t.top_stocks.map((x) => esc(x.name)).join(", ")}</span>` : ""}</section>` : ""}
-  <section class="card"><div class="card-head"><h2>이 테마의 ETF ${etfs.length}개 ${help("flow/etf")}</h2><span class="muted">행을 누르면 가격 차트</span></div>
+  <section class="card" id="tetfs"><div class="card-head"><h2>③ 이 테마 ETF의 기술적 신호 · ${etfs.length}개 ${help("flow/etf")}</h2><span class="muted">행을 누르면 가격 차트</span></div>
     <div class="tbl"><table><thead><tr><th>ETF</th><th>시가총액</th><th>종가 · 1일</th><th>60일</th><th>판정 · 신호</th><th>이격도${D.settings.signal.disparity_ma}</th><th>RSI</th><th></th></tr></thead>
     <tbody>${rows || `<tr><td colspan="8">${empty("추적 대상 ETF가 없습니다.")}</td></tr>`}</tbody></table></div></section>
   ${themeNews(name)}`;
@@ -666,19 +698,19 @@ function drawThemeNow() {
 }
 
 // 테마 상세 하단: 이 테마 뉴스 + 주요 인사 발언·시장 뉴스 중 이 테마 키워드가 제목에 든 것 (해석 없이 제목·출처·링크)
-function themeNews(name) {
+function themeNews(name, lim = 15, noAtt = false) {
   const n = D.news || {};
   const link = (x) => `<a href="${safeUrl(x.link)}" target="_blank" rel="noopener noreferrer">${newsTitle(x)}</a> <span class="muted">${esc(x.source)}</span>`;
-  const tn = (n.themes || []).filter((x) => x.theme === name).slice(0, 15).map((x) =>
+  const tn = (n.themes || []).filter((x) => x.theme === name).slice(0, lim).map((x) =>
     `<div class="kv"><span class="wrap">${link(x)}</span><span class="muted" style="white-space:nowrap">${esc(x.time.slice(5))}${x.after && x.after.d1 !== undefined ? `<br>거래대금 1일 ${pct(x.after.d1)}` : ""}</span></div>`).join("");
   const rel = [...(n.people || []).map((x) => ({ ...x, tagLbl: x.person, cls: "" })), ...(n.market || []).map((x) => ({ ...x, tagLbl: x.label || "시장", cls: "" }))]
-    .filter((x) => x.themes && x.themes[name]).sort((a, b) => (b.time > a.time ? 1 : -1)).slice(0, 15).map((x) =>
+    .filter((x) => x.themes && x.themes[name]).sort((a, b) => (b.time > a.time ? 1 : -1)).slice(0, lim).map((x) =>
       `<div class="kv"><span class="wrap"><span class="badge ${x.cls}">${esc(x.tagLbl)}</span> ${link(x)} <span class="faint">· '${esc(x.themes[name])}'</span></span><span class="muted" style="white-space:nowrap">${esc(x.time.slice(5))}</span></div>`).join("");
   const kws = ((n.theme_kw || {})[name] || []).slice(0, 12).map(esc).join(", ");
   const a = attOf(name);
-  const att = a ? `<div class="kv"><span>뉴스 관심도 ${attBadge(name)} <span class="muted">${a.ratio === null ? `비교 기준 쌓는 중 (${a.base_n}/${a.min_base}일)` : `최근 하루 ${num(a.recent, 1)}건 · 평소 ${num(a.base, 1)}건`} · 보도량 참고값</span></span><span>${attBars(a)}</span></div>` : "";
+  const att = a && !noAtt ? `<div class="kv"><span>뉴스 관심도 ${attBadge(name)} <span class="muted">${a.ratio === null ? `비교 기준 쌓는 중 (${a.base_n}/${a.min_base}일)` : `최근 하루 ${num(a.recent, 1)}건 · 평소 ${num(a.base, 1)}건`} · 보도량 참고값</span></span>${(a.v || []).length >= 2 ? `<span>${attBars(a)}</span>` : ""}</div>` : "";
   if (!tn && !rel) return `<section class="card"><h2>테마 관련 뉴스</h2>${empty("최근 14일 이 테마와 연결된 뉴스·발언이 없습니다.")}</section>`;
-  return `<div class="row top">${tn ? `<section class="card"><h2>테마 관련 뉴스</h2>${att}<span class="muted">최근 14일 · 최신순. 해석 없이 보도 제목과 출처만 보여줍니다.</span>${tn}</section>` : ""}
+  return `<div class="row">${tn ? `<section class="card"><h2>테마 관련 뉴스</h2>${att}<span class="muted">최근 14일 · 최신순. 해석 없이 보도 제목과 출처만 보여줍니다.</span>${tn}</section>` : ""}
   ${rel ? `<section class="card"><h2>주요 인사 발언 · 시장 뉴스</h2><span class="muted">제목에 이 테마 키워드가 든 것만 추렸습니다${kws ? ` (키워드: ${kws})` : ""}.</span>${rel}</section>` : ""}</div>`;
 }
 
@@ -686,11 +718,12 @@ function themeNews(name) {
 let chartUnit = "D", chartRange = 12, chartData = null;
 function etfDetail(code) {
   const e = (D.etfs || []).find((x) => x.code === code);
-  const from = prevHash.startsWith("#theme/") ? [prevHash, decodeURIComponent(prevHash.slice(7))]
+  const from = prevHash.startsWith("#theme/") ? [prevHash, decodeURIComponent(prevHash.slice(7)).replace(/\/etfs$/, "")]
     : ({ "#home": ["#home", "오늘의 ETF"], "#themes": ["#themes", "테마 자금흐름"], "#news": ["#news", "뉴스 · 발언"], "#global": ["#global", "글로벌 · 지표"] }[prevHash] || ["#signals", "기술적 신호"]);
   const back = `<a href="${esc(from[0])}" class="muted">‹ ${esc(from[1])}</a>`;
   const stat = (k, v) => `<div class="stat"><span class="muted">${k}</span><b>${v}</b></div>`;
-  $app.innerHTML = `<div>${back}</div>
+  const fromTh = prevHash.startsWith("#theme/") ? decodeURIComponent(prevHash.slice(7)).replace(/\/etfs$/, "") : (e && e.themes && e.themes.length ? e.themes[0] : "");
+  $app.innerHTML = `<div>${back}</div>${fromTh ? flowSteps(fromTh, "chart", e ? e.name : code) : ""}
   <div class="page-head"><div><span class="muted">${esc(code)}${e ? ` · ${e.grade}등급 · ${esc(e.region)}` : ""}</span><h1>${esc(e ? e.name : code)}</h1>
     <div style="margin-top:6px">${e ? `${verdictBadge(e.verdict)} ${sigBadges(e)} ${(e.themes || []).map((th) => `<span class="badge">${esc(th)}</span>`).join(" ")}${lastSig(e)}` : ""}</div></div>
     ${e ? `<div style="text-align:right"><div class="big">${num(e.close, 0)}</div><div>${pct(e.chg_1d, 2)} <span class="muted">${esc(e.asof || "")}</span></div></div>` : ""}</div>
@@ -765,7 +798,12 @@ function route() {
   const [page, arg] = [k.split("/")[0], k.slice(k.indexOf("/") + 1)];
   const tab = { theme: "themes", etf: "signals" }[page] || page;
   document.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + tab));
-  if (page === "theme") themeDetail(arg);
+  if (page === "theme") {
+    const toEtfs = arg.endsWith("/etfs");
+    themeDetail(toEtfs ? arg.slice(0, -5) : arg);
+    if (toEtfs) { setTimeout(() => { const el = document.getElementById("tetfs"); if (el) el.scrollIntoView({ block: "start" }); }, 0); return; }
+  }
+  else if (page === "news" && k.includes("/")) newsThemePage(arg);
   else if (page === "etf") etfDetail(arg);
   else if (page === "guide" && k.includes("/")) guidePage(arg);
   else (pages[k] || home)();
