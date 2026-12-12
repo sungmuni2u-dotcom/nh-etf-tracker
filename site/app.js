@@ -326,12 +326,12 @@ function highsCard() {
   const d20 = h.near_pct_20d === null || h.near_pct_20d === undefined ? "" : ` <span class="muted" style="font-size:14px">20일 전 ${num(h.near_pct_20d, 0)}%</span>`;
   const z = zkey({ title: `250일 고점 ${h.near_high_pct}% 이내 ETF 비율 (%)`, name: `고점 ${h.near_high_pct}% 이내`, name2: "오늘 신고가", dec: 1, noPct: true, color: "#191F28", ...h.hist });
   HS_Z = z;
-  return `<section class="card"><div class="card-head"><h2>ETF 신고가 흐름 ${help("trend/structure")}</h2><a href="#signals" class="muted">기술적 신호 ›</a></div>
-    <div class="hs2"><div class="hs-l">
+  return `<div class="mk-grid hs-grid"><section class="card hs-l"><div class="card-head"><h2>ETF 신고가 흐름 ${help("trend/structure")}</h2><a href="#signals" class="muted">기술적 신호 ›</a></div>
     <div><div class="muted">250일 고점 ${h.near_high_pct}% 이내</div><div class="big">${num(h.near_pct, 0)}%${d20}</div><div class="muted">${h.near}개 / ${h.total}개 · 오늘 250일 신고가 ${h.new}개</div></div>
     <div class="mk-sub"><b>국면 분포</b> <span class="muted" style="font-size:13px">250일 고점과의 괴리로 본 상태 · 누르면 해당 ETF 목록</span></div>${bar}
-    <span class="faint">비율이 높을수록 많은 ETF가 1년 고점 가까이에 있다는 뜻(시장 전반이 강함). 매수·매도 신호가 아닌 상태 정보입니다.</span></div>
-    <div class="hs-r"><div class="hs-rh"><span class="legend"><span><i style="background:#191F28"></i>고점 ${h.near_high_pct}% 이내 비율</span><span><i style="background:${CH.sig}"></i>오늘 신고가 비율</span></span><button class="hzbtn" data-zoom="${z}">최근 6개월 · 크게 보기 ⤢</button></div><div id="hschart"></div></div></div></section>`;
+    <span class="faint">비율이 높을수록 많은 ETF가 1년 고점 가까이에 있다는 뜻(시장 전반이 강함). 매수·매도 신호가 아닌 상태 정보입니다.</span></section>
+    <section class="card hs-r"><div class="card-head"><h2>신고가 비율 추이</h2><button class="hzbtn" data-zoom="${z}">최근 6개월 · 크게 보기 ⤢</button></div>
+    <div class="legend"><span><i style="background:#191F28"></i>고점 ${h.near_high_pct}% 이내 비율 (%)</span><span><i style="background:${CH.sig}"></i>오늘 신고가 비율 (%)</span></div><div id="hschart"></div></section></div>`;
 }
 let HS_Z = null;
 function drawHighs() {
