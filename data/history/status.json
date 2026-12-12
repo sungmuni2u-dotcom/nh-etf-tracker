@@ -6,9 +6,11 @@
   "warnings": []
  },
  "kr": {
-  "time": "2026-12-11 19:10",
-  "ok": true,
-  "errors": [],
+  "time": "2026-12-12 11:51",
+  "ok": false,
+  "errors": [
+   "국내 수집 실패: HTTPSConnectionPool(host='data.krx.co.kr', port=443): Read timed out. (read timeout=15)"
+  ],
   "warnings": [
    "시황 AI 해설을 만들지 못해 이전 해설(또는 규칙 문장)을 표시"
   ]
