@@ -172,7 +172,7 @@ def build() -> dict:
         "rising": [{k: t[k] for k in ("theme", "status", "weeks_up", "streak_days", "value_ratio", "us_lead", "score", "region")} for t in rising],
         "picks": picks[:8],
         "domestic": kr.get("domestic", {}),
-        "global": {k: gl.get(k, []) for k in ("indices", "macro", "countries", "us_themes")},
+        "global": {**{k: gl.get(k, []) for k in ("indices", "macro", "countries", "us_themes")}, "gld": gl.get("gld")},
         "themes": themes,
         "etfs": sorted(etfs, key=lambda e: (-e.get("level", 0), e.get("disparity") or 999)),
         "news": {"attention": attn, "attention_cfg": acfg, "themes": news_themes, "market": market_news, "people": people, "theme_kw": kw},

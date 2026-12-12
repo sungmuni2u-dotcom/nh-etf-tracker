@@ -489,6 +489,22 @@ function attentionCard() {
   <div class="att-g">${rows}</div></section>`;
 }
 
+// 주식이 아닌 ETF 테마(금 등) 보조 지표: ETF 괴리율 · (금 테마) GLD 금 보유량 — 카드를 누르면 확대 차트
+function goldAux(name, etfs) {
+  const v = encodeURIComponent(D.kr_updated || "");
+  const sg = (x, d = 2, u = "") => (x === null || x === undefined ? "–" : `<span class="${x > 0 ? "up" : x < 0 ? "down" : ""}">${x > 0 ? "+" : ""}${num(x, d)}${u}</span>`);
+  const prem = etfs.filter((e) => e.premium).map((e) => tile(`괴리율 · ${esc(e.name)}`, sg(e.premium.now, 2, "%"),
+    `20일 평균 ${sg(e.premium.avg20, 2, "%")} · + = 시장가가 NAV보다 비쌈`, spark(e.premium.spark, 160, 36),
+    zkey({ title: `괴리율 (종가 ÷ NAV − 1, %) · ${e.name}`, unit: "%", dec: 2, noPct: true, color: "#191F28", refs: [[0, "0"]], src: `data/prem/${encodeURIComponent(e.code)}.json?v=${v}` })));
+  const g = name === "금" ? ((D.global || {}).gld || null) : null;
+  const gl = g ? tile("GLD 금 보유량 (세계 최대 금 ETF)", `${num(g.tonnes, 1)}톤`, `20일 ${sg(g.chg20, 1, "톤")} · 60일 ${sg(g.chg60, 1, "톤")} · ${esc(g.asof)}`, spark(g.spark, 160, 36),
+    zkey({ title: "GLD 금 보유량 (톤) · SPDR Gold Shares 공식 자료", unit: "톤", dec: 1, color: "#B8860B", src: `data/hist/gld_tonnes.json?v=${encodeURIComponent(D.global_updated || "")}` })) : "";
+  if (!prem.length && !gl) return "";
+  return `<section class="card"><div class="card-head"><h2>${name === "금" ? "금 자금 보조 지표" : "ETF 보조 지표"} ${help("flow/etf")}</h2><span class="muted">카드를 누르면 확대 차트</span></div>
+    <div class="grid2 gaux">${prem.join("")}${gl}</div>
+    <span class="muted"><b>괴리율</b>: ETF 시장가격이 NAV(실제 자산가치)보다 높으면 +입니다. 사려는 수요가 몰리면 +로 벌어지고, 뒤이어 설정(새 좌수 발행)이 따라오는 경우가 많아 설정·환매보다 먼저 수요를 보여줍니다. 보통 ±0.5% 안에서 움직입니다.${gl ? " <b>GLD 금 보유량</b>: 미국 상장 세계 최대 금 ETF가 실제로 보관 중인 금의 양입니다. 늘면 세계적으로 금 ETF에 돈이 들어오는 중이고, 줄면 빠지는 중입니다. 국내 금 ETF 흐름이 세계 흐름과 같은 방향인지 비교해 보세요. (미국 날짜 기준, 하루 늦음)" : ""}</span></section>`;
+}
+
 // 테마 살펴보기 흐름: ① 뉴스·발언 → ② 테마 자금흐름 → ③ ETF 기술적 신호 → ④ 개별 차트
 function flowSteps(th, cur, etfName) {
   const e = encodeURIComponent(th);
@@ -625,6 +641,7 @@ function themeDetail(name) {
     <div id="tflow"></div><span class="muted" id="tflow-sum"></span>${t.flow_src === "cr" ? `<span class="muted" style="display:block;margin-top:8px">주식이 아닌 자산(금 등)을 담은 테마라 구성종목 순매수 대신 <b>ETF 설정·환매</b>로 자금흐름을 봅니다. 상장좌수가 늘면(설정) 새 돈이 들어온 것, 줄면(환매) 빠져나간 것이며, 금액 = 좌수 증감 × 그날 NAV입니다. 유입 판단도 이 값의 ${D.settings.theme.flow_days}일 · 5일 누적이 모두 플러스인지로 봅니다.</span>` : ""}` : t.vp_hist ? `<div class="legend"><span><i style="background:${CH.up};width:7px;height:12px"></i><i style="background:${CH.down};width:7px;height:12px"></i>주가 봉</span><span><i style="background:${TV.bar};width:12px;height:10px"></i>거래대금</span><span><i style="background:${TV.a20}"></i>20<span class="tv-u">일</span> 평균</span><span><i style="background:repeating-linear-gradient(90deg,${TV.a60} 0 5px,transparent 5px 8px)"></i>60<span class="tv-u">일</span> 평균</span></div>
     <div id="tvalue"></div><span class="muted" id="tvalue-sum"></span><span class="muted" style="display:block;margin-top:8px">주식이 아닌 자산을 담은 테마라 외국인·기관 순매수 자료가 없습니다. 대신 <b>거래대금 지속 · 4주 초과수익 · ${t.n_criteria === 3 && t.etf_codes.length === 1 ? "ETF가 20일선 위인지" : "종목 확산"}</b> ${t.n_criteria}가지를 모두 통과해야 '유입'으로 봅니다. 위 차트는 그중 거래대금(20일 평균 ÷ 60일 평균 ${D.settings.theme.value_ratio_min}배 이상 + 주간 거래대금이 ${D.settings.theme.value_weeks_min}주 연속 평소 이상)과 주가 흐름을 보여줍니다.</span>` : empty("이 테마는 순매수 자료가 없습니다.")}
     ${(t.top_stocks || []).length ? `<span class="muted">주요 구성종목: ${t.top_stocks.map((x) => esc(x.name)).join(", ")}</span>` : ""}</section>` : ""}
+  ${goldAux(name, etfs)}
   <section class="card" id="tetfs"><div class="card-head"><h2>③ 이 테마 ETF의 기술적 신호 · ${etfs.length}개 ${help("flow/etf")}</h2><span class="muted">행을 누르면 가격 차트</span></div>
     <div class="tbl"><table><thead><tr><th>ETF</th><th>시가총액</th><th>종가 · 1일</th><th>60일</th><th>판정 · 신호</th><th>이격도${D.settings.signal.disparity_ma}</th><th>RSI</th><th></th></tr></thead>
     <tbody>${rows || `<tr><td colspan="8">${empty("추적 대상 ETF가 없습니다.")}</td></tr>`}</tbody></table></div></section>

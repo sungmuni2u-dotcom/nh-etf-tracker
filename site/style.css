@@ -352,3 +352,4 @@ h1,h2,h3{text-wrap-style:balance}
 @media (max-width:640px){.steps .step{font-size:13px;padding:5px 10px 5px 5px}.steps .step i{width:20px;height:20px}}
 #tetfs{scroll-margin-top:120px}
 @media (max-width:640px){#tetfs{scroll-margin-top:185px}.filters.chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.filters.chips a.chip{white-space:nowrap}}
+@media (max-width:640px){.grid2.gaux{grid-template-columns:1fr}}

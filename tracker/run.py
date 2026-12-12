@@ -223,6 +223,7 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
     etf_value = prices.pivot_table(index="date", columns="code", values="value").sort_index()
     ohlc = {k: prices.pivot_table(index="date", columns="code", values=k).sort_index()
             for k in ("open", "high", "low") if k in prices}
+    etf_nav = prices.pivot_table(index="date", columns="code", values="nav").sort_index() if "nav" in prices else pd.DataFrame()
     # ETF 설정·환매 자금(원) = 상장좌수 변화 × NAV(없으면 종가). 좌수 자료가 없는 날은 비워 둔다
     etf_cr = pd.DataFrame()
     if "shares" in prices and prices["shares"].notna().any():
@@ -296,10 +297,22 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
                 ind[k] = tbl[u["code"]].reindex(ind.index)
         gaps[u["code"]] = ind["high_gap"]
         fl = etf_flow(u["code"], pdf, flow_net)
-        fl_kind = "stock"
+        fl_kind = "stock" if fl is not None else "none"
         if fl is None and u["code"] in etf_cr and etf_cr[u["code"]].notna().sum() >= 5:   # 금·해외 등: 설정·환매
             fl, fl_kind = etf_cr[u["code"]].dropna(), "cr"
         write_etf_chart(u, ind, sc, theme_ev, fl, flow_kind=fl_kind)
+        # 주식이 아닌 ETF(금·해외 등): 괴리율 = 종가 ÷ NAV - 1 (%) — 사려는 수요가 몰리면 +(프리미엄)
+        prem = None
+        if fl_kind != "stock" and u["code"] in etf_nav:
+            ps = (df["close"] / etf_nav[u["code"]].reindex(df.index).where(lambda x: x > 0) - 1).mul(100).dropna()
+            if len(ps) >= 20:
+                ps = ps.iloc[-1250:]
+                (SITE_DATA / "prem").mkdir(parents=True, exist_ok=True)
+                (SITE_DATA / "prem" / f"{u['code']}.json").write_text(json.dumps(
+                    {"d": [d.strftime("%Y-%m-%d") for d in ps.index], "v": [round(float(x), 3) for x in ps]},
+                    separators=(",", ":")), encoding="utf-8")
+                prem = {"now": round(float(ps.iloc[-1]), 2), "avg20": round(float(ps.iloc[-20:].mean()), 2),
+                        "spark": [round(float(x), 3) for x in ps.iloc[-60:]]}
         st = [theme_status.get(t) for t in u["themes"] if t in theme_status]
         etf_rows.append({
             "code": u["code"], "name": u["name"], "region": u["region"], "grade": u["risk_grade"],
@@ -309,6 +322,7 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
             "spark": _spark(df["close"]),
             "asof": df.index[-1].strftime("%Y-%m-%d"),
             "mktcap": mktcap.get(u["code"]),
+            **({"premium": prem} if prem else {}),
             **{k: v for k, v in j.items()},
         })
 

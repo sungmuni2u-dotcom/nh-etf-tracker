@@ -343,4 +343,39 @@ def collect(mk: dict, cfg: dict, errors: list[str], warnings: list[str] | None =
             "asof": c.dropna(how="all").index[-1].strftime("%Y-%m-%d"),
         })
     out["us_themes"].sort(key=lambda r: (-(r["excess_20d"] or -999)))
+    try:
+        g = gld_holdings()
+        if g:
+            out["gld"] = g
+    except Exception as e:  # noqa: BLE001
+        warnings.append(f"GLD 금 보유량 수집 실패: {type(e).__name__}")
     return out
+
+
+GLD_URL = "https://api.spdrgoldshares.com/api/v1/historical-archive?product=gld&exchange=NYSE&lang=en"
+GLD_FILE = HISTORY / "gld.json"
+
+
+def gld_holdings(min_hours: float = 6) -> dict | None:
+    """세계 최대 금 ETF(SPDR Gold Shares, GLD)의 금 보유량(톤). 운용사 공식 일별 자료, 6시간에 한 번만 받는다."""
+    prev = json.loads(GLD_FILE.read_text(encoding="utf-8")) if GLD_FILE.exists() else {}
+    if prev.get("fetched") and time.time() - prev["fetched"] < min_hours * 3600 and prev.get("d"):
+        d, v = prev["d"], prev["v"]
+    else:
+        r = requests.get(GLD_URL, timeout=60, headers={"User-Agent": "Mozilla/5.0"})
+        r.raise_for_status()
+        x = pd.read_excel(io.BytesIO(r.content), sheet_name="US GLD Historical Archive")
+        dcol = next(c for c in x.columns if str(c).strip().lower() == "date")
+        tcol = next(c for c in x.columns if "tonnes" in str(c).lower())
+        s = pd.Series(pd.to_numeric(x[tcol], errors="coerce").to_numpy(),
+                      index=pd.to_datetime(x[dcol], errors="coerce", format="mixed")).dropna()
+        s = s[s.index.notna() & (s > 0)].sort_index()
+        s = s[~s.index.duplicated(keep="last")].iloc[-LONG_DATES:]
+        if len(s) < 30:
+            return None
+        d, v = [t.strftime("%Y-%m-%d") for t in s.index], [round(float(t), 2) for t in s]
+        GLD_FILE.write_text(json.dumps({"fetched": time.time(), "d": d, "v": v}, separators=(",", ":")), encoding="utf-8")
+    _write_hist("gld_tonnes", {"d": d, "v": v})
+    ch = lambda k: round(v[-1] - v[-1 - k], 2) if len(v) > k else None  # noqa: E731
+    return {"tonnes": v[-1], "asof": d[-1], "chg5": ch(5), "chg20": ch(20), "chg60": ch(60), "spark": v[-60:]}
+
