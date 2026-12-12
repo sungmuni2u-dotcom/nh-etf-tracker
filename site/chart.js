@@ -648,8 +648,9 @@ const ZMA = [[20, "#D4A017"], [60, "#1B7F3B"], [120, "#4B5563"], [200, "#1E4FD8"
 function drawZoom(el, z, n) {
   const W = Math.max(320, el.clientWidth || 800), HP = W < 560 ? 260 : 340;
   const VH = z.vol ? 64 : 0, VG = z.vol ? 22 : 0;
-  const SH = z.sub ? (W < 560 ? 110 : 140) : 0, SG = z.sub ? 30 : 0;   // 아래 비교 칸(같은 날짜축, 자기 눈금)
-  const PL = 12, PR = 64, PT = 16, PB = 28, H = PT + HP + VG + VH + SG + SH + PB;
+  const ov = !!(z.sub && z.sub.overlay);   // overlay: 같은 칸에 겹쳐 그림(왼쪽 눈금), 아니면 아래 칸
+  const SH = z.sub && !ov ? (W < 560 ? 110 : 140) : 0, SG = z.sub && !ov ? 30 : 0;
+  const PL = ov ? 58 : 12, PR = 64, PT = 16, PB = 28, H = PT + HP + VG + VH + SG + SH + PB;
   const all = z.v.length, s0 = Math.max(0, all - n), uk = z.unitKey || "D";
   const d = z.d.slice(s0), v = z.v.slice(s0), v2 = z.v2 ? z.v2.slice(s0) : null, vol = z.vol ? z.vol.slice(s0) : null;
   const ok = (x) => x !== null && x !== undefined && isFinite(x);
@@ -699,9 +700,13 @@ function drawZoom(el, z, n) {
     const fv = sv.filter(ok);
     if (fv.length > 1) {
       let a0 = Math.min(...fv), a1 = Math.max(...fv); const pd = (a1 - a0) * 0.08 || 1; a0 -= pd; a1 += pd;
-      const sy = (q) => st + (1 - (q - a0) / (a1 - a0)) * SH;
-      p.push(`<text x="${PL}" y="${st - 8}" font-size="12.5" font-weight="600" fill="${CH.sub}">${esc(z.sub.label)}</text>`);
-      niceTicks(a0, a1, 3).forEach((t) => { const yy = sy(t); if (yy < st - 1 || yy > st + SH + 1) return; p.push(`<line x1="${PL}" x2="${W - PR}" y1="${yy}" y2="${yy}" stroke="${CH.grid}"/><text x="${W - PR + 8}" y="${yy + 4}" font-size="12" fill="${CH.sub}">${fmtN(t, z.sub.dec ?? 0)}</text>`); });
+      const top = ov ? PT : st, hh = ov ? HP : SH;
+      const sy = (q) => top + (1 - (q - a0) / (a1 - a0)) * hh;
+      if (ov) niceTicks(a0, a1, 5).forEach((t) => { const yy = sy(t); if (yy < top - 1 || yy > top + hh + 1) return; p.push(`<text x="${PL - 8}" y="${yy + 4}" font-size="12" fill="${z.sub.color}" text-anchor="end">${fmtN(t, z.sub.dec ?? 0)}</text>`); });
+      else {
+        p.push(`<text x="${PL}" y="${st - 8}" font-size="12.5" font-weight="600" fill="${CH.sub}">${esc(z.sub.label)}</text>`);
+        niceTicks(a0, a1, 3).forEach((t) => { const yy = sy(t); if (yy < st - 1 || yy > st + SH + 1) return; p.push(`<line x1="${PL}" x2="${W - PR}" y1="${yy}" y2="${yy}" stroke="${CH.grid}"/><text x="${W - PR + 8}" y="${yy + 4}" font-size="12" fill="${CH.sub}">${fmtN(t, z.sub.dec ?? 0)}</text>`); });
+      }
       let sp = "", pen = false; sv.forEach((q, i) => { if (!ok(q)) { pen = false; return; } sp += `${pen ? "L" : "M"}${x(i).toFixed(1)},${sy(q).toFixed(1)}`; pen = true; });
       p.push(`<path d="${sp}" fill="none" stroke="${z.sub.color}" stroke-width="1.8" stroke-linejoin="round"/>`);
     }
@@ -709,7 +714,7 @@ function drawZoom(el, z, n) {
   const xt = Math.min(6, Math.floor((W - PL - PR) / 90));
   const dl = (s) => (uk === "M" ? s.slice(2, 7) : s.slice(2)).replace(/-/g, ".");
   for (let k = 0; k <= xt; k++) { const i = Math.round((k / xt) * (N - 1)); p.push(`<text x="${x(i)}" y="${H - 8}" font-size="12" fill="${CH.sub}" text-anchor="${k === 0 ? "start" : k === xt ? "end" : "middle"}">${dl(d[i] || "")}</text>`); }
-  p.push(`<line id="zx" y1="${PT}" y2="${z.sub ? st + SH : vol ? vt + VH : PT + HP}" stroke="${CH.sub}" stroke-dasharray="3 3" visibility="hidden"/><line id="zy" x1="${PL}" x2="${W - PR}" stroke="${CH.sub}" stroke-dasharray="3 3" visibility="hidden"/><circle id="zc" r="4" fill="#fff" stroke="${c1}" stroke-width="2" visibility="hidden"/>`);
+  p.push(`<line id="zx" y1="${PT}" y2="${z.sub && !ov ? st + SH : vol ? vt + VH : PT + HP}" stroke="${CH.sub}" stroke-dasharray="3 3" visibility="hidden"/><line id="zy" x1="${PL}" x2="${W - PR}" stroke="${CH.sub}" stroke-dasharray="3 3" visibility="hidden"/><circle id="zc" r="4" fill="#fff" stroke="${c1}" stroke-width="2" visibility="hidden"/>`);
   el.style.position = "relative";
   el.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;touch-action:pan-y">${p.join("")}<rect id="zh" x="${PL}" y="0" width="${W - PL - PR}" height="${H}" fill="transparent"/></svg><div class="tip fixed" style="display:none"></div>`;
   const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), lx = el.querySelector("#zx"), cc = el.querySelector("#zc"), ly = el.querySelector("#zy");
@@ -719,7 +724,7 @@ function drawZoom(el, z, n) {
     const r = svg.getBoundingClientRect(), mx = (ev.clientX - r.left) * (W / r.width);
     const i = Math.max(0, Math.min(N - 1, Math.round(((mx - PL - bw / 2) / (W - PL - PR - bw)) * (N - 1))));
     lx.setAttribute("x1", x(i)); lx.setAttribute("x2", x(i)); lx.setAttribute("visibility", "visible");
-    crossY(ly, (ev.clientY - r.top) * (H / r.height), PT, z.sub ? st + SH : vol ? vt + VH : PT + HP);
+    crossY(ly, (ev.clientY - r.top) * (H / r.height), PT, z.sub && !ov ? st + SH : vol ? vt + VH : PT + HP);
     if (ok(v[i]) && !cdl && !z.bars) { cc.setAttribute("cx", x(i)); cc.setAttribute("cy", y(v[i])); cc.setAttribute("visibility", "visible"); }
     const chg = ok(v[i]) && ok(v[0]) && v[0] !== 0 && !z.noPct ? (v[i] / v[0] - 1) * 100 : null;
     const head = uk === "D" ? d[i] : `${d[i]} ${uk === "W" ? "주봉" : "월봉"} (마지막 거래일)`;

@@ -499,11 +499,11 @@ function goldAux(name, etfs) {
   const prem = etfs.filter((e) => e.premium).map((e) => tile(`괴리율 · ${esc(e.name)}`, sg(e.premium.now, 2, "%"),
     `20일 평균 ${sg(e.premium.avg20, 2, "%")} · + = 시장가가 NAV보다 비쌈`, spark(e.premium.spark, 160, 36),
     zkey({ title: `괴리율 (종가 ÷ NAV − 1, %) · ${e.name}`, unit: "%", dec: 2, noPct: true, color: "#191F28", refs: [[0, "0"]], src: `data/prem/${encodeURIComponent(e.code)}.json?v=${v}`,
-      sub: { src: `data/etf/${encodeURIComponent(e.code)}.json?v=${v}`, label: `${e.name} 가격 (원)`, unit: "원", dec: 0, color: "#B8860B" } })));
+      sub: { src: `data/etf/${encodeURIComponent(e.code)}.json?v=${v}`, label: `${e.name} 가격 (원, 왼쪽 눈금)`, unit: "원", dec: 0, color: "#B8860B", overlay: true } })));
   const g = name === "금" ? ((D.global || {}).gld || null) : null;
   const gl = g ? tile("GLD 금 보유량 (세계 최대 금 ETF)", `${num(g.tonnes, 1)}톤`, `20일 ${sg(g.chg20, 1, "톤")} · 60일 ${sg(g.chg60, 1, "톤")} · ${esc(g.asof)}`, spark(g.spark, 160, 36),
     zkey({ title: "GLD 금 보유량 (톤) · SPDR Gold Shares 공식 자료", unit: "톤", dec: 1, color: "#B8860B", src: `data/hist/gld_tonnes.json?v=${encodeURIComponent(D.global_updated || "")}`,
-      sub: { src: `data/hist/gold.json?v=${encodeURIComponent(D.global_updated || "")}`, label: "국제 금 가격 ($/oz)", unit: "$", dec: 0, color: "#191F28" } })) : "";
+      sub: { src: `data/hist/gold.json?v=${encodeURIComponent(D.global_updated || "")}`, label: "국제 금 가격 ($/oz, 왼쪽 눈금)", unit: "$", dec: 0, color: "#191F28", overlay: true } })) : "";
   if (!prem.length && !gl) return "";
   return `<section class="card"><div class="card-head"><h2>${name === "금" ? "금 자금 보조 지표" : "ETF 보조 지표"} ${help("flow/etf")}</h2><span class="muted">카드를 누르면 확대 차트</span></div>
     <div class="grid2 gaux">${prem.join("")}${gl}</div>
