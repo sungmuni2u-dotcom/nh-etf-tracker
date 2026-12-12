@@ -280,12 +280,12 @@ function drawEtfChart(el, c, n) {
   // 다이버전스 추세선 (긴 구간): 과매수 하락 다이버전스(청색) · 과매도 상승 다이버전스(적색)
   // RSI 칸·이격도 칸은 지표 고점(저점)끼리 실선, 가격 칸은 같은 두 날의 종가를 점선으로 잇는다. 화면 밖에서 시작하면 잘라서 보여 준다.
   const divs = [], priceDone = new Set();
-  (c.div_lines || []).forEach((dl) => {
+  const drawDiv = (dl) => {
     const [p1, p2] = dl.price.map((i) => i - s), [q1, q2] = (dl.pt || dl.rsi || dl.price).map((i) => i - s);
     if (Math.max(p2, q2) < 0) return;
     if ([p1, p2, q1, q2].some((i) => i + s < 0 || i + s >= N)) return;
     const col = dl.type === "bear" ? CH.down : CH.up;
-    const src = dl.ind === "disp" ? c.disparity : c.rsi, Pn = dl.ind === "disp" ? Dp : R;
+    const src = dl.ind === "disp" ? c.disparity : dl.ind === "macd" ? c.macd : c.rsi, Pn = dl.ind === "disp" ? Dp : dl.ind === "macd" ? pk("macd") : R;
     const iv = (i) => src[i + s], cv = (i) => c.close[i + s];
     if (iv(q1) == null || iv(q2) == null) return;
     const seg = (xa, ya, xb, yb, dash) => `<line x1="${x(xa).toFixed(1)}" y1="${ya.toFixed(1)}" x2="${x(xb).toFixed(1)}" y2="${yb.toFixed(1)}" stroke="${col}" stroke-width="2.2" stroke-linecap="round"${dash ? ' stroke-dasharray="5 4"' : ""}/>`;
@@ -296,7 +296,8 @@ function drawEtfChart(el, c, n) {
       priceDone.add(key);
       divs.push(seg(p1, P.y(cv(p1)), p2, P.y(cv(p2)), true), dot(p1, P.y(cv(p1))), dot(p2, P.y(cv(p2))));
     }
-  });
+  };
+  (c.div_lines || []).filter((dl) => dl.ind !== "macd").forEach(drawDiv);
   parts.push(`<defs><clipPath id="plotclip"><rect x="${PL}" y="0" width="${W - PL - PR}" height="${H}"/></clipPath></defs><g clip-path="url(#plotclip)">${divs.join("")}</g>`);
 
   // MACD
@@ -315,6 +316,9 @@ function drawEtfChart(el, c, n) {
   parts.push(`<text x="${W - PR + 8}" y="${M.y(0) + 4}" font-size="12" fill="${CH.sub}">0</text>`);
   parts.push(`<path d="${path(d.sig, M.y)}" fill="none" stroke="${CH.sig}" stroke-width="1.5"/>`);
   parts.push(`<path d="${path(d.macd, M.y)}" fill="none" stroke="${CH.macd}" stroke-width="1.8"/>`);
+  divs.length = 0;
+  (c.div_lines || []).filter((dl) => dl.ind === "macd").forEach(drawDiv);   // MACD 칸 눈금이 정해진 뒤에 그린다
+  if (divs.length) parts.push(`<g clip-path="url(#plotclip)">${divs.join("")}</g>`);
 
   // 날짜 축
   const xt = Math.min(6, Math.floor((W - PL - PR) / 90));

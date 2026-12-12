@@ -256,7 +256,7 @@ def _pivots(x: np.ndarray, w: int, high: bool) -> list[int]:
 
 
 def swing_divergences(ind: pd.DataFrame, cfg: dict) -> list[dict]:
-    """차트용 다이버전스 추세선 (RSI · 이격도). 긴 구간의 주가 고점·저점끼리 비교한다.
+    """차트용 다이버전스 추세선 (RSI · 이격도 · MACD). 긴 구간의 주가 고점·저점끼리 비교한다.
 
     하락(bear): 과매수에서 생긴 주가 고점 a 이후 lookback 안의 주가 고점 b 가 a 이상(허용오차 포함)인데
                 지표 고점은 a보다 margin 이상 낮다 → a 와 조건을 만족하는 마지막 b 를 잇는다.
@@ -268,11 +268,16 @@ def swing_divergences(ind: pd.DataFrame, cfg: dict) -> list[dict]:
     lb = cfg.get("div_lookback", 120)
     tol = cfg.get("div_price_tol_pct", 1) / 100
     lvl = ind["disp_level"].to_numpy() if "disp_level" in ind else np.full(len(c), float(cfg["disparity_break"]))
+    mmin = cfg.get("div_macd_min_pct", 1) / 100      # MACD 기준점이 종가의 이 비율 이상 0선에서 떨어져 있어야
     specs = {
         "rsi": (ind["rsi"].to_numpy(), cfg.get("div_rsi_margin", 3),
                 lambda i, v: v >= cfg["rsi_overbought"], lambda i, v: v <= cfg["rsi_oversold"]),
         "disp": (ind["disparity"].to_numpy(), cfg.get("div_disp_margin", 2),
                  lambda i, v: v >= lvl[i], lambda i, v: v <= cfg.get("div_disp_low", 90)),
+        # MACD 는 가격 단위라 고정 기준이 없다: 하락은 0선 위 고점, 상승은 0선 아래 저점에서 시작하고
+        # 차이는 기준점 값의 div_macd_margin_pct(%) 이상이어야 한다
+        "macd": (ind["macd"].to_numpy(), lambda v: abs(v) * cfg.get("div_macd_margin_pct", 15) / 100,
+                 lambda i, v: v > c[i] * mmin, lambda i, v: v < -c[i] * mmin),
     }
     out = []
     for high in (True, False):
@@ -291,6 +296,7 @@ def swing_divergences(ind: pd.DataFrame, cfg: dict) -> list[dict]:
                 ia = ext(a)
                 if np.isnan(x[ia]) or not (hot(ia, x[ia]) if high else cold(ia, x[ia])):
                     continue
+                mg = margin(x[ia]) if callable(margin) else margin
                 last = None
                 for b in piv[ai + 1:]:
                     if b - a > lb:
@@ -298,9 +304,9 @@ def swing_divergences(ind: pd.DataFrame, cfg: dict) -> list[dict]:
                     ib = ext(b)
                     if np.isnan(x[ib]):
                         continue
-                    if high and c[b] >= c[a] * (1 - tol) and x[ib] <= x[ia] - margin:
+                    if high and c[b] >= c[a] * (1 - tol) and x[ib] <= x[ia] - mg:
                         last = (b, ib)
-                    if not high and c[b] <= c[a] * (1 + tol) and x[ib] >= x[ia] + margin:
+                    if not high and c[b] <= c[a] * (1 + tol) and x[ib] >= x[ia] + mg:
                         last = (b, ib)
                     # 지표가 기준점을 넘어서면(하락 다이버전스가 깨지면) 그 뒤는 보지 않는다
                     if high and x[ib] > x[ia]:
