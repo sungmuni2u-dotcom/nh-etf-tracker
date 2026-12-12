@@ -1,10 +1,11 @@
 {
  "asof": "2026-12-11",
- "updated": "2026-12-12 13:21",
+ "updated": "2026-12-12 13:28",
  "themes": [
   {
    "theme": "자동차",
    "basis": "구성종목",
+   "flow_src": "stock",
    "region": "국내",
    "etf_codes": [
     "091180",
@@ -6595,6 +6596,7 @@
   {
    "theme": "화장품·소비",
    "basis": "구성종목",
+   "flow_src": "stock",
    "region": "국내",
    "etf_codes": [
     "395290",
@@ -13192,6 +13194,7 @@
   {
    "theme": "에너지·원자재",
    "basis": "구성종목",
+   "flow_src": "stock",
    "region": "국내",
    "etf_codes": [
     "381570",
@@ -19782,6 +19785,7 @@
   {
    "theme": "조선·해운",
    "basis": "구성종목",
+   "flow_src": "stock",
    "region": "국내",
    "etf_codes": [
     "441540",
@@ -26372,6 +26376,7 @@
   {
    "theme": "로봇·휴머노이드",
    "basis": "구성종목",
+   "flow_src": "stock",
    "region": "국내",
    "etf_codes": [
     "445290",
@@ -32962,6 +32967,7 @@
   {
    "theme": "AI·소프트웨어",
    "basis": "구성종목",
+   "flow_src": "stock",
    "region": "국내",
    "etf_codes": [
     "395160",
@@ -39559,6 +39565,7 @@
   {
    "theme": "배당·밸류업",
    "basis": "구성종목",
+   "flow_src": "stock",
    "region": "국내",
    "etf_codes": [
     "498400",
@@ -46157,6 +46164,7 @@
   {
    "theme": "친환경·수소",
    "basis": "구성종목",
+   "flow_src": "stock",
    "region": "국내",
    "etf_codes": [
     "381560",
@@ -52749,6 +52757,7 @@
   {
    "theme": "건설·산업재",
    "basis": "구성종목",
+   "flow_src": "stock",
    "region": "국내",
    "etf_codes": [
     "227550",
@@ -59341,6 +59350,7 @@
   {
    "theme": "반도체",
    "basis": "구성종목",
+   "flow_src": "stock",
    "region": "국내",
    "etf_codes": [
     "395270",
@@ -65941,6 +65951,7 @@
   {
    "theme": "바이오·헬스케어",
    "basis": "구성종목",
+   "flow_src": "stock",
    "region": "국내",
    "etf_codes": [
     "462900"
@@ -72530,6 +72541,7 @@
   {
    "theme": "전력설비·인프라",
    "basis": "구성종목",
+   "flow_src": "stock",
    "region": "국내",
    "etf_codes": [
     "454320",
@@ -79120,6 +79132,7 @@
   {
    "theme": "우주항공·드론",
    "basis": "구성종목",
+   "flow_src": "stock",
    "region": "국내",
    "etf_codes": [
     "421320"
@@ -85709,6 +85722,7 @@
   {
    "theme": "2차전지·전기차",
    "basis": "구성종목",
+   "flow_src": "stock",
    "region": "국내",
    "etf_codes": [
     "381560",
@@ -92302,6 +92316,7 @@
   {
    "theme": "금융·증권·은행",
    "basis": "구성종목",
+   "flow_src": "stock",
    "region": "국내",
    "etf_codes": [
     "091170",
@@ -98895,6 +98910,7 @@
   {
    "theme": "금",
    "basis": "ETF",
+   "flow_src": null,
    "region": "해외",
    "etf_codes": [
     "411060"
@@ -109137,6 +109153,7 @@
   {
    "theme": "원전",
    "basis": "구성종목",
+   "flow_src": "stock",
    "region": "국내",
    "etf_codes": [
     "434730"
@@ -115726,6 +115743,7 @@
   {
    "theme": "방산",
    "basis": "구성종목",
+   "flow_src": "stock",
    "region": "국내",
    "etf_codes": [
     "449450",
