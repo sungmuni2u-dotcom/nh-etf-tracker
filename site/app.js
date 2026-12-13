@@ -177,7 +177,7 @@ function home() {
 
   $app.innerHTML = `
   ${alerts.map((a) => `<div class="alert">${esc(a)}</div>`).join("")}
-  <div class="page-head"><div><span class="muted">${esc(D.kr_asof || "")} 기준</span><h1>오늘의 ETF</h1></div><span class="muted">매일 이 3칸만 확인하세요</span></div>
+  <div class="page-head"><div><span class="muted">${esc(D.kr_asof || "")} 기준</span><h1>오늘의 ETF</h1></div><span class="muted">매일 이 3칸만 확인하세요</span></div>${favCard()}
   <div class="grid">
     <section class="card">
       <span class="eyebrow"><span class="n">1</span>오늘의 국면 ${help("quick")}</span>
@@ -341,7 +341,7 @@ function drawHighs() {
 }
 function themeStrength(n) {
   const ch = (p, k) => (p && p.length > k ? ((1 + p[p.length - 1] / 100) / (1 + p[p.length - 1 - k] / 100) - 1) * 100 : null);
-  const rows = (D.themes || []).filter((t) => t.region === "국내").slice(0, n).map((t) => `<tr class="clickable" data-href="#theme/${encodeURIComponent(t.theme)}"><td><b>${esc(t.theme)}</b></td><td>${statusBadge(t.status)}</td><td>${pct(ch(t.price_pct, 5))}</td><td>${pct(ch(t.price_pct, 20))}</td><td>${t.flow_amt !== null && t.flow_amt !== undefined ? `<span class="${t.flow_amt > 0 ? "up" : "down"}">${eok(t.flow_amt)}</span>` : "–"}</td></tr>`).join("");
+  const rows = (D.themes || []).filter((t) => t.region === "국내").slice(0, n).map((t) => `<tr class="clickable" data-href="#theme/${encodeURIComponent(t.theme)}"><td><b>${esc(t.theme)}</b>${(() => { const r = repEtf(t); return r ? `<div><a class="rep" href="#etf/${esc(r.code)}" title="이 테마 시가총액 1위 ETF">${esc(r.name)} ›</a></div>` : ""; })()}</td><td>${statusBadge(t.status)}</td><td>${pct(ch(t.price_pct, 5))}</td><td>${pct(ch(t.price_pct, 20))}</td><td>${t.flow_amt !== null && t.flow_amt !== undefined ? `<span class="${t.flow_amt > 0 ? "up" : "down"}">${eok(t.flow_amt)}</span>` : "–"}</td></tr>`).join("");
   return rows ? `<div class="tbl"><table class="mk-tbl"><thead><tr><th>테마</th><th>판정</th><th>1주</th><th>1개월</th><th>외국인·기관 20일</th></tr></thead><tbody>${rows}</tbody></table></div>` : "";
 }
 // 처음 방문자 안내 (닫으면 이 브라우저에서는 다시 안 보임)
@@ -387,7 +387,7 @@ function marketPage() {
   const countries = (F.countries || []).map((c) => `<tr><td><b>${esc(c.name)}</b></td><td>${pct(c.chg_1d, 2)}</td><td>${pct(c.chg_20d)}</td><td>${c.above_ma60 === null || c.above_ma60 === undefined ? "–" : c.above_ma60 ? '<span class="badge b-up">60일선 위</span>' : '<span class="badge b-down">60일선 아래</span>'}</td></tr>`).join("");
   const src = ai ? `AI 해설 · ${esc(ai.time)} 작성` : "자동 요약 (규칙 문장)";
   const stale = aiOld ? `<span class="faint">AI 해설이 ${esc(aiRaw.time)} 이후 갱신되지 않아, 최신 숫자(${esc(B.updated)})로 자동으로 만든 문장을 보여줍니다.</span>` : ai && B.updated && ai.time < B.updated ? `<span class="faint">숫자는 ${esc(B.updated)} 기준으로 다시 계산됐고, 해설 문장은 ${esc(ai.time)}에 쓴 것입니다.</span>` : "";
-  $app.innerHTML = `${welcomeBox()}<div class="page-head"><h1>시장분석 ${help("menus/market")}</h1><span class="muted">국내 ${esc(F.kr_asof || "–")} · 글로벌 ${esc((F.global_updated || "–").slice(5))} 갱신 자료 기준</span></div>
+  $app.innerHTML = `${welcomeBox()}<div class="page-head"><h1>시장분석 ${help("menus/market")}</h1><span class="muted">국내 ${esc(F.kr_asof || "–")} · 글로벌 ${esc((F.global_updated || "–").slice(5))} 갱신 자료 기준</span></div>${favCard()}
   <section class="card mk-hero"><div class="card-head"><h2>한눈에 보기</h2><span class="badge ${ai ? "b-brand" : ""}">${src}</span></div>
     <p class="mk-headline">${esc(txt.headline || "")}</p>
     <ul class="mk-list">${list(txt.summary)}</ul>
@@ -399,8 +399,12 @@ function marketPage() {
     ${(ai.links || []).length ? `<section class="card"><h2>자산 사이 연결</h2><ul class="mk-list">${list(ai.links)}</ul></section>` : ""}
     ${(ai.watch || []).length ? `<section class="card"><h2>지켜볼 부분</h2><ul class="mk-list">${list(ai.watch)}</ul></section>` : ""}</div>` : ""}
   <div class="mk-grid">
+    <section class="card"><div class="card-head"><h2>테마 강약 한눈에</h2><a href="#themes" class="muted">테마 자금흐름 ›</a></div>${themeStrength(8) || empty("수집 전")}<span class="faint">테마 아래 작은 글씨 = 시가총액 1위 대표 ETF(누르면 차트) · 1주·1개월 = 테마 ETF 평균 가격 변화 · 외국인·기관 20일 = 구성종목 순매수 합계 · 줄을 누르면 테마 상세</span></section>
+    <section class="card"><div class="card-head"><h2>기간별 테마 순위</h2><a href="#themes" class="muted">테마 자금흐름 ›</a></div>${themeRank() || empty("수집 전")}<span class="faint">테마 가격 = 테마 ETF 평균 · 테마 아래 = 시가총액 1위 대표 ETF(PC 화면) · 칸을 누르면 테마 상세. 순위는 지난 가격 변화이며 앞으로를 뜻하지 않습니다.</span></section>
+  </div>
+  <div class="mk-grid">
+    <section class="card"><div class="card-head"><h2>오늘의 주도·약세 구성종목</h2><span class="muted" style="font-size:13px">${esc(D.kr_asof || "")} 장마감</span></div>${leaders() || empty("수집 전")}<span class="faint">ETF 구성종목(비중 상위 10) 중 2개 이상 ETF에 들어 있는 종목의 당일 등락률. 테마 = 그 종목을 담은 ETF가 가장 많이 속한 테마.</span></section>
     <section class="card"><div class="card-head"><h2>다가오는 주요 일정</h2><a href="#news" class="muted">전체 일정 ›</a></div><div class="list">${evRows(6) || empty("등록된 일정이 없습니다.")}</div><span class="faint">FOMC·CPI는 미국 시간 기준이라 한국에서는 다음날 새벽(밤)에 발표됩니다.</span></section>
-    <section class="card"><div class="card-head"><h2>테마 강약 한눈에</h2><a href="#themes" class="muted">테마 자금흐름 ›</a></div>${themeStrength(10) || empty("수집 전")}<span class="faint">1주·1개월 = 테마 ETF 평균 가격 변화 · 외국인·기관 20일 = 구성종목 순매수 합계 · 줄을 누르면 테마 상세</span></section>
   </div>
   ${highsCard()}
   <div class="mk-grid">${BRIEF_GROUPS.map(card).join("")}</div>
@@ -755,7 +759,7 @@ function etfDetail(code) {
   const stat = (k, v) => `<div class="stat"><span class="muted">${k}</span><b>${v}</b></div>`;
   const fromTh = prevHash.startsWith("#theme/") ? decodeURIComponent(prevHash.slice(7)).replace(/\/etfs$/, "") : (e && e.themes && e.themes.length ? e.themes[0] : "");
   $app.innerHTML = `<div>${back}</div>${fromTh ? flowSteps(fromTh, "chart", e ? e.name : code) : ""}
-  <div class="page-head"><div><span class="muted">${esc(code)}${e ? ` · ${e.grade}등급 · ${esc(e.region)}` : ""}</span><h1>${esc(e ? e.name : code)}${e && e.mktcap ? `<span class="hcap">시가총액 <b>${capFmt(e.mktcap)}</b></span>` : ""}</h1>
+  <div class="page-head"><div><span class="muted">${esc(code)}${e ? ` · ${e.grade}등급 · ${esc(e.region)}` : ""}</span><h1>${esc(e ? e.name : code)}${e && e.mktcap ? `<span class="hcap">시가총액 <b>${capFmt(e.mktcap)}</b></span>` : ""}${e ? favBtn(e.code) : ""}</h1>
     <div style="margin-top:6px">${e ? `${verdictBadge(e.verdict)} ${sigBadges(e)} ${(e.themes || []).map((th) => `<span class="badge">${esc(th)}</span>`).join(" ")}${lastSig(e)}` : ""}</div></div>
     ${e ? `<div style="text-align:right"><div class="big">${num(e.close, 0)}</div><div>${pct(e.chg_1d, 2)} <span class="muted">${esc(e.asof || "")}</span></div></div>` : ""}</div>
   ${e ? `<div class="stats s5">${stat(`이격도${D.settings.signal.disparity_ma}`, num(e.disparity))}${stat("거래대금 증가", e.aux && e.aux.value ? "예" : "아니오")}${stat("저항 이격도", num(e.disp_level) + (e.disp_level_auto ? ` <span class="muted">고점 ${e.disp_level_n}번</span>` : ' <span class="muted">기본값</span>'))}${stat("테마 판정", esc(e.theme_status || "–"))}${stat("RSI", num(e.rsi, 1))}${stat("250일 고점 대비", e.high_gap === null || e.high_gap === undefined ? "–" : num(e.high_gap, 1) + "%")}${stat("MACD 0선", e.macd_above_zero ? "위" : "아래")}${stat("국면 (250일 고점 기준)", `${phaseBadge(e.phase)} <span class="muted">20일 괴리 ${gapChgTxt(e.gap_chg)}</span>`)}${stat("횡보 기간", e.base_days === null || e.base_days === undefined ? "–" : `${e.base_days}거래일 <span class="muted">(±${D.settings.signal.base_band_pct}% 안)</span>`)}${stat(`${D.settings.signal.trend_ma}일선 연속 상승`, (e.trend_days ?? "–") + "일")}</div>${holdTile(e)}` : ""}
@@ -829,9 +833,99 @@ document.addEventListener("keydown", (ev) => {
 });
 
 let curHash = "", prevHash = "";
+
+// ① ETF 검색: 이름·코드·테마로 찾아 개별 차트로 이동
+let qSel = 0;
+function qMatches(q) {
+  q = q.trim().toLowerCase().replace(/\s+/g, "");
+  if (!q) return [];
+  const sc = (e) => { const n = e.name.toLowerCase().replace(/\s+/g, ""); return e.code.toLowerCase() === q ? 0 : n.startsWith(q) ? 1 : n.includes(q) ? 2 : e.code.toLowerCase().includes(q) ? 3 : (e.themes || []).some((t) => t.replace(/\s+/g, "").toLowerCase().includes(q)) ? 4 : 9; };
+  return (D.etfs || []).map((e) => [sc(e), e]).filter(([s]) => s < 9).sort((a, b) => a[0] - b[0] || (b[1].mktcap || 0) - (a[1].mktcap || 0)).slice(0, 8).map(([, e]) => e);
+}
+function qRender() {
+  const inp = document.getElementById("q"), box = document.getElementById("qres");
+  if (!inp || !box) return;
+  const q = inp.value.trim(), hits = qMatches(q);
+  if (!q) { box.hidden = true; return; }
+  qSel = Math.min(qSel, Math.max(0, hits.length - 1));
+  const hl = (s) => { const i = s.toLowerCase().indexOf(q.toLowerCase()); return i < 0 ? esc(s) : esc(s.slice(0, i)) + "<mark>" + esc(s.slice(i, i + q.length)) + "</mark>" + esc(s.slice(i + q.length)); };
+  box.innerHTML = hits.length ? hits.map((e, i) => `<a class="it${i === qSel ? " on" : ""}" href="#etf/${esc(e.code)}" data-i="${i}"><span class="nm"><b>${favOn(e.code) ? "★ " : ""}${hl(e.name)}</b> <span class="muted">${hl(e.code)} · ${hl((e.themes || []).join(", "))}</span></span><span class="rt">${pct(e.chg_1d, 2)} <span class="muted">· ${esc(e.verdict || "")}</span></span></a>`).join("") + `<div class="hint">↑↓ 선택 · Enter 이동 · Esc 닫기</div>`
+    : `<div class="hint">'${esc(q)}'에 맞는 ETF가 없습니다. 이름 일부, 6자리 코드, 테마 이름으로 찾아보세요.</div>`;
+  box.hidden = false;
+}
+function qInit() {
+  const inp = document.getElementById("q"), box = document.getElementById("qres");
+  if (!inp) return;
+  inp.addEventListener("input", () => { qSel = 0; qRender(); });
+  inp.addEventListener("focus", qRender);
+  inp.addEventListener("keydown", (ev) => {
+    const hits = qMatches(inp.value);
+    if (ev.key === "ArrowDown") { qSel = Math.min(qSel + 1, hits.length - 1); qRender(); ev.preventDefault(); }
+    else if (ev.key === "ArrowUp") { qSel = Math.max(qSel - 1, 0); qRender(); ev.preventDefault(); }
+    else if (ev.key === "Enter" && hits[qSel]) { location.hash = "#etf/" + hits[qSel].code; qClose(true); }
+    else if (ev.key === "Escape") qClose();
+  });
+  box.addEventListener("mousedown", (ev) => { const a = ev.target.closest("a.it"); if (a) { ev.preventDefault(); location.hash = a.getAttribute("href"); qClose(true); } });
+  document.addEventListener("click", (ev) => { if (!ev.target.closest(".srch")) qClose(); });
+}
+function qClose(clear) { const inp = document.getElementById("q"), box = document.getElementById("qres"); if (box) box.hidden = true; if (inp && clear) { inp.value = ""; inp.blur(); } }
+
+// ② 관심 ETF: 로그인 없이 이 브라우저(localStorage)에 코드 목록 저장
+function favList() { try { return JSON.parse(localStorage.getItem("favEtfs") || "[]"); } catch (e) { return []; } }
+function favOn(code) { return favList().includes(code); }
+function favToggle(code) {
+  const f = favList(), i = f.indexOf(code);
+  if (i >= 0) f.splice(i, 1); else f.push(code);
+  try { localStorage.setItem("favEtfs", JSON.stringify(f)); } catch (e) { /* 저장 불가 브라우저 */ }
+  return i < 0;
+}
+function favBtn(code) { const on = favOn(code); return `<button type="button" class="star${on ? " on" : ""}" data-fav="${esc(code)}" aria-pressed="${on}">${on ? "★ 관심 ETF" : "☆ 관심 ETF 추가"}</button>`; }
+function favCard() {
+  const es = favList().map((c) => (D.etfs || []).find((e) => e.code === c)).filter(Boolean);
+  if (!es.length) return "";
+  const rows = es.map((e) => `<tr class="clickable" data-href="#etf/${esc(e.code)}"><td><b><span class="fstar">★</span> ${esc(e.name)}</b><div class="muted">${esc(e.code)}${e.mktcap ? " · 시가총액 " + capFmt(e.mktcap) : ""}</div></td><td>${num(e.close, 0)} ${pct(e.chg_1d, 2)}</td><td>${spark(e.spark, 90, 26)}</td><td>${verdictBadge(e.verdict)}</td><td>${statusBadge(e.theme_status)}</td><td>${phaseBadge(e.phase)}</td><td>${e.high_gap === null || e.high_gap === undefined ? "–" : num(e.high_gap, 1) + "%"}</td><td>${num(e.rsi, 0)}</td></tr>`).join("");
+  return `<section class="card"><div class="card-head"><h2>★ 관심 ETF <span class="muted" style="font-size:14px;font-weight:500">${es.length}개 · 이 브라우저에 저장</span></h2><span class="muted" style="font-size:13px">개별 차트에서 ☆ 버튼으로 추가·해제</span></div>
+    <div class="tbl"><table class="fav-tbl"><thead><tr><th>ETF</th><th>종가 · 1일</th><th>60일</th><th>판정</th><th>테마 판정</th><th>국면</th><th>250일 고점 대비</th><th>RSI</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+}
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-fav]");
+  if (!b) return;
+  ev.stopPropagation();
+  const on = favToggle(b.dataset.fav);
+  b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); b.textContent = on ? "★ 관심 ETF" : "☆ 관심 ETF 추가";
+}, true);
+
+// ⑤ 테마 대표 ETF = 그 테마 ETF 중 시가총액 1위
+function repEtf(t) { return (t.etf_codes || []).map((c) => (D.etfs || []).find((e) => e.code === c)).filter(Boolean).sort((a, b) => (b.mktcap || 0) - (a.mktcap || 0))[0]; }
+const thChg = (p, k) => (p && p.length > k ? ((1 + p[p.length - 1] / 100) / (1 + p[p.length - 1 - k] / 100) - 1) * 100 : null);
+// ③ 기간별 테마 순위: 하루·1주·1개월 상위 7개 테마 (테마 ETF 평균 가격)
+function themeRank() {
+  const th = (D.themes || []).filter((t) => t.region === "국내" && t.price_pct && t.theme !== "시장대표지수");
+  const col = (k) => th.map((t) => ({ t, v: thChg(t.price_pct, k) })).filter((x) => x.v !== null).sort((a, b) => b.v - a.v).slice(0, 7);
+  const C = [col(1), col(5), col(20)];
+  if (!C[0].length) return "";
+  const cell = (x) => { if (!x) return "<td></td>"; const r = repEtf(x.t); return `<td class="rkc clickable" data-href="#theme/${encodeURIComponent(x.t.theme)}"><b>${esc(x.t.theme)}</b> ${pct(x.v)}${r ? `<div class="muted">${esc(r.name)}</div>` : ""}</td>`; };
+  const rows = [0, 1, 2, 3, 4, 5, 6].map((i) => `<tr><td class="rkn">${i + 1}</td>${C.map((c) => cell(c[i])).join("")}</tr>`).join("");
+  return `<div class="tbl"><table class="rk-tbl"><thead><tr><th class="rkn">순위</th><th>하루</th><th>1주 (5일)</th><th>1개월 (20일)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+// ④ 오늘의 주도·약세 구성종목: ETF 구성종목(비중 상위 10) 중 2개 이상 ETF에 든 종목의 당일 등락률
+function leaders() {
+  const st = {};
+  (D.etfs || []).forEach((e) => ((e.holdings || {}).items || []).forEach((h) => {
+    if (h.chg === null || h.chg === undefined) return;
+    const s = st[h.t] || (st[h.t] = { name: h.name, chg: h.chg, th: {}, n: 0 });
+    s.n++; (e.themes || []).forEach((x) => { if (x !== "시장대표지수" && x !== "기타") s.th[x] = (s.th[x] || 0) + 1; });
+  }));
+  const arr = Object.values(st).filter((s) => s.n >= 2);
+  if (!arr.length) return "";
+  const top = (s) => Object.entries(s.th).sort((a, b) => b[1] - a[1])[0];
+  const li = (a) => `<div class="lw">${a.map((s, i) => { const t = top(s); return `<span class="n">${i + 1}</span><span class="nm"><b>${esc(s.name)}</b> <span class="muted">${t ? esc(t[0]) + " · " : ""}ETF ${s.n}개</span></span>${pct(s.chg, 2)}`; }).join("")}</div>`;
+  const up = [...arr].sort((a, b) => b.chg - a.chg).slice(0, 5), dn = [...arr].sort((a, b) => a.chg - b.chg).slice(0, 5);
+  return `<h3 class="mk-sub up">많이 오른 구성종목</h3>${li(up)}<h3 class="mk-sub down">많이 내린 구성종목</h3>${li(dn)}`;
+}
 function route() {
   if (location.hash !== curHash) { prevHash = curHash; curHash = location.hash; }
-  closeZoom();
+  closeZoom(); qClose();
   for (const z in ZOOM) delete ZOOM[z];
   const k = decodeURIComponent((location.hash || "#market").slice(1));
   const [page, arg] = [k.split("/")[0], k.slice(k.indexOf("/") + 1)];
@@ -858,7 +952,7 @@ window.addEventListener("scroll", () => { if (performance.now() < topUntil && wi
 
 fetch("data/latest.json", { cache: "no-store" })
   .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then((d) => { D = d; header(); route(); window.addEventListener("hashchange", route); })
+  .then((d) => { D = d; header(); qInit(); route(); window.addEventListener("hashchange", route); })
   .catch(() => { $app.innerHTML = empty("아직 데이터가 없습니다. 첫 자동 갱신이 끝나면 표시됩니다."); document.getElementById("meta").textContent = "데이터 없음"; });
 
 // 열어 둔 화면도 5분마다 새 자료를 확인한다 (뉴스 화면은 바로 다시 그림)

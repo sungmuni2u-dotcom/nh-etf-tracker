@@ -372,3 +372,29 @@ a.brand,a.brand:hover{text-decoration:none}
 .hs-grid .hs-r{display:flex;flex-direction:column;gap:4px;min-width:0}.hs-r .legend{margin:0}
 #hschart{width:100%;margin-top:auto}
 .hzbtn{border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:4px 10px;font-size:12.5px;color:var(--sub);cursor:pointer;white-space:nowrap}.hzbtn:hover{color:var(--ink);border-color:var(--sub)}
+/* ① ETF 검색 */
+.srch-wrap{max-width:1360px;margin:0 auto;padding:16px 20px 0}.srch-wrap+main{padding-top:16px}
+.srch{position:relative}.srch .sic{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--sub);pointer-events:none}
+.srch input{width:100%;box-sizing:border-box;border:1px solid var(--line2);border-radius:12px;padding:11px 14px 11px 42px;font-size:15px;background:var(--card);box-shadow:var(--shadow);color:var(--ink);outline:none}
+.srch input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(57,73,171,.15)}
+.sdrop{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.16);padding:6px;z-index:20;max-height:70vh;overflow:auto}
+.sdrop .it{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;font-size:14px;color:var(--ink);text-decoration:none}
+.sdrop .it.on,.sdrop .it:hover{background:var(--brand-bg);text-decoration:none}.sdrop .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sdrop .rt{white-space:nowrap}
+.sdrop mark{background:#FFE8A3;color:inherit;padding:0 1px;border-radius:2px}.sdrop .hint{padding:8px 12px;font-size:12.5px;color:var(--sub)}
+@media (max-width:640px){.sdrop .it{flex-direction:column;align-items:flex-start;gap:2px}.sdrop .nm{white-space:normal}}
+/* ② 관심 ETF */
+.star{border:1.5px solid #F5A524;background:#FFF8E6;color:#B25E00;border-radius:999px;padding:4px 12px;font-weight:700;font-size:13.5px;cursor:pointer;margin-left:12px;vertical-align:middle;white-space:nowrap;font-family:inherit}
+.star.on{background:#F5A524;color:#fff}.star:hover{filter:brightness(.97)}
+@media(max-width:640px){.star{margin:6px 0 0;display:inline-block}}
+.fstar{color:#F5A524}
+/* ③ 기간별 테마 순위 · ⑤ 대표 ETF */
+.rk-tbl td,.rk-tbl th{text-align:left;vertical-align:top}.rk-tbl .rkn{width:44px;color:var(--sub);font-weight:700;text-align:center;white-space:nowrap}
+.rk-tbl td.rkc{white-space:normal}.rk-tbl td.rkc .muted{font-size:12px;margin-top:2px}
+a.rep{font-size:12px;color:var(--sub);font-weight:500}a.rep:hover{color:var(--brand-ink)}
+/* ④ 주도·약세 */
+.lw{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:7px 10px;font-size:14px;align-items:center}.lw .n{color:var(--sub);font-weight:700}
+.lw .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lw .nm .muted{font-size:12.5px}
+h3.mk-sub.up{color:var(--up)}h3.mk-sub.down{color:var(--down)}
+.mk-grid>.card>.faint:last-child{margin-top:auto}
+.sdrop{z-index:9}
+@media (max-width:640px){.rk-tbl td.rkc .muted{display:none}.rk-tbl td.rkc{word-break:keep-all;font-size:13.5px}.rk-tbl td.rkc b{display:block}.rk-tbl .rkn{width:28px}.rk-tbl th,.rk-tbl td{padding-left:6px;padding-right:6px}}
