@@ -398,3 +398,4 @@ h3.mk-sub.up{color:var(--up)}h3.mk-sub.down{color:var(--down)}
 .mk-grid>.card>.faint:last-child{margin-top:auto}
 .sdrop{z-index:9}
 @media (max-width:640px){.rk-tbl td.rkc .muted{display:none}.rk-tbl td.rkc{word-break:keep-all;font-size:13.5px}.rk-tbl td.rkc b{display:block}.rk-tbl .rkn{width:28px}.rk-tbl th,.rk-tbl td{padding-left:6px;padding-right:6px}}
+@media (max-width:640px){table.gtight th,table.gtight td{padding:8px 5px;font-size:12.5px;white-space:normal;word-break:keep-all}table.gtight td:first-child{white-space:normal}}
