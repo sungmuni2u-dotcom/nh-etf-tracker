@@ -355,7 +355,7 @@ function welcomeBox() {
       <li><a href="#home"><b>오늘의 ETF</b></a> — 3칸(오늘의 국면 · 새로 떠오르는 테마 · 강세 전환 ETF)만 확인합니다.</li>
       <li>관심 있는 ETF를 눌러 <b>가격 차트</b>와 신호, 구성종목 자금흐름을 확인합니다.</li>
     </ol>
-    <span class="muted">화면 곳곳의 <span class="help help-demo">?</span> 버튼을 누르면 그 화면 설명으로 갑니다. 처음부터 차근차근 보려면 <a href="#guide/intro">가이드</a>를 읽어 보세요. 갱신 시간표와 색 규칙도 가이드 0장에 있습니다.</span></section>`;
+    <span class="muted">화면 곳곳의 <span class="help help-demo">?</span> 버튼을 누르면 그 화면 설명으로 갑니다. 처음부터 차근차근 보려면 <a href="#guide/intro">가이드</a>를 읽어 보세요. 갱신 시간표와 색 규칙도 가이드 1장에 있습니다.</span></section>`;
 }
 function marketPage() {
   const B = D.brief || {};
