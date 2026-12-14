@@ -408,4 +408,4 @@ h3.mk-sub.up{color:var(--up)}h3.mk-sub.down{color:var(--down)}
 .tai-news{font-size:14px;margin:10px 0 6px;padding:8px 12px;background:var(--gray-bg);border-radius:10px;line-height:1.6}
 .tai-st{font-size:12px;font-weight:700;color:var(--brand-ink);white-space:nowrap}
 .tone{font-size:11px}
-@media (max-width:640px){.ts-tbl th:nth-child(3),.ts-tbl td:nth-child(3){display:none}.ts-tbl .tai-st{display:block;margin-top:1px}.ts-tbl td,.ts-tbl th{padding-left:6px;padding-right:6px}.ts-tbl td:first-child,.ts-tbl th{white-space:normal;word-break:keep-all}}
+@media (max-width:640px){.ts-tbl th:nth-child(3),.ts-tbl td:nth-child(3){display:none}.ts-tbl .tai-st{display:block;margin-top:1px;white-space:normal}.ts-tbl td,.ts-tbl th{padding-left:6px;padding-right:6px}.ts-tbl td:first-child,.ts-tbl th{white-space:normal;word-break:keep-all}.ts-tbl td,.ts-tbl th{font-size:13.5px}.ts-tbl .badge{padding:3px 7px}}
