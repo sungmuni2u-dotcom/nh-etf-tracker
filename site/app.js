@@ -320,9 +320,14 @@ function backtestBlock() {
     const diff = bv ? v.avg - bv.avg : null;
     return `<td>${pct(v.avg, 2)} <span class="muted">· 상승 ${num(v.win, 0)}%</span>${diff === null ? "" : `<div class="muted">기준 대비 ${diff >= 0 ? "+" : ""}${num(diff, 2)}%p</div>`}</td>`;
   };
-  const rows = types.map((t) => `<tr${t === base ? ' style="background:var(--line2)"' : ""}><td><b>${esc(t.name)}</b>${t === base ? "" : ` <span class="muted">${esc({ "진입": "강세 전환", "이탈": "과열 경계" }[t.kind] || t.kind)}</span>`}</td><td>${num(t.signals, 0)}</td>${H.map((k) => cell(t, k)).join("")}</tr>`).join("");
+  // 표본: 신호 난 날 수(같은 날 여러 ETF는 하루) · ETF 수 · 시장 국면(KODEX 200이 120일선 위=상승장/아래=하락장)별 횟수와 20일 뒤 평균
+  const smp = (t) => { const m = t.sample; if (!m) return "";
+    const mr = ((D.settings || {}).backtest || {}).min_regime || 30;
+    const r = (n, v) => `${n}회${v === null || v === undefined ? "" : ` (20일 ${pct(v, 1)})`}${n < mr ? ' <span class="badge b-event">적음</span>' : ""}`;
+    return `<div class="muted bt-smp">${m.low ? '<span class="badge b-event">표본 적음 · 참고 수준</span> ' : ""}신호 난 날 ${num(m.days, 0)}일 · ETF ${m.etfs}개<br>상승장 ${r(m.up, m.up_r20)} · 하락장 ${r(m.down, m.down_r20)}</div>`; };
+  const rows = types.map((t) => `<tr${t === base ? ' style="background:var(--line2)"' : ""}><td class="wrap"><b>${esc(t.name)}</b>${t === base ? "" : ` <span class="muted">${esc({ "진입": "강세 전환", "이탈": "과열 경계" }[t.kind] || t.kind)}</span>`}${smp(t)}</td><td>${num(t.signals, 0)}</td>${H.map((k) => cell(t, k)).join("")}</tr>`).join("");
   return `<section class="card"><h2>신호별 과거 검증 ${help("limits/backtest")}</h2><span class="muted">${esc(b.period_from || "")} ~ ${esc(b.period_to || "")} · 추적 대상 ETF 전체 · 신호가 난 날 종가 기준 이후 평균 수익률과 상승 확률 · <b>기준</b>은 같은 기간 아무 날에나 샀을 때로, 신호가 평소보다 나았는지 비교하는 잣대입니다 · 과거 결과가 미래를 보장하지 않습니다</span>
-  <div class="tbl"><table><thead><tr><th>신호</th><th>횟수</th><th>5일 뒤</th><th>10일 뒤</th><th>20일 뒤</th></tr></thead><tbody>${rows || `<tr><td colspan="5">${empty("검증할 데이터가 아직 부족합니다")}</td></tr>`}</tbody></table></div>
+  <div class="tbl"><table class="bt-tbl"><thead><tr><th>신호</th><th>횟수</th><th>5일 뒤</th><th>10일 뒤</th><th>20일 뒤</th></tr></thead><tbody>${rows || `<tr><td colspan="5">${empty("검증할 데이터가 아직 부족합니다")}</td></tr>`}</tbody></table></div>
   ${types.some((t) => t.kind === "이탈") ? `<div class="bt-note"><b>③ 과열 경계를 읽는 법:</b> ③은 과열(RSI ${D.settings.signal.rsi_overbought} 이상) 뒤 오르는 힘이 약해지는 모양을 표시합니다. 위 표처럼 과거에는 신호 뒤에도 평균적으로 올랐습니다. '곧 떨어진다'는 예고가 아니라 '과열 구간이니 추격은 조심'하라는 경계 표시로 보세요.</div>` : ""}</section>`;
 }
 
@@ -643,7 +648,9 @@ function settingsView(st) {
     ${kv("ETF 신고가 흐름", `전체 ETF 중 250일 고점 -${s.near_high_pct}% 이내 비율 (시장분석)`)}
     ${kv("참고 · 거래대금 증가", `최근 ${s.value_short || 5}일 평균 > 최근 ${(s.value_compare || [10, 20]).join("일 또는 ")}일 평균`)}
     ${kv("자금 유입 늘어나는 구간", `구성종목(테마는 테마 종목) 외국인+기관 순매수 누계가 20일 평균 위 · 최근 20일 순매수가 평소 하루 규모(최근 120일 하루 순매수 절댓값 평균)의 2배 초과 · 3일 이상 지속. 개별 ETF는 구성종목 순매수에 ETF 안 비중을 곱해 더한 값 (국내 주식 비중 20% 미만 ETF는 계산 안 함)`)}
+    ${st.backtest ? kv("과거 검증 표본", `신호 난 날(같은 날 여러 ETF는 하루) ${st.backtest.min_signal_days}일 미만 또는 20일 뒤 결과 ${st.backtest.min_samples}회 미만이면 「표본 적음 · 참고 수준」 · 상승장/하락장(KODEX 200 120일선 위/아래) 한쪽 ${st.backtest.min_regime}회 미만이면 「적음」`) : ""}
     <h3>테마 자금유입</h3>
+    ${t.holdings_fix ? kv("테마 구성종목 보정", `ETF 테마는 이름으로 먼저 정하고, 이름으로 붙은 테마의 대표 종목 비중 합이 ${t.holdings_fix.min_exposure}% 미만이면 그 테마에서 뺌 · 대표 종목 = 그 테마 ETF들 평균 비중 ${t.holdings_fix.member_min_weight}% 이상이면서 전체 ETF 평균의 ${t.holdings_fix.member_lift}배 이상`) : ""}
     ${kv("가중치", `거래대금 ${w.value_trend} · 수급 ${w.flow} · 초과수익 ${w.excess_return} · 확산 ${w.breadth}`)}
     ${kv("거래대금 증가", `20일/60일 평균 ${t.value_ratio_min}배 이상, ${t.value_weeks_min}주 이상 연속`)}
     ${kv("외국인·기관 순매수", `구성종목 ${t.flow_days}일 누적과 최근 5일 누적이 모두 순매수(+)`)}
@@ -799,7 +806,7 @@ function etfDetail(code) {
   const fromTh = prevHash.startsWith("#theme/") ? decodeURIComponent(prevHash.slice(7)).replace(/\/etfs$/, "") : (e && e.themes && e.themes.length ? e.themes[0] : "");
   $app.innerHTML = `<div>${back}</div>${fromTh ? flowSteps(fromTh, "chart", e ? e.name : code) : ""}
   <div class="page-head"><div><span class="muted">${esc(code)}${e ? ` · ${e.grade}등급 · ${esc(e.region)}` : ""}</span><h1>${esc(e ? e.name : code)}${e && e.mktcap ? `<span class="hcap">시가총액 <b>${capFmt(e.mktcap)}</b></span>` : ""}${e ? favBtn(e.code) : ""}</h1>
-    <div style="margin-top:6px">${e ? `${verdictBadge(e.verdict)} ${sigBadges(e)} ${(e.themes || []).map((th) => `<span class="badge">${esc(th)}</span>`).join(" ")}${lastSig(e)}` : ""}</div></div>
+    <div style="margin-top:6px">${e ? `${verdictBadge(e.verdict)} ${sigBadges(e)} ${(e.themes || []).map((th) => `<span class="badge">${esc(th)}</span>`).join(" ")}${(e.theme_fix && e.theme_fix.removed.length) ? ` <span class="badge tfix" title="이름에는 있지만 구성종목 중 그 테마 대표 종목 비중이 ${(D.settings.theme.holdings_fix || {}).min_exposure || 10}% 미만이라 이 테마 판정에서 제외">${e.theme_fix.removed.map((t) => `${esc(t)} 제외(구성종목 ${num(e.theme_fix.exp[t] || 0, 0)}%)`).join(" · ")}</span>` : ""}${lastSig(e)}` : ""}</div></div>
     ${e ? `<div style="text-align:right"><div class="big">${num(e.close, 0)}</div><div>${pct(e.chg_1d, 2)} <span class="muted">${esc(e.asof || "")}</span></div></div>` : ""}</div>
   ${e ? `<div class="stats s5">${stat(`이격도${D.settings.signal.disparity_ma}`, num(e.disparity))}${stat("거래대금 증가", e.aux && e.aux.value ? "예" : "아니오")}${stat("저항 이격도", num(e.disp_level) + (e.disp_level_auto ? ` <span class="muted">고점 ${e.disp_level_n}번</span>` : ' <span class="muted">기본값</span>'))}${stat("테마 판정", esc(e.theme_status || "–"))}${stat("RSI", num(e.rsi, 1))}${stat("250일 고점 대비", e.high_gap === null || e.high_gap === undefined ? "–" : num(e.high_gap, 1) + "%")}${stat("MACD 0선", e.macd_above_zero ? "위" : "아래")}${stat("국면 (250일 고점 기준)", `${phaseBadge(e.phase)} <span class="muted">20일 괴리 ${gapChgTxt(e.gap_chg)}</span>`)}${stat("횡보 기간", e.base_days === null || e.base_days === undefined ? "–" : `${e.base_days}거래일 <span class="muted">(±${D.settings.signal.base_band_pct}% 안)</span>`)}${stat(`${D.settings.signal.trend_ma}일선 연속 상승`, (e.trend_days ?? "–") + "일")}</div>${holdTile(e)}` : ""}
   <section class="card">

@@ -92,6 +92,9 @@ def build() -> dict:
             t["flow_dates"] = pdates
         else:
             t["price_pct"] = t["price_ohlc"] = t["flow_dates"] = None
+    th_of = {e["code"]: e.get("themes", []) for e in kr.get("etfs", [])}   # 구성종목 보정 뒤 테마
+    for x in uni:
+        x["themes"] = th_of.get(x["code"], x["themes"])
     for u in gl.get("us_themes", []):
         u["nh_etfs"] = sum(1 for x in uni if u["theme"] in x["themes"])
 

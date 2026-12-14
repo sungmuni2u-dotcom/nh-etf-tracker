@@ -278,3 +278,43 @@ def score(results: list[dict], cfg: dict) -> list[dict]:
     for n, r in enumerate(results, 1):
         r["rank"] = n
     return results
+
+
+def holdings_fix(uni: list[dict], pdf: pd.DataFrame, cfg: dict) -> dict[str, dict]:
+    """구성종목(PDF)으로 이름 기준 테마를 보정한다.
+
+    1) 테마 대표 종목: 이름으로 한 테마에만 속한 '순수 테마 ETF'들의 평균 비중이 min_weight% 이상이고,
+       전체 국내 주식 ETF 평균 비중의 lift 배 이상인 종목 (삼성전자처럼 어디에나 많은 종목은 특정 테마 대표로 보지 않음)
+    2) ETF의 테마 노출 = 그 테마 대표 종목 비중의 합(%)
+    3) 이름으로 붙은 테마인데 노출이 min_exposure% 미만이면 그 테마에서 뺀다 (예: 'AI반도체' 이름이지만 반도체만 담음 → AI·소프트웨어 제외)
+    4) 이름에 없는 테마 노출이 related_min% 이상이면 '구성종목상 관련 테마'로 표시만 한다 (판정에는 넣지 않음)
+    """
+    hc = cfg.get("theme", {}).get("holdings_fix", {})
+    if not hc.get("enabled", True) or pdf is None or pdf.empty:
+        return {}
+    W = {c: g.groupby("ticker")["weight"].sum() for c, g in pdf.groupby("code")}
+    W = {c: w / w.sum() * 100 for c, w in W.items() if w.sum() >= 20}
+    dom = [u for u in uni if u["region"] == "국내" and u["code"] in W]
+    if not dom:
+        return {}
+    pure: dict[str, list[str]] = {}
+    for u in dom:
+        th = [t for t in u["themes"] if t not in SKIP_THEMES]
+        if len(th) == 1:
+            pure.setdefault(th[0], []).append(u["code"])
+    if not pure:
+        return {}
+    M = pd.DataFrame({t: pd.concat([W[c] for c in cs], axis=1).fillna(0).mean(axis=1) for t, cs in pure.items()}).fillna(0)
+    allw = pd.concat([W[u["code"]] for u in dom], axis=1).fillna(0).mean(axis=1).reindex(M.index).fillna(0)
+    member = (M >= hc.get("member_min_weight", 1.0)) & M.ge(hc.get("member_lift", 2.5) * allw, axis=0)
+    out = {}
+    for u in dom:
+        w = W[u["code"]]
+        m = member.reindex(w.index).fillna(0).astype(bool)
+        exp = {t: round(float(w[m[t]].sum()), 1) for t in member.columns}
+        cur = [t for t in u["themes"] if t not in SKIP_THEMES]
+        removed = [t for t in cur if t in exp and exp[t] < hc.get("min_exposure", 10)]
+        related = [] if "시장대표지수" in u["themes"] else \
+            [t for t, v in sorted(exp.items(), key=lambda x: -x[1]) if v >= hc.get("related_min", 40) and t not in u["themes"]]
+        out[u["code"]] = {"exp": {t: exp[t] for t in cur if t in exp}, "removed": removed, "related": related[:3]}
+    return out

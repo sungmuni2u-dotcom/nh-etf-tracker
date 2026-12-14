@@ -239,6 +239,14 @@ def _spark(s: pd.Series, n=60):
 
 def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
     mktcap = read_json(MKTCAP_FILE).get("cap", {})
+    # 구성종목으로 이름 기준 테마 보정: 이름엔 있지만 실제로 그 테마 종목을 거의 안 담은 테마는 뺀다
+    tfix = themes.holdings_fix(uni, pdf, cfg)
+    uni = [dict(u) for u in uni]
+    for u in uni:
+        f = tfix.get(u["code"])
+        if f and f["removed"]:
+            u["themes_name"] = u["themes"]
+            u["themes"] = [t for t in u["themes"] if t not in f["removed"]] or ["기타"]
     etf_close = prices.pivot_table(index="date", columns="code", values="close").sort_index()
     etf_value = prices.pivot_table(index="date", columns="code", values="value").sort_index()
     ohlc = {k: prices.pivot_table(index="date", columns="code", values=k).sort_index()
@@ -352,6 +360,7 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
         etf_rows.append({
             "code": u["code"], "name": u["name"], "region": u["region"], "grade": u["risk_grade"],
             "themes": u["themes"], "tags": u["tags"],
+            **({"theme_fix": {**tfix[u["code"]], "name_themes": u.get("themes_name", u["themes"])}} if u["code"] in tfix and (tfix[u["code"]]["removed"] or tfix[u["code"]]["related"]) else {}),
             "theme_status": next((s for s in ("유입 확인", "유입 초기") if s in st), st[0] if st else None),
             "chg_1d": round(float(df["close"].iloc[-1] / df["close"].iloc[-2] * 100 - 100), 2) if len(df) > 1 else None,
             "spark": _spark(df["close"]),
@@ -450,10 +459,27 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
     bt = pd.DataFrame(bt_rows)
     backtest = {"period_from": etf_close.index[0].strftime("%Y-%m-%d"),
                 "period_to": etf_close.index[-1].strftime("%Y-%m-%d"), "types": []}
+    # 표본 점검: 같은 날 여러 ETF에서 함께 난 신호는 사실상 한 번의 시장 움직임이므로 '신호 난 날 수'를 따로 센다.
+    # 시장 국면: 신호 날 KODEX 200 종가가 120일선 위면 상승장, 아래면 하락장 (한쪽 국면에만 몰린 표본인지 보기)
+    bclose = bench_dom.dropna()
+    up_mkt = (bclose > bclose.rolling(120).mean()).where(bclose.rolling(120).count() >= 120)
+    up_mkt.index = up_mkt.index.strftime("%Y-%m-%d")
+    min_days = cfg.get("backtest", {}).get("min_signal_days", 30)
+    min_n = cfg.get("backtest", {}).get("min_samples", 100)
     for key, name in [("_base", "기준: 아무 날에나 샀을 때"), *indicators.SIGNAL_NAMES.items()]:
         sub = bt[bt["signal"] == key] if not bt.empty else bt
         item = {"key": key, "name": name, "kind": "기준" if key == "_base" else "이탈" if key in indicators.EXIT else "진입",
                 "signals": int(len(sub)), "horizons": {}}
+        if key != "_base" and not sub.empty:
+            reg = sub["date"].map(up_mkt)
+            n20 = int(sub["r20"].notna().sum())
+            item["sample"] = {
+                "days": int(sub["date"].nunique()), "etfs": int(sub["code"].nunique()),
+                "up": int((reg == True).sum()), "down": int((reg == False).sum()),  # noqa: E712
+                "up_r20": round(float(sub.loc[reg == True, "r20"].mean()), 2) if sub.loc[reg == True, "r20"].notna().any() else None,  # noqa: E712
+                "down_r20": round(float(sub.loc[reg == False, "r20"].mean()), 2) if sub.loc[reg == False, "r20"].notna().any() else None,  # noqa: E712
+            }
+            item["sample"]["low"] = item["sample"]["days"] < min_days or n20 < min_n
         for h in (5, 10, 20):
             col = f"r{h}"
             if not sub.empty and sub[col].notna().any():
