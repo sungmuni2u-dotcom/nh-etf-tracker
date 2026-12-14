@@ -20,9 +20,11 @@
   "warnings": []
  },
  "global": {
-  "time": "2026-12-14 11:01",
+  "time": "2026-12-14 12:03",
   "ok": true,
-  "errors": [],
+  "errors": [
+   "뉴스 수집 실패(원전 수주): 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%EC%9B%90%EC%A0%84%20%EC%88%98%EC%A3%BC+when:1d&hl=ko&gl=KR&ceid=KR:ko"
+  ],
   "warnings": [
    "시황 AI 해설을 만들지 못해 이전 해설(또는 규칙 문장)을 표시"
   ]
