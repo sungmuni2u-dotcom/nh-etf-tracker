@@ -31,7 +31,7 @@ function crossY(line, yy, top, bottom) {
 // 십자선 값 꼬리표: 오른쪽 축 = 마우스 높이의 값, 아래 축 = 날짜 (정보창과 별개)
 function axTagSvg() {
   const g = (c) => `<g class="${c}"><rect rx="3" height="18" fill="#2B3240"/><text fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle"></text></g>`;
-  return `<g class="axt" pointer-events="none" visibility="hidden">${g("ayt")}${g("adt")}</g>`;
+  return `<g class="axt" pointer-events="none" visibility="hidden">${g("ayt")}${g("adt")}${g("adt2")}</g>`;
 }
 // ps: [{top,h,lo,hi,fmt}] 중 마우스가 있는 칸의 값(눈금을 거꾸로 계산), 칸 밖이면 null
 function axVal(ps, yy) {
@@ -54,6 +54,7 @@ function axTagSet(svg, o) {
   };
   put(g.querySelector(".ayt"), o.yt, o.W - o.PR + 2, o.yy, o.PR - 4, o.W - o.PR + 2, o.W);
   put(g.querySelector(".adt"), o.dt, o.xx, o.dy, 0, 0, o.W);
+  put(g.querySelector(".adt2"), o.dy2 ? o.dt : null, o.xx, o.dy2, 0, 0, o.W);   // 가격 칸 바로 아래에도 날짜
 }
 const fmtN = (v, d = 0) => (v === null || v === undefined ? "–" : Number(v).toLocaleString("ko-KR", { maximumFractionDigits: d }));
 
@@ -384,7 +385,7 @@ function drawEtfChart(el, c, n) {
     const cx = x(i);
     xh.setAttribute("x1", cx); xh.setAttribute("x2", cx); xh.setAttribute("visibility", "visible");
     crossY(yh, evt.clientY - r.top, panels[0].top, M.top + M.h);
-    axTagSet(svg, { W, PR, yy: evt.clientY - r.top, yt: axVal(panels.filter((p) => p.y), evt.clientY - r.top), xx: cx, dt: axDate(d.dates[i]), dy: H - 10 });
+    axTagSet(svg, { W, PR, yy: evt.clientY - r.top, yt: axVal(panels.filter((p) => p.y), evt.clientY - r.top), xx: cx, dt: axDate(d.dates[i]), dy: H - 10, dy2: P.top + P.h + 11 });
     const prev = i > 0 ? d.close[i - 1] : null;
     const chg = prev ? ((d.close[i] / prev - 1) * 100) : null;
     // 정보창: 시가·고가 / 저가·종가는 2쌍, 나머지는 '이름 | 값' 한 줄씩 (값 칸 왼쪽 정렬)
