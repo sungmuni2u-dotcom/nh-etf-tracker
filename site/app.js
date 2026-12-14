@@ -122,6 +122,9 @@ function drawZoomNow() {
 }
 function closeZoom() { const o = document.getElementById("zoom"); if (o) { o.remove(); document.body.style.overflow = ""; } }
 
+// 글로벌 지수 카드 순서: 윗줄 S&P500·나스닥100·코스피·코스닥, 아랫줄 반도체·러셀2000·VIX·달러인덱스
+const IDX_KEYS = ["sp500", "ndx", "kospi", "kosdaq", "sox", "rut", "vix", "dxy"];
+const IDX_ORD = (x) => { const i = IDX_KEYS.indexOf(x.key); return i < 0 ? 99 : i; };
 function header() {
   const st = D.status || {};
   const bad = Object.entries(st).filter(([, v]) => v && v.ok === false).map(([k]) => k);
@@ -487,7 +490,7 @@ function globalPage() {
   const fxGrid = ["usdkrw", "jpykrw", "gold", "wti"].map(mbox).join("");
   const rtGrid = ["us10y", "us2y", "t10y2y", "us3m"].map(mbox).join("");
   const macro = (g.macro || []).length ? `<div class="mk2"><div><h3 class="mk2-h">환율 · 원자재</h3><div class="grid2">${fxGrid}</div></div><div><h3 class="mk2-h">미국 금리</h3><div class="grid2">${rtGrid}</div></div></div>` : "";
-  $app.innerHTML = `<div class="page-head"><h1>글로벌 · 지표 ${help("menus/global")}</h1></div><section><div class="sec-title" style="margin-bottom:12px"><h2>미국·국내 지수 · 위험 지표</h2></div><div class="grid small">${(g.indices || []).map((x) => box(x)).join("") || empty("수집 전")}</div></section>
+  $app.innerHTML = `<div class="page-head"><h1>글로벌 · 지표 ${help("menus/global")}</h1></div><section><div class="sec-title" style="margin-bottom:12px"><h2>미국·국내 지수 · 위험 지표</h2></div><div class="grid small">${[...(g.indices || [])].sort((a, b) => IDX_ORD(a) - IDX_ORD(b)).map((x) => box(x)).join("") || empty("수집 전")}</div></section>
   <section><div class="sec-title" style="margin-bottom:12px"><h2>매크로 · 금리 · 환율 · 금 · 원유</h2></div>${macro || empty("수집 전")}<p class="muted">환율·금·원유·10년·3개월 금리는 Yahoo 시세, 2년 금리와 금리차는 미국 재무부 공식 값입니다. 미국 지표는 한국보다 하루 늦은 날짜(미국 장 마감)입니다.</p></section>
   ${usThemeTable()}`;
 }
