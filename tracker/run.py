@@ -15,7 +15,7 @@ from datetime import date, datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 
-from . import brief, build_site, globalmkt, indicators, krx, news, notify, store, themes
+from . import brief, build_site, theme_ai, globalmkt, indicators, krx, news, notify, store, themes
 from .config import HISTORY, SITE_DATA, markets, settings, universe
 
 log = logging.getLogger("tracker")
@@ -627,6 +627,11 @@ def main(mode: str) -> int:
         except Exception as e:  # noqa: BLE001
             log.exception("시장분석 생성 실패")
             warnings.append(f"시장분석 생성 실패: {e}")
+        try:
+            theme_ai.update(mode, latest, warnings)   # 테마별 AI 해설 · 뉴스 논조 (하루 1회, 국내 갱신 때)
+        except Exception as e:  # noqa: BLE001
+            log.exception("테마 해설 생성 실패")
+            warnings.append(f"테마 해설 생성 실패: {e}")
         status[mode]["warnings"] = warnings[:50]
         write_json(STATUS_FILE, status)
         build_site.build()

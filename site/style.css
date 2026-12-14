@@ -399,3 +399,13 @@ h3.mk-sub.up{color:var(--up)}h3.mk-sub.down{color:var(--down)}
 .sdrop{z-index:9}
 @media (max-width:640px){.rk-tbl td.rkc .muted{display:none}.rk-tbl td.rkc{word-break:keep-all;font-size:13.5px}.rk-tbl td.rkc b{display:block}.rk-tbl .rkn{width:28px}.rk-tbl th,.rk-tbl td{padding-left:6px;padding-right:6px}}
 @media (max-width:640px){table.gtight th,table.gtight td{padding:8px 5px;font-size:12.5px;white-space:normal;word-break:keep-all}table.gtight td:first-child{white-space:normal}}
+/* AI 해설 중단 알림 · 테마 AI 해설 */
+#aibar{max-width:1360px;margin:0 auto;padding:12px 20px 0}#aibar:empty{display:none}#aibar+main{padding-top:16px}
+@media (max-width:640px){#aibar{padding:10px 12px 0}}
+.aibar{padding:10px 14px;border-radius:12px;background:#FFF4E5;color:#8A4B00;font-size:14px;line-height:1.5;border:1px solid #FFD8A8}
+.tai-g{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}
+@media (max-width:640px){.tai-g{grid-template-columns:1fr}}
+.tai-news{font-size:14px;margin:10px 0 6px;padding:8px 12px;background:var(--gray-bg);border-radius:10px;line-height:1.6}
+.tai-st{font-size:12px;font-weight:700;color:var(--brand-ink);white-space:nowrap}
+.tone{font-size:11px}
+@media (max-width:640px){.ts-tbl th:nth-child(3),.ts-tbl td:nth-child(3){display:none}.ts-tbl .tai-st{display:block;margin-top:1px}.ts-tbl td,.ts-tbl th{padding-left:6px;padding-right:6px}.ts-tbl td:first-child,.ts-tbl th{white-space:normal;word-break:keep-all}}

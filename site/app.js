@@ -133,6 +133,38 @@ function header() {
     `ETF 목록 ${esc(u.asof || "–")} · ${u.count || 0}개`,
     bad.length ? `<span class="bad">갱신 실패: ${esc(bad.join(", "))}</span>` : "",
   ].filter(Boolean).map((x) => `<span>${x}</span>`).join("");
+  aiBar();
+}
+// AI 해설이 멈추면(키 중단·호출 실패) 모든 화면 위쪽에 알림. 숫자·차트·신호는 AI와 무관하게 계속 갱신된다
+const hrsAgo = (t) => (t ? (Date.now() - new Date(t.replace(" ", "T") + ":00+09:00")) / 36e5 : Infinity);
+function aiBar() {
+  const el = document.getElementById("aibar");
+  if (!el) return;
+  const B = D.brief || {}, A = D.theme_ai || {}, ai = B.ai || {};
+  const msg = [];
+  if (B.ai_fail_since || hrsAgo(ai.time) > 30) msg.push(`시장분석 AI 해설이 <b>${esc((ai.time || "–").slice(5))}</b> 이후 새로 만들어지지 않고 있습니다${B.ai_fail_since ? ` (${esc(B.ai_fail_since.slice(5))}부터 작성 실패)` : ""}.`);
+  if (A.time && (A.fail_since || hrsAgo(A.time) > 96)) msg.push(`테마 AI 해설은 <b>${esc(A.time.slice(5))}</b> 작성분이 마지막입니다.`);
+  el.innerHTML = msg.length ? `<div class="aibar" role="status">⚠ ${msg.join(" ")} 숫자·차트·신호는 정상 갱신되며, 해설은 이전 내용 또는 자동 문장으로 표시됩니다.</div>` : "";
+}
+// ───────── 테마 AI 해설 · 뉴스 논조 ─────────
+const taiOf = (th) => ((D.theme_ai || {}).themes || {})[th];
+const sgn0 = (v) => (v === null || v === undefined ? "–" : `<span class="${v > 0 ? "up" : v < 0 ? "down" : ""}">${v > 0 ? "+" : ""}${v}</span>`);
+function toneLine(th, short) {
+  const x = taiOf(th), n = x && x.news;
+  if (!n) return "";
+  return short ? `논조 ${sgn0(n.tone)} · 점수 ${sgn0(n.score)}`
+    : `<b>뉴스 논조</b> 긍정 ${n.pos} · 중립 ${n.neu} · 부정 ${n.neg} <span class="muted">(최근 제목 ${n.n}건)</span> → 논조 <b>${sgn0(n.tone)}</b> · 뉴스 점수 <b>${sgn0(n.score)}</b> <span class="faint">(관심도 가중치 ×${n.weight})</span>`;
+}
+function themeAiCard(name) {
+  const A = D.theme_ai || {}, x = taiOf(name);
+  if (!x) return "";
+  const list = (a) => (a || []).map((v) => `<li>${esc(v)}</li>`).join("");
+  const old = hrsAgo(A.time) > 96 ? `<span class="faint">이 해설은 ${esc(A.time)} 작성분으로, 지금 숫자와 다를 수 있습니다.</span>` : "";
+  return `<section class="card tai"><div class="card-head"><h2>AI 테마 해설 ${help("flow/ai")}</h2><span class="badge b-brand">${esc(x.state || "")}</span></div>
+    <p class="mk-text">${esc(x.now || "")}</p>
+    <div class="tai-g"><div><h3 class="mk-sub">거시 연결고리</h3><ul class="mk-list">${list(x.links)}</ul></div><div><h3 class="mk-sub">점검 포인트</h3><ul class="mk-list">${list(x.watch)}</ul></div></div>
+    ${x.news ? `<div class="tai-news">${toneLine(name)}</div>` : ""}${old}
+    <span class="faint">AI 작성 · ${esc(A.time || "")} · 사이트 수치, 연결한 거시 지표, 최근 뉴스 제목만 근거로 정리한 참고 정보입니다. 전망이나 매수·매도 권유가 아니며, 틀릴 수 있습니다.</span></section>`;
 }
 
 // ───────── 홈 ─────────
@@ -341,8 +373,8 @@ function drawHighs() {
 }
 function themeStrength(n) {
   const ch = (p, k) => (p && p.length > k ? ((1 + p[p.length - 1] / 100) / (1 + p[p.length - 1 - k] / 100) - 1) * 100 : null);
-  const rows = (D.themes || []).filter((t) => t.region === "국내").slice(0, n).map((t) => `<tr class="clickable" data-href="#theme/${encodeURIComponent(t.theme)}"><td><b>${esc(t.theme)}</b>${(() => { const r = repEtf(t); return r ? `<div><a class="rep" href="#etf/${esc(r.code)}" title="이 테마 시가총액 1위 ETF">${esc(r.name)} ›</a></div>` : ""; })()}</td><td>${statusBadge(t.status)}</td><td>${pct(ch(t.price_pct, 5))}</td><td>${pct(ch(t.price_pct, 20))}</td><td>${t.flow_amt !== null && t.flow_amt !== undefined ? `<span class="${t.flow_amt > 0 ? "up" : "down"}">${eok(t.flow_amt)}</span>` : "–"}</td></tr>`).join("");
-  return rows ? `<div class="tbl"><table class="mk-tbl"><thead><tr><th>테마</th><th>판정</th><th>1주</th><th>1개월</th><th>외국인·기관 20일</th></tr></thead><tbody>${rows}</tbody></table></div>` : "";
+  const rows = (D.themes || []).filter((t) => t.region === "국내").slice(0, n).map((t) => `<tr class="clickable" data-href="#theme/${encodeURIComponent(t.theme)}"><td><b>${esc(t.theme)}</b>${taiOf(t.theme) ? ` <span class="tai-st" title="AI 테마 해설 상태 (누르면 테마 화면)">${esc(taiOf(t.theme).state || "")}</span>` : ""}${(() => { const r = repEtf(t); return r ? `<div><a class="rep" href="#etf/${esc(r.code)}" title="이 테마 시가총액 1위 ETF">${esc(r.name)} ›</a></div>` : ""; })()}</td><td>${statusBadge(t.status)}</td><td>${pct(ch(t.price_pct, 5))}</td><td>${pct(ch(t.price_pct, 20))}</td><td>${t.flow_amt !== null && t.flow_amt !== undefined ? `<span class="${t.flow_amt > 0 ? "up" : "down"}">${eok(t.flow_amt)}</span>` : "–"}</td></tr>`).join("");
+  return rows ? `<div class="tbl"><table class="mk-tbl ts-tbl"><thead><tr><th>테마</th><th>판정</th><th>1주</th><th>1개월</th><th>외국인·기관 20일</th></tr></thead><tbody>${rows}</tbody></table></div>` : "";
 }
 // 처음 방문자 안내 (닫으면 이 브라우저에서는 다시 안 보임)
 function welcomeBox() {
@@ -495,7 +527,7 @@ function attentionCard() {
   const rows = Object.entries(at).filter(([th]) => !names.size || names.has(th))
     .sort((a, b) => (ord[a[1].level] - ord[b[1].level]) || ((b[1].ratio || 0) - (a[1].ratio || 0)) || ((b[1].recent || 0) - (a[1].recent || 0)))
     .map(([th, a]) => { const today = a.v && a.v.length ? a.v[a.v.length - 1] : 0;
-      const info = a.recent === null ? `오늘 ${today}건 (수집 중)` : `최근 ${num(a.recent, 1)}건 · 평소 ${a.base === null ? "–" : num(a.base, 1) + "건"}${a.ratio === null ? ` · 기준 ${a.base_n}/${a.min_base}일` : ""}`;
+      const info = (a.recent === null ? `오늘 ${today}건 (수집 중)` : `최근 ${num(a.recent, 1)}건 · 평소 ${a.base === null ? "–" : num(a.base, 1) + "건"}${a.ratio === null ? ` · 기준 ${a.base_n}/${a.min_base}일` : ""}`) + (toneLine(th, true) ? `<br>${toneLine(th, true)}` : "");
       return `<div class="att-c clickable" data-href="#news/${encodeURIComponent(th)}" title="${esc(th)} 관련 뉴스·발언 모아 보기"><div class="att-t"><b>${esc(th)}</b>${attBadge(th, false, true) || ""}</div><div class="att-b"><span class="muted">${info}</span>${(a.v || []).length >= 2 ? attBars(a, 84, 22) : ""}</div></div>`; }).join("");
   if (!rows) return "";
   const building = Object.values(at).some((a) => a.ratio === null);
@@ -540,7 +572,8 @@ function newsThemePage(name) {
   const today = a && a.v && a.v.length ? a.v[a.v.length - 1] : null;
   const att = a ? `<section class="card"><h2>뉴스 관심도 ${attBadge(name) || ""}</h2>
       <div class="kv"><span>${a.ratio === null ? `오늘 ${today ?? 0}건 (수집 중) · 비교 기준 쌓는 중 (${a.base_n}/${a.min_base}일)` : `최근 하루 ${num(a.recent, 1)}건 · 평소 ${num(a.base, 1)}건`}</span>${(a.v || []).length >= 2 ? `<span>${attBars(a, 160, 32)}</span>` : ""}</div>
-      <span class="muted">보도량을 이 테마의 평소와 비교한 참고값입니다. 기사 내용(호재·악재)은 판단하지 않으니, 아래 제목을 직접 읽고 분위기를 보세요.</span></section>`
+      ${toneLine(name) ? `<div class="tai-news">${toneLine(name)}</div>` : ""}
+      <span class="muted">보도량을 이 테마의 평소와 비교한 참고값입니다. 뉴스 논조는 AI가 하루 한 번 최근 제목만 보고 판단한 값(제목 앞 ▲ 긍정 · ▼ 부정)이며 매수·매도 신호가 아닙니다. 제목을 직접 읽고 분위기를 보세요.</span></section>`
     : `<section class="card"><h2>뉴스 관심도</h2>${empty("관심도 자료가 없습니다.")}</section>`;
   const crit = t ? [["거래대금", t.criteria.value_trend], [t.flow_src === "cr" ? "설정·환매" : "외국인·기관", t.criteria.flow], ["초과수익", t.criteria.excess_return], [t.basis === "ETF" && (t.etf_codes || []).length === 1 ? "20일선" : "확산", t.criteria.breadth]]
     .filter(([, v]) => v !== undefined).map(([k, v]) => `${k} ${ox(v)}`).join(" · ") : "";
@@ -653,6 +686,7 @@ function themeDetail(name) {
   $app.innerHTML = `<a href="#themes" class="muted">‹ 테마 자금흐름</a>
   <div class="page-head"><div><h1>${esc(name)}</h1><div class="muted" style="margin-top:4px">${t ? `${statusBadge(t.status)} 점수 ${t.score} · ${t.streak_days}일 연속 · ${esc(t.basis)} 기준${t.n_stocks ? " " + t.n_stocks + "종목" : ""}` : ""}</div></div></div>
   ${flowSteps(name, "flow")}
+  ${themeAiCard(name)}
   ${t ? `<div class="grid small">${crit.map(([k, ok, v]) => tile(`${k} ${ox(ok)}`, v, `비중 ${w[{ "거래대금 지속": "value_trend", "외국인·기관": "flow", "설정·환매": "flow", "4주 초과수익": "excess_return", "종목 확산": "breadth", "20일선": "breadth" }[k]]}%`)).join("")}</div>
   <section class="card"><div class="card-head"><h2>${t.flow_src === "cr" ? "설정·환매 자금 흐름과 테마 주가" : t.flow_cum || !t.vp_hist ? "순매수 자금 흐름과 테마 주가" : "거래대금과 테마 주가"} ${help("flow/chart")} ${t.flow_cum_ma ? (() => { const st = themeFlowState(t); return st.now ? `<span class="badge b-up">유입 늘어나는 중 · ${st.days}일째</span>` : `<span class="badge">유입 둔화 · ${st.days}일째</span>`; })() : ""}</h2>${t.flow_cum || t.vp_hist ? periodBar("t", tfUnit, tfRange) : ""}</div>
     ${t.flow_cum ? `<div class="legend"><span><i style="background:${TF.inBand.replace(".08", ".25")};width:12px;height:10px"></i>유입 늘어나는 구간 (누계 &gt; <span class="tf-ma">${D.settings.theme.flow_ma_days || 20}일</span> 평균)</span><span><b style="color:${CH.upT}">▲</b> 유입 전환</span><span><i style="background:${TF.flow}"></i>${t.flow_src === "cr" ? "설정·환매 누계" : "순매수 누계"}</span>${t.flow_cum_ma ? `<span><i style="background:repeating-linear-gradient(90deg,${TF.ma} 0 5px,transparent 5px 8px)"></i>누계 <span class="tf-ma">${D.settings.theme.flow_ma_days || 20}일</span> 이동평균</span>` : ""}${t.price_pct ? `<span><i style="background:${CH.up};width:7px;height:12px"></i><i style="background:${CH.down};width:7px;height:12px"></i>테마 주가 봉</span>` : ""}</div>
@@ -736,8 +770,10 @@ function drawThemeNow() {
 function themeNews(name, lim = 15, noAtt = false) {
   const n = D.news || {};
   const link = (x) => `<a href="${safeUrl(x.link)}" target="_blank" rel="noopener noreferrer">${newsTitle(x)}</a> <span class="muted">${esc(x.source)}</span>`;
+  const tm = {}; ((taiOf(name) || {}).titles || []).forEach((y) => { if (y.t) tm[y.title] = y.t; });
+  const mark = (x) => (tm[x.title] === 1 ? '<span class="tone up" title="AI 논조: 긍정">▲</span> ' : tm[x.title] === -1 ? '<span class="tone down" title="AI 논조: 부정">▼</span> ' : "");
   const tn = (n.themes || []).filter((x) => x.theme === name).slice(0, lim).map((x) =>
-    `<div class="kv"><span class="wrap">${link(x)}</span><span class="muted" style="white-space:nowrap">${esc(x.time.slice(5))}${x.after && x.after.d1 !== undefined ? `<br>거래대금 1일 ${pct(x.after.d1)}` : ""}</span></div>`).join("");
+    `<div class="kv"><span class="wrap">${mark(x)}${link(x)}</span><span class="muted" style="white-space:nowrap">${esc(x.time.slice(5))}${x.after && x.after.d1 !== undefined ? `<br>거래대금 1일 ${pct(x.after.d1)}` : ""}</span></div>`).join("");
   const rel = [...(n.people || []).map((x) => ({ ...x, tagLbl: x.person, cls: "" })), ...(n.market || []).map((x) => ({ ...x, tagLbl: x.label || "시장", cls: "" }))]
     .filter((x) => x.themes && x.themes[name]).sort((a, b) => (b.time > a.time ? 1 : -1)).slice(0, lim).map((x) =>
       `<div class="kv"><span class="wrap"><span class="badge ${x.cls}">${esc(x.tagLbl)}</span> ${link(x)} <span class="faint">· '${esc(x.themes[name])}'</span></span><span class="muted" style="white-space:nowrap">${esc(x.time.slice(5))}</span></div>`).join("");

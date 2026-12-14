@@ -317,6 +317,8 @@ def update(mode: str, latest: dict, warnings: list[str] | None = None) -> dict:
     facts = collect_facts(latest)
     out = {"updated": now().strftime("%Y-%m-%d %H:%M"), "facts": facts, "rule": rule_brief(facts), "ai": prev.get("ai"),
            "archive": prev.get("archive") or []}
+    if prev.get("ai_fail_since"):
+        out["ai_fail_since"] = prev["ai_fail_since"]
     if _ai_due(prev, mode):
         b = ai_brief(facts, latest, prev.get("ai"))
         if b:
@@ -325,7 +327,10 @@ def update(mode: str, latest: dict, warnings: list[str] | None = None) -> dict:
                 out["archive"] = ([{"time": old["time"], "headline": old.get("headline"), "summary": old.get("summary")}]
                                   + out["archive"])[:14]
             out["ai"] = {**b, "time": now().strftime("%Y-%m-%d %H:%M"), "kr_asof": facts.get("kr_asof")}
-        elif os.environ.get("ANTHROPIC_API_KEY") and warnings is not None:
+            out.pop("ai_fail_since", None)
+        elif os.environ.get("ANTHROPIC_API_KEY"):
+            out["ai_fail_since"] = prev.get("ai_fail_since") or now().strftime("%Y-%m-%d %H:%M")   # 화면 상단 안내용
+        if not b and os.environ.get("ANTHROPIC_API_KEY") and warnings is not None:
             warnings.append("시황 AI 해설을 만들지 못해 이전 해설(또는 규칙 문장)을 표시")
     BRIEF_FILE.parent.mkdir(parents=True, exist_ok=True)
     BRIEF_FILE.write_text(json.dumps(out, ensure_ascii=False), encoding="utf-8")
