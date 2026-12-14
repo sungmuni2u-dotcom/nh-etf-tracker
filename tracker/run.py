@@ -54,7 +54,8 @@ def _json_default(o):
 
 
 # ───────────────────────── 국내 수집 ─────────────────────────
-def collect_kr(cfg, mk, uni, errors):
+def collect_kr(cfg, mk, uni, errors, warnings=None):
+    warnings = warnings if warnings is not None else []
     sleep = lambda: krx._sleep(cfg)  # noqa: E731
     bench = mk["benchmarks"]["domestic"]
     bdays = krx.business_days(bench, max(400, int(cfg["data"]["flow_history_bdays"] * 1.5)))
@@ -108,21 +109,40 @@ def collect_kr(cfg, mk, uni, errors):
     write_json(bf_file, backfill)
 
     # 구성종목 (국내 ETF)
+    # 오늘 자료가 비거나 비중이 이상하면 → 전 거래일 → 이전에 저장해 둔 구성종목 순으로 대신 쓴다
+    old_pdf = store.load("pdf")
     pdf_rows = []
+    prev_day = bdays[-2] if len(bdays) >= 2 else None
     for u in uni:
         if u["region"] != "국내":
             continue
-        try:
-            pdf_rows.append(krx.etf_pdf(u["code"], latest))
-        except Exception as e:  # noqa: BLE001
-            errors.append(f"구성종목 수집 실패 {u['code']}: {e}")
-        sleep()
+        got = pd.DataFrame()
+        for day in (latest, prev_day):
+            if day is None:
+                continue
+            try:
+                got = krx.etf_pdf(u["code"], day)
+            except Exception as e:  # noqa: BLE001
+                log.warning("구성종목 수집 실패 %s %s: %s", u["code"], day, e)
+                got = pd.DataFrame()
+            sleep()
+            if krx.pdf_ok(got):
+                break
+        if not krx.pdf_ok(got) and not old_pdf.empty:
+            prev = old_pdf[old_pdf["code"] == u["code"]].drop(columns=["date"], errors="ignore")
+            if krx.pdf_ok(prev):
+                got = prev
+                warnings.append(f"구성종목 새로 받지 못해 이전 자료 사용: {u['code']} {u['name']}")
+        if not got.empty:
+            pdf_rows.append(got)
+        elif "주식" in (u.get("nh_category") or ""):
+            warnings.append(f"구성종목 자료 없음: {u['code']} {u['name']}")
     pdf = pd.concat(pdf_rows, ignore_index=True) if pdf_rows else pd.DataFrame()
     if not pdf.empty:
         pdf.insert(0, "date", latest)
         store.save("pdf", pdf)
     else:
-        pdf = store.load("pdf")
+        pdf = old_pdf
 
     # 전 종목 시세 (확산 · ADR · 거래대금)
     n = cfg["data"]["stock_history_bdays"]
@@ -318,7 +338,7 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
         write_etf_chart(u, ind, sc, theme_ev, fl, flow_kind=fl_kind)
         # 주식이 아닌 ETF(금·해외 등): 괴리율 = 종가 ÷ NAV - 1 (%) — 사려는 수요가 몰리면 +(프리미엄)
         prem = None
-        if fl_kind != "stock" and u["code"] in etf_nav:
+        if fl_kind != "stock" and "주식" not in (u.get("nh_category") or "") and u["code"] in etf_nav:   # 주식형은 구성종목을 못 받아도 괴리율 카드 대상 아님
             ps = (df["close"] / etf_nav[u["code"]].reindex(df.index).where(lambda x: x > 0) - 1).mul(100).dropna()
             if len(ps) >= 20:
                 ps = ps.iloc[-1250:]
@@ -594,7 +614,7 @@ def main(mode: str) -> int:
     if mode in ("kr", "all"):
         try:
             prev = read_json(KR_FILE)
-            data = collect_kr(cfg, mk, uni, errors)
+            data = collect_kr(cfg, mk, uni, errors, warnings)
             cur = analyze_kr(cfg, mk, uni, *data, read_json(GL_FILE))
             alerts += kr_alerts(prev, cur, cfg)
             write_json(KR_FILE, cur)

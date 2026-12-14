@@ -77,24 +77,42 @@ def etf_ohlcv(code: str, start, end) -> pd.DataFrame:
 
 
 def etf_pdf(code: str, on) -> pd.DataFrame:
-    """ETF 구성종목 (PDF). 국내 주식 6자리 코드만 남긴다."""
-    df = stock().get_etf_portfolio_deposit_file(code, ymd(on))
-    if df is None or df.empty:
+    """ETF 구성종목 (PDF, KRX [13108]). 국내 주식 6자리 코드만 남긴다.
+    pykrx 래퍼는 KRX 응답 칸이 조금만 달라도 실패하거나(칸 없음) 비중을 0으로 돌려줘서, 원본 응답을 직접 읽는다.
+    비중(COMPST_RTO)이 비어 있으면 평가금액(VALU_AMT)·구성금액(COMPST_AMT)으로 비중을 다시 계산한다."""
+    stock()  # 로그인
+    from pykrx.website.krx.etx.core import PDF
+    from pykrx.website.krx.etx.ticker import get_etx_isin
+
+    raw = PDF().fetch(ymd(on), get_etx_isin(code))
+    if raw is None or raw.empty:
         return pd.DataFrame()
-    df = df.copy()
-    df.index = df.index.astype(str)
-    wcol = _col(df, "비중")
-    if wcol is None:
-        amt = _col(df, "금액", "평가금액")
-        if amt is None:
-            return pd.DataFrame()
-        total = df[amt].astype(float).sum()
-        df["비중"] = df[amt].astype(float) / total * 100 if total else 0
-        wcol = "비중"
-    out = pd.DataFrame({"ticker": df.index, "weight": df[wcol].astype(float).to_numpy()})
+    cd = next((c for c in raw.columns if c.endswith("ISU_CD")), None)
+    if cd is None:
+        log.warning("구성종목 응답 형식 다름 %s: %s", code, list(raw.columns)[:12])
+        return pd.DataFrame()
+    num = lambda c: (pd.to_numeric(raw[c].astype(str).str.replace(",", "").str.strip().replace({"-": None, "": None}), errors="coerce")  # noqa: E731
+                     if c in raw else pd.Series(float("nan"), index=raw.index))
+    tick = raw[cd].astype(str).str.strip().map(lambda x: (x[3:9] if x.startswith("KR7") else "") if len(x) == 12 else x)   # ISIN: 주식(KR7…)만, 현금·채권 등은 제외
+    w = num("COMPST_RTO")
+    how = "비중"
+    if w.fillna(0).sum() < 1:
+        for c in ("VALU_AMT", "COMPST_AMT"):
+            amt = num(c)
+            if amt.fillna(0).sum() > 0:
+                w, how = amt / amt.fillna(0).sum() * 100, c
+                break
+    out = pd.DataFrame({"ticker": tick.to_numpy(), "weight": w.fillna(0).to_numpy()})
     out = out[out["ticker"].str.fullmatch(r"\d{6}")]
+    if how != "비중" or out["weight"].sum() < 20:
+        log.info("구성종목 %s: %d행(응답 %d행) · 비중 합 %.1f%% (%s 기준) · 칸 %s", code, len(out), len(raw), out["weight"].sum(), how, list(raw.columns)[:10])
     out.insert(0, "code", code)
     return out
+
+
+def pdf_ok(df: pd.DataFrame) -> bool:
+    """쓸 만한 구성종목인지: 국내 주식 비중 합이 20% 이상 (금·해외 ETF는 원래 여기 해당 안 됨)."""
+    return not df.empty and df["weight"].sum() >= 20
 
 
 def market_day(on, market: str) -> pd.DataFrame:
