@@ -1,12 +1,111 @@
 {
  "themes": [
   {
+   "title": "오라클, AI 인프라 매출 146% 급증…현금 유출도 4.5배로",
+   "source": "한국경제",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBpNGtPTEZIRHI1WElfRTJDRDRzcmNxYVR4MU01VmxvTVg4cGhsSGhRdlQ1Sm9wVnd3TmhDNDcycnhURkJ6N0ZVT0Yyc0pqRHhPc0tFNzVZcG5Sdw?oc=5",
+   "time": "2026-12-15 06:11",
+   "lang": "ko",
+   "theme": "AI·소프트웨어",
+   "kind": "국내"
+  },
+  {
+   "title": "글로벌 반도체 장비, 2028년 ‘사상 최고치’ 경신 전망… AI 2나노·HBM 투자가 견인",
+   "source": "글로벌이코노믹",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNSTJOVzluZWc5RzJiSzBESHFPdWYwZlFhU0ozZmFIX0Q1UWdkejBKYjJIdS1RdjBjYjg4VmhIZDRNUFlGeENvQTdqbVFJa0tGeUVBSFVDbkNzMXpvTEdSMWdpWlVDUlZ1ZUZnZTNocGdDOEctV2MxWW9RYlEzblF6Y053?oc=5",
+   "time": "2026-12-15 06:05",
+   "lang": "ko",
+   "theme": "반도체",
+   "kind": "국내"
+  },
+  {
+   "title": "[글로벌 이슈K] 볼보, 전기차 매출 늘고도 '적자'…현대차·기아에 던진 경고",
+   "source": "뉴스핌",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9PM1RrcXRKR1VsWjB3TjdZTkZ1Z2pJemdjVVZzcldpWkF2OW80a1JybEpUcENMSzVRcG9SM3F5U1FETnJMa2RDN0ptdU9xdlhZWU5OX0tvcDg5cUZn?oc=5",
+   "time": "2026-12-15 06:04",
+   "lang": "ko",
+   "theme": "2차전지·전기차",
+   "kind": "국내"
+  },
+  {
+   "title": "[글로벌 이슈K] 볼보, 전기차 매출 늘고도 '적자'…현대차·기아에 던진 경고",
+   "source": "뉴스핌",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9PM1RrcXRKR1VsWjB3TjdZTkZ1Z2pJemdjVVZzcldpWkF2OW80a1JybEpUcENMSzVRcG9SM3F5U1FETnJMa2RDN0ptdU9xdlhZWU5OX0tvcDg5cUZn?oc=5",
+   "time": "2026-12-15 06:04",
+   "lang": "ko",
+   "theme": "자동차",
+   "kind": "국내"
+  },
+  {
+   "title": "빅테크 ASIC 1300만개 시대..삼전닉스, HBM 고객 넓어진다",
+   "source": "파이낸셜뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1XRHZlM3RDcXk3U2ZqSk5nUnV2OVN2ZGtmVFlqcXYyTnNYY2Fhc3JZOS1jM1ppYWlQR0o1czRielFEb2w4TFlDZnhtZlg0dTFWNGhDMVdoMVR4UQ?oc=5",
+   "time": "2026-12-15 06:00",
+   "lang": "ko",
+   "theme": "반도체",
+   "kind": "국내"
+  },
+  {
+   "title": "내년 사업 청사진 짜는 삼성전자…반도체 주도권·DX 수익성에 방점",
+   "source": "데일리안",
+   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1YZVBDcUtzdFFEeV9wbmNHZThpbWVWMVppdnJfTzNocTNjUVZqaE1FaWhMQWNqTnAzQ0pmQ245VjQtT3pyZ0pRSVo2UnRlUWp4RFdhSw?oc=5",
+   "time": "2026-12-15 06:00",
+   "lang": "ko",
+   "theme": "반도체",
+   "kind": "국내"
+  },
+  {
+   "title": "반도체 투톱 엇갈린 하락 베팅…삼전 공매도 33% 줄고 하이닉스 386% 늘었다",
+   "source": "이투데이",
+   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9adHRtVWVobkxzNlJZRHhhMnhyS0VlaUpXQzEwMlZ1SWFDVmt1bGU5Q3NsQUo3MEJaQ04xMS1QOHR2Q0MwVmk2UnRDc240V1lNQXFvMQ?oc=5",
+   "time": "2026-12-15 06:00",
+   "lang": "ko",
+   "theme": "반도체",
+   "kind": "국내"
+  },
+  {
+   "title": "HD현대중공업 미 보안 인증 획득…함정 신조 공급망 겨냥",
+   "source": "자본시장뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9ST1dEelR2UjE2TmF2MTBpOUt4QVJoWGNMbHNJU2ZUR2VrSFV5RW12ZW9iYjMySFVyazZHWmttdTZmWVA0Ql84OURwNG5wamc1SDJhU216RE1yUzBRX0MzOWJVenVwZG5t?oc=5",
+   "time": "2026-12-15 06:00",
+   "lang": "ko",
+   "theme": "조선·해운",
+   "kind": "국내"
+  },
+  {
+   "title": "\"바르는 것부터 먹는 것까지\"…영국서 넓어지는 K뷰티 영토",
+   "source": "뉴시스",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE82RlVCUG9CVTNCYXlLYWlYemRqRjZhcnpfT09STGc5ZUdaUktnWEk5aDdLbzFkaHl3QnZRVUFsWjBnVXpuREt1YXFyZlpBc0I2cUgxLVJnMk5scl9ZckRxN9IBeEFVX3lxTFBXYUlhY3hQNVNTczdHRXFsQkdCbDNYeG9zcWRhbnp6aVdSemFfQkJoQXVRbFV3SUlvekJsZlMwWmlEd1c2UVRCdHlidkEzLTFIUkVKLVNiY2lOcV9ZRFJ6V2xFNVpnQndfRnBVOVRMaWNsUnRKZjUxOA?oc=5",
+   "time": "2026-12-15 06:00",
+   "lang": "ko",
+   "theme": "화장품·소비",
+   "kind": "국내"
+  },
+  {
    "title": "기업 3곳 중 1곳 \"자체 자금으로 경영 어려워\"…차입 부담 가중",
    "source": "데일리안",
    "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNampqM0VXWm16RVlaZDNXdl9Landxdzd5YTZheGhlcHZWbUtvcHNZcmRhV3lZZEp4UVVKV0ViRE5SSXBycm1wQU9IeVlISERUSl9uTFdZdDJsV3lfVGdBckRQalh0YVFXc1VuNjJoTXZQOHRYTHVfS0tBdWt6MWd1elBZYlkxaHliM3ZOcEVoQUwyVk4wZ3MtQTRmWG42RDVrZlNqT2tBaGdxQm1hc0lja1J5Y3dqb0VlanlDY1Nqb0JiTmFQam9Fa0s5X1JwVWp0QUFNajBmc3B2VTlTNkpidFlrOTJBVEtRRU51dw?oc=5",
    "time": "2026-12-15 06:00",
    "lang": "ko",
    "theme": "에너지·원자재",
+   "kind": "국내"
+  },
+  {
+   "title": "100조 철도시장에 신공항까지⋯대형 건설사들 수주 채비",
+   "source": "이투데이",
+   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE16c1VWRWVDbDZfc2Ita0hobmFweWRkLVBDX3h2d1ZmdTRlS0xka1BZZm9rVWs1cG1oczdrYlQ4TU5zdTY1V2JBa0xaZDRTaHFBMG9FZg?oc=5",
+   "time": "2026-12-15 06:00",
+   "lang": "ko",
+   "theme": "건설·산업재",
+   "kind": "국내"
+  },
+  {
+   "title": "한화오션, 美 해상원전 12개월 만에 '뚝딱'…연 40기 양산 정조준",
+   "source": "한국신용신문",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBwTzhLV0JUZFJ5cmNjS3lZOTZxYkMzUWtvUHdlYVBNeTJ6M1BNcU9EZFlHYjRrWHVsdmpISTJNVm9BcWd0UVFra0xJRmRKTWlXaFh6M2RmSmYtNkY2dWlfd0ZyaE1SYnI0ZURn?oc=5",
+   "time": "2026-12-15 05:58",
+   "lang": "ko",
+   "theme": "원전",
    "kind": "국내"
   },
   {
@@ -235,6 +334,15 @@
    "kind": "국내"
   },
   {
+   "title": "자동차 전문 견적, 가격비교 NO.1 플랫폼",
+   "source": "다나와 자동차",
+   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1EaGJVZHEwcTBYUTB6VldmVllwRjdnV3pReW1KTWJRUm9WNGJfU19zVVBmYnBJemJIdXNLbnY5YTlYUHprVXBkWmVIblNuaDdaQUp6M0RhT0habWRfcFE?oc=5",
+   "time": "2026-12-15 02:09",
+   "lang": "ko",
+   "theme": "2차전지·전기차",
+   "kind": "국내"
+  },
+  {
    "title": "양자컴퓨터 리스크 속 비트코인 35.4% ‘공개 키’ 노출",
    "source": "경향게임스",
    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1zNWRsOWMwQ3poaWF5OHpCV0NyUGZ0ZFVQMDBDWmhCT1dBbzJHRm5EVFBMQ0F2Y01xdHVqbGVsMVF3Nk80U3d4SjhPdC1rbU8xSlpIQ0hJZ1FWbTZJRXMtcnpYakVxV3N2RWgzRg?oc=5",
@@ -343,12 +451,12 @@
    "kind": "국내"
   },
   {
-   "title": "자동차 전문 견적, 가격비교 NO.1 플랫폼",
-   "source": "다나와 자동차",
-   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1oZzNkeXo4R21ndzJ0b1EyMm9rQUtzSnVJdFU3NENXelFDNFM1elFJWEZuUmtRblVrMTE2U1F4Q3lLQUNFMVlrMW1xSEFOMlJqX2V6dFEyQjFLU3h6TFE?oc=5",
-   "time": "2026-12-15 01:14",
+   "title": "시민중심 도시정책 인정받은 경산시…TV조선 경영대상 수상",
+   "source": "서울경제TV",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE80bl9fQUxPdUVDcjFrWFJOMlg2enY1LXpwMExzRjE1YkJ4dkEwbF9kSERIQVJrRlJ1YTlxTjlpbTg4bHlFY3JyNkpVelF4OEw0Z2FFYjE4d0hMMmxpUTlqcUdxZTFHUkZHLTBR?oc=5",
+   "time": "2026-12-15 01:08",
    "lang": "ko",
-   "theme": "2차전지·전기차",
+   "theme": "조선·해운",
    "kind": "국내"
   },
   {
@@ -595,6 +703,15 @@
    "kind": "국내"
   },
   {
+   "title": "IBM, 양자컴퓨팅 연매출 300억달러 전망…美 NSA 보안 전환 촉구",
+   "source": "더페어",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5kcVlzZGxxYXEwWl93NXU0ZmVKdFhyNy1ISmI4TDkteHhPSHNMMTVIc3B3YmZOTmpZREljbWwzakZxbkZTd2Fpam9PRzZGellvYUN2SDhfT0dfV09jZUVldmZnaXFtOS1TeUpjR25RT2nSAXRBVV95cUxNNGhlSFlKUDNBLV9XOXhCV2cwV1NjR2VSQlNaUWNjTUxsVDgweUQyV19BWC1oZGQzVkZZOUVZSlZWei1lUFFiV2thVGc3M0ZUdmJVZW9vdnVIczM3d3JQNHFZNGZ6N1NzV1pMZTdHbS1lRmJ4ZQ?oc=5",
+   "time": "2026-12-15 00:00",
+   "lang": "ko",
+   "theme": "보안·양자",
+   "kind": "국내"
+  },
+  {
    "title": "금(금값, 금시세) 순금·18K·14K 등 가격 얼마…이번주 美 이슈는?",
    "source": "CBC뉴스",
    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1zc2FGMEdCMEJma3Nna0xLZDBBZW5vWEllQ2VUS1MxQlk2SnJpVnE1ejNoU0tIc1MxTndQS2xNSHBKODhmRE9hcjFUMkJqTnBDcHVNcFVFM05xT29CWGZkdWlhYXBwczRR?oc=5",
@@ -610,15 +727,6 @@
    "time": "2026-12-15 00:00",
    "lang": "ko",
    "theme": "금",
-   "kind": "국내"
-  },
-  {
-   "title": "IBM, 양자컴퓨팅 연매출 300억달러 전망…美 NSA 보안 전환 촉구",
-   "source": "더페어",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5kcVlzZGxxYXEwWl93NXU0ZmVKdFhyNy1ISmI4TDkteHhPSHNMMTVIc3B3YmZOTmpZREljbWwzakZxbkZTd2Fpam9PRzZGellvYUN2SDhfT0dfV09jZUVldmZnaXFtOS1TeUpjR25RT2nSAXRBVV95cUxNNGhlSFlKUDNBLV9XOXhCV2cwV1NjR2VSQlNaUWNjTUxsVDgweUQyV19BWC1oZGQzVkZZOUVZSlZWei1lUFFiV2thVGc3M0ZUdmJVZW9vdnVIczM3d3JQNHFZNGZ6N1NzV1pMZTdHbS1lRmJ4ZQ?oc=5",
-   "time": "2026-12-15 00:00",
-   "lang": "ko",
-   "theme": "보안·양자",
    "kind": "국내"
   },
   {
@@ -786,7 +894,7 @@
   {
    "title": "삼성전자 내년 승부수는? 에이전틱 AI...HBM 반격도",
    "source": "YTN",
-   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5NZDlwUFVlZ21Qa183NHJQajdsVG1Kd3UyX1JoZ1ZBRDV2UUpDM2dPVFluOHI5VjgwUk0xOHc5Wi0yTXpJZFNEbE5nLWItcVhPemFzbWxoVDBsMExvUXhSbFBCbzd6R1c4ZVlyOWZYUnVuQXg5TXc?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9SeUk3Z1djc21SR19lRjA5cG5JVk9KNDZVX21BekZvZzV6N3k2SVdldTdyVnpPczRwWW40bUd0Q3hxV1FEc185NWpBQ0NZcUZ1VE9sUk9mT3B4LTFyNHc?oc=5",
    "time": "2026-12-14 22:39",
    "lang": "ko",
    "theme": "반도체",
@@ -1666,15 +1774,6 @@
    "kind": "국내"
   },
   {
-   "title": "[마감시황] 코스피,저가 매수세에 1.32% 반등...코스닥 3.71% 상승",
-   "source": "한양경제",
-   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBuOEVxREtxWG1HeHlYZHppVnlRR3lYTXJUdWVfR0s3SmVhZHNINzI5a2R2NjFFcmJ0bVRqOEZoU2tnNU8xUlNPckdDeGRzLVhoeTNMWUU3X0hXMUVvc2M3YTdyTjFxTkI5WnI2SlpmRUZEZw?oc=5",
-   "time": "2026-12-14 18:08",
-   "lang": "ko",
-   "theme": "2차전지·전기차",
-   "kind": "국내"
-  },
-  {
    "title": "대전 중구, 주소정책 행안부 장관표창…특교세 4000만 원 확보",
    "source": "타임뉴스",
    "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE13YjAyaUdDTE9HRjJuME5pNTZqRE52dm5RSjhLVkk2Q291UENWclVFY2NMbHZ2WGVsdzRwT1NEZ3JGS3gyLWNMRklCVFBiWnR0UUpTNA?oc=5",
@@ -1684,12 +1783,12 @@
    "kind": "국내"
   },
   {
-   "title": "[기획-무역 FOCUS] 인니, EU 교역 3년 내 50% 확대 목표…CEPA 내년 1월 잠정 적용 추진",
-   "source": "국제통상신문",
-   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE84THlWMURuS0xwRTc2TXkxY1ZCV1lvME5GTWoyVWprRkxSb1VUWXkxcVljWkNkbXhhYktWSVZHWU5FNHEzd2U5SmRhYXRSTDluQk5JNUp0ZEE4WDhhalpmRDdmRXNLMWRp?oc=5",
-   "time": "2026-12-14 18:07",
+   "title": "[마감시황] 코스피,저가 매수세에 1.32% 반등...코스닥 3.71% 상승",
+   "source": "한양경제",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBuOEVxREtxWG1HeHlYZHppVnlRR3lYTXJUdWVfR0s3SmVhZHNINzI5a2R2NjFFcmJ0bVRqOEZoU2tnNU8xUlNPckdDeGRzLVhoeTNMWUU3X0hXMUVvc2M3YTdyTjFxTkI5WnI2SlpmRUZEZw?oc=5",
+   "time": "2026-12-14 18:08",
    "lang": "ko",
-   "theme": "자동차",
+   "theme": "2차전지·전기차",
    "kind": "국내"
   },
   {
@@ -1699,6 +1798,15 @@
    "time": "2026-12-14 18:07",
    "lang": "ko",
    "theme": "로봇·휴머노이드",
+   "kind": "국내"
+  },
+  {
+   "title": "[기획-무역 FOCUS] 인니, EU 교역 3년 내 50% 확대 목표…CEPA 내년 1월 잠정 적용 추진",
+   "source": "국제통상신문",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE84THlWMURuS0xwRTc2TXkxY1ZCV1lvME5GTWoyVWprRkxSb1VUWXkxcVljWkNkbXhhYktWSVZHWU5FNHEzd2U5SmRhYXRSTDluQk5JNUp0ZEE4WDhhalpmRDdmRXNLMWRp?oc=5",
+   "time": "2026-12-14 18:07",
+   "lang": "ko",
+   "theme": "자동차",
    "kind": "국내"
   },
   {
@@ -1828,6 +1936,15 @@
    "kind": "국내"
   },
   {
+   "title": "바다로 향하는 AI 데이터센터…조선업계 승부처는 ‘전력’",
+   "source": "쿠키뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1QOFFJV052bWkwR3dzLVpKd2wxV1JuX2NZemYwRnp4c3kxRjE0XzNFQTh2X1B0VlpzRk5YSmEzWks5MXgweXdwNlAzQ3J2NW5ETGo2X0tTclBDdkxsRjM4ZE4yZw?oc=5",
+   "time": "2026-12-14 17:51",
+   "lang": "ko",
+   "theme": "전력설비·인프라",
+   "kind": "국내"
+  },
+  {
    "title": "트럼프 李 만날 것…관세 불확실성·알래스카 LNG 논의 '촉각'",
    "source": "SBS Biz",
    "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE41b3BsTDJxaXJENzFvenVndHlJU205NWlPdHlmb2ttcGpSdGVSSmVYcVI4OFNfUlg4bGRWRWxseXdQckNTaHUzZ0FGYXEwMURIWFRB0gFYQVVfeXFMTUg5d2sxa3dMaUFIb0tCWVVMZ292RXB6emFpZG0taG90bE9EMXpNd3VKUlhVa24weFhOMHR4bWJza0k3V2c4VW4yM2FURGwzeWhQTmVFbGpuNw?oc=5",
@@ -1873,21 +1990,21 @@
    "kind": "국내"
   },
   {
-   "title": "iM증권 \"CJ, 합병 공정가액 도입으로 밸류업 기반 마련\"..목표가 17만5000원",
-   "source": "브레이크뉴스",
-   "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE9IWUpuV0gyMFNfNnNoUVJWVGtmUUpFWEFUdHpseExKLWpfU0d6UzhHSWxKTmNJWXp0TENmdjIxaGVGdw?oc=5",
-   "time": "2026-12-14 17:48",
-   "lang": "ko",
-   "theme": "배당·밸류업",
-   "kind": "국내"
-  },
-  {
    "title": "현대차·기아 양강체제 더 굳어져..기아, 현대차와 맞대결서 근소한 우위",
    "source": "브레이크뉴스",
    "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTFAyc29MOVVuSjlBbEJVZmxEZnZGQjFDY3A5SmdRWVhBMENQRTQ1Y2JfXy01UXFjemY5T010Zmk3NGx5Zw?oc=5",
    "time": "2026-12-14 17:48",
    "lang": "ko",
    "theme": "자동차",
+   "kind": "국내"
+  },
+  {
+   "title": "iM증권 \"CJ, 합병 공정가액 도입으로 밸류업 기반 마련\"..목표가 17만5000원",
+   "source": "브레이크뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE9IWUpuV0gyMFNfNnNoUVJWVGtmUUpFWEFUdHpseExKLWpfU0d6UzhHSWxKTmNJWXp0TENmdjIxaGVGdw?oc=5",
+   "time": "2026-12-14 17:48",
+   "lang": "ko",
+   "theme": "배당·밸류업",
    "kind": "국내"
   },
   {
@@ -2260,15 +2377,6 @@
    "kind": "국내"
   },
   {
-   "title": "[단독] 삼성전자, HBM4E 내년 3월 양산…공급도 늘린다",
-   "source": "서울경제",
-   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE11WEV2S0tiVllEUlZlbVNjX2V5VFIzVjZ2LXlKMkwxYVVod3VqUTBvdEg5bDBTc3RaQmhiYWw3cUF4NzlWZHpIdExoZ2c5a0MwcGfSAVNBVV95cUxPTTAxY1ZhNjhrbWk1c0QtbGVhcnVDc0gwOWxfM0EwTnJtMExDU1VjZnU2UjFrOFc2T3NvRkNvbzdqVnNZVk8wWVJwZEpmVTljaGtUQQ?oc=5",
-   "time": "2026-12-14 17:20",
-   "lang": "ko",
-   "theme": "반도체",
-   "kind": "국내"
-  },
-  {
    "title": "[예규‧판례] 둘째 임신만으로는 다자녀 자동차 취득세 감면 못준다?…심판원 “감면이 적법”",
    "source": "조세금융신문",
    "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5CSTZRdXFvUFE2Znc3N0cwd2FYNEJDWTFxbVpSSE5ocHUtX0p1M3hyTmpUUFZTTmU1QU5mWmlJU1pzYm9rZHYyOW9FZW94UGNvaTRZRFYyOFZnVmFyX01QSG1pTlplZw?oc=5",
@@ -2280,10 +2388,19 @@
   {
    "title": "직류배전부터 재생에너지까지 전기설비 안전기준 고도화",
    "source": "일렉트릭파워",
-   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9vS2hETE52bEkxM05vMXZQQ2ZGWWtoQjBYRURxTDlkVThsMC1aeThSMkRnbzBmWDdzeVlNU3R1NndhUXFXZEdWeWN5WHQ5VlpxaGdzTm84WjNmQl80WXV4VVZTMTdqQQ?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBlQnV2UDFXUXNnc0h4Mmt4cy1jVnhSQUlOV1BRQURLY1Bsd08zLTlrV0ZGT01zbHVmNzVNdHhPZ1l5SVFreXVNcHJXZ2RuUHVITXdyQkpJX3VUWFl2bmhYSzJOUUQ?oc=5",
    "time": "2026-12-14 17:20",
    "lang": "ko",
    "theme": "친환경·수소",
+   "kind": "국내"
+  },
+  {
+   "title": "[단독] 삼성전자, HBM4E 내년 3월 양산…공급도 늘린다",
+   "source": "서울경제",
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE11WEV2S0tiVllEUlZlbVNjX2V5VFIzVjZ2LXlKMkwxYVVod3VqUTBvdEg5bDBTc3RaQmhiYWw3cUF4NzlWZHpIdExoZ2c5a0MwcGfSAVNBVV95cUxPTTAxY1ZhNjhrbWk1c0QtbGVhcnVDc0gwOWxfM0EwTnJtMExDU1VjZnU2UjFrOFc2T3NvRkNvbzdqVnNZVk8wWVJwZEpmVTljaGtUQQ?oc=5",
+   "time": "2026-12-14 17:20",
+   "lang": "ko",
+   "theme": "반도체",
    "kind": "국내"
   },
   {
@@ -2311,6 +2428,15 @@
    "time": "2026-12-14 17:16",
    "lang": "ko",
    "theme": "반도체",
+   "kind": "국내"
+  },
+  {
+   "title": "[특징주] 네타냐후 실각에 항공주 날고 해운·정유주 울상…중동발 유가 하락에 희비",
+   "source": "https://www.moneystorm.kr/",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA0SUtGa3MwQWtzcFgxMGdlSXI2eG1SdUxBQ3hXTmU0RVo5SU0tSkNHSkhQUkVadDNCS3k4U1ZDRWNxUThrakY1STRBcnZ2ZTkzcXE0TXlqYnpuNTItcmNuaWFQVExIVGNNWFE?oc=5",
+   "time": "2026-12-14 17:14",
+   "lang": "ko",
+   "theme": "조선·해운",
    "kind": "국내"
   },
   {
@@ -2350,21 +2476,21 @@
    "kind": "국내"
   },
   {
-   "title": "삼성전자, 리벨리온 투자 검토 배경은… AI 추론 반도체 생태계 강화",
-   "source": "테크데일리",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1oQk9LQm8tcC10bEZHcHNiRlFzR0ZENnc3WHZjWXBoZ3NLT2VWMHZkbUFjcEw5MGdNX1RYdE1QS1Q5eS1fT2J0VC1JMDhQYjNsOXhkbjA1QkktY201X2xOODF0NmJiaE9KTkNSQlFn0gFyQVVfeXFMUGNGT0VNeFZ5eGRmeHNiaEpiZGpZZXlvR2EyOGw0LUt6SWZqVkt5cDhHX2FNc05jRURxUTBEWF9EMjk2aUZ0Z2ZBcGk5LUF4YlMwVXlLU3hoYzNDTU9JNURnaHNEQzBlVTFnNkIyTFplazZR?oc=5",
-   "time": "2026-12-14 17:11",
-   "lang": "ko",
-   "theme": "반도체",
-   "kind": "국내"
-  },
-  {
    "title": "대웅 이어 한미까지 해킹…제약·바이오업계 보안 비상",
    "source": "Chosunbiz",
    "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQc0xrY2NMcVA1R2xjWTMtakxrcTA4VkxBRWJQaUMwQXNsYmRhRThUclp0Ym1xZEdsX2RiSWJpWEExYW1nSTh3bm0xQ0RwMWhubWN5a1JadWk4dHdJbTZuUGIyZ0dQTEZxcUstQ0lkODkyMHNtVy1kSk02UF9DUndXNExqMG1ENlHSAZsBQVVfeXFMT1MzUmpoV1lwcW5ZbnVvWHZRMzV4S2FwYU1MR09aUW9LNXM4cG9zeE4yNzJweVphMnVGZldoZXVvV1ZDR2M0QUtlN3J1Z1Ata2Z3QW1kYzVPVExnZ1BCNEZFeXA2VVZpRmY1LWpVRTJaV05qX1d4V2NvNWthOVZzV0REa3FSQmxVQ0RqRFZWTi1Ia0t6djljR0wtMEE?oc=5",
    "time": "2026-12-14 17:11",
    "lang": "ko",
    "theme": "보안·양자",
+   "kind": "국내"
+  },
+  {
+   "title": "삼성전자, 리벨리온 투자 검토 배경은… AI 추론 반도체 생태계 강화",
+   "source": "테크데일리",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1oQk9LQm8tcC10bEZHcHNiRlFzR0ZENnc3WHZjWXBoZ3NLT2VWMHZkbUFjcEw5MGdNX1RYdE1QS1Q5eS1fT2J0VC1JMDhQYjNsOXhkbjA1QkktY201X2xOODF0NmJiaE9KTkNSQlFn0gFyQVVfeXFMUGNGT0VNeFZ5eGRmeHNiaEpiZGpZZXlvR2EyOGw0LUt6SWZqVkt5cDhHX2FNc05jRURxUTBEWF9EMjk2aUZ0Z2ZBcGk5LUF4YlMwVXlLU3hoYzNDTU9JNURnaHNEQzBlVTFnNkIyTFplazZR?oc=5",
+   "time": "2026-12-14 17:11",
+   "lang": "ko",
+   "theme": "반도체",
    "kind": "국내"
   },
   {
@@ -2755,21 +2881,21 @@
    "kind": "국내"
   },
   {
-   "title": "전기차 세액공제, 소비자 가격·부품사 전환으로 이어질까…현대차·기아 상생 확대",
-   "source": "스트레이트뉴스",
-   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9zaTV4OGtQcHFOdVI3RndhQW1oOXBMN0VKVlFNLU5vd2xtdHc5MGktVjVuWkxQbzBCNUFMOXpHSm1mSDhZNnYzTHVGdkFMejdDaUN0T1VHTTJtRGRoZldjYXcwNHBJLXNIQkRGeXJfMV9XWkXSAXdBVV95cUxOam1VRVE1RVBDSFRKTlhoZTBRam5jMU5nTEkyNmVEc0VHRWtwNndiUzJLdUFMTk5SSXVsRXowNW03elRIM3BROWRHVS15aFhjTGZMeG1tQjFua3lCVzN6Qnl5OWVHdmVGVjFkTV9QRkNza01VaE8zbw?oc=5",
-   "time": "2026-12-14 16:45",
-   "lang": "ko",
-   "theme": "2차전지·전기차",
-   "kind": "국내"
-  },
-  {
    "title": "[취재후일담] 기다렸던 미국 LNG선 특수 온다…K조선, 새 호황의 서막",
    "source": "아시아투데이",
    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1xelV4SUVwQ1dFV2xJYktZRmdRSVNERElvUWhaV1dWTS11bzZqWTFBQ0NkcHBiNjB1TUZxdGlZOHB4RVBwSFV0OVhJd2lYbkZxMVVjNWw3Z0h6RDVubTVvbWhXWEJ6M2J6MGxMSFJn?oc=5",
    "time": "2026-12-14 16:45",
    "lang": "ko",
    "theme": "조선·해운",
+   "kind": "국내"
+  },
+  {
+   "title": "전기차 세액공제, 소비자 가격·부품사 전환으로 이어질까…현대차·기아 상생 확대",
+   "source": "스트레이트뉴스",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9zaTV4OGtQcHFOdVI3RndhQW1oOXBMN0VKVlFNLU5vd2xtdHc5MGktVjVuWkxQbzBCNUFMOXpHSm1mSDhZNnYzTHVGdkFMejdDaUN0T1VHTTJtRGRoZldjYXcwNHBJLXNIQkRGeXJfMV9XWkXSAXdBVV95cUxOam1VRVE1RVBDSFRKTlhoZTBRam5jMU5nTEkyNmVEc0VHRWtwNndiUzJLdUFMTk5SSXVsRXowNW03elRIM3BROWRHVS15aFhjTGZMeG1tQjFua3lCVzN6Qnl5OWVHdmVGVjFkTV9QRkNza01VaE8zbw?oc=5",
+   "time": "2026-12-14 16:45",
+   "lang": "ko",
+   "theme": "2차전지·전기차",
    "kind": "국내"
   },
   {
@@ -3215,17 +3341,8 @@
   },
   {
    "title": "[특징주] 네타냐후 실각에 해운·정유주는 약세(종합)",
-   "source": "매일경제 마켓",
-   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5jM2hmUnZmZ1RDUXVVTVJMeWQ0eTJUVnpsV1Z4UVFQVHNUV1BPUXV3OFZwNzhSbk5yUnZISEJXTk1RcDJOZVRnWlRsOVhRRWxGS2c?oc=5",
-   "time": "2026-12-14 16:15",
-   "lang": "ko",
-   "theme": "조선·해운",
-   "kind": "국내"
-  },
-  {
-   "title": "흥아해운, 케미컬탱커 5척에 3200억 투입···반토막 난 이익 만회할까",
-   "source": "시사저널e",
-   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9ObHYteUZOMG1jRUFhbFBkMzl4RnBUVFN3VHpiaFpwZVB0SEkzUTRzVmhZWHR0M3hscnlvTGp4SjNHSENadk1BZWNNS2JJcWR2RUpfR29IbjgzS3MyWFdkM3NGaDFudXNCTlRfVmVHclVGRXdjbGfSAXZBVV95cUxPTmx2LXlGTjBtY0VBYWxQZDM5eEZwVFRTd1R6YmhacGVQdEhJM1E0c1ZoWVh0dDN4bHJ5b0xqeEozR0hDWnZNQWVjTUtiSXFkdkVKX0dvSG44M0tzMlhXZDNzRmgxbnVzQk5UX1ZlR3JVRkV3Y2xn?oc=5",
+   "source": "연합뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9MZ1pGVngyWW05QzM2Z25hWURkT09oLUpOdE9kYUlaSi1FU3d1czNkdzlfWnlpUXhEMWY3TnlDMVY4Y182S1BKbjhqcFR6ZnhJY2I0bmo5dXFnaDdDdDRBbdIBYEFVX3lxTE9MZ1pGVngyWW05QzM2Z25hWURkT09oLUpOdE9kYUlaSi1FU3d1czNkdzlfWnlpUXhEMWY3TnlDMVY4Y182S1BKbjhqcFR6ZnhJY2I0bmo5dXFnaDdDdDRBbQ?oc=5",
    "time": "2026-12-14 16:15",
    "lang": "ko",
    "theme": "조선·해운",
@@ -3247,6 +3364,15 @@
    "time": "2026-12-14 16:15",
    "lang": "ko",
    "theme": "자동차",
+   "kind": "국내"
+  },
+  {
+   "title": "흥아해운, 케미컬탱커 5척에 3200억 투입···반토막 난 이익 만회할까",
+   "source": "시사저널e",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9ObHYteUZOMG1jRUFhbFBkMzl4RnBUVFN3VHpiaFpwZVB0SEkzUTRzVmhZWHR0M3hscnlvTGp4SjNHSENadk1BZWNNS2JJcWR2RUpfR29IbjgzS3MyWFdkM3NGaDFudXNCTlRfVmVHclVGRXdjbGfSAXZBVV95cUxPTmx2LXlGTjBtY0VBYWxQZDM5eEZwVFRTd1R6YmhacGVQdEhJM1E0c1ZoWVh0dDN4bHJ5b0xqeEozR0hDWnZNQWVjTUtiSXFkdkVKX0dvSG44M0tzMlhXZDNzRmgxbnVzQk5UX1ZlR3JVRkV3Y2xn?oc=5",
+   "time": "2026-12-14 16:15",
+   "lang": "ko",
+   "theme": "조선·해운",
    "kind": "국내"
   },
   {
@@ -3738,7 +3864,7 @@
   {
    "title": "AI 해킹 우려에 보안주 급등…엔키화이트햇 등 상한가",
    "source": "스페셜타임스",
-   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1iX1FyTnJRbzVCQWJ6ZGVnWjhiSzN4Z1JjaExSOE9mcWJYMUNaZjJPU3E4b3R1SFVmVUhWN2N1Z2J2R1QxNGtsdkVrYTZrT2dlWFVxSFZVSHcxYVlxcGp0UWtnUHJNMC1SekktYmdYUjg5UQ?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9QZk9GU1QwLU1VNWRDMjFfNURUXzR3QlV3dktteC1hbFNPUUh5N0xMRHVTRmg1Q0g3WXUyakNFNXZnV0lpb055cnVuLUVlQ3BPcUh2VWJYQmxrWHVvMEx4Y1d1dnA4cXV4Y3EyUVhsVDJEWTA?oc=5",
    "time": "2026-12-14 15:56",
    "lang": "ko",
    "theme": "보안·양자",
@@ -3916,21 +4042,21 @@
    "kind": "국내"
   },
   {
-   "title": "5개월 새 5명 숨진 HD현대중공업…울산·군산조선소서 798건 위반 적발",
-   "source": "아시아투데이",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5oQmdHb2g1OE5uUUJUV3RMZmQ2ODZPNko2TmdUaHJmQWhXOTNfS3Bwanp1UnJrT2RmaUJIZUlkdjFPRko2Zk5vRTZfWTVOSkpzdmlUVW9WT1NZVTMtS1lxMDdCcWJoSURxaU9pTw?oc=5",
-   "time": "2026-12-14 15:49",
-   "lang": "ko",
-   "theme": "조선·해운",
-   "kind": "국내"
-  },
-  {
    "title": "오늘(14일) 금시세 8000원↓…순금 1돈 살 때 69만1000원",
    "source": "더페어",
    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9tRGx3MGJJTXhWa0M2T3l0LVZhamJvbnBzWlM4NnFsNC1JbnlSM2k1ZmtrSWpuTmlSSUpSZ3VCM1FXTXpnd2p6SUhYOUMtRDRrSG15aGxiYnNORHJYTmVXRXV4enFsN0dQVkRrUUFPQWrSAXRBVV95cUxNVUd5Y19aWEFuazZDR2cxV3RycExXRDRzOHdOMkVLU0lQYnZFRFhXZ1YySVVyNkJrT1ZyUGhzY29kUl83RUQ2T2o3RkU3N3BMY2ZGbFhOQXozQmtRcTJGaDRJUnViVmtjWDRSZVVSY21hV0l4Wg?oc=5",
    "time": "2026-12-14 15:49",
    "lang": "ko",
    "theme": "금",
+   "kind": "국내"
+  },
+  {
+   "title": "5개월 새 5명 숨진 HD현대중공업…울산·군산조선소서 798건 위반 적발",
+   "source": "아시아투데이",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5oQmdHb2g1OE5uUUJUV3RMZmQ2ODZPNko2TmdUaHJmQWhXOTNfS3Bwanp1UnJrT2RmaUJIZUlkdjFPRko2Zk5vRTZfWTVOSkpzdmlUVW9WT1NZVTMtS1lxMDdCcWJoSURxaU9pTw?oc=5",
+   "time": "2026-12-14 15:49",
+   "lang": "ko",
+   "theme": "조선·해운",
    "kind": "국내"
   },
   {
@@ -4744,21 +4870,21 @@
    "kind": "국내"
   },
   {
-   "title": "[G20 정상회의·종합] 美, 中 무역 압박하며 韓도 견제…자동차·반도체 겨냥",
-   "source": "아주경제",
-   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBiMVZUUlhQN2cyVXl1Q0hMenVTUVVSbDFyYVpETzdCSUJKemhGa29uOV9hQWVxQzMzSVJraHpDRnBYaTBrZUh0aVEydHV6Y2tRdEIxMXJOM05DUdIBWEFVX3lxTE91VFdIQUlEYnFjUjlTZkVtcFYyb1kzenZPb3ZQSnpDeW5VQ2w2WTM1dktxMmQxdUJhR2swTVpzbnY5QldZcUp4Q1lETzFKbkJ5MFFwNjJxM04?oc=5",
-   "time": "2026-12-14 14:58",
-   "lang": "ko",
-   "theme": "자동차",
-   "kind": "국내"
-  },
-  {
    "title": "페루서 연말 낭보 울리나…HD현대重·현대로템, 내년 대형 수주도 대기",
    "source": "이투데이",
    "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5mdjdISkg3RnVGNHBCc01nRE1LcUdtQlhpajR3bDZHNWl5QXBqU3F1N0JLVWJ5QzZHX2J1eXVYbjdSQjhFRS0wQ1ItaHlJR1U5aXJMYg?oc=5",
    "time": "2026-12-14 14:58",
    "lang": "ko",
    "theme": "방산",
+   "kind": "국내"
+  },
+  {
+   "title": "[G20 정상회의·종합] 美, 中 무역 압박하며 韓도 견제…자동차·반도체 겨냥",
+   "source": "아주경제",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBiMVZUUlhQN2cyVXl1Q0hMenVTUVVSbDFyYVpETzdCSUJKemhGa29uOV9hQWVxQzMzSVJraHpDRnBYaTBrZUh0aVEydHV6Y2tRdEIxMXJOM05DUdIBWEFVX3lxTE91VFdIQUlEYnFjUjlTZkVtcFYyb1kzenZPb3ZQSnpDeW5VQ2w2WTM1dktxMmQxdUJhR2swTVpzbnY5QldZcUp4Q1lETzFKbkJ5MFFwNjJxM04?oc=5",
+   "time": "2026-12-14 14:58",
+   "lang": "ko",
+   "theme": "자동차",
    "kind": "국내"
   },
   {
@@ -5248,6 +5374,15 @@
    "kind": "국내"
   },
   {
+   "title": "서울 아파트 정전 46%가 변압기 노후 등 원인 … 서울시 1188곳 위험도 평가, 80곳 정밀진단 지원",
+   "source": "Queen 이코노미퀸",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1YT1ZST1lNb0RDdnlyWFpPdDhHaGxjaGpQcUJVTGVmX0k1U05qd3BLVU5SNVdGTlIwRVRCd3Fodi1WaFVlWlZ1VmZNWk9OZWVGelFjWHJyTEl4MG16WEwzWDJlTU55OTFJ?oc=5",
+   "time": "2026-12-14 14:30",
+   "lang": "ko",
+   "theme": "전력설비·인프라",
+   "kind": "국내"
+  },
+  {
    "title": "美 중국차 규제 강화…현대차·기아 기회 속 공급망 부담",
    "source": "데일리팝",
    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBhV1E1U1QtQ1BlSmFLSU85a1lSVmJHaGNra2E0bDVHam9JYTdvVGtWQU56Z2Q2VmptU0JBUF9zSlowd3hhTWthblZPTzYzVlJDeGZLT1NMcjZuOFFwY1VVNkVaYnlYV18z?oc=5",
@@ -5473,6 +5608,15 @@
    "kind": "국내"
   },
   {
+   "title": "[건설브리핑] 두산건설, 천호8구역 재개발 수주 외",
+   "source": "서울파이낸스",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5JNi02WC11NU8zbGZqdldiRVByN1loT3NBLU9KSUx5N1ZSR3p4YlpBazQ4dXB0bHp4WEFkR1RJcjhiUkRiRHBWbWVidlJYUjl5a1Z2ZGc1SWZJTTBQeW9Xd3lqVVNyQTZEdmc?oc=5",
+   "time": "2026-12-14 14:13",
+   "lang": "ko",
+   "theme": "원전",
+   "kind": "국내"
+  },
+  {
    "title": "中 견제 나선 EU…韓 자동차·배터리도 현지화 압박",
    "source": "포쓰저널",
    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5hbmtldWpjc0FyT3B6SlViMVYxblR5cGowRVZRQlpLU0p0alhpZDI0Mi1NcFdVVUZ3NHdsNHdSdjNVUEVjWEloazlVcUJDcDkzUGxBcWk5SGt0aEpROXVlRGxoMW4?oc=5",
@@ -5482,18 +5626,18 @@
    "kind": "국내"
   },
   {
-   "title": "[건설브리핑] 두산건설, 천호8구역 재개발 수주 외",
-   "source": "서울파이낸스",
-   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5JNi02WC11NU8zbGZqdldiRVByN1loT3NBLU9KSUx5N1ZSR3p4YlpBazQ4dXB0bHp4WEFkR1RJcjhiUkRiRHBWbWVidlJYUjl5a1Z2ZGc1SWZJTTBQeW9Xd3lqVVNyQTZEdmc?oc=5",
+   "title": "대우건설, 목동8단지·신월시영 재건축 동시 수주…연간 정비 7.7조 돌파",
+   "source": "뉴스핌",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1Xem84OThRYUY0WnoyeVAxRGF1Nm5xeXhpTFBndFRsZ2E4bWpQa3dCZXFYX1UyMkg4NjlGb2diQUphMlFwQnJpZzNkdUt3WmVOVHM4TGJsdEpvWEJ6?oc=5",
    "time": "2026-12-14 14:13",
    "lang": "ko",
    "theme": "건설·산업재",
    "kind": "국내"
   },
   {
-   "title": "대우건설, 목동8단지·신월시영 재건축 동시 수주…연간 정비 7.7조 돌파",
-   "source": "뉴스핌",
-   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1Xem84OThRYUY0WnoyeVAxRGF1Nm5xeXhpTFBndFRsZ2E4bWpQa3dCZXFYX1UyMkg4NjlGb2diQUphMlFwQnJpZzNkdUt3WmVOVHM4TGJsdEpvWEJ6?oc=5",
+   "title": "[건설브리핑] 두산건설, 천호8구역 재개발 수주 외",
+   "source": "서울파이낸스",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5JNi02WC11NU8zbGZqdldiRVByN1loT3NBLU9KSUx5N1ZSR3p4YlpBazQ4dXB0bHp4WEFkR1RJcjhiUkRiRHBWbWVidlJYUjl5a1Z2ZGc1SWZJTTBQeW9Xd3lqVVNyQTZEdmc?oc=5",
    "time": "2026-12-14 14:13",
    "lang": "ko",
    "theme": "건설·산업재",
@@ -5869,21 +6013,21 @@
    "kind": "국내"
   },
   {
-   "title": "두산건설, 천호8 수주…서울 8곳 시공권 확보해 6조 돌파",
-   "source": "한국경제",
-   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5RREhuUjVKa1d2N0FyeHFWcFBYVnJPRDdTSHFtVVpkTzE5d09LOTlpOEZ2bUYxM0gwaTRrT3cyVUU1RzJrRGpHX3Y5R29Mb01BNlJ4cGNZVkdzUQ?oc=5",
-   "time": "2026-12-14 13:49",
-   "lang": "ko",
-   "theme": "건설·산업재",
-   "kind": "국내"
-  },
-  {
    "title": "현대차·기아 인도 판매 첫 90만 대 돌파",
    "source": "중소기업신문",
    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE45bDlJMHdaX1Yxb3pnUFI5YTV2eXpLUzJRQVNDWnFqeXZfRWYwRnFmQ2JVNk1CQkxWdUZlQ2xDVE02b3pwQkhVQXNZOFJLcHFxMGpqanlXc3o0cWpaSTZmOWFTcEdFR21ZN1JsdkZB?oc=5",
    "time": "2026-12-14 13:49",
    "lang": "ko",
    "theme": "자동차",
+   "kind": "국내"
+  },
+  {
+   "title": "두산건설, 천호8 수주…서울 8곳 시공권 확보해 6조 돌파",
+   "source": "한국경제",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5RREhuUjVKa1d2N0FyeHFWcFBYVnJPRDdTSHFtVVpkTzE5d09LOTlpOEZ2bUYxM0gwaTRrT3cyVUU1RzJrRGpHX3Y5R29Mb01BNlJ4cGNZVkdzUQ?oc=5",
+   "time": "2026-12-14 13:49",
+   "lang": "ko",
+   "theme": "건설·산업재",
    "kind": "국내"
   },
   {
@@ -6121,21 +6265,21 @@
    "kind": "국내"
   },
   {
-   "title": "전력거래소, 국산 태양광발전소 단지제어 기술 원격 성능시험 국내 최초 성공",
-   "source": "솔라투데이",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5sLTZsaG15NVJ6RF9Vb0VrOVFFUVlGR1ZlRklrSXRpOGRkQ2VqaElGbW5kTDNlWjhhcjhMNjYtWTdJWURSWm9iSGlwNnlmcGFQZ3pvai1PeHRoWjBBdm1xNE94d0s5MVNnc1BaTmNqdEo?oc=5",
-   "time": "2026-12-14 13:32",
-   "lang": "ko",
-   "theme": "친환경·수소",
-   "kind": "국내"
-  },
-  {
    "title": "체질 바꾼 롯데건설, 목동 첫 수주 노린다...3조 원대 7단지 정조준",
    "source": "글로벌이코노믹",
    "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQcFc1cWpSQlpWVXo4M2o4VkdMVkdCd1ZGMUVXeVZGZzRBRXEzZC04ZTNCQ3I2WGV0MlFwU0ZOUHZNTEFhSWNNM1c5WWplNE93bGZyUlE5LWN0XzNBb1p0WDJtOTZ0MF9BMFFid0tFWFRFVE1kWGdUb2l1Nm40N0F0U2Noc1U?oc=5",
    "time": "2026-12-14 13:32",
    "lang": "ko",
    "theme": "건설·산업재",
+   "kind": "국내"
+  },
+  {
+   "title": "전력거래소, 국산 태양광발전소 단지제어 기술 원격 성능시험 국내 최초 성공",
+   "source": "솔라투데이",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5sLTZsaG15NVJ6RF9Vb0VrOVFFUVlGR1ZlRklrSXRpOGRkQ2VqaElGbW5kTDNlWjhhcjhMNjYtWTdJWURSWm9iSGlwNnlmcGFQZ3pvai1PeHRoWjBBdm1xNE94d0s5MVNnc1BaTmNqdEo?oc=5",
+   "time": "2026-12-14 13:32",
+   "lang": "ko",
+   "theme": "친환경·수소",
    "kind": "국내"
   },
   {
@@ -6406,6 +6550,15 @@
    "time": "2026-12-14 13:01",
    "lang": "ko",
    "theme": "방산",
+   "kind": "국내"
+  },
+  {
+   "title": "기업 3곳 중 1곳 “추가 조달 없인 자금 부족”…최대 애로는 고금리",
+   "source": "헤럴드경제 미주판",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9rUGUzTjhoWm15THY4Y08xc2Vtb0VaU1JFZ0tFLXRMWEdBYUxEQmJPLWFvOWpqUmlUajQ3Z1ZQbnFrX05DVk9QRTRlZlJ6emZXb1RWRWZyRkRwUUE0c0RqRQ?oc=5",
+   "time": "2026-12-14 13:00",
+   "lang": "ko",
+   "theme": "에너지·원자재",
    "kind": "국내"
   },
   {
@@ -6931,21 +7084,21 @@
    "kind": "국내"
   },
   {
-   "title": "상담만 6조원 K-DEX…K방산, 40조 중동 수주 움직일까",
-   "source": "데일리머니",
-   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1zVUgteXhnTlVGRHd6QWd1OVU0Z0dUcXB6TFJkdnVOZm95ZmtYQmRzbTVtaVBMZ0V0eERjdXFNZUJuOVB3M3VOTlNxS1BTdkJIWW82RkU4NkthVnRLRmE5YXNoX3VNTzZER2M5Q2lVOW8xSElBbXfSAXZBVV95cUxNc1VILXl4Z05VRkR3ekFndTlVNGdHVHFwekxSZHZ1TmZveWZrWEJkc201bWlQTGdFdHhEY3VxTWVCbjlQdzN1Tk5TcUtQU3ZCSFlvNkZFODZLYVZ0S0ZhOWFzaF91TU82REdjOUNpVTlvMUhJQW13?oc=5",
-   "time": "2026-12-14 11:51",
-   "lang": "ko",
-   "theme": "방산",
-   "kind": "국내"
-  },
-  {
    "title": "자동차 번호판 한글 의미…차종과 용도에 따라 어떻게 다른가",
    "source": "스페셜타임스",
    "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBDLXo0bkF4S3kxUkZsbkRWc1paLWJGaHJUaGt5dUpSNGpYVk1od1RUT25veVFsWHQ1V2xtNmFsZkZYTEpiVDlVNkFsLVE2RW91SHdYWEp2UXFQN2Z5SDRNSzZVYldNbUlYYUhFM0wtNlNtZEk?oc=5",
    "time": "2026-12-14 11:51",
    "lang": "ko",
    "theme": "친환경·수소",
+   "kind": "국내"
+  },
+  {
+   "title": "상담만 6조원 K-DEX…K방산, 40조 중동 수주 움직일까",
+   "source": "데일리머니",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1zVUgteXhnTlVGRHd6QWd1OVU0Z0dUcXB6TFJkdnVOZm95ZmtYQmRzbTVtaVBMZ0V0eERjdXFNZUJuOVB3M3VOTlNxS1BTdkJIWW82RkU4NkthVnRLRmE5YXNoX3VNTzZER2M5Q2lVOW8xSElBbXfSAXZBVV95cUxNc1VILXl4Z05VRkR3ekFndTlVNGdHVHFwekxSZHZ1TmZveWZrWEJkc201bWlQTGdFdHhEY3VxTWVCbjlQdzN1Tk5TcUtQU3ZCSFlvNkZFODZLYVZ0S0ZhOWFzaF91TU82REdjOUNpVTlvMUhJQW13?oc=5",
+   "time": "2026-12-14 11:51",
+   "lang": "ko",
+   "theme": "방산",
    "kind": "국내"
   },
   {
@@ -7705,15 +7858,6 @@
    "kind": "국내"
   },
   {
-   "title": "구글, MIT와 첫 상업용 양자컴퓨팅 계약 맺었다",
-   "source": "스타트업레시피",
-   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5DMDJXOEtBZVY4emxuNS1FV3Z4dmJ4THJmN21PMWQxckNoRTFScVVoQmx1dHdSQkRoMG9EbmxRUTR3MmVjRVZ5b0ZtQzQwRzVYUUROblZ1Wi1XVllDTWc?oc=5",
-   "time": "2026-12-14 11:00",
-   "lang": "ko",
-   "theme": "보안·양자",
-   "kind": "국내"
-  },
-  {
    "title": "로킷헬스케어, 中 신장재생 기술수출 MOU",
    "source": "뉴스톱",
    "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBsRlJLUXNFMjVhNmhCYjc2OHRwMlBISUlmYmtiZXlSaWFyelU2Rk9yYlk5aDBJdUplc3BrX0ZzWnJvMHJnRl9WLTFLNnJLSWtzaWNRa1VxeTJONVhybFE?oc=5",
@@ -7729,6 +7873,15 @@
    "time": "2026-12-14 11:00",
    "lang": "ko",
    "theme": "자동차",
+   "kind": "국내"
+  },
+  {
+   "title": "구글, MIT와 첫 상업용 양자컴퓨팅 계약 맺었다",
+   "source": "스타트업레시피",
+   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5DMDJXOEtBZVY4emxuNS1FV3Z4dmJ4THJmN21PMWQxckNoRTFScVVoQmx1dHdSQkRoMG9EbmxRUTR3MmVjRVZ5b0ZtQzQwRzVYUUROblZ1Wi1XVllDTWc?oc=5",
+   "time": "2026-12-14 11:00",
+   "lang": "ko",
+   "theme": "보안·양자",
    "kind": "국내"
   },
   {
@@ -9037,6 +9190,15 @@
    "kind": "국내"
   },
   {
+   "title": "軍 무전기 세대교체…LIG D&A, 2524억원 규모 양산",
+   "source": "지디넷코리아",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBqME93MFZKTUg3aC1jelpsWFlPelhtUFFJejRqSXk3XzdlWTBRUUpoMlpfWmtRNXRFNEFFdEt0d2RqbFY5bU1oU0t3MUVMeExKdGtSNzVR?oc=5",
+   "time": "2026-12-14 10:04",
+   "lang": "ko",
+   "theme": "방산",
+   "kind": "국내"
+  },
+  {
    "title": "식약처, 'AI 의약품 안내서' 제정…신약 개발 결과물 규제 심사 활용 길 열려",
    "source": "바이오북미디어",
    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE02dXdBNGE4NEo3STVuSzdpYS1IY2lWTDk2RS1wOWZmSU1WZXJfdVE2RzFCejVreW1iVWdnU05BVkxnanA4STFzUDlrdlFnV2pOaWxoR1V3?oc=5",
@@ -9064,15 +9226,6 @@
    "kind": "국내"
   },
   {
-   "title": "軍 무전기 세대교체…LIG D&A, 2524억원 규모 양산",
-   "source": "지디넷코리아",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBqME93MFZKTUg3aC1jelpsWFlPelhtUFFJejRqSXk3XzdlWTBRUUpoMlpfWmtRNXRFNEFFdEt0d2RqbFY5bU1oU0t3MUVMeExKdGtSNzVR?oc=5",
-   "time": "2026-12-14 10:04",
-   "lang": "ko",
-   "theme": "방산",
-   "kind": "국내"
-  },
-  {
    "title": "두산건설, 천호8구역 재개발 수주…올해 도시정비 6조 돌파",
    "source": "헤럴드경제",
    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBPZUx2R0FCT3dPWHFkQlVEN3RvWmdqS216WF8zYXdiQ2NycUE3anZsRlhPa3puVDUwVV92NTN2bWNfTUpfekFmRnRGaHF2b0FBSjBrMkpR?oc=5",
@@ -9082,21 +9235,21 @@
    "kind": "국내"
   },
   {
-   "title": "기후부, 전기기술기준 제·개정 추진…안전성 강화",
-   "source": "경기매일",
-   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9aT3F6eE5PY1ZyV2tZdlZZbFU2LUxGSnRBdnRCeFc1UXpIRUlzZzhldHZ6dVFNMkxwNUJlakNGUzNYV0ptZGhlWkFjSU5waUR6aHRxQ2ExbzBnSzBLbC02anBkQXlpajg?oc=5",
-   "time": "2026-12-14 10:03",
-   "lang": "ko",
-   "theme": "친환경·수소",
-   "kind": "국내"
-  },
-  {
    "title": "위로보틱스, CES 2027서 이동형 휴머노이드 ‘알렉스-02’ 첫 공개",
    "source": "로봇신문",
    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5MTXVLYjN6d3kzOE9SR1NaSzl6RnMxMXNxd1hSbzBrOXZ2THNjb0ZqWGRWVk5UT0h5TTJlVVBFRFg5TmZFMHk2Z1hOQVVLeV8wNVBLQ0JMRmpNLUdPanIxcG9xZEVyS29POFhEbw?oc=5",
    "time": "2026-12-14 10:03",
    "lang": "ko",
    "theme": "로봇·휴머노이드",
+   "kind": "국내"
+  },
+  {
+   "title": "기후부, 전기기술기준 제·개정 추진…안전성 강화",
+   "source": "경기매일",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9aT3F6eE5PY1ZyV2tZdlZZbFU2LUxGSnRBdnRCeFc1UXpIRUlzZzhldHZ6dVFNMkxwNUJlakNGUzNYV0ptZGhlWkFjSU5waUR6aHRxQ2ExbzBnSzBLbC02anBkQXlpajg?oc=5",
+   "time": "2026-12-14 10:03",
+   "lang": "ko",
+   "theme": "친환경·수소",
    "kind": "국내"
   },
   {
@@ -9145,21 +9298,21 @@
    "kind": "국내"
   },
   {
-   "title": "현대車 , 베트남 신차 판매 두 자릿수 증가…11월 3,800여 대 전월比 12.1%↑",
-   "source": "인사이드비나",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9LalJPLTUtRDhIZHV1dGFCWlN3dUlqM25XdnF2ZW84RG04bHhjZEtqUEFvV0QyVFdQZjBxUzFwSVZXV3FzYVdKVklNMUhMdGNYSFEyTmVCRVdOSHNEYTR1VDRuUFl2a3dIUVVRRA?oc=5",
-   "time": "2026-12-14 10:00",
-   "lang": "ko",
-   "theme": "2차전지·전기차",
-   "kind": "국내"
-  },
-  {
    "title": "12월 14일 오전, 세계 금값 회복세…베트남 SJC 금 한 주간 200만동 하락",
    "source": "굿모닝베트남미디어",
    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9qc1FvTk51SktMUTlVUG5IZUNaRlRHNC1IRkxiSUtCY0JKR2MyR1FIM21DNV91Vm9Cbmt4QUJfSWN3dzRCdERQYkFkaThFZkVOWE1BTVFFS2VLRTAwcEhqbDljWDZZWW9YajJVaHRfanQ?oc=5",
    "time": "2026-12-14 10:00",
    "lang": "ko",
    "theme": "금",
+   "kind": "국내"
+  },
+  {
+   "title": "현대車 , 베트남 신차 판매 두 자릿수 증가…11월 3,800여 대 전월比 12.1%↑",
+   "source": "인사이드비나",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9LalJPLTUtRDhIZHV1dGFCWlN3dUlqM25XdnF2ZW84RG04bHhjZEtqUEFvV0QyVFdQZjBxUzFwSVZXV3FzYVdKVklNMUhMdGNYSFEyTmVCRVdOSHNEYTR1VDRuUFl2a3dIUVVRRA?oc=5",
+   "time": "2026-12-14 10:00",
+   "lang": "ko",
+   "theme": "2차전지·전기차",
    "kind": "국내"
   },
   {
@@ -10405,6 +10558,15 @@
    "kind": "국내"
   },
   {
+   "title": "식품진흥원 수출협의체, 기술·수출지원기관 협력으로 해외 진출 가교 역할 톡톡",
+   "source": "푸드아이콘",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9HSnZ4cWlhOVRaal81ZTJmNnJqbllieTYwb1c4RzdMSmlMNy1UWEh0UnN5TE5aZFQzVXJGb25IQmtJUE13eHZsQldCdDluMzl4YU9vMTl1REN4ZHBsR2tOdVFWN19QRHVLbU0yWg?oc=5",
+   "time": "2026-12-14 09:04",
+   "lang": "ko",
+   "theme": "바이오·헬스케어",
+   "kind": "국내"
+  },
+  {
    "title": "[특징주] 삼성전자·SK하이닉스 2% 반등⋯자사주 매입 종료 '변수'",
    "source": "아이뉴스24",
    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBfSGRSREg2UjNJdzF4OUZoTkxubl95SlVqV3ZmdW4zdG9QRUpsYjllSlNKSHh0TFdIeDJlcmREejRNWEhTaHFPMk9jdw?oc=5",
@@ -10420,15 +10582,6 @@
    "time": "2026-12-14 09:04",
    "lang": "ko",
    "theme": "반도체",
-   "kind": "국내"
-  },
-  {
-   "title": "식품진흥원 수출협의체, 기술·수출지원기관 협력으로 해외 진출 가교 역할 톡톡",
-   "source": "푸드아이콘",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9HSnZ4cWlhOVRaal81ZTJmNnJqbllieTYwb1c4RzdMSmlMNy1UWEh0UnN5TE5aZFQzVXJGb25IQmtJUE13eHZsQldCdDluMzl4YU9vMTl1REN4ZHBsR2tOdVFWN19QRHVLbU0yWg?oc=5",
-   "time": "2026-12-14 09:04",
-   "lang": "ko",
-   "theme": "바이오·헬스케어",
    "kind": "국내"
   },
   {
@@ -10693,15 +10846,6 @@
    "kind": "국내"
   },
   {
-   "title": "하이닉스 44% 삼성전자 35%…HBM 격차 9%p로 좁혀",
-   "source": "코리아리포트",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1YczQ3RUN1akZWZWVoaEFVbnI1QjVwbFZSMlRLQ3VzVHYzWWpoUl91TV9Hd1lIN18tMTZ3b291bnp0MjBnNllWUmFjSjRJaEhjWDUyMU9JLUlHWTIwNHhyc1hBUGpiaDltQXVuVHlCMG8?oc=5",
-   "time": "2026-12-14 08:47",
-   "lang": "ko",
-   "theme": "반도체",
-   "kind": "국내"
-  },
-  {
    "title": "발전용 보일러 2487억 수주…SNT에너지, BHI 독주 흔드나",
    "source": "에너지안전신문",
    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5fLVlIM084TkxIZU16Rk14VGRPR0V5bHBoREw2dGxjYjJ3aTk1ZG5TLW5LZS00QXBFeG9KYzVLUXZnS082bFVOWG13dDdsTlVKRTlNb0FfdmxBNFJ6T3dWOW9LOVI?oc=5",
@@ -10726,6 +10870,15 @@
    "time": "2026-12-14 08:47",
    "lang": "ko",
    "theme": "조선·해운",
+   "kind": "국내"
+  },
+  {
+   "title": "하이닉스 44% 삼성전자 35%…HBM 격차 9%p로 좁혀",
+   "source": "코리아리포트",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1YczQ3RUN1akZWZWVoaEFVbnI1QjVwbFZSMlRLQ3VzVHYzWWpoUl91TV9Hd1lIN18tMTZ3b291bnp0MjBnNllWUmFjSjRJaEhjWDUyMU9JLUlHWTIwNHhyc1hBUGpiaDltQXVuVHlCMG8?oc=5",
+   "time": "2026-12-14 08:47",
+   "lang": "ko",
+   "theme": "반도체",
    "kind": "국내"
   },
   {
@@ -11053,21 +11206,21 @@
    "kind": "국내"
   },
   {
-   "title": "HK이노엔 투자 라퀄리아, 로열티 전망 15%↑",
-   "source": "PRESS9",
-   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9renc3TDg5QU53U3dEUzRnVnEtZGtjU3dERTRkRjZ1Q2drelAyV24yZXFPV1E3MWZzMHN2NkdhS0xzd0U5VEFQVjZkcGdnM0pNX2hTemNuRkV3MXkyb0xJc1AyWHVEQQ?oc=5",
-   "time": "2026-12-14 08:21",
-   "lang": "ko",
-   "theme": "바이오·헬스케어",
-   "kind": "국내"
-  },
-  {
    "title": "100만 회의 반복 변형에도 견디는 유연 금속 전도체…휴머노이드 로봇과 차세대 전자피부를 위한 소재기술의 발전",
    "source": "시사프리즘",
    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1XN25rU3ZGTjhYRWwwaGF5WDlTaGphMnhTbUd2NTV0T2NRYXRfUnNYaThnaDVQbzkzdVE0Q0owLXhWZGNWZEpCVTc0SEJKTXJNRk4zN0hIRHFaZVM2cjlZRU5pWGJuQV9Q?oc=5",
    "time": "2026-12-14 08:21",
    "lang": "ko",
    "theme": "로봇·휴머노이드",
+   "kind": "국내"
+  },
+  {
+   "title": "HK이노엔 투자 라퀄리아, 로열티 전망 15%↑",
+   "source": "PRESS9",
+   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9renc3TDg5QU53U3dEUzRnVnEtZGtjU3dERTRkRjZ1Q2drelAyV24yZXFPV1E3MWZzMHN2NkdhS0xzd0U5VEFQVjZkcGdnM0pNX2hTemNuRkV3MXkyb0xJc1AyWHVEQQ?oc=5",
+   "time": "2026-12-14 08:21",
+   "lang": "ko",
+   "theme": "바이오·헬스케어",
    "kind": "국내"
   },
   {
@@ -12043,21 +12196,21 @@
    "kind": "국내"
   },
   {
-   "title": "\"역대 최악 폭락\"...101만원→59만원, 더 떨어진다는 금값 '이 때' 사라",
-   "source": "파이낸셜뉴스",
-   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5TZ19TYzZreU8zZzMxam1oTnJib1Rmb200eFpDUmpjRzAwdFFFWWtaek9pYzBZTndDWUloTFgyazctck1maE9KeDk3cWk4d0QzZUg0U29tSkk3Zw?oc=5",
-   "time": "2026-12-14 06:50",
-   "lang": "ko",
-   "theme": "금",
-   "kind": "국내"
-  },
-  {
    "title": "[인사이드 스토리]넥쏘의 1469㎞ '장거리 마라톤'에 담긴 의미",
    "source": "비즈워치",
    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5KVFI3NkNVd2NPdjBOcVM2UTZDQnlmYVlOWW9ER2hxQVEyaWlNZ09RbkhxVElqbGNVV2hNOFVqRmZ0Z3RGUWpaeU9RaEhqdEQtV3dPSEIxTFE1a3pYRFZ1cFFOSUpyYmFYS0wxQw?oc=5",
    "time": "2026-12-14 06:50",
    "lang": "ko",
    "theme": "2차전지·전기차",
+   "kind": "국내"
+  },
+  {
+   "title": "\"역대 최악 폭락\"...101만원→59만원, 더 떨어진다는 금값 '이 때' 사라",
+   "source": "파이낸셜뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5TZ19TYzZreU8zZzMxam1oTnJib1Rmb200eFpDUmpjRzAwdFFFWWtaek9pYzBZTndDWUloTFgyazctck1maE9KeDk3cWk4d0QzZUg0U29tSkk3Zw?oc=5",
+   "time": "2026-12-14 06:50",
+   "lang": "ko",
+   "theme": "금",
    "kind": "국내"
   },
   {
@@ -45206,6 +45359,15 @@
    "title_ko": "오늘의 Russell 2000: 소액주 투자자가 개장 전에 알아야 할 사항"
   },
   {
+   "title": "코스피, 외국인 매도세에도 5,100선 회복…코스닥 3.71% 급등",
+   "source": "신문고뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE0zaVY1RkFLX2ZGM2pqRTN0NnRTVWNhWVBweFNVdjRQZVA5QnA1VVNDcEVCaW82Nkg4cUxBSW1tQ05nSWZSQ2d3?oc=5",
+   "time": "2026-12-14 23:03",
+   "lang": "ko",
+   "label": "국내 증시",
+   "kind": "국내"
+  },
+  {
    "title": "Bitcoin Weakens as Strong Dollar, Fed Rate Bets Pressure Crypto -- Update",
    "source": "marketscreener.com",
    "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQMnBIMDc5TmNtZ0kwR0dhZ2xJRVhFOGJxZDRFUzZoS1IwMlc1aU1iNkpDTGZrYk1fM3I1RjhWX0hrOThmYjVhNWVwX2RQaHQyeWVPVDVzellUTG9ZbzlzeFN5V2Z4YlhmU2V5Y0ZCN2NvVFptdENiVzlSR1hhU2tFX2YzWFlEaXNoczZRR05pbkVsbHlhcTRJY19NRmQxVzdXVHNIR2NzU2hPdUJ0dFlsUjhRSkZQOXltdVhubFFOOA?oc=5",
@@ -50669,6 +50831,39 @@
  ],
  "people": [
   {
+   "title": "트럼프 관세 자화자찬에 시진핑 반박...미중 G20서 신경전",
+   "source": "YTN",
+   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBtUXdRdnhNeFlKRlIyTFY5UWVCdnlaa3hTQnpFNmhTaldTeGFfUC1McHQyank2Vko0WGIzRVEyeHd6NXhhM2tNRVJNaDFWSkpoXzlFMmdidDFPWGJTWHc?oc=5",
+   "time": "2026-12-15 06:09",
+   "lang": "ko",
+   "person": "트럼프"
+  },
+  {
+   "title": "트럼프 \"美 공장 없으면 불이익\" vs 시진핑 \"보호주의 안 돼\"…G20 정면충돌",
+   "source": "한국경제",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE4zZDJ4RUlFWHk4SmxxSFZSYmVyckYxRjVsUTZIZnpGT2RaNjRJNzZBakFSMVJfX2h6dmw4Zzlyckl0WGM3UWZKakJmR2ZNRDR4RWU1ay1zd3VKQQ?oc=5",
+   "time": "2026-12-15 06:08",
+   "lang": "ko",
+   "person": "트럼프"
+  },
+  {
+   "title": "US, Vietnam Sign Trade Deal That Includes Boeing Planes, End To Nearly All Tariffs On US Goods",
+   "source": "HuffPost",
+   "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQRmZkamxvNGZZRlVwbnZ6SVExd1lzZ0lMb05zdWtXbG9xV2JOUlJzVjFxTmgyRVR6cGVGcDBzaVpiczdBbGIwSmdLMzZpeUdoUmNMbk04UVo3cExWN2xuLTNlbllQVGoyX2FsdV9xY1pXdktDVHpUZnRyTnVSWGpNZHctS1FLY1VWZUpOSWhYY0VLWUdzTzdXR1p5YkdJWTd5RHVvWWVWdHVRejlsTHlXU2lUZVdscVlidGlrVHZfMGJpSWIyWU9NZnNCbFVyVGdnQWhzZVg2XzVQTWo4QjNiTlU1di0?oc=5",
+   "time": "2026-12-15 06:02",
+   "lang": "en",
+   "person": "트럼프",
+   "title_ko": "미국, 베트남, 보잉 비행기를 포함한 무역 협정에 서명하고 미국 상품에 대한 거의 모든 관세를 종료"
+  },
+  {
+   "title": "백악관, 트럼프 G20 만찬에 젠슨 황 초청…최종 불참한 듯",
+   "source": "머니투데이",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9Jb1ZQYmJTM3UzTVdOaF9xck1RUWxMSGs0eU1vdkJNdEZCTHhJNHVhXzE0VUU5UTFmR244Vm5GeFBOQ3RLU3NFTU1BY1VvZ0lOR0FWU25iUDIwcWNYLTBCV05jWm5oVVdQ0gFuQVVfeXFMUGR3Z2w3cnJmNDNRSzFvNDRaV1Bab3BLaVpRQkpzenNkYllrcURHa25fNTZsYklFX0RILVRmdG8zWHBmZEVnQ1dUcnJBaGU5NWFNLUd4Tkp1bFV0ellKUWhvSzNEQmVyUXdONm0tc3c?oc=5",
+   "time": "2026-12-15 06:02",
+   "lang": "ko",
+   "person": "젠슨 황"
+  },
+  {
    "title": "Trump signs trade deal with Vietnam",
    "source": "The Washington Post",
    "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQZWpsS2R5cndyWEc4ZmdHRDFxcmhVam9jaUVJQVhhNVA5N2FMbUZvXzZwR0NSSXFDT0JzX0tWejljTHgxS1ozRl93bmVidjZNeUF1MlVoanRPTXEyNFBoMVQxekVubm9aYU1JVmZPRnF5a2Q4TDFaZzhKY1VZV0NWNTRCRTExTUxfUzFBa041N18?oc=5",
@@ -50676,6 +50871,23 @@
    "lang": "en",
    "person": "트럼프",
    "title_ko": "트럼프, 베트남과 무역협정 서명"
+  },
+  {
+   "title": "U.S. and Vietnam sign trade deal",
+   "source": "BNN Bloomberg",
+   "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNRzJnMWEzMERDQnMxX1ZIUDFuSWJIWm5uVk96VWNxX3k1ZG82bTdhbE9NR0pNelNmMktQdmF1ZTZURGFIbnJGeGVUMDFCZk5oZ3FZY19aelpMeFhyeU85dUNkUTRfNVJ2QXJrVnRxeEp1R1ZhVUVRRm5XTzNIZ3owcXoyU3RyMzd1dkZseW9HdlNBWERDQ092Zm9DVjdIcy05RjN4QXlBYWp0NkNzMFhkb1JBaHZLM3QxQUMwcFoxT2ROWjRheU83Z3doX2ZqU1FkZUdsUm5ncjBKYmpYcG5YbDcxOEJTdjEwQm1KYmdMcmkxUkdycF9NT0M2WjdBVFBXZ0FSaVZodnk?oc=5",
+   "time": "2026-12-15 06:01",
+   "lang": "en",
+   "person": "트럼프",
+   "title_ko": "미국과 베트남이 무역협정을 체결했다."
+  },
+  {
+   "title": "[유효상 칼럼] 왜 테슬라와 스페이스X 합병은 7주 만에 좌초됐나",
+   "source": "머니투데이",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1Uak5JN2F0SU04bFRoamZjZjI0d3YzSUNGUGRKUkhTVVh0NFo0NWctbGZORFh4bFUwN0JwUEs0OXJ5Q28tYWViT0plWVhlUFBUTjFvLWtZRHhOWldDemRfdTEzSUxHVktEbUhR0gFwQVVfeXFMTzZfWGFiQlZzeFF4OW1UVkpfZnFvZ0dRYmprdFFwWGl2NnhMbnlka1JYX2RLVkl5MFJRNVptVndBUHVPU0ZEbllLc0M3enh2ck15MVM1X2I4X0publRsNHNPdzZUZ3hRZ2kxRkhNb3JMQQ?oc=5",
+   "time": "2026-12-15 06:00",
+   "lang": "ko",
+   "person": "머스크"
   },
   {
    "title": "US, Vietnam sign trade deal that includes Boeing planes and end to nearly all tariffs on US goods",
@@ -50722,9 +50934,26 @@
    "title_ko": "관세 대 개방 무역: 트럼프와 시은 화요일 회의 전에 경쟁적인 희망을 제시했습니다"
   },
   {
+   "title": "G20 정상들, 관세·분쟁 해법 놓고 온도 차…우크라 성탄절 휴전 발표",
+   "source": "VOA 한국어 홈페이지",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBTcFN3aVhrU1Zkek8xUDIwQUxMbWRhMmZEMWZuSGp5OFNvTnI5aHUwQU9hV0VOcFVWMnJ2ZnRabGV5Y1JtMUIzNmEwYWNpRVhB0gFTQVVfeXFMT3Mxamg2SGpoYVF5Nm5Ed2dITXJZNF93Q2RITnJLaFNtWW5OLUJTOGxTT1FYR2UySERKWFk3MkllYUFfenJvaGZBTWRQSkcwb19BVjQ?oc=5",
+   "time": "2026-12-15 05:51",
+   "lang": "ko",
+   "person": "트럼프"
+  },
+  {
+   "title": "Elon Musk Calls Nvidia's Chips \"the Best.\" So Why Is He Building His Own?",
+   "source": "Yahoo Finance",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNRHNSRXZtbkhReTMyUXFSZ21sSS1pYmd5LUdrZnVkblYtMnNVLW5ocGNwdThuSVNIb0pYekxHQ2hjY25nX2VfT056MURZem5XYjVzYy1BbVp4MVpFYzBDdkwtdmdjS1RFaVhreFYzOXI1VC1tenBUVzBwbDUwVnFJdE1sbHBoM0JDYXpZbGthMk5qN0JNZzhFaw?oc=5",
+   "time": "2026-12-15 05:51",
+   "lang": "en",
+   "person": "머스크",
+   "title_ko": "Elon Musk는 Nvidia의 칩을 \"최고\"라고 부릅니다. 그렇다면 그는 왜 자신만의 건물을 짓고 있는 걸까요?"
+  },
+  {
    "title": "관세·전쟁·AI 놓고 엇갈린 G20 첫날…李는 '트럼프 코드'로 공감대",
-   "source": "이데일리",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPalJyaXNmSGE3Wlo2ZElLYi1Ya1dhOWhXMFp0R3c0bDdzYmpCT0RidFpsR0JXSURKUVZ0WGJHNnFUeV9NMDNKZnN0NXN6NGI1YVp5ck9SOFB3SVh1SzZHY0V0bjNCUHNIY1FiekoxQ3Y1d09iWlA3R0JJMXk4UDNrcA?oc=5",
+   "source": "마켓인",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1XWDQ3cHdWeTZUcW1RQ0dJbnVDNUtPcEZWeEtfT3o0WTVjeTU1N0JUWlJnZWU2UDlqazNPYWFhVElaSGxablRuTW5YcW5JYnhiNDd1WGJuT2FkaXhyZndrZVg4MlFwWl9nMDRvMGU2ZXcxMnc?oc=5",
    "time": "2026-12-15 05:49",
    "lang": "ko",
    "person": "트럼프"
@@ -51080,8 +51309,8 @@
   },
   {
    "title": "트럼프 \"中에 원유 보내 정제\"…시진핑과 석유 거래 추진",
-   "source": "이데일리",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOMVhtcFB4bXdGS3F2SlhJTjhuQ3RTVmdfMDlObTFaVTRZZDFrT2ljekJwUjJjWkt2NHQ2ankxQUxJdFA1NlUtRl8wX0lBekJ5aWJXX3RIckdlZUl2U0c0ZzFKVjB0bzhqSU0wY1plU1hJZmZ2WHZsOG5tSl94aGpIdQ?oc=5",
+   "source": "m.edaily.co.kr",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE12ajB5N1l2dDhCWWZFaHdRVmxaWUtnR3RvZmVpU2U1NWpTQm1UX2d4U0xUM3lta2J0R1RKN2ZzYlplY2NncUtQeVJGUzc3ckxfUnJzaktiNEhlWFFTay1vVjRRSzZTYTFXeWx1ZEdrZnZKUndn?oc=5",
    "time": "2026-12-15 03:02",
    "lang": "ko",
    "person": "트럼프"
@@ -51346,6 +51575,15 @@
    "lang": "en",
    "person": "젠슨 황",
    "title_ko": "Jensen Huang의 연봉 1달러에 대한 Ryanair의 잽으로 요금 경고가 숨겨졌습니다."
+  },
+  {
+   "title": "White House says there is no active criminal investigation of Federal Reserve governor Lisa Cook",
+   "source": "PBS",
+   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNTzQzLTJJMzlzeE01bm80ZlJFdGxqWlZ6N0tJOTNjaWFNaTVtU3NFUDJ0M2VCSndVb0FjX01VTGlLc1o3UlUyd1ZXZTRXeDBXRTZMV0ZnNnNtV2ZUak9kbFNrNDRuUUVNNG5jeTUwVGpzRnlreXFSV3VOcjdwNXU3RkVObEs4b1g2WkNhOHU5VWdHU0ZSMnhwREZkcUhmQ2FjUHNGdDB5clFhUW16bXJQTk1iOGR3SE9aV29XcW1CeVhaNU9LTHdDU0p4bG5OaTA?oc=5",
+   "time": "2026-12-15 01:15",
+   "lang": "en",
+   "person": "워시",
+   "title_ko": "백악관은 리사 쿡 연방준비제도(Fed) 총재에 대한 적극적인 범죄 조사가 없다고 밝혔습니다."
   },
   {
    "title": "Democrats Grill Nvidia's Jensen Huang Over China Chip Smuggling, But Critics Say They're Blocking AI Buildout",
@@ -51792,8 +52030,8 @@
   },
   {
    "title": "Bill Ackman Calls SpaceX 'Most Differentiated' Among OpenAI, Anthropic, Says He 'Wouldn't Bet Against' Elon Musk",
-   "source": "Benzinga",
-   "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxORFBrRE1TUEtnMXd0THBLYWdfd3prZVNWNmtETldQLTh4V014VnhBYlFYZ0VfdVRTbVkxYzE0LWpiSEFreWxmcXhVeGxYdnduQVpMUDVYcEdVRGhFN1RjUWpYMmlfeUJ3bEZWb1VPU3hOZXRfSi00RERHeGJHckdkOFJiZ1YxLWtyNWYtcHNQckVjZHJieTN3QndRalVvSWpXejVLS2ZRSmR1UFRzT0NRaEFocE9vdnZXN0UxaVB3VkxuV3huTHBZT2pVcVZDWlNiOElOd1Q4Z29IYkpEUC1LOHJGOFVtNjloQUdnd0lacTJJRWVV?oc=5",
+   "source": "TradingView",
+   "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPQWl0UXFmMjVtUW5NM3hQZUV3N1BicVNQQ0NIb0dELVNrWjIwX2VIZDlQYlU0TTFITi1YZ1ltam4xSk1IZVFHaC1OcElRZV9YaFFrQXIzNHNESWRrQmR6bnRPTC1xbmwwWE5YZDJjMVg1YWphQzBLVHRIU3Q2SmhPZENMdkNOelFEWDBqdGZQQUdFdkI1UjBtX3dadDEzX3dyN0hRV1o5MnFVUWFJdER1Umx2TFR5SFVfN09iQ2JvZmJjQl9ZUmxwNTBGMDJuck8wQTVFelMtLTlnejNCSHZpRl8wV0J0eDBFME5UUk5KNnhMd19WUXRNWg?oc=5",
    "time": "2026-12-14 21:10",
    "lang": "en",
    "person": "머스크",
@@ -53608,20 +53846,20 @@
    "title_ko": "독점 앨리스 'Boss Huang'은 공식 퇴사 후 몇 달 동안 Megaspeed와 연결된 중국 회사를 운영했습니다. 그것은 잘 끝나지 않았습니다."
   },
   {
-   "title": "[김성재 칼럼] 이세민의 과신인가, 볼커의 결단인가···기로에 선 워시의 연준",
-   "source": "여성경제신문",
-   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9YSjJmRFVxVHNUWndfMmJMNkJuSnhHVnVSb3dqcm9sSS1zbFlEeGxLRTNuUl82azFLNUFabUpBdHh4ZXRwX3dXSk1qN3BuZXlUQW5hRmJmQWhheW1JVEpfRUdoS3ozRWdjWExadFhSTHM1Y0HSAXdBVV95cUxPRUd0T2dTWXdwM1FXY095aUJRNTA1T1R2MVQ1OHNWaWJSc3BOZk1vdXJ6YVFvQ3V4bUNmbGhjY29keU0xMjB6d0R6U1g1NWgyWU5yTEZZUmp3TjJOSjFQWUlyb2tUMUpNVS1OYzZaSk0wWF9IR0N2OA?oc=5",
-   "time": "2026-12-14 08:00",
-   "lang": "ko",
-   "person": "워시"
-  },
-  {
    "title": "젠슨 황, 엔비디아 복귀…앤트로픽 주가 악재?",
    "source": "BeInCrypto",
    "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1UeWFlVWhDdlFmMnhBMHpsVW9PZk1lWnlMQjdyNHdYWFRuRzhPMFBjYlk3dWplVEM0ZzJkMmJqa3BoS3RDWHVDSnRwR01hV3hJWXVrY0x0YnBDcTRLV2tBRXl3X2VwdUlGM3dvVUg2Mm92TW8?oc=5",
    "time": "2026-12-14 08:00",
    "lang": "ko",
    "person": "젠슨 황"
+  },
+  {
+   "title": "[김성재 칼럼] 이세민의 과신인가, 볼커의 결단인가···기로에 선 워시의 연준",
+   "source": "여성경제신문",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9YSjJmRFVxVHNUWndfMmJMNkJuSnhHVnVSb3dqcm9sSS1zbFlEeGxLRTNuUl82azFLNUFabUpBdHh4ZXRwX3dXSk1qN3BuZXlUQW5hRmJmQWhheW1JVEpfRUdoS3ozRWdjWExadFhSTHM1Y0HSAXdBVV95cUxPRUd0T2dTWXdwM1FXY095aUJRNTA1T1R2MVQ1OHNWaWJSc3BOZk1vdXJ6YVFvQ3V4bUNmbGhjY29keU0xMjB6d0R6U1g1NWgyWU5yTEZZUmp3TjJOSjFQWUlyb2tUMUpNVS1OYzZaSk0wWF9IR0N2OA?oc=5",
+   "time": "2026-12-14 08:00",
+   "lang": "ko",
+   "person": "워시"
   },
   {
    "title": "Kevin Warsh’s stance weakens expectations of a Fed backstop for stocks",
