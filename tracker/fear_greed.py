@@ -1,0 +1,93 @@
+"""국내 공포·탐욕 지수 (자체 산출).
+
+6개 항목을 각각 최근 window 거래일 값 중 어디쯤인지(백분위) 0~100으로 바꾼 뒤 평균한다.
+0 = 극단적 공포, 100 = 극단적 탐욕. 시장 심리 상태를 보여주는 참고 정보이며 매수·매도 판단 기준이 아니다.
+"""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+# 항목: (이름, 설명, 높을수록 공포인가)
+ITEMS = {
+    "mom": ("모멘텀", "코스피 ÷ 125일선", False),
+    "adr": ("시장 폭 (ADR)", "코스피+코스닥 20일", False),
+    "flow": ("외국인·기관 수급", "20일 순매수 합계", False),
+    "vol": ("변동성", "코스피 20일 실현 변동성 (높을수록 공포)", True),
+    "psy": ("투자 심리도", "최근 10일 중 오른 날", False),
+    "fx": ("환율 압력", "원/달러 20일 변화 (오를수록 공포)", True),
+}
+ZONES = [(25, "극단적 공포"), (45, "공포"), (55, "중립"), (75, "탐욕"), (100, "극단적 탐욕")]
+
+
+def zone(v: float) -> str:
+    return next(lbl for e, lbl in ZONES if v <= e)
+
+
+def _pct_rank(s: pd.Series, window: int, min_n: int) -> pd.Series:
+    """각 날의 값이 직전 window 거래일(그날 포함) 값 중 몇 % 위치인지 (같은 값은 절반)."""
+    def pr(w):
+        w = w[~np.isnan(w)]
+        if len(w) < min_n:
+            return np.nan
+        last, prev = w[-1], w[:-1]
+        return ((prev < last).mean() + (prev == last).mean() / 2) * 100
+    return s.rolling(window, min_periods=min_n).apply(pr, raw=True)
+
+
+def components(kospi: pd.Series, usdkrw: pd.Series, breadth: pd.DataFrame, flows: pd.DataFrame) -> pd.DataFrame:
+    """항목별 원래 값 (날짜 = ADR 이 있는 국내 거래일)."""
+    b = breadth.groupby("date")[["up", "down"]].sum().sort_index()
+    adr = b["up"].rolling(20).sum() / b["down"].rolling(20).sum().clip(lower=1) * 100
+    idx = adr.index
+    kospi = kospi.dropna().sort_index()
+    r = kospi.pct_change()
+    c = pd.DataFrame(index=idx)
+    c["mom"] = ((kospi / kospi.rolling(125).mean() - 1) * 100).reindex(idx, method="ffill")
+    c["adr"] = adr
+    if not flows.empty:
+        fl = flows.groupby("date")[["foreign", "inst"]].sum().sum(axis=1).sort_index()
+        c["flow"] = (fl.rolling(20).sum() / 1e12).reindex(idx)
+    else:
+        c["flow"] = np.nan
+    c["vol"] = (r.rolling(20).std() * np.sqrt(252) * 100).reindex(idx, method="ffill")
+    c["psy"] = ((r > 0).rolling(10).sum() * 10).reindex(idx, method="ffill")
+    c["fx"] = (usdkrw.dropna().sort_index().pct_change(20) * 100).reindex(idx, method="ffill")
+    return c
+
+
+def compute(kospi, usdkrw, breadth, flows, cfg: dict | None = None) -> dict | None:
+    cfg = cfg or {}
+    window, min_n = int(cfg.get("window", 750)), int(cfg.get("min_samples", 120))
+    if breadth is None or breadth.empty or kospi is None or len(kospi) < 130:
+        return None
+    breadth = breadth.assign(date=pd.to_datetime(breadth["date"]))
+    flows = flows.assign(date=pd.to_datetime(flows["date"])) if flows is not None and not flows.empty else pd.DataFrame()
+    raw = components(kospi, usdkrw, breadth, flows)
+    sc = pd.DataFrame(index=raw.index)
+    for k, (_, _, inv) in ITEMS.items():
+        p = _pct_rank(raw[k], window, min_n)
+        sc[k] = 100 - p if inv else p
+    # 빠진 항목(자료 없음)은 나머지로 평균. 4개 미만이면 계산 안 함
+    ok = sc.notna().sum(axis=1) >= 4
+    fg = sc.mean(axis=1)[ok].dropna()
+    if fg.empty:
+        return None
+    sc, raw = sc.loc[fg.index], raw.loc[fg.index]
+    n = len(fg)
+    now = float(fg.iloc[-1])
+    ago = lambda k: round(float(fg.iloc[max(0, n - 1 - k)]), 1)
+    ks = kospi.reindex(fg.index, method="ffill")
+    f = lambda x: None if pd.isna(x) else round(float(x), 2)
+    return {
+        "date": fg.index[-1].strftime("%Y-%m-%d"),
+        "now": round(now, 1), "zone": zone(now),
+        "cmp": {"1주 전": ago(5), "1개월 전": ago(21), "3개월 전": ago(63), "1년 전": ago(250)},
+        "items": [{"key": k, "name": nm, "desc": ds, "raw": f(raw[k].iloc[-1]),
+                   "score": None if pd.isna(sc[k].iloc[-1]) else round(float(sc[k].iloc[-1])),
+                   "zone": None if pd.isna(sc[k].iloc[-1]) else zone(float(sc[k].iloc[-1]))}
+                  for k, (nm, ds, _) in ITEMS.items()],
+        "hist": {"d": [d.strftime("%Y-%m-%d") for d in fg.index], "v": [round(float(x), 1) for x in fg],
+                 "kospi": [f(x) for x in ks]},
+        "window": window,
+    }

@@ -145,3 +145,8 @@ notify:
   theme_status: true              # 테마가 유입 초기 / 유입 확인 / 이탈로 바뀜
   exit_signal: true               # 이탈 신호(③ RSI 하락 다이버전스) 새로 발생
   data_error: true                # 데이터 갱신 실패
+
+# ── 국내 공포·탐욕 지수 (자체 산출, 정보용) ─────────────────
+fear_greed:
+  window: 750                     # 각 항목을 최근 이 거래일(약 3년) 값 중 위치(백분위)로 0~100 환산
+  min_samples: 120                # 비교할 과거 값이 이만큼 쌓여야 계산

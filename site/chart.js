@@ -808,3 +808,63 @@ function drawZoom(el, z, n) {
   const hit = el.querySelector("#zh");
   hit.addEventListener("pointermove", show); hit.addEventListener("pointerdown", show); hit.addEventListener("pointerleave", hide);
 }
+
+// ── 국내 공포·탐욕 지수 (자체 산출) ─────────────────────────
+const FGZ = [[25, "극단적 공포", "#1B64DA"], [45, "공포", "#6FA0EE"], [55, "중립", "#8B95A1"], [75, "탐욕", "#F07C86"], [100, "극단적 탐욕", "#CC2B3A"]];
+const fgZone = (v) => FGZ.find((z) => v <= z[0]) || FGZ[FGZ.length - 1];
+// 반원 게이지 (SVG 문자열)
+function fgGauge(v) {
+  const cx = 160, cy = 160, R = 130, r0 = 88, p = [];
+  const pt = (a, rr) => [cx - rr * Math.cos(a), cy - rr * Math.sin(a)];
+  let s0 = 0;
+  const cur = fgZone(v)[0];
+  FGZ.forEach(([e, l, c]) => {
+    const a0 = (s0 / 100) * Math.PI, a1 = (e / 100) * Math.PI, [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R), [x2, y2] = pt(a1, r0), [x3, y3] = pt(a0, r0), on = cur === e;
+    p.push(`<path d="M${x0},${y0}A${R},${R} 0 0 1 ${x1},${y1}L${x2},${y2}A${r0},${r0} 0 0 0 ${x3},${y3}Z" fill="${c}" opacity="${on ? 1 : 0.28}" stroke="#fff" stroke-width="2"/>`);
+    const [tx, ty] = pt((a0 + a1) / 2, (R + r0) / 2);
+    p.push(`<text x="${tx}" y="${ty + 4}" font-size="${l.length > 3 ? 10.5 : 12}" font-weight="700" fill="${on ? "#fff" : "#4E5968"}" text-anchor="middle">${l.replace("극단적 ", "극단")}</text>`);
+    s0 = e;
+  });
+  [0, 25, 50, 75, 100].forEach((t) => { const [tx, ty] = pt((t / 100) * Math.PI, r0 - 12); p.push(`<text x="${tx}" y="${ty + 4}" font-size="10.5" fill="#8B95A1" text-anchor="middle">${t}</text>`); });
+  const [nx, ny] = pt((Math.max(0, Math.min(100, v)) / 100) * Math.PI, r0 - 22);
+  p.push(`<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="#191F28" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="7" fill="#191F28"/>`);
+  return `<svg viewBox="0 0 320 172" width="100%" style="max-width:340px;display:block" role="img" aria-label="공포·탐욕 지수 ${v.toFixed(0)}">${p.join("")}</svg>`;
+}
+// 추이 차트: 지수(0~100, 오른쪽 눈금) + 코스피(보라, 왼쪽 눈금), 십자선 정보창
+function drawFgHist(el, h, n) {
+  if (!el || !h || !h.d) return;
+  const all = h.d.length, s0 = Math.max(0, all - (n || all));
+  const d = h.d.slice(s0), v = h.v.slice(s0), k = (h.kospi || []).slice(s0), N = d.length;
+  const ok = (x) => x !== null && x !== undefined && isFinite(x);
+  const W = Math.max(280, el.clientWidth), H = W < 560 ? 240 : 300, PL = 52, PR = 44, PT = 10, PB = 24, HP = H - PT - PB;
+  const X = (i) => PL + (N < 2 ? 0 : (i / (N - 1)) * (W - PL - PR)), Y = (q) => PT + (1 - q / 100) * HP;
+  const kv = k.filter(ok), klo = Math.min(...kv) * 0.97, khi = Math.max(...kv) * 1.02, KY = (q) => PT + (1 - (q - klo) / (khi - klo)) * HP, q = [];
+  let b0 = 0;
+  FGZ.forEach(([e, , c]) => { q.push(`<rect x="${PL}" y="${Y(e)}" width="${W - PL - PR}" height="${Y(b0) - Y(e)}" fill="${c}" opacity=".07"/>`); b0 = e; });
+  [25, 45, 55, 75].forEach((t) => q.push(`<line x1="${PL}" x2="${W - PR}" y1="${Y(t)}" y2="${Y(t)}" stroke="#D1D6DB" stroke-dasharray="3 3"/>`));
+  [0, 25, 50, 75, 100].forEach((t) => q.push(`<text x="${W - PR + 6}" y="${Y(t) + 4}" font-size="12" fill="${CH.sub}">${t}</text>`));
+  if (kv.length > 1) {
+    niceTicks(klo, khi, 4).forEach((t) => { const yy = KY(t); if (yy < PT || yy > PT + HP) return; q.push(`<text x="${PL - 6}" y="${yy + 4}" font-size="12" fill="#7C3AED" text-anchor="end">${fmtN(t, 0)}</text>`); });
+    let s = "", pen = false; k.forEach((x, i) => { if (!ok(x)) { pen = false; return; } s += `${pen ? "L" : "M"}${X(i).toFixed(1)},${KY(x).toFixed(1)}`; pen = true; });
+    q.push(`<path d="${s}" fill="none" stroke="#7C3AED" stroke-width="1.6" opacity=".75"/>`);
+  }
+  q.push(`<path d="${v.map((x, i) => (i ? "L" : "M") + X(i).toFixed(1) + "," + Y(x).toFixed(1)).join("")}" fill="none" stroke="${CH.ink}" stroke-width="2" stroke-linejoin="round"/>`);
+  const XT = W < 560 ? 2 : 4;
+  for (let j = 0; j <= XT; j++) { const i = Math.round((j / XT) * (N - 1)); q.push(`<text x="${X(i)}" y="${H - 6}" font-size="12" fill="${CH.sub}" text-anchor="${j === 0 ? "start" : j === XT ? "end" : "middle"}">${d[i].slice(2).replace(/-/g, ".")}</text>`); }
+  q.push(`<circle cx="${X(N - 1)}" cy="${Y(v[N - 1])}" r="4" fill="${fgZone(v[N - 1])[2]}"/>`);
+  q.push(`<line id="fgx" y1="${PT}" y2="${PT + HP}" stroke="${CH.sub}" stroke-dasharray="3 3" visibility="hidden"/><circle id="fgc" r="4.5" fill="#fff" stroke="${CH.ink}" stroke-width="2" visibility="hidden"/>`);
+  el.innerHTML = `<div class="chart-wrap" style="position:relative"><svg width="${W}" height="${H}" style="display:block;touch-action:pan-y">${q.join("")}<rect class="fgh" x="${PL}" y="0" width="${W - PL - PR}" height="${H}" fill="transparent"/></svg><div class="tip fixed" hidden></div></div>`;
+  const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), lx = el.querySelector("#fgx"), cc = el.querySelector("#fgc");
+  const show = (ev) => {
+    const r = svg.getBoundingClientRect(), mx = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
+    const i = Math.max(0, Math.min(N - 1, Math.round(((mx - PL) / (W - PL - PR)) * (N - 1)))), z = fgZone(v[i]);
+    lx.setAttribute("x1", X(i)); lx.setAttribute("x2", X(i)); lx.setAttribute("visibility", "visible");
+    cc.setAttribute("cx", X(i)); cc.setAttribute("cy", Y(v[i])); cc.setAttribute("visibility", "visible");
+    tip.hidden = false; tip.classList.toggle("at-r", mx < W / 2);
+    tip.innerHTML = `<b>${d[i]}</b><div class="r"><span><i style="background:${CH.ink}"></i>공포·탐욕</span><span style="color:${z[2]}">${v[i].toFixed(0)} · ${z[1]}</span></div><div class="r"><span><i style="background:#7C3AED"></i>코스피</span><span>${ok(k[i]) ? fmtN(k[i], 0) : "–"}</span></div>`;
+  };
+  const hide = () => { tip.hidden = true; lx.setAttribute("visibility", "hidden"); cc.setAttribute("visibility", "hidden"); };
+  const hit = el.querySelector(".fgh");
+  hit.addEventListener("mousemove", show); hit.addEventListener("touchstart", show, { passive: true }); hit.addEventListener("touchmove", show, { passive: true });
+  hit.addEventListener("mouseleave", hide);
+}

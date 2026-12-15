@@ -224,6 +224,7 @@ function home() {
       <div style="display:flex;align-items:center;gap:12px"><span class="badge ${rcls}" style="font-size:22px;padding:8px 16px;border-radius:12px">${esc(r.label || "–")}</span><div><b style="font-size:20px">${r.score > 0 ? "+" : ""}${r.score ?? "–"}점</b><div class="muted">${esc(regimeMsg)}</div></div></div>
       <div><div class="gauge"><i style="left:${pos}%"></i></div><div class="gauge-lbl"><span>방어</span><span>중립</span><span>공격</span></div></div>
       <div>${parts || empty("지표 수집 전")}</div>
+      ${dom.fear_greed ? (() => { const fz = fgZone(dom.fear_greed.now); return `<a class="fg-line" href="#market/fg"><span>국내 공포·탐욕 지수</span><b style="color:${fz[2]}">${num(dom.fear_greed.now, 0)} · ${fz[1]}</b><span class="muted">›</span></a>`; })() : ""}
     </section>
     <section class="card">
       <div class="card-head"><span class="eyebrow"><span class="n">2</span>새로 떠오르는 테마 ${help("flow")}</span><a href="#themes" class="muted">테마 전체 보기 ›</a></div>
@@ -402,6 +403,34 @@ function welcomeBox() {
     </ol>
     <span class="muted">화면 곳곳의 <span class="help help-demo">?</span> 버튼을 누르면 그 화면 설명으로 갑니다. 처음부터 차근차근 보려면 <a href="#guide/intro">가이드</a>를 읽어 보세요. 갱신 시간표와 색 규칙도 가이드 1장에 있습니다.</span></section>`;
 }
+// 국내 공포·탐욕 지수 카드 (시장분석). 시장 심리 상태 정보이며 매수·매도 판단 기준이 아님
+let fgRange = 250;
+function fgSection() {
+  const fg = (D.domestic || {}).fear_greed;
+  if (!fg) return "";
+  const z = fgZone(fg.now);
+  const cmp = Object.entries(fg.cmp || {}).map(([l, x]) => `<span>${esc(l)}<b style="color:${fgZone(x)[2]}">${num(x, 0)}</b></span>`).join("");
+  const fmt = { mom: (x) => pct(x, 1), adr: (x) => num(x, 0), flow: (x) => `${x > 0 ? "+" : ""}${num(x, 2)}조`, vol: (x) => `${num(x, 1)}%`, psy: (x) => `${num(x, 0)}%`, fx: (x) => pct(x, 2) };
+  const rows = fg.items.map((it) => {
+    const zz = it.score === null ? null : fgZone(it.score);
+    return `<tr><td><b>${esc(it.name)}</b><div class="muted fg-d">${esc(it.desc)}</div></td><td class="mx">${it.raw === null ? "–" : (fmt[it.key] || num)(it.raw)}</td>
+      <td>${zz ? `<div class="fg-bar"><i style="left:${it.score}%"></i></div>` : '<span class="muted">자료 없음</span>'}</td>
+      <td class="fg-st" style="color:${zz ? zz[2] : "inherit"}">${zz ? `${it.score} · ${zz[1]}` : "–"}</td></tr>`;
+  }).join("");
+  const rb = [[125, "6개월"], [250, "1년"], [0, "전체"]].map(([r, l]) => `<button data-fgr="${r}" class="${fgRange === r ? "on" : ""}">${l}</button>`).join("");
+  return `<div class="fg-top" id="fg">
+  <section class="card"><div class="card-head"><h2>국내 공포·탐욕 지수 ${help("menus/fg")}</h2><span class="badge">자체 산출</span></div>
+    <div class="fg-g">${fgGauge(fg.now)}<div class="fg-now" style="color:${z[2]}">${num(fg.now, 0)}</div><div class="fg-lbl" style="color:${z[2]}">${z[1]}</div>
+    <div class="fg-cmp">${cmp}</div><span class="faint">${esc(fg.date)} 기준</span></div></section>
+  <section class="card"><div class="card-head"><h2>항목별 점수</h2><span class="muted fg-d">0 공포 · 50 중립 · 100 탐욕 (최근 3년 범위 안 위치)</span></div>
+    <table class="fg-t"><thead><tr><th>항목</th><th class="mx">현재 값</th><th style="width:36%">점수</th><th>상태</th></tr></thead><tbody>${rows}</tbody></table></section>
+</div>
+<section class="card"><div class="card-head"><h2>공포·탐욕 지수 추이</h2><div class="filters pbar">${rb}</div></div>
+  <div class="legend"><span><i style="background:${CH.ink}"></i>공포·탐욕 지수 (오른쪽 눈금)</span><span><i style="background:#7C3AED"></i>코스피 지수 (왼쪽 눈금)</span></div>
+  <div id="fgh"></div>
+  <p class="faint">6개 항목을 각각 최근 3년(${fg.window || 750}거래일) 값 중 어디쯤인지 0~100으로 바꾼 뒤 평균합니다. 25 이하 극단적 공포 · 45 이하 공포 · 55 이하 중립 · 75 이하 탐욕 · 그 위 극단적 탐욕. 시장 심리 상태를 보여주는 참고 정보이며 매수·매도 판단 기준이 아닙니다.</p></section>`;
+}
+function drawFgNow() { const fg = (D.domestic || {}).fear_greed; const el = document.getElementById("fgh"); if (fg && el) drawFgHist(el, fg.hist, fgRange); }
 function marketPage() {
   const B = D.brief || {};
   const F = B.facts || {}, S = F.series || {};
@@ -440,6 +469,7 @@ function marketPage() {
     ${stale}
     ${(B.archive || []).length ? `<details class="more"><summary>지난 해설 보기 (최근 7일)</summary>${B.archive.map((a) => `<div class="mk-arch"><span class="faint">${esc(a.time)}</span><b>${esc(a.headline || "")}</b><ul class="mk-list">${list(a.summary)}</ul></div>`).join("")}</details>` : ""}
     <p class="faint">최종 갱신 자료를 바탕으로 시장 상태를 정리한 참고 정보입니다. 앞으로의 가격을 예측하거나 매수·매도를 권하지 않습니다.</p></section>
+  ${fgSection()}
   ${ai && ((ai.links || []).length || (ai.watch || []).length) ? `<div class="grid">
     ${(ai.links || []).length ? `<section class="card"><h2>자산 사이 연결</h2><ul class="mk-list">${list(ai.links)}</ul></section>` : ""}
     ${(ai.watch || []).length ? `<section class="card"><h2>지켜볼 부분</h2><ul class="mk-list">${list(ai.watch)}</ul></section>` : ""}</div>` : ""}
@@ -456,6 +486,8 @@ function marketPage() {
   <div class="row">${countries ? `<section class="card"><h2>주요국 증시</h2><div class="tbl"><table><thead><tr><th>국가</th><th>1일</th><th>1개월(20일)</th><th>추세</th></tr></thead><tbody>${countries}</tbody></table></div></section>` : ""}
   ${flowGuide()}</div>`;
   drawHighs();
+  drawFgNow();
+  $app.querySelectorAll("[data-fgr]").forEach((bt) => bt.addEventListener("click", () => { fgRange = +bt.dataset.fgr; $app.querySelectorAll("[data-fgr]").forEach((x) => x.classList.toggle("on", x === bt)); drawFgNow(); }));
 }
 
 // 시장 흐름 이해하기: 자산 사이의 일반적인 연결 고리 (고정 설명)
@@ -674,7 +706,11 @@ function settingsView(st) {
     ${kv("환율 경계", `20일 ${r.usdkrw_20d_change_pct}% 이상 상승`)}
     ${kv("미국 10년 금리 경계", `20일 ${r.us10y_20d_change_bp}bp 이상 상승`)}
     ${kv("VIX", `${r.vix_low} 이하 안정 · ${r.vix_high} 이상 불안`)}
-    ${kv("판정", `점수 ${r.attack_score} 이상 공격 · ${r.defend_score} 이하 방어`)}`;
+    ${kv("판정", `점수 ${r.attack_score} 이상 공격 · ${r.defend_score} 이하 방어`)}
+    <h3>국내 공포·탐욕 지수 (자체 산출)</h3>
+    ${kv("항목", "모멘텀(코스피÷125일선) · 시장 폭(ADR) · 외국인·기관 20일 순매수 · 코스피 20일 변동성(높을수록 공포) · 투자 심리도(10일 중 오른 날) · 원/달러 20일 변화(오를수록 공포)")}
+    ${kv("점수", `항목별로 최근 ${(st.fear_greed || {}).window || 750}거래일 값 중 백분위(0~100) → 평균 · 비교 값 ${(st.fear_greed || {}).min_samples || 120}개 이상부터 계산`)}
+    ${kv("구간", "25 이하 극단적 공포 · 45 이하 공포 · 55 이하 중립 · 75 이하 탐욕 · 그 위 극단적 탐욕")}`;
 }
 
 
@@ -988,6 +1024,7 @@ function route() {
     themeDetail(toEtfs ? arg.slice(0, -5) : arg);
     if (toEtfs) { setTimeout(() => { const el = document.getElementById("tetfs"); if (el) el.scrollIntoView({ block: "start" }); }, 0); return; }
   }
+  else if (page === "market" && k.includes("/")) { marketPage(); setTimeout(() => { const el = document.getElementById(arg); if (el) el.scrollIntoView({ block: "start" }); }, 0); return; }
   else if (page === "news" && k.includes("/")) newsThemePage(arg);
   else if (page === "etf") etfDetail(arg);
   else if (page === "guide" && k.includes("/")) guidePage(arg);

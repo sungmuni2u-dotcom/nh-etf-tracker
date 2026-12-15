@@ -15,7 +15,7 @@ from datetime import date, datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 
-from . import brief, build_site, theme_ai, globalmkt, indicators, krx, news, notify, store, themes
+from . import brief, build_site, fear_greed, theme_ai, globalmkt, indicators, krx, news, notify, store, themes
 from .config import HISTORY, SITE_DATA, markets, settings, universe
 
 log = logging.getLogger("tracker")
@@ -434,6 +434,18 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
             dom["adr_hist"] = {"d": [pd.Timestamp(d).strftime("%Y-%m-%d") for d in k.index],
                                "v": [round(float(x), 1) for x in k],
                                "v2": [None if pd.isna(x) else round(float(x), 1) for x in adr["KOSDAQ"].reindex(k.index)]}
+
+    # 국내 공포·탐욕 지수 (자체 산출): 코스피·원달러는 글로벌 보관 시세, ADR·수급은 국내 보관 자료
+    try:
+        gl = store.load("global_long")
+        if not gl.empty:
+            gl = gl.assign(date=pd.to_datetime(gl["date"])).pivot_table(index="date", columns="symbol", values="close").sort_index()
+            brf = br if not stocks.empty else store.load("breadth")
+            fg = fear_greed.compute(gl.get("^KS11"), gl.get("KRW=X"), brf, flows, cfg.get("fear_greed"))
+            if fg:
+                dom["fear_greed"] = fg
+    except Exception as e:  # 지수 하나 때문에 국내 분석 전체가 멈추지 않게
+        print("fear_greed 계산 실패:", e)
 
     # 백테스트: 신호별로 발생 뒤 5·10·20일 수익률
     bt_rows = []
