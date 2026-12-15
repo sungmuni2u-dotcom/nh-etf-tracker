@@ -681,7 +681,7 @@ function drawZoom(el, z, n) {
   const d = z.d.slice(s0), v = z.v.slice(s0), v2 = z.v2 ? z.v2.slice(s0) : null, vol = z.vol ? z.vol.slice(s0) : null;
   const ok = (x) => x !== null && x !== undefined && isFinite(x);
   // 캔들: 시가·고가·저가가 있으면 종가선 대신 봉으로 그림
-  const cdl = z.o && z.h && z.l ? { o: z.o.slice(s0), h: z.h.slice(s0), l: z.l.slice(s0) } : null;
+  const cdl = !z.line && z.o && z.h && z.l ? { o: z.o.slice(s0), h: z.h.slice(s0), l: z.l.slice(s0) } : null;
   const sma = (k) => { const r = []; let sum = 0, cnt = 0; z.v.forEach((x, i) => { sum += ok(x) ? x : 0; cnt += ok(x) ? 1 : 0; if (i >= k) { const y = z.v[i - k]; sum -= ok(y) ? y : 0; cnt -= ok(y) ? 1 : 0; } r.push(i + 1 >= k && cnt === k ? sum / k : null); }); return r.slice(s0); };
   const mas = z.ma || z.mas ? (z.mas || ZMA).map(([k, col]) => ({ k, col, a: sma(k) })) : [];
   const vals = [...v, ...(v2 || []), ...(cdl ? [...cdl.h, ...cdl.l] : []), ...mas.flatMap((m) => m.a), ...(z.refs || []).map((r) => r[0])].filter(ok);

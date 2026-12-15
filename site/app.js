@@ -83,7 +83,10 @@ const zkey = (z) => { if (!z || (!z.src && (!z.d || z.d.length < 2))) return "";
 const bpTxt = (v) => (v === null || v === undefined ? "–" : `<span class="${v > 0 ? "up" : v < 0 ? "down" : ""}">${v > 0 ? "+" : ""}${num(v, 0)}bp</span>`);
 const tile = (title, val, sub, sp, zk, spl) => `<div class="tile${zk ? " zoomable" : ""}"${zk ? ` data-zoom="${zk}" role="button" tabindex="0" title="클릭하면 확대 차트"` : ""}><span class="t">${title}${zk ? '<span class="zi">⤢</span>' : ""}</span><span class="v${spl ? " vrow" : ""}"><span>${val}</span>${spl ? `<span class="spl">${spl}</span>` : ""}</span>${sp || ""}<span class="s">${sub}</span></div>`;
 // 글로벌·매크로 지표는 장기 시세(약 10년)를 data/hist/키.json 에 따로 두고 카드를 누를 때 받는다
-const histZ = (x, extra = {}) => (x && x.hist ? { title: x.name, unit: x.unit || "", src: `data/hist/${encodeURIComponent(x.key)}.json?v=${encodeURIComponent(D.global_updated || "")}`, ma: true, dec: 2, ...(x.key === "vix" ? { refs: [[20, "20 경계"], [30, "30 공포"]] } : {}), ...extra } : null);
+// VIX: 선 차트 + 나스닥100 지수 겹쳐 보기(왼쪽 눈금)
+const VIXZ = () => ({ refs: [[20, "20 경계"], [30, "30 공포"]], line: true,
+  sub: { src: `data/hist/ndx.json?v=${encodeURIComponent(D.global_updated || "")}`, label: "나스닥100 지수 (왼쪽 눈금)", unit: "", dec: 0, color: "#7C3AED", overlay: true } });
+const histZ = (x, extra = {}) => (x && x.hist ? { title: x.name, unit: x.unit || "", src: `data/hist/${encodeURIComponent(x.key)}.json?v=${encodeURIComponent(D.global_updated || "")}`, ma: true, dec: 2, ...(x.key === "vix" ? VIXZ() : {}), ...extra } : null);
 let zoomUnit = "D", zoomRange = 12;
 function openZoom(k) {
   const z = ZOOM[k]; if (!z) return;
@@ -413,7 +416,7 @@ function marketPage() {
     if (!fs.length) return "";
     const st = secText(k);
     const rows = fs.map((f) => {
-      const zk = zkey({ title: f.name, unit: f.unit === "%" ? "%" : f.unit, src: `data/hist/${encodeURIComponent(f.key)}.json?v=${encodeURIComponent(D.global_updated || "")}`, ma: true, dec: 2, ...(f.key === "vix" ? { refs: [[20, "20 경계"], [30, "30 공포"]] } : {}) });
+      const zk = zkey({ title: f.name, unit: f.unit === "%" ? "%" : f.unit, src: `data/hist/${encodeURIComponent(f.key)}.json?v=${encodeURIComponent(D.global_updated || "")}`, ma: true, dec: 2, ...(f.key === "vix" ? VIXZ() : {}) });
       return `<tr class="clickable" data-zoom="${zk}" title="클릭하면 확대 차트"><td><b>${esc(f.name)}</b></td><td class="r"><b>${num2(f.last)}</b><span class="muted">${esc(f.unit === "%" ? "%" : f.unit)}</span></td>${chgCell(f, "chg_5d")}${chgCell(f, "chg_20d")}${chgCell(f, "chg_60d")}${chgCell(f, "chg_250d")}<td>${posBar(f.pos_1y)}</td></tr>`;
     }).join("");
     const fl = F.flows || {};
