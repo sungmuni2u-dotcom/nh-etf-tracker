@@ -415,13 +415,14 @@ h3.mk-sub.up{color:var(--up)}h3.mk-sub.down{color:var(--down)}
 
 /* 국내 공포·탐욕 지수 */
 .fg-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:stretch}
-.fg-g{display:flex;flex-direction:column;align-items:center;gap:6px}
-.fg-now{font-size:44px;font-weight:800;line-height:1}
-.fg-lbl{font-size:17px;font-weight:700}
+.fg-g{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;flex:1;width:100%}
+.fg-now{font-size:56px;font-weight:800;line-height:1;margin-top:2px}
+.fg-lbl{font-size:20px;font-weight:800}
 .fg-cmp{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
-.fg-cmp span{background:#F2F4F6;border-radius:10px;padding:6px 12px;font-size:13.5px;color:#4E5968}
+.fg-cmp span{background:#F2F4F6;border-radius:10px;padding:7px 13px;font-size:14px;color:#4E5968}
 .fg-cmp b{margin-left:4px}
 .fg-d{font-size:12.5px}
+.fg-t td:first-child{white-space:normal}
 .fg-t{width:100%;border-collapse:collapse;font-size:14.5px}
 .fg-t td,.fg-t th{padding:9px 6px;border-bottom:1px solid #F2F4F6;text-align:left;vertical-align:middle}
 .fg-t th{font-size:13px;color:#6B7684;font-weight:600}
@@ -430,4 +431,4 @@ h3.mk-sub.up{color:var(--up)}h3.mk-sub.down{color:var(--down)}
 .fg-st{font-weight:700;white-space:nowrap}
 .fg-line{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:#F2F4F6;color:inherit;text-decoration:none;font-size:14.5px}
 .fg-line b{margin-left:auto}
-@media(max-width:760px){.fg-top{grid-template-columns:minmax(0,1fr)}.fg-t .mx{display:none}.fg-t{font-size:13.5px;table-layout:fixed}.fg-t td:first-child{width:44%}.fg-st{white-space:normal;font-size:12.5px;width:24%}.fg-bar{min-width:0}}
+@media(max-width:760px){.fg-top{grid-template-columns:minmax(0,1fr)}.fg-t td:first-child{overflow-wrap:anywhere;word-break:keep-all}.fg-t .mx{display:none}.fg-t{font-size:13.5px;table-layout:fixed}.fg-t td:first-child{width:44%}.fg-st{white-space:normal;font-size:12.5px;width:24%}.fg-bar{min-width:0}}

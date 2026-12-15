@@ -820,15 +820,15 @@ function fgGauge(v) {
   const cur = fgZone(v)[0];
   FGZ.forEach(([e, l, c]) => {
     const a0 = (s0 / 100) * Math.PI, a1 = (e / 100) * Math.PI, [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R), [x2, y2] = pt(a1, r0), [x3, y3] = pt(a0, r0), on = cur === e;
-    p.push(`<path d="M${x0},${y0}A${R},${R} 0 0 1 ${x1},${y1}L${x2},${y2}A${r0},${r0} 0 0 0 ${x3},${y3}Z" fill="${c}" opacity="${on ? 1 : 0.28}" stroke="#fff" stroke-width="2"/>`);
+    p.push(`<path d="M${x0},${y0}A${R},${R} 0 0 1 ${x1},${y1}L${x2},${y2}A${r0},${r0} 0 0 0 ${x3},${y3}Z" fill="${c}" opacity="${on ? 1 : 0.42}" stroke="#fff" stroke-width="2.5"/>`);
     const [tx, ty] = pt((a0 + a1) / 2, (R + r0) / 2);
-    p.push(`<text x="${tx}" y="${ty + 4}" font-size="${l.length > 3 ? 10.5 : 12}" font-weight="700" fill="${on ? "#fff" : "#4E5968"}" text-anchor="middle">${l.replace("극단적 ", "극단")}</text>`);
+    p.push(`<text x="${tx}" y="${ty + 4}" font-size="${l.length > 3 ? 11.5 : 13}" font-weight="700" fill="${on ? "#fff" : "#333D4B"}" text-anchor="middle">${l.replace("극단적 ", "극단")}</text>`);
     s0 = e;
   });
-  [0, 25, 50, 75, 100].forEach((t) => { const [tx, ty] = pt((t / 100) * Math.PI, r0 - 12); p.push(`<text x="${tx}" y="${ty + 4}" font-size="10.5" fill="#8B95A1" text-anchor="middle">${t}</text>`); });
+  [0, 25, 50, 75, 100].forEach((t) => { const [tx, ty] = pt((t / 100) * Math.PI, r0 - 12); p.push(`<text x="${tx}" y="${ty + 4}" font-size="11.5" fill="#6B7684" text-anchor="middle">${t}</text>`); });
   const [nx, ny] = pt((Math.max(0, Math.min(100, v)) / 100) * Math.PI, r0 - 22);
-  p.push(`<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="#191F28" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="7" fill="#191F28"/>`);
-  return `<svg viewBox="0 0 320 172" width="100%" style="max-width:340px;display:block" role="img" aria-label="공포·탐욕 지수 ${v.toFixed(0)}">${p.join("")}</svg>`;
+  p.push(`<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="#191F28" stroke-width="4.5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="8" fill="#191F28"/>`);
+  return `<svg viewBox="0 0 320 172" width="100%" style="max-width:460px;display:block" role="img" aria-label="공포·탐욕 지수 ${v.toFixed(0)}">${p.join("")}</svg>`;
 }
 // 추이 차트: 지수(0~100, 오른쪽 눈금) + 코스피(보라, 왼쪽 눈금), 십자선 정보창
 function drawFgHist(el, h, n) {
