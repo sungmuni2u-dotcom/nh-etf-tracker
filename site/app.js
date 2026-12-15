@@ -106,7 +106,7 @@ function openZoom(k) {
   });
   // 아래 칸에 함께 그릴 비교 선(z.sub.src)도 같이 받는다. {d,v} 또는 개별 ETF 차트 형식 {dates, close}
   const subP = z.sub && z.sub.src && !z.sub.d ? fetch(z.sub.src).then((r) => (r.ok ? r.json() : null)).catch(() => null)
-    .then((h) => { if (h) { z.sub.d = h.d || h.dates; z.sub.v = h.v || h.close; } delete z.sub.src; }) : Promise.resolve();
+    .then((h) => { if (h) { z.sub.d = h.d || h.dates; z.sub.v = h.v || h.close; if (z.sub.candle && h.o) Object.assign(z.sub, { o: h.o, h: h.h, l: h.l }); } delete z.sub.src; }) : Promise.resolve();
   if (z.src && !z.d) {
     Promise.all([fetch(z.src).then((r) => (r.ok ? r.json() : Promise.reject(r.status))), subP]).then(([h]) => { Object.assign(z, h); delete z.src; if (document.getElementById("zoom")?.dataset.k === k) drawZoomNow(); })
       .catch(() => { const el = document.getElementById("zchart"); if (el) el.innerHTML = empty("확대 차트 자료를 아직 받지 못했습니다. 다음 갱신 뒤 다시 열어 보세요."); });
@@ -242,7 +242,7 @@ function home() {
     ${mtile("usdkrw")}${mtile("us10y")}${mtile("vix")}${mtile("gold")}${mtile("wti")}
     ${tile("외국인 20일 누적", jo(dom.foreign_20d), `기관 ${jo(dom.inst_20d)}`, spark(dom.foreign_spark, 160, 36), zkey(dom.foreign_hist && { title: "외국인·기관 20일 누적 순매수", name: "외국인 20일 누적", name2: "기관 20일 누적", unit: "억", dec: 0, noPct: true, color: "#191F28", refs: [[0, "0"]], ...dom.foreign_hist }))}
     ${tile("시장 거래대금", dom.market_value ? num(dom.market_value / 1e12, 1) + "조" : "–", `20일 평균 대비 ${pct(dom.market_value_vs20)}`, spark(dom.market_value_spark, 160, 36), zkey(dom.market_value_hist && { title: "시장 거래대금 (코스피+코스닥)", unit: "조", dec: 2, ma: true, bars: true, color: "#F28B95", ...dom.market_value_hist }))}
-    ${tile("ADR 20일", `${num(dom.adr_kospi, 0)} <span class="muted" style="font-size:14px">/ ${num(dom.adr_kosdaq, 0)}</span>`, "코스피 / 코스닥 · 120 과열 · 75 침체", dom.adr_hist ? spark(dom.adr_hist.v.slice(-60), 160, 36) : "", zkey(dom.adr_hist && { title: "ADR 20일 (상승 종목 수 ÷ 하락 종목 수)", name: "코스피", name2: "코스닥", dec: 0, noPct: true, color: "#191F28", refs: [[120, "120 과열", CH.up], [100, "100"], [75, "75 침체", CH.down]], ...dom.adr_hist }))}
+    ${tile("ADR 20일", `${num(dom.adr_kospi, 0)} <span class="muted" style="font-size:14px">/ ${num(dom.adr_kosdaq, 0)}</span>`, "코스피 / 코스닥 · 120 과열 · 75 침체", dom.adr_hist ? spark(dom.adr_hist.v.slice(-60), 160, 36) : "", zkey(dom.adr_hist && { title: "ADR 20일 (상승 종목 수 ÷ 하락 종목 수)", name: "코스피", name2: "코스닥", dec: 0, noPct: true, color: "#191F28", refs: [[120, "120 과열", CH.up], [100, "100"], [75, "75 침체", CH.down]], ...dom.adr_hist, sub: { src: `data/hist/kospi.json?v=${encodeURIComponent(D.global_updated || "")}`, label: "코스피 지수 (캔들 · 왼쪽 눈금)", unit: "", dec: 0, color: "#6B7684", overlay: true, candle: true } }))}
   </section>
   ${themeTable((D.themes || []).slice(0, 10), "테마 자금유입 상위 10")}
   ${usThemeTable(5)}

@@ -697,6 +697,7 @@ function drawZoom(el, z, n) {
   (z.refs || []).forEach(([rv, lbl, rc]) => { if (rv < lo || rv > hi) return; const col = rc || CH.high; p.push(`<line x1="${PL}" x2="${W - PR}" y1="${y(rv)}" y2="${y(rv)}" stroke="${col}" stroke-width="${rc ? 1.4 : 1}" stroke-dasharray="4 3"/><text x="${PL + 4}" y="${y(rv) - 4}" font-size="12" font-weight="${rc ? 700 : 400}" fill="${col}">${lbl}</text>`); });
   if (!v2 && !cdl && !z.bars) p.push(`<path d="${path(v)}L${x(N - 1)},${PT + HP}L${x(0)},${PT + HP}Z" fill="${c1}" opacity=".08"/>`);
   const drawMas = () => mas.slice().reverse().forEach((m) => p.push(`<path d="${path(m.a)}" fill="none" stroke="${m.col}" stroke-width="1.4"/>`));
+  const subAt = p.length;   // 겹침 캔들을 넣을 자리 (본 선보다 뒤)
   if (!z.bars) drawMas();
   if (v2) p.push(`<path d="${path(v2)}" fill="none" stroke="${CH.sig}" stroke-width="2"/>`);
   if (cdl) {
@@ -726,7 +727,20 @@ function drawZoom(el, z, n) {
   let sv = null;
   if (z.sub) {
     const sd = z.sub.d, sa = z.sub.v; let j = 0; sv = d.map((ds) => { while (j + 1 < sd.length && sd[j + 1] <= ds) j++; return sd[j] <= ds ? sa[j] : null; });
-    const fv = sv.filter(ok);
+    // 겹침 캔들: 본 차트 각 점(일·주·월)의 기간에 든 봉을 묶어 시가·고가·저가를 만든다
+    let sc = null;
+    if (z.sub.candle && z.sub.o) {
+      sc = { o: [], h: [], l: [] }; let q = 0;
+      d.forEach((ds, i) => {
+        // 이 점의 기간: 앞 점 날짜 다음 ~ 이 점 날짜 (첫 점은 같은 날·주·월)
+        const inP = (t) => (i > 0 ? t > d[i - 1] : uk === "D" ? t === ds : periodKey(t, uk) === periodKey(ds, uk));
+        while (q < sd.length && sd[q] <= ds && !inP(sd[q])) q++;
+        let o0 = null, hh = -Infinity, ll = Infinity;
+        for (let r = q; r < sd.length && sd[r] <= ds; r++, q = r) { if (o0 === null && ok(z.sub.o[r])) o0 = z.sub.o[r]; if (ok(z.sub.h[r])) hh = Math.max(hh, z.sub.h[r]); if (ok(z.sub.l[r])) ll = Math.min(ll, z.sub.l[r]); }
+        sc.o.push(o0); sc.h.push(isFinite(hh) ? hh : null); sc.l.push(isFinite(ll) ? ll : null);
+      });
+    }
+    const fv = [...sv, ...(sc ? [...sc.h, ...sc.l] : [])].filter(ok);
     if (fv.length > 1) {
       let a0 = Math.min(...fv), a1 = Math.max(...fv); const pd = (a1 - a0) * 0.08 || 1; a0 -= pd; a1 += pd;
       const top = ov ? PT : st, hh = ov ? HP : SH;
@@ -737,8 +751,20 @@ function drawZoom(el, z, n) {
         p.push(`<text x="${PL}" y="${st - 8}" font-size="12.5" font-weight="600" fill="${CH.sub}">${esc(z.sub.label)}</text>`);
         niceTicks(a0, a1, 3).forEach((t) => { const yy = sy(t); if (yy < st - 1 || yy > st + SH + 1) return; p.push(`<line x1="${PL}" x2="${W - PR}" y1="${yy}" y2="${yy}" stroke="${CH.grid}"/><text x="${W - PR + 8}" y="${yy + 4}" font-size="12" fill="${CH.sub}">${fmtN(t, z.sub.dec ?? 0)}</text>`); });
       }
-      let sp = "", pen = false; sv.forEach((q, i) => { if (!ok(q)) { pen = false; return; } sp += `${pen ? "L" : "M"}${x(i).toFixed(1)},${sy(q).toFixed(1)}`; pen = true; });
-      p.push(`<path d="${sp}" fill="none" stroke="${z.sub.color}" stroke-width="1.8" stroke-linejoin="round"/>`);
+      if (sc) {
+        // 겹침 캔들은 ADR 선 뒤에 옅게 (선이 가려지지 않게 앞쪽에 끼워 넣음)
+        const cw = Math.max(1, ((W - PL - PR) / N) * 0.65), g = [];
+        sv.forEach((c, i) => {
+          const o0 = sc.o[i], h0 = sc.h[i], l0 = sc.l[i];
+          if (!ok(c) || !ok(o0) || !ok(h0) || !ok(l0)) return;
+          const col = c >= o0 ? CH.up : CH.down, t0 = sy(Math.max(o0, c)), bh = Math.max(1, Math.abs(sy(o0) - sy(c)));
+          g.push(`<line x1="${x(i).toFixed(1)}" x2="${x(i).toFixed(1)}" y1="${sy(Math.max(h0, o0, c)).toFixed(1)}" y2="${sy(Math.min(l0, o0, c)).toFixed(1)}" stroke="${col}"/><rect x="${(x(i) - cw / 2).toFixed(1)}" y="${t0.toFixed(1)}" width="${cw.toFixed(1)}" height="${bh.toFixed(1)}" fill="${col}"/>`);
+        });
+        p.splice(subAt, 0, `<g opacity="0.45">${g.join("")}</g>`);
+      } else {
+        let sp = "", pen = false; sv.forEach((q, i) => { if (!ok(q)) { pen = false; return; } sp += `${pen ? "L" : "M"}${x(i).toFixed(1)},${sy(q).toFixed(1)}`; pen = true; });
+        p.push(`<path d="${sp}" fill="none" stroke="${z.sub.color}" stroke-width="1.8" stroke-linejoin="round"/>`);
+      }
     }
   }
   const xt = Math.min(6, Math.floor((W - PL - PR) / 90));
