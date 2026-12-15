@@ -1022,9 +1022,9 @@ function route() {
   if (page === "theme") {
     const toEtfs = arg.endsWith("/etfs");
     themeDetail(toEtfs ? arg.slice(0, -5) : arg);
-    if (toEtfs) { setTimeout(() => { const el = document.getElementById("tetfs"); if (el) el.scrollIntoView({ block: "start" }); }, 0); return; }
+    if (toEtfs) { scrollToId("tetfs"); return; }
   }
-  else if (page === "market" && k.includes("/")) { marketPage(); setTimeout(() => { const el = document.getElementById(arg); if (el) el.scrollIntoView({ block: "start" }); }, 0); return; }
+  else if (page === "market" && k.includes("/")) { marketPage(); scrollToId(arg); return; }
   else if (page === "news" && k.includes("/")) newsThemePage(arg);
   else if (page === "etf") etfDetail(arg);
   else if (page === "guide" && k.includes("/")) guidePage(arg);
@@ -1035,6 +1035,11 @@ function route() {
 // 잠깐(0.8초) 동안 막는다. 그사이 사용자가 직접 스크롤하면 바로 풀어 준다.
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 let topUntil = 0;
+// 위쪽 고정 메뉴(.top)에 가리지 않게 그 높이만큼 띄워서 이동. 차트가 늦게 그려져 자리가 밀리면 한 번 더 맞춘다
+function scrollToId(id) {
+  const go = () => { const el = document.getElementById(id); if (!el) return; const h = (document.querySelector(".top") || {}).offsetHeight || 0; window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - h - 12); };
+  setTimeout(go, 0); setTimeout(go, 350);
+}
 function toTop() { window.scrollTo(0, 0); topUntil = performance.now() + 800; }
 window.addEventListener("scroll", () => { if (performance.now() < topUntil && window.scrollY > 0) window.scrollTo(0, 0); }, { passive: true });
 ["wheel", "touchstart", "keydown", "mousedown"].forEach((t) => window.addEventListener(t, () => { topUntil = 0; }, { passive: true }));
