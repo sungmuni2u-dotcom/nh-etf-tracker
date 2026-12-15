@@ -58,7 +58,8 @@ def collect_kr(cfg, mk, uni, errors, warnings=None):
     warnings = warnings if warnings is not None else []
     sleep = lambda: krx._sleep(cfg)  # noqa: E731
     bench = mk["benchmarks"]["domestic"]
-    bdays = krx.business_days(bench, max(400, int(cfg["data"]["flow_history_bdays"] * 1.5)))
+    hl_days = cfg["data"].get("hilo_history_bdays", 750)
+    bdays = krx.business_days(bench, max(400, int(cfg["data"]["flow_history_bdays"] * 1.5), int((hl_days + 255) * 1.5)))
     # 장중(또는 마감 직후 자료가 확정되기 전)에 돌면 오늘 값은 아직 종가가 아니므로 직전 거래일까지만 쓴다
     now = datetime.now(KST)
     if len(bdays) > 1 and bdays[-1].date() == now.date() and now.hour * 60 + now.minute < 16 * 60 + 30:
@@ -212,6 +213,20 @@ def collect_kr(cfg, mk, uni, errors, warnings=None):
         cut = bdays[-90] if len(bdays) >= 90 else bdays[0]
         flows = flows[(flows["date"] >= cut) | flows["ticker"].isin(set(pdf["ticker"]))]
         store.save("flows", flows)
+    # VKOSPI (공포·탐욕 지수 변동성 항목). 처음엔 약 4년치, 그다음부터는 최근분만
+    try:
+        vk = store.load("vkospi")
+        start = (vk["date"].max() - pd.Timedelta(days=10)) if not vk.empty else latest - pd.Timedelta(days=1500)
+        new = krx.vkospi(start, latest)
+        if not new.empty:
+            store.upsert("vkospi", new, ["date"])
+    except Exception as e:  # noqa: BLE001
+        warnings.append(f"VKOSPI 수집 실패(지난 값 사용): {type(e).__name__}")
+    # 52주(250거래일) 종가 신고가·신저가 종목 수 (공포·탐욕 지수 가격 강도 항목)
+    try:
+        _hilo(cfg, bdays, stocks, sleep)
+    except Exception as e:  # noqa: BLE001
+        warnings.append(f"신고가·신저가 계산 실패: {type(e).__name__}: {e}")
     # ETF 시가총액 (테마 화면 정렬·표시용). 실패해도 지난 값을 그대로 쓴다
     try:
         cap = krx.etf_mktcap(latest)
@@ -222,6 +237,72 @@ def collect_kr(cfg, mk, uni, errors, warnings=None):
         errors.append(f"ETF 시가총액 수집 실패(지난 값 사용): {type(e).__name__}")
     sleep()
     return prices, pdf, stocks, flows
+
+
+def _hilo_counts(closes: pd.DataFrame, dates, lb: int = 250) -> pd.DataFrame:
+    """closes(date·ticker·close)로 각 날짜의 250일 종가 신고가·신저가 종목 수.
+    그날 앞 lb 거래일 자료가 모두 있는 날만 계산하고, 앞 자료가 200일 이상인 종목만 센다."""
+    w = closes.pivot_table(index="date", columns="ticker", values="close").sort_index()
+    have = list(w.index)
+    pos = {d: i for i, d in enumerate(have)}
+    prev_hi = w.shift(1).rolling(lb, min_periods=200).max()
+    prev_lo = w.shift(1).rolling(lb, min_periods=200).min()
+    rows = []
+    for d in dates:
+        i = pos.get(d)
+        if i is None or i < lb:
+            continue
+        c, hi, lo = w.iloc[i], prev_hi.iloc[i], prev_lo.iloc[i]
+        ok = c.notna() & hi.notna()
+        rows.append({"date": d, "high": int((c[ok] >= hi[ok]).sum()), "low": int((c[ok] <= lo[ok]).sum()), "n": int(ok.sum())})
+    return pd.DataFrame(rows, columns=["date", "high", "low", "n"])
+
+
+def _hilo(cfg, bdays, stocks, sleep) -> None:
+    """신고가·신저가 종목 수를 hilo 에 쌓는다. 과거분은 전 종목 하루 시세를 hilo_raw 에 임시로 모아
+    (실행당 시간 한도 안에서, 남으면 다음 실행에서 이어서) 다 모이면 계산하고 임시 자료는 지운다."""
+    n, lb = cfg["data"].get("hilo_history_bdays", 750), 250
+    target = bdays[-n:]
+    hilo = store.load("hilo")
+    done = set(hilo["date"]) if not hilo.empty else set()
+    todo = [d for d in target if d not in done]
+    if not todo:
+        return
+    raw = store.load("hilo_raw")
+    st = stocks[["date", "ticker", "close"]] if not stocks.empty else pd.DataFrame(columns=["date", "ticker", "close"])
+    have = set(st["date"]) | (set(raw["date"]) if not raw.empty else set())
+    first = bdays.index(todo[0]) if todo[0] in bdays else 0
+    need = [d for d in bdays[max(0, first - lb):] if d not in have]
+    until = _t.monotonic() + cfg["data"].get("hilo_backfill_minutes", 25) * 60
+    rows, fails = [], 0
+    for k, d in enumerate(reversed(need)):
+        if _t.monotonic() > until or fails >= 6:
+            log.info("신고가·신저가 과거분 %d일 남음 → 다음 실행에서 이어서", len(need) - k)
+            break
+        for m in ("KOSPI", "KOSDAQ"):
+            try:
+                x = krx.market_day(d, m)
+                if not x.empty:
+                    rows.append(x[["date", "ticker", "close"]])
+                fails = 0
+            except Exception as e:  # noqa: BLE001
+                fails += 1
+                log.warning("신고가·신저가 과거분 수집 실패 %s %s: %s", d.date(), m, e)
+            sleep()
+    if rows:
+        raw = pd.concat([raw] + rows, ignore_index=True) if not raw.empty else pd.concat(rows, ignore_index=True)
+        raw["close"] = raw["close"].astype("float32")
+    closes = pd.concat([raw, st], ignore_index=True) if not raw.empty else st
+    if closes.empty:
+        return
+    closes = closes.assign(date=pd.to_datetime(closes["date"])).drop_duplicates(["date", "ticker"], keep="last")
+    new = _hilo_counts(closes, todo, lb)
+    if not new.empty:
+        hilo = store.upsert("hilo", new, ["date"], keep_dates=n)
+    left = [d for d in target if d not in set(hilo["date"] if not hilo.empty else [])]
+    # 다 계산됐으면 임시 자료는 지운다 (그 뒤 최근분은 stocks 260거래일 보관분으로 계산)
+    if not raw.empty:
+        store.save("hilo_raw", raw.iloc[0:0] if not left else raw)
 
 
 def _breadth(stocks: pd.DataFrame) -> pd.DataFrame:
@@ -441,7 +522,10 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
         if not gl.empty:
             gl = gl.assign(date=pd.to_datetime(gl["date"])).pivot_table(index="date", columns="symbol", values="close").sort_index()
             brf = br if not stocks.empty else store.load("breadth")
-            fg = fear_greed.compute(gl.get("^KS11"), gl.get("KRW=X"), brf, flows, cfg.get("fear_greed"))
+            vk = store.load("vkospi")
+            vk = vk.assign(date=pd.to_datetime(vk["date"])).set_index("date")["close"] if not vk.empty else None
+            fg = fear_greed.compute(gl.get("^KS11"), gl.get("KRW=X"), brf, flows, cfg.get("fear_greed"),
+                                    vkospi=vk, hilo=store.load("hilo"))
             if fg:
                 dom["fear_greed"] = fg
     except Exception as e:  # 지수 하나 때문에 국내 분석 전체가 멈추지 않게

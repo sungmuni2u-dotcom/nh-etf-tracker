@@ -13,7 +13,8 @@ ITEMS = {
     "mom": ("모멘텀", "코스피 ÷ 125일선", False),
     "adr": ("시장 폭 (ADR)", "코스피+코스닥 20일", False),
     "flow": ("외국인·기관 수급", "20일 순매수 합계", False),
-    "vol": ("변동성", "코스피 20일 실현 변동성 (높을수록 공포)", True),
+    "vol": ("변동성 (VKOSPI)", "코스피200 변동성지수 (높을수록 공포)", True),
+    "hl": ("가격 강도", "52주 신고가 ÷ (신고가+신저가) 종목, 10일 합계", False),
     "psy": ("투자 심리도", "최근 10일 중 오른 날", False),
     "fx": ("환율 압력", "원/달러 20일 변화 (오를수록 공포)", True),
 }
@@ -35,7 +36,8 @@ def _pct_rank(s: pd.Series, window: int, min_n: int) -> pd.Series:
     return s.rolling(window, min_periods=min_n).apply(pr, raw=True)
 
 
-def components(kospi: pd.Series, usdkrw: pd.Series, breadth: pd.DataFrame, flows: pd.DataFrame) -> pd.DataFrame:
+def components(kospi: pd.Series, usdkrw: pd.Series, breadth: pd.DataFrame, flows: pd.DataFrame,
+               vkospi: pd.Series | None = None, hilo: pd.DataFrame | None = None) -> pd.DataFrame:
     """항목별 원래 값 (날짜 = ADR 이 있는 국내 거래일)."""
     b = breadth.groupby("date")[["up", "down"]].sum().sort_index()
     adr = b["up"].rolling(20).sum() / b["down"].rolling(20).sum().clip(lower=1) * 100
@@ -50,25 +52,35 @@ def components(kospi: pd.Series, usdkrw: pd.Series, breadth: pd.DataFrame, flows
         c["flow"] = (fl.rolling(20).sum() / 1e12).reindex(idx)
     else:
         c["flow"] = np.nan
-    c["vol"] = (r.rolling(20).std() * np.sqrt(252) * 100).reindex(idx, method="ffill")
+    if vkospi is not None and len(vkospi.dropna()) >= 130:
+        c["vol"] = vkospi.dropna().sort_index().reindex(idx, method="ffill")
+    else:   # VKOSPI 를 못 받으면 코스피 20일 실현 변동성으로 대신
+        c["vol"] = (r.rolling(20).std() * np.sqrt(252) * 100).reindex(idx, method="ffill")
+    if hilo is not None and not hilo.empty:
+        h = hilo.assign(date=pd.to_datetime(hilo["date"])).set_index("date").sort_index()
+        hs, ls = h["high"].rolling(10).sum(), h["low"].rolling(10).sum()
+        c["hl"] = (hs / (hs + ls).replace(0, np.nan) * 100).reindex(idx)
+    else:
+        c["hl"] = np.nan
     c["psy"] = ((r > 0).rolling(10).sum() * 10).reindex(idx, method="ffill")
     c["fx"] = (usdkrw.dropna().sort_index().pct_change(20) * 100).reindex(idx, method="ffill")
     return c
 
 
-def compute(kospi, usdkrw, breadth, flows, cfg: dict | None = None) -> dict | None:
+def compute(kospi, usdkrw, breadth, flows, cfg: dict | None = None, vkospi=None, hilo=None) -> dict | None:
     cfg = cfg or {}
     window, min_n = int(cfg.get("window", 750)), int(cfg.get("min_samples", 120))
     if breadth is None or breadth.empty or kospi is None or len(kospi) < 130:
         return None
     breadth = breadth.assign(date=pd.to_datetime(breadth["date"]))
     flows = flows.assign(date=pd.to_datetime(flows["date"])) if flows is not None and not flows.empty else pd.DataFrame()
-    raw = components(kospi, usdkrw, breadth, flows)
+    raw = components(kospi, usdkrw, breadth, flows, vkospi, hilo)
+    vk_ok = vkospi is not None and len(vkospi.dropna()) >= 130
     sc = pd.DataFrame(index=raw.index)
     for k, (_, _, inv) in ITEMS.items():
         p = _pct_rank(raw[k], window, min_n)
         sc[k] = 100 - p if inv else p
-    # 빠진 항목(자료 없음)은 나머지로 평균. 4개 미만이면 계산 안 함
+    # 빠진 항목(자료 없음·과거 자료가 아직 덜 쌓임)은 나머지로 평균. 4개 미만이면 계산 안 함
     ok = sc.notna().sum(axis=1) >= 4
     fg = sc.mean(axis=1)[ok].dropna()
     if fg.empty:
@@ -83,7 +95,8 @@ def compute(kospi, usdkrw, breadth, flows, cfg: dict | None = None) -> dict | No
         "date": fg.index[-1].strftime("%Y-%m-%d"),
         "now": round(now, 1), "zone": zone(now),
         "cmp": {"1주 전": ago(5), "1개월 전": ago(21), "3개월 전": ago(63), "1년 전": ago(250)},
-        "items": [{"key": k, "name": nm, "desc": ds, "raw": f(raw[k].iloc[-1]),
+        "items": [{"key": k, "name": nm if (k != "vol" or vk_ok) else "변동성",
+                   "desc": ds if (k != "vol" or vk_ok) else "코스피 20일 실현 변동성 (높을수록 공포, VKOSPI 대신)", "raw": f(raw[k].iloc[-1]),
                    "score": None if pd.isna(sc[k].iloc[-1]) else round(float(sc[k].iloc[-1])),
                    "zone": None if pd.isna(sc[k].iloc[-1]) else zone(float(sc[k].iloc[-1]))}
                   for k, (nm, ds, _) in ITEMS.items()],

@@ -410,11 +410,11 @@ function fgSection() {
   if (!fg) return "";
   const z = fgZone(fg.now);
   const cmp = Object.entries(fg.cmp || {}).map(([l, x]) => `<span>${esc(l)}<b style="color:${fgZone(x)[2]}">${num(x, 0)}</b></span>`).join("");
-  const fmt = { mom: (x) => pct(x, 1), adr: (x) => num(x, 0), flow: (x) => `${x > 0 ? "+" : ""}${num(x, 2)}조`, vol: (x) => `${num(x, 1)}%`, psy: (x) => `${num(x, 0)}%`, fx: (x) => pct(x, 2) };
+  const fmt = { mom: (x) => pct(x, 1), adr: (x) => num(x, 0), flow: (x) => `${x > 0 ? "+" : ""}${num(x, 2)}조`, vol: (x, it) => (it.name.includes("VKOSPI") ? num(x, 1) : `${num(x, 1)}%`), hl: (x) => `${num(x, 0)}%`, psy: (x) => `${num(x, 0)}%`, fx: (x) => pct(x, 2) };
   const rows = fg.items.map((it) => {
     const zz = it.score === null ? null : fgZone(it.score);
-    return `<tr><td><b>${esc(it.name)}</b><div class="muted fg-d">${esc(it.desc)}</div></td><td class="mx">${it.raw === null ? "–" : (fmt[it.key] || num)(it.raw)}</td>
-      <td>${zz ? `<div class="fg-bar"><i style="left:${it.score}%"></i></div>` : '<span class="muted">자료 없음</span>'}</td>
+    return `<tr><td><b>${esc(it.name)}</b><div class="muted fg-d">${esc(it.desc)}</div></td><td class="mx">${it.raw === null ? "–" : (fmt[it.key] || num)(it.raw, it)}</td>
+      <td>${zz ? `<div class="fg-bar"><i style="left:${it.score}%"></i></div>` : '<span class="muted">과거 자료 쌓는 중</span>'}</td>
       <td class="fg-st" style="color:${zz ? zz[2] : "inherit"}">${zz ? `${it.score} · ${zz[1]}` : "–"}</td></tr>`;
   }).join("");
   const rb = [[125, "6개월"], [250, "1년"], [0, "전체"]].map(([r, l]) => `<button data-fgr="${r}" class="${fgRange === r ? "on" : ""}">${l}</button>`).join("");
@@ -428,7 +428,7 @@ function fgSection() {
 <section class="card"><div class="card-head"><h2>공포·탐욕 지수 추이</h2><div class="filters pbar">${rb}</div></div>
   <div class="legend"><span><i style="background:${CH.ink}"></i>공포·탐욕 지수 (오른쪽 눈금)</span><span><i style="background:#7C3AED"></i>코스피 지수 (왼쪽 눈금)</span></div>
   <div id="fgh"></div>
-  <p class="faint">6개 항목을 각각 최근 3년(${fg.window || 750}거래일) 값 중 어디쯤인지 0~100으로 바꾼 뒤 평균합니다. 25 이하 극단적 공포 · 45 이하 공포 · 55 이하 중립 · 75 이하 탐욕 · 그 위 극단적 탐욕. 시장 심리 상태를 보여주는 참고 정보이며 매수·매도 판단 기준이 아닙니다.</p></section>`;
+  <p class="faint">7개 항목을 각각 최근 3년(${fg.window || 750}거래일) 값 중 어디쯤인지 0~100으로 바꾼 뒤 평균합니다. 25 이하 극단적 공포 · 45 이하 공포 · 55 이하 중립 · 75 이하 탐욕 · 그 위 극단적 탐욕. 시장 심리 상태를 보여주는 참고 정보이며 매수·매도 판단 기준이 아닙니다.</p></section>`;
 }
 function drawFgNow() { const fg = (D.domestic || {}).fear_greed; const el = document.getElementById("fgh"); if (fg && el) drawFgHist(el, fg.hist, fgRange); }
 function marketPage() {
@@ -708,7 +708,7 @@ function settingsView(st) {
     ${kv("VIX", `${r.vix_low} 이하 안정 · ${r.vix_high} 이상 불안`)}
     ${kv("판정", `점수 ${r.attack_score} 이상 공격 · ${r.defend_score} 이하 방어`)}
     <h3>국내 공포·탐욕 지수 (자체 산출)</h3>
-    ${kv("항목", "모멘텀(코스피÷125일선) · 시장 폭(ADR) · 외국인·기관 20일 순매수 · 코스피 20일 변동성(높을수록 공포) · 투자 심리도(10일 중 오른 날) · 원/달러 20일 변화(오를수록 공포)")}
+    ${kv("항목", "모멘텀(코스피÷125일선) · 시장 폭(ADR) · 외국인·기관 20일 순매수 · VKOSPI(높을수록 공포, 못 받으면 코스피 20일 실현 변동성) · 가격 강도(52주 종가 신고가 ÷ 신고가+신저가 종목, 10일 합계) · 투자 심리도(10일 중 오른 날) · 원/달러 20일 변화(오를수록 공포)")}
     ${kv("점수", `항목별로 최근 ${(st.fear_greed || {}).window || 750}거래일 값 중 백분위(0~100) → 평균 · 비교 값 ${(st.fear_greed || {}).min_samples || 120}개 이상부터 계산`)}
     ${kv("구간", "25 이하 극단적 공포 · 45 이하 공포 · 55 이하 중립 · 75 이하 탐욕 · 그 위 극단적 탐욕")}`;
 }

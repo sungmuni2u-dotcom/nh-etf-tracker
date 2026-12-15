@@ -131,6 +131,27 @@ def market_day(on, market: str) -> pd.DataFrame:
     return out[out["close"] > 0]
 
 
+def vkospi(start, end) -> pd.DataFrame:
+    """코스피200 변동성지수(VKOSPI) 일별 종가. KRX 지수 그룹 1 · 코드 300.
+    한 번에 받는 기간이 제한돼 1년씩 나눠 받는다."""
+    from pykrx.website.krx.market.core import 개별지수시세
+    stock()   # 로그인 확인
+    a, end = pd.Timestamp(start), pd.Timestamp(end)
+    out = []
+    while a <= end:
+        b = min(end, a + pd.Timedelta(days=364))
+        df = 개별지수시세().fetch("300", "1", ymd(a), ymd(b))
+        if df is not None and not df.empty:
+            out.append(pd.DataFrame({"date": pd.to_datetime(df["TRD_DD"].str.replace("/", "-")),
+                                     "close": pd.to_numeric(df["CLSPRC_IDX"].astype(str).str.replace(",", ""), errors="coerce")}))
+        a = b + pd.Timedelta(days=1)
+        time.sleep(0.5)
+    if not out:
+        return pd.DataFrame(columns=["date", "close"])
+    df = pd.concat(out, ignore_index=True).dropna()
+    return df[df["close"] > 0].drop_duplicates("date").sort_values("date").reset_index(drop=True)
+
+
 def etf_mktcap(on) -> dict[str, float]:
     """그날 ETF 전종목의 시가총액(원). KRX [13101] 전종목 시세 표의 MKTCAP."""
     stock()  # 로그인
