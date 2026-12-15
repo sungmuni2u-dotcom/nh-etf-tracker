@@ -255,6 +255,20 @@ def _pivots(x: np.ndarray, w: int, high: bool) -> list[int]:
     return out
 
 
+def _clear_line(x: np.ndarray, i: int, j: int, high: bool, eps: float) -> bool:
+    """두 점을 잇는 추세선이 사이의 지표선을 뚫고 지나가지 않는지.
+
+    하락(고점끼리)은 사이 지표값이 선 아래, 상승(저점끼리)은 선 위에 있어야 한다 (eps 만큼 허용).
+    """
+    if j - i < 2:
+        return True
+    k = np.arange(i + 1, j)
+    line = x[i] + (x[j] - x[i]) * (k - i) / (j - i)
+    seg = x[i + 1:j]
+    ok = ~np.isnan(seg)
+    return bool((seg[ok] <= line[ok] + eps).all() if high else (seg[ok] >= line[ok] - eps).all())
+
+
 def swing_divergences(ind: pd.DataFrame, cfg: dict) -> list[dict]:
     """차트용 다이버전스 추세선 (RSI · 이격도 · MACD). 긴 구간의 주가 고점·저점끼리 비교한다.
 
@@ -262,6 +276,7 @@ def swing_divergences(ind: pd.DataFrame, cfg: dict) -> list[dict]:
                 지표 고점은 a보다 margin 이상 낮다 → a 와 조건을 만족하는 마지막 b 를 잇는다.
     상승(bull): 과매도에서 생긴 주가 저점 a 이후 주가 저점 b 가 a 이하인데 지표 저점은 margin 이상 높다.
     지표 값은 주가 고점(저점) 앞뒤 3일 안의 최고(최저) 지표값.
+    지표 추세선이 사이의 지표선을 뚫고 지나가면(저점 아래·고점 위를 통과) 그 b 는 쓰지 않는다.
     """
     c = ind["close"].to_numpy()
     w = cfg.get("div_pivot_window", 5)
@@ -304,9 +319,9 @@ def swing_divergences(ind: pd.DataFrame, cfg: dict) -> list[dict]:
                     ib = ext(b)
                     if np.isnan(x[ib]):
                         continue
-                    if high and c[b] >= c[a] * (1 - tol) and x[ib] <= x[ia] - mg:
-                        last = (b, ib)
-                    if not high and c[b] <= c[a] * (1 + tol) and x[ib] >= x[ia] + mg:
+                    if (high and c[b] >= c[a] * (1 - tol) and x[ib] <= x[ia] - mg
+                            or not high and c[b] <= c[a] * (1 + tol) and x[ib] >= x[ia] + mg) \
+                            and _clear_line(x, ia, ib, high, mg * 0.1):
                         last = (b, ib)
                     # 지표가 기준점을 넘어서면(하락 다이버전스가 깨지면) 그 뒤는 보지 않는다
                     if high and x[ib] > x[ia]:
