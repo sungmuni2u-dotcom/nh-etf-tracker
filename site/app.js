@@ -84,7 +84,7 @@ const bpTxt = (v) => (v === null || v === undefined ? "–" : `<span class="${v 
 const tile = (title, val, sub, sp, zk, spl) => `<div class="tile${zk ? " zoomable" : ""}"${zk ? ` data-zoom="${zk}" role="button" tabindex="0" title="클릭하면 확대 차트"` : ""}><span class="t">${title}${zk ? '<span class="zi">⤢</span>' : ""}</span><span class="v${spl ? " vrow" : ""}"><span>${val}</span>${spl ? `<span class="spl">${spl}</span>` : ""}</span>${sp || ""}<span class="s">${sub}</span></div>`;
 // 글로벌·매크로 지표는 장기 시세(약 10년)를 data/hist/키.json 에 따로 두고 카드를 누를 때 받는다
 // VIX: 선 차트 + 나스닥100 지수 겹쳐 보기(왼쪽 눈금)
-const VIXZ = () => ({ refs: [[20, "20 경계"], [30, "30 공포"]], line: true,
+const VIXZ = () => ({ refs: [[20, "20 경계", CH.down], [30, "30 공포", CH.up]], line: true,
   sub: { src: `data/hist/ndx.json?v=${encodeURIComponent(D.global_updated || "")}`, label: "나스닥100 지수 (왼쪽 눈금)", unit: "", dec: 0, color: "#7C3AED", overlay: true } });
 const histZ = (x, extra = {}) => (x && x.hist ? { title: x.name, unit: x.unit || "", src: `data/hist/${encodeURIComponent(x.key)}.json?v=${encodeURIComponent(D.global_updated || "")}`, ma: true, dec: 2, ...(x.key === "vix" ? VIXZ() : {}), ...extra } : null);
 let zoomUnit = "D", zoomRange = 12;
