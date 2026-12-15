@@ -300,7 +300,7 @@ def holdings_fix(uni: list[dict], pdf: pd.DataFrame, cfg: dict) -> dict[str, dic
     pure: dict[str, list[str]] = {}
     for u in dom:
         th = [t for t in u["themes"] if t not in SKIP_THEMES]
-        if len(th) == 1:
+        if len(th) == 1 and not u.get("theme_override"):
             pure.setdefault(th[0], []).append(u["code"])
     if not pure:
         return {}
@@ -312,6 +312,8 @@ def holdings_fix(uni: list[dict], pdf: pd.DataFrame, cfg: dict) -> dict[str, dic
         w = W[u["code"]]
         m = member.reindex(w.index).fillna(0).astype(bool)
         exp = {t: round(float(w[m[t]].sum()), 1) for t in member.columns}
+        if u.get("theme_override"):
+            continue
         cur = [t for t in u["themes"] if t not in SKIP_THEMES]
         removed = [t for t in cur if t in exp and exp[t] < hc.get("min_exposure", 10)]
         related = [] if "시장대표지수" in u["themes"] else \

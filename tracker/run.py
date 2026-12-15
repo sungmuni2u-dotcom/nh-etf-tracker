@@ -360,6 +360,7 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
         etf_rows.append({
             "code": u["code"], "name": u["name"], "region": u["region"], "grade": u["risk_grade"],
             "themes": u["themes"], "tags": u["tags"],
+            **({"theme_override": u.get("themes_name", [])} if u.get("theme_override") else {}),
             **({"theme_fix": {**tfix[u["code"]], "name_themes": u.get("themes_name", u["themes"])}} if u["code"] in tfix and (tfix[u["code"]]["removed"] or tfix[u["code"]]["related"]) else {}),
             "theme_status": next((s for s in ("유입 확인", "유입 초기") if s in st), st[0] if st else None),
             "chg_1d": round(float(df["close"].iloc[-1] / df["close"].iloc[-2] * 100 - 100), 2) if len(df) > 1 else None,

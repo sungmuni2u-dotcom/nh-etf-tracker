@@ -38,7 +38,12 @@ def universe() -> list[dict]:
     skip = set((settings().get("data") or {}).get("exclude_codes") or [])
     regions = (settings().get("data") or {}).get("regions")
     rows = [r for r in rows if r["code"] not in skip and (not regions or r["region"] in regions)]
+    over = settings().get("theme_overrides") or {}   # 구성종목을 보고 직접 정한 테마 (이름 키워드 분류보다 우선)
     for r in rows:
         r["themes"] = [t for t in r["themes"].split("|") if t]
+        if r["code"] in over:
+            r["themes_name"] = r["themes"]
+            r["themes"] = list(over[r["code"]])
+            r["theme_override"] = True
         r["risk_grade"] = int(r["risk_grade"])
     return rows
