@@ -62,23 +62,12 @@ const fmtN = (v, d = 0) => (v === null || v === undefined ? "–" : Number(v).to
 // ① 순매수 누계가 20일 평균 위 ② 최근 20일 순매수가 평소 하루 거래 규모(최근 120일 |하루 순매수| 평균)의 2배 넘게 플러스
 // ③ 3일 이상 이어진 구간만 — 누계가 평평한데 평균 바로 위에 걸쳐 있거나 1~2일 반짝 걸친 경우는 빼기 위해
 function flowOnArr(cum, ma) {
+  // 유입 늘어나는 구간: 누계 > 평균선 이고 최근 5일 순매수 > 0 인 날이 3일 이어지면 3일째부터 (지난날을 거슬러 칠하지 않음)
   const ok = (v) => v !== null && v !== undefined;
-  const n = cum.length, on = new Array(n).fill(false);
-  const daily = cum.map((v, i) => (i > 0 && ok(v) && ok(cum[i - 1]) ? v - cum[i - 1] : null));
-  for (let i = 5; i < n; i++) {
-    if (!ok(cum[i]) || !ok(ma[i]) || cum[i] <= ma[i]) continue;
-    const k = Math.min(20, i);
-    if (!ok(cum[i - k])) continue;
-    const w = daily.slice(Math.max(1, i - 119), i + 1).filter(ok).map(Math.abs);
-    const avg = w.length ? w.reduce((a, b) => a + b, 0) / w.length : 0;
-    on[i] = cum[i] - cum[i - k] > avg * 2 * (k / 20);
-  }
-  for (let i = 0; i < n;) {           // 3일 미만 구간 지우기
-    if (!on[i]) { i++; continue; }
-    let j = i; while (j < n && on[j]) j++;
-    if (j - i < 3) for (let q = i; q < j; q++) on[q] = false;
-    i = j;
-  }
+  const n = cum.length, raw = new Array(n).fill(false), on = new Array(n).fill(false);
+  for (let i = 5; i < n; i++)
+    raw[i] = ok(cum[i]) && ok(ma[i]) && ok(cum[i - 5]) && cum[i] > ma[i] && cum[i] - cum[i - 5] > 0;
+  for (let i = 2; i < n; i++) on[i] = raw[i] && (on[i - 1] || (raw[i - 1] && raw[i - 2]));
   return on;
 }
 function drawEtfChart(el, c, n) {
@@ -113,10 +102,10 @@ function drawEtfChart(el, c, n) {
     { key: "price", h: 250, title: "" },
     { key: "value", h: 56, title: "거래대금 (억원)" },
     ...(hasFl ? [c.flow_kind === "cr"
-      ? { key: "flow", h: 104, short: "설정·환매 누계 (억원) · 빨강 = 유입 늘어나는 중", title: "설정·환매 누계 (상장좌수 증감 × NAV · 억원, 늘면 새 돈 유입) · 빨강 = 누계가 20일 평균 위 (유입 늘어나는 중)" }
+      ? { key: "flow", h: 104, short: "설정·환매 누계 (억원) · 빨강 = 유입 늘어나는 중", title: "설정·환매 누계 (상장좌수 증감 × NAV · 억원, 늘면 새 돈 유입) · 빨강 = 누계가 20일 평균 위 · 5일 순매수 플러스, 3일째부터 (유입 늘어나는 중)" }
       : c.flow_obv
       ? { key: "flow", h: 104, short: "거래대금 방향 누계 (OBV 방식 · 억원) · 빨강 = 유입 늘어나는 중", title: "거래대금 방향 누계 (OBV 방식: 오른 날 +거래대금 · 내린 날 −거래대금 · 억원, 순매수 자료가 없어 대신 추정) · 빨강 = 누계가 20일 평균 위" }
-      : { key: "flow", h: 104, short: "구성종목 순매수 누계 (억원) · 빨강 = 유입 늘어나는 중", title: "구성종목 순매수 누계 (외국인+기관, 이 ETF 비중 반영 · 억원) · 빨강 = 누계가 20일 평균 위 (유입 늘어나는 중)" }] : []),
+      : { key: "flow", h: 104, short: "구성종목 순매수 누계 (억원) · 빨강 = 유입 늘어나는 중", title: "구성종목 순매수 누계 (외국인+기관, 이 ETF 비중 반영 · 억원) · 빨강 = 누계가 20일 평균 위 · 5일 순매수 플러스, 3일째부터 (유입 늘어나는 중)" }] : []),
     ...((c.high_gap || []).length ? [{ key: "gap", h: 80, short: "250일 고점 대비 (%) · 0 = 신고가", title: "250일 고점 대비 (%) · 0에 가까워질수록 신고가 근처, 선이 올라가면 괴리가 줄어드는 중(수렴)" }] : []),
     { key: "disp", h: 96, short: `이격도 (${c.ma_long}일선 대비 %) · 저항 ${fmtN(c.disp_level && c.disp_level.length ? c.disp_level[c.disp_level.length - 1] : c.disparity_break, 1)}${c.disp_sup ? ` · 지지 ${fmtN(c.disp_sup[c.disp_sup.length - 1], 1)}` : ""}`, title: `이격도 (${c.ma_long}일선 대비 %) · ${c.disp_level_auto ? `이 ETF 저항 이격도 ${fmtN(c.disp_level ? c.disp_level[c.disp_level.length - 1] : c.disparity_break, 1)} (과거 고점 ${c.disp_level_n}번이 몰린 값의 평균)` : `저항 이격도 기본값 ${c.disparity_break} (고점이 몰린 값을 아직 못 찾음)`}${c.disp_sup ? ` · 지지 이격도 ${fmtN(c.disp_sup[c.disp_sup.length - 1], 1)} ${c.disp_sup_auto ? `(과거 저점 ${c.disp_sup_n}번이 몰린 값의 평균)` : "(기본값)"}` : ""}` },
     { key: "rsi", h: 84, title: "RSI" },
@@ -481,7 +470,7 @@ function drawThemeFlow(el, t) {
   }
   // ③ 아래 칸: 순매수 누계 · 20일 평균 · 사이 채움
   const fnm = t.flow_src === "cr" ? "설정·환매 누계" : "외국인·기관 순매수 누계";
-  ttl(FP, W < 640 ? `${fnm} (억원) · 빨강 = 유입 늘어나는 중` : `${fnm}${t.flow_src === "cr" ? " (상장좌수 증감 × NAV" + ", 억원)" : " (억원)"} · 빨강 = 누계가 ${t.flow_ma_days || 20}${t.ma_word || "일"} 평균 위 (유입 늘어나는 중)`);
+  ttl(FP, W < 640 ? `${fnm} (억원) · 빨강 = 유입 늘어나는 중` : `${fnm}${t.flow_src === "cr" ? " (상장좌수 증감 × NAV" + ", 억원)" : " (억원)"} · 빨강 = 누계가 ${t.flow_ma_days || 20}${t.ma_word || "일"} 평균 위 · 5${t.ma_word || "일"} 순매수 플러스, 3${t.ma_word || "일"}째부터 (유입 늘어나는 중)`);
   axis(FP, flo, fhi, fy, (v) => `${fmtN(v)}억`);
   parts.push(`<line x1="${PL}" x2="${W - PR}" y1="${fy(0).toFixed(1)}" y2="${fy(0).toFixed(1)}" stroke="#9AA3B2" stroke-dasharray="3 3"/>`);
   if (hasM) for (let i = 0; i < len - 1; i++) {
