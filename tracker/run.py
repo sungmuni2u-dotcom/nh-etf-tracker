@@ -400,9 +400,12 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
     for u in uni:
         for t in u["themes"]:
             by_theme.setdefault(t, []).append(u)
+    # 지수형 묶음 (설정에서 지정한 대표 지수 ETF)
+    for g, cs in (cfg.get("index_groups") or {}).items():
+        by_theme[g] = [u for u in uni if u["code"] in cs]
     results = []
     for t, etfs in by_theme.items():
-        if t in themes.SKIP_THEMES and t not in themes.BROAD_GROUPS:
+        if t in themes.SKIP_THEMES or not etfs:
             continue
         try:
             r = themes.theme_series(theme=t, etfs=etfs, etf_close=etf_close, etf_value=etf_value, pdf=pdf,
@@ -423,18 +426,18 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
     for r in results:
         ok = r.pop("ok_series").astype(bool)
         prev = ok.shift(1, fill_value=False).astype(bool)
-        if r["theme"] not in themes.BROAD_GROUPS:   # 묶음은 개별 차트 유입·이탈 표시에 쓰지 않음
+        if r["theme"] not in themes.INDEX_GROUPS:   # 묶음은 개별 차트 유입·이탈 표시에 쓰지 않음
             theme_ev[r["theme"]] = {"theme_in": list(ok.index[ok & ~prev]), "theme_out": list(ok.index[~ok & prev])}
     # 지수·대형주 묶음은 테마처럼 계산해 보여주되, 테마 순위와 ETF 테마 판정에는 넣지 않는다
-    broad = [r for r in results if r["theme"] in themes.BROAD_GROUPS]
-    results = themes.score([r for r in results if r["theme"] not in themes.BROAD_GROUPS], cfg)
+    broad = [r for r in results if r["theme"] in themes.INDEX_GROUPS]
+    results = themes.score([r for r in results if r["theme"] not in themes.INDEX_GROUPS], cfg)
     theme_status = {r["theme"]: r["status"] for r in results}
     if broad:
         broad = themes.score(broad, cfg)
         for r in broad:
             r["broad"] = True
             r["rank"] = None
-        results = results + sorted(broad, key=lambda r: themes.BROAD_GROUPS.index(r["theme"]))
+        results = results + sorted(broad, key=lambda r: themes.INDEX_GROUPS.index(r["theme"]))
 
     # ETF 신호
     sc = cfg["signal"]

@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 SKIP_THEMES = {"시장대표지수", "국내 지수", "대형주·그룹주", "해외 지수", "기타"}   # 구성종목 보정·테마 순위에서 빠짐
-BROAD_GROUPS = ("국내 지수", "대형주·그룹주", "해외 지수")   # 테마처럼 계산·표시만 (순위·ETF 판정에는 안 씀)
+INDEX_GROUPS = ("국내 지수형", "해외 지수형")   # settings.index_groups: 테마처럼 계산·표시만 (순위·ETF 판정에는 안 씀)
 
 
 def weeks_up(value: pd.Series) -> pd.Series:

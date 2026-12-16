@@ -255,11 +255,11 @@ function home() {
 }
 
 // ───────── 테마 ─────────
-function themeTable(rows, title, note) {
+function themeTable(rows, title, note, flat) {
   if (!rows.length) return `<section class="card"><h2>${title}</h2>${empty("국내 데이터 수집 전입니다.")}</section>`;
   const w = D.settings.theme.weights;
   const GRP = { "유입 확인": "유입 확인 · 자금유입이 이어지는 테마", "유입 초기": "유입 초기 · 자금이 새로 들어오기 시작한 테마", "관찰": "관찰 · 아직 기준을 다 넘지 못한 테마", "이탈": "이탈 · 유입이 끝난 테마" };
-  const body = rows.map((t, i) => `${i === 0 || rows[i - 1].status !== t.status ? `<tr class="grp"><td colspan="11"><span class="g-lab g-${{"유입 확인":"conf","유입 초기":"early","관찰":"watch","이탈":"out"}[t.status] || "watch"}">${esc(t.status)}</span> <span class="g-d">${esc((GRP[t.status] || t.status).split(" · ")[1] || "")} · 같은 판정 안에서 점수순</span></td></tr>` : ""}<tr class="clickable" data-href="#theme/${encodeURIComponent(t.theme)}">
+  const body = rows.map((t, i) => `${!flat && (i === 0 || rows[i - 1].status !== t.status) ? `<tr class="grp"><td colspan="11"><span class="g-lab g-${{"유입 확인":"conf","유입 초기":"early","관찰":"watch","이탈":"out"}[t.status] || "watch"}">${esc(t.status)}</span> <span class="g-d">${esc((GRP[t.status] || t.status).split(" · ")[1] || "")} · 같은 판정 안에서 점수순</span></td></tr>` : ""}<tr class="clickable" data-href="#theme/${encodeURIComponent(t.theme)}">
     <td class="rank">${t.rank ?? "–"}</td><td><b>${esc(t.theme)}</b><div class="muted">${esc(t.region)} · ${esc(t.basis)} 기준${t.n_stocks ? " " + t.n_stocks + "종목" : ""}</div>${attBadge(t.theme, true) ? `<div>${attBadge(t.theme, true)}</div>` : ""}<div class="m-only">${statusBadge(t.status)}</div></td>
     <td>${scoreBar(t.score)}</td>
     <td>${ox(t.criteria.value_trend)} ${num(t.value_ratio, 2)}배 · ${t.weeks_up}주</td>
@@ -276,10 +276,10 @@ function themeTable(rows, title, note) {
 
 function themesPage() {
   const TH = (D.themes || []).filter((t) => !t.broad), BR = (D.themes || []).filter((t) => t.broad);
-  $app.innerHTML = pageHead("테마 자금흐름", "어느 테마에 돈이 꾸준히 들어오는지") + themeTable(TH, "전체 테마")
-    + (BR.length ? themeTable(BR, "지수·대형주 묶음", "특정 업종이 아닌 ETF를 테마처럼 묶어 같은 기준으로 계산합니다 · 테마 순위와 개별 ETF 판정에는 넣지 않음") : "") + (D.themes || []).filter((t) => t.top_stocks && t.top_stocks.length).map((t) =>
+  $app.innerHTML = pageHead("테마 자금흐름", "어느 테마에 돈이 꾸준히 들어오는지") + (BR.length ? themeTable(BR, "국내·해외 지수형", "코스피(KODEX 200)·코스닥(KODEX 코스닥150) · 미국 S&P500·나스닥100(TIGER) · 테마 순위와 개별 ETF 판정에는 넣지 않음", true) : "") + themeTable(TH, "전체 테마")
+    + (D.themes || []).filter((t) => t.top_stocks && t.top_stocks.length).map((t) =>
     `<section class="card clickable" data-href="#theme/${encodeURIComponent(t.theme)}"><h3>${esc(t.theme)} ${statusBadge(t.status)} <span class="muted">ETF 보기 ›</span></h3><span class="muted">주요 구성종목: ${t.top_stocks.map((s) => esc(s.name)).join(", ")}</span>
-     <span class="muted">관련 ETF: ${(D.etfs || []).filter((e) => e.themes.includes(t.theme)).map((e) => esc(e.name)).join(", ")}</span></section>`).join("");
+     <span class="muted">관련 ETF: ${themeEtfs(t.theme).map((e) => esc(e.name)).join(", ")}</span></section>`).join("");
 }
 
 // ───────── 신호 ─────────
@@ -621,7 +621,7 @@ function flowSteps(th, cur, etfName) {
 
 function newsThemePage(name) {
   const t = (D.themes || []).find((x) => x.theme === name), a = attOf(name), e = encodeURIComponent(name);
-  const etfs = (D.etfs || []).filter((x) => (x.themes || []).includes(name));
+  const etfs = themeEtfs(name);
   const sig = etfs.filter((x) => x.verdict === "진입 신호");
   const today = a && a.v && a.v.length ? a.v[a.v.length - 1] : null;
   const att = a ? `<section class="card"><h2>뉴스 관심도 ${attBadge(name) || ""}</h2>
@@ -724,7 +724,7 @@ function settingsView(st) {
 // ───────── 테마 상세 ─────────
 function themeDetail(name) {
   const t = (D.themes || []).find((x) => x.theme === name);
-  const etfs = (D.etfs || []).filter((e) => (e.themes || []).includes(name))
+  const etfs = themeEtfs(name)
     .sort((a, b) => (b.mktcap || 0) - (a.mktcap || 0) || (b.level || 0) - (a.level || 0));  // 시가총액 큰 순
   if (!t && !etfs.length) { $app.innerHTML = `<a href="#themes" class="muted">‹ 테마 자금흐름</a>${empty("해당 테마를 찾을 수 없습니다.")}`; return; }
   const w = D.settings.theme.weights;
@@ -991,6 +991,12 @@ document.addEventListener("click", (ev) => {
 }, true);
 
 // ⑤ 테마 대표 ETF = 그 테마 ETF 중 시가총액 1위
+// 테마에 속한 ETF (지수형 묶음은 설정의 ETF 코드로)
+function themeEtfs(name) {
+  const t = (D.themes || []).find((x) => x.theme === name);
+  if (t && t.broad) return (t.etf_codes || []).map((c) => (D.etfs || []).find((e) => e.code === c)).filter(Boolean);
+  return (D.etfs || []).filter((e) => (e.themes || []).includes(name));
+}
 function repEtf(t) { return (t.etf_codes || []).map((c) => (D.etfs || []).find((e) => e.code === c)).filter(Boolean).sort((a, b) => (b.mktcap || 0) - (a.mktcap || 0))[0]; }
 const thChg = (p, k) => (p && p.length > k ? ((1 + p[p.length - 1] / 100) / (1 + p[p.length - 1 - k] / 100) - 1) * 100 : null);
 // ③ 기간별 테마 순위: 하루·1주·1개월 상위 7개 테마 (테마 ETF 평균 가격)
