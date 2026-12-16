@@ -405,7 +405,7 @@ function welcomeBox() {
     <span class="muted">화면 곳곳의 <span class="help help-demo">?</span> 버튼을 누르면 그 화면 설명으로 갑니다. 처음부터 차근차근 보려면 <a href="#guide/intro">가이드</a>를 읽어 보세요. 갱신 시간표와 색 규칙도 가이드 1장에 있습니다.</span></section>`;
 }
 // 국내 공포·탐욕 지수 카드 (시장분석). 시장 심리 상태 정보이며 매수·매도 판단 기준이 아님
-let fgRange = 250;
+let fgRange = 12, fgUnit = "D";   // 기간(개월, 0 = 전체) · 일/주/월
 function fgSection() {
   const fg = (D.domestic || {}).fear_greed;
   if (!fg) return "";
@@ -418,7 +418,7 @@ function fgSection() {
       <td>${zz ? `<div class="fg-bar"><i style="left:${it.score}%"></i></div>` : '<span class="muted">과거 자료 쌓는 중</span>'}</td>
       <td class="fg-st" style="color:${zz ? zz[2] : "inherit"}">${zz ? `${it.score} · ${zz[1]}` : "–"}</td></tr>`;
   }).join("");
-  const rb = [[125, "6개월"], [250, "1년"], [0, "전체"]].map(([r, l]) => `<button data-fgr="${r}" class="${fgRange === r ? "on" : ""}">${l}</button>`).join("");
+  const rb = periodBar("fg", fgUnit, fgRange);
   return `<div class="fg-top" id="fg">
   <section class="card"><div class="card-head"><h2>국내 공포·탐욕 지수 ${help("menus/fg")}</h2><span class="badge">자체 산출</span></div>
     <div class="fg-g">${fgGauge(fg.now)}<div class="fg-now" style="color:${z[2]}">${num(fg.now, 0)}</div><div class="fg-lbl" style="color:${z[2]}">${z[1]}</div>
@@ -426,12 +426,17 @@ function fgSection() {
   <section class="card"><div class="card-head"><h2>항목별 점수</h2><span class="muted fg-d">0 공포 · 50 중립 · 100 탐욕 (최근 3년 범위 안 위치)</span></div>
     <table class="fg-t"><thead><tr><th>항목</th><th class="mx">현재 값</th><th style="width:36%">점수</th><th>상태</th></tr></thead><tbody>${rows}</tbody></table></section>
 </div>
-<section class="card"><div class="card-head"><h2>공포·탐욕 지수 추이</h2><div class="filters pbar">${rb}</div></div>
+<section class="card"><div class="card-head"><h2>공포·탐욕 지수 추이</h2>${rb}</div>
   <div class="legend"><span><i style="background:${CH.ink}"></i>공포·탐욕 지수 (오른쪽 눈금)</span><span><i style="background:#7C3AED"></i>코스피 지수 (흐름 비교용)</span></div>
   <div id="fgh"></div>
   <p class="faint">7개 항목을 각각 최근 3년(${fg.window || 750}거래일) 값 중 어디쯤인지 0~100으로 바꾼 뒤 평균합니다. 25 이하 극단적 공포 · 45 이하 공포 · 55 이하 중립 · 75 이하 탐욕 · 그 위 극단적 탐욕. 시장 심리 상태를 보여주는 참고 정보이며 매수·매도 판단 기준이 아닙니다.</p></section>`;
 }
-function drawFgNow() { const fg = (D.domestic || {}).fear_greed; const el = document.getElementById("fgh"); if (fg && el) drawFgHist(el, fg.hist, fgRange); }
+function drawFgNow() {
+  const fg = (D.domestic || {}).fear_greed, el = document.getElementById("fgh");
+  if (!fg || !el || !fg.hist) return;
+  const z = aggregate({ d: fg.hist.d, v: fg.hist.v, v2: fg.hist.kospi }, fgUnit), s0 = rangeStart(z.d, fgRange);
+  drawFgHist(el, { d: z.d.slice(s0), v: z.v.slice(s0), kospi: z.v2.slice(s0) }, 0);
+}
 function marketPage() {
   const B = D.brief || {};
   const F = B.facts || {}, S = F.series || {};
@@ -489,6 +494,7 @@ function marketPage() {
   drawHighs();
   drawFgNow();
   $app.querySelectorAll("[data-fgr]").forEach((bt) => bt.addEventListener("click", () => { fgRange = +bt.dataset.fgr; $app.querySelectorAll("[data-fgr]").forEach((x) => x.classList.toggle("on", x === bt)); drawFgNow(); }));
+  $app.querySelectorAll("[data-fgu]").forEach((bt) => bt.addEventListener("click", () => { fgUnit = bt.dataset.fgu; $app.querySelectorAll("[data-fgu]").forEach((x) => x.classList.toggle("on", x === bt)); drawFgNow(); }));
 }
 
 // 시장 흐름 이해하기: 자산 사이의 일반적인 연결 고리 (고정 설명)
