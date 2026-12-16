@@ -657,8 +657,7 @@ function newsThemePage(name) {
   const cur = new Set((D.themes || []).filter((x) => !x.broad).map((x) => x.theme));
   const all = Object.keys((D.news || {}).attention || {}).filter((th) => !cur.size || cur.has(th));
   const names = [...all.filter((th) => !themeIsOv(th)), ...all.filter((th) => themeIsOv(th))].filter((th) => rgOk(th, nwRegion));
-  const chipRow = (lab, list) => list.length ? `<div class="filters chips nt-row"><span class="nt-lab">${lab}</span>${list.map((th) => `<a class="chip${th === name ? " on" : ""}" href="#news/${encodeURIComponent(th)}">${esc(th)}</a>`).join("")}</div>` : "";
-  const chips = chipRow("국내", names.filter((th) => !themeIsOv(th))) + chipRow("해외", names.filter((th) => themeIsOv(th)));
+  const chips = names.length ? `<div class="filters chips">${names.map((th) => `<a class="chip${th === name ? " on" : ""}" href="#news/${encodeURIComponent(th)}">${esc(th)}</a>`).join("")}</div>` : "";
   $app.innerHTML = `<a href="#news" class="muted">‹ 뉴스 · 발언</a>${pageHead(`${esc(name)} 뉴스 · 발언`, "해석 없이 제목·출처·링크만")}<div class="steps-row">${flowSteps(name, "news")}${rgBtns("ntr", nwRegion)}</div>${chips}
   <div class="row">${att}${flow}</div>${themeNews(name, 40, true)}`;
   $app.querySelectorAll("[data-ntr]").forEach((b) => b.addEventListener("click", () => { const y = scrollY; nwRegion = b.dataset.ntr; newsThemePage(name); scrollTo(0, y); }));
