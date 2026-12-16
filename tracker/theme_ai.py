@@ -46,6 +46,10 @@ MACRO = {
     "해외 로봇·AI": ["ndx", "usdkrw"],
     "해외 양자컴퓨팅": ["ndx", "us10y"],
     "해외 우주항공": ["ndx", "usdkrw"],
+    "해외 AI·빅테크": ["ndx", "us10y", "usdkrw"],
+    "해외 바이오": ["ndx", "us10y"],
+    "해외 원자력": ["us10y", "sp500", "usdkrw"],
+    "해외 사이버보안": ["ndx", "usdkrw"],
 }
 DEFAULT_MACRO = ["kospi", "usdkrw"]
 

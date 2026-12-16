@@ -698,7 +698,7 @@ function universePage() {
   const grid = blk("지수형", groups.filter(([t]) => t.broad)) + blk("국내 테마", groups.filter(([t]) => !t.broad && !themeIsOv(t.theme))) + blk("해외 테마", groups.filter(([t]) => !t.broad && themeIsOv(t.theme)))
     + (rest.length ? `<div class="uv-g"><div class="uv-gh"><b>기타</b><span class="uv-n">${rest.length}</span></div><div class="uv-cs">${rest.map(chip).join("")}</div></div>` : "");
   $app.innerHTML = `${pageHead("목록 · 설정", "추적 ETF와 사이트가 쓰는 기준값")}
-  <section class="card"><div class="card-head"><h2>추적 ETF 목록</h2><span class="muted">퇴직연금 계좌에서 매매할 수 있는 ETF 중 추적 대상 · 해외형은 선정한 7개만</span></div>
+  <section class="card"><div class="card-head"><h2>추적 ETF 목록</h2><span class="muted">퇴직연금 계좌에서 매매할 수 있는 ETF 중 추적 대상 · 해외형은 선정한 ${br["해외"] || 0}개만</span></div>
     <div class="uv-ts">${tl("전체", (u.count || E.length) + "개", "", "main")}${Object.entries(br).map(([k, v]) => tl(k === "실물자산" ? "금 (실물자산)" : k, v + "개")).join("")}${tl("목록 기준일", esc((u.asof || "").replace(/-/g, ".")), u.stale ? "갱신 필요" : "")}</div>
     <h3 class="uv-h">테마별로 보기 <span class="muted">ETF를 누르면 상세 · 테마 이름을 누르면 자금흐름</span></h3>
     ${grid}</section>
