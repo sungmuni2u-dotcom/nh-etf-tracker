@@ -591,11 +591,11 @@ function attentionCard(rg) {
     .map(([th, a]) => { const today = a.v && a.v.length ? a.v[a.v.length - 1] : 0;
       const info = (a.recent === null ? `오늘 ${today}건 (수집 중)` : `최근 ${num(a.recent, 1)}건 · 평소 ${a.base === null ? "–" : num(a.base, 1) + "건"}${a.ratio === null ? ` · 기준 ${a.base_n}/${a.min_base}일` : ""}`) + (toneLine(th, true) ? `<br>${toneLine(th, true)}` : "");
       return `<div class="att-c clickable" data-href="#news/${encodeURIComponent(th)}" title="${esc(th)} 관련 뉴스·발언 모아 보기"><div class="att-t"><b>${esc(th)}</b>${attBadge(th, false, true) || ""}</div><div class="att-b"><span class="muted">${info}</span>${(a.v || []).length >= 2 ? attBars(a, 84, 22) : ""}</div></div>`; }).join("");
-  if (!rows) return "";
+  if (!rows && !rg) return "";
   const building = Object.values(at).some((a) => a.ratio === null);
   // 배수가 처음 나오는 날 = 시작일 + (최근 일수 + 기준 최소 일수) 일
   const firstDay = (() => { if (!c.start) return ""; const d = new Date(c.start + "T00:00:00"); d.setDate(d.getDate() + (c.recent_days || 3) + (c.min_base_days || 5)); return `${d.getMonth() + 1}월 ${d.getDate()}일`; })();
-  return `<section class="card"><h2>테마별 뉴스 관심도 ${help("menus/news")}</h2><span class="muted">테마를 누르면 그 테마 뉴스·발언을 모아 보고, 이어서 자금흐름·기술적 신호로 넘어갈 수 있습니다. 테마 뉴스 기사 수를 그 테마의 평소와 비교합니다 (최근 ${c.recent_days || 3}일 하루 평균 ÷ 그 전 최대 ${c.base_days || 60}일 하루 평균, 오늘은 수집 중이라 제외). 보도량 참고값이며 매수·매도 신호가 아닙니다.${building ? ` 비교 기준이 ${c.min_base_days || 5}일 쌓이기 전에는 '기준 쌓는 중'으로 표시합니다.` : ""}</span>${building && c.start ? `<div class="gbox gtip" style="margin:0"><b>기준 쌓는 중</b>${esc(c.start.slice(5).replace("-", "월 "))}일부터 하루 기사 수를 새로 모으고 있습니다(수집 방식 개선). 평소 대비 배수는 <b>${firstDay}경</b>부터 표시됩니다. 그때까지는 오늘 모인 기사 수만 보여줍니다.</div>` : ""}
+  return `<section class="card"><h2>테마별 뉴스 관심도 ${help("menus/news")}${rg ? rgBtns("nwr", rg) : ""}</h2><span class="muted">테마를 누르면 그 테마 뉴스·발언을 모아 보고, 이어서 자금흐름·기술적 신호로 넘어갈 수 있습니다. 테마 뉴스 기사 수를 그 테마의 평소와 비교합니다 (최근 ${c.recent_days || 3}일 하루 평균 ÷ 그 전 최대 ${c.base_days || 60}일 하루 평균, 오늘은 수집 중이라 제외). 보도량 참고값이며 매수·매도 신호가 아닙니다.${building ? ` 비교 기준이 ${c.min_base_days || 5}일 쌓이기 전에는 '기준 쌓는 중'으로 표시합니다.` : ""}</span>${building && c.start ? `<div class="gbox gtip" style="margin:0"><b>기준 쌓는 중</b>${esc(c.start.slice(5).replace("-", "월 "))}일부터 하루 기사 수를 새로 모으고 있습니다(수집 방식 개선). 평소 대비 배수는 <b>${firstDay}경</b>부터 표시됩니다. 그때까지는 오늘 모인 기사 수만 보여줍니다.</div>` : ""}
   <div class="att-g">${rows}</div></section>`;
 }
 
@@ -660,7 +660,7 @@ function newsPage() {
     `<div class="kv"><span class="wrap"><b>${esc(p.person)}</b> · <a href="${safeUrl(p.link)}" target="_blank" rel="noopener noreferrer">${newsTitle(p)}</a> <span class="muted">${esc(p.source)}</span></span><span class="muted" style="white-space:nowrap">${esc((p.time || "").slice(5))}</span></div>`).join("");
   const market = (n.market || []).slice(0, 20).map((p) => `<div class="kv"><span><span class="badge">${esc(p.label)}</span> <a href="${safeUrl(p.link)}" target="_blank" rel="noopener noreferrer">${newsTitle(p)}</a> <span class="muted">${esc(p.source)}</span></span><span class="muted" style="white-space:nowrap">${esc((p.time || "").slice(5))}</span></div>`).join("");
   const ev = evRows(12);
-  $app.innerHTML = `${pageHead("뉴스 · 발언" + rgBtns("nwr", nwRegion), "해석 없이 제목·출처·링크만")}${attentionCard(nwRegion)}${newsBlock(80, false, nwRegion)}
+  $app.innerHTML = `${pageHead("뉴스 · 발언", "해석 없이 제목·출처·링크만")}${attentionCard(nwRegion)}${newsBlock(80, false, nwRegion)}
   <div class="row"><section class="card"><h2>주요 인사 발언 (보도 제목) ${help("menus/news")}</h2><span class="muted">해석 없이 보도 제목과 출처만 보여줍니다.</span>
   <div class="filters">${people.map((g) => `<button class="${g === person ? "on" : ""}" data-p="${esc(g)}">${esc(g)}</button>`).join("")}</div>${plist || empty("수집 전")}${!personAll && pAll.length > 25 ? `<button class="more-btn" id="pmore">${pAll.length - 25 > 55 ? 55 : pAll.length - 25}개 더 보기</button>` : ""}</section>
   <section class="card"><h2>시장 뉴스</h2>${market || empty("수집 전")}<h2>주요 일정</h2>${ev || empty("등록된 주요 일정이 없습니다.")}</section></div>`;
