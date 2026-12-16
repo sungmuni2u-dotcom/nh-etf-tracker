@@ -248,19 +248,19 @@ function home() {
     ${tile("시장 거래대금", dom.market_value ? num(dom.market_value / 1e12, 1) + "조" : "–", `20일 평균 대비 ${pct(dom.market_value_vs20)}`, spark(dom.market_value_spark, 160, 36), zkey(dom.market_value_hist && { title: "시장 거래대금 (코스피+코스닥)", unit: "조", dec: 2, ma: true, bars: true, color: "#F28B95", ...dom.market_value_hist }))}
     ${tile("ADR 20일", `${num(dom.adr_kospi, 0)} <span class="muted" style="font-size:14px">/ ${num(dom.adr_kosdaq, 0)}</span>`, "코스피 / 코스닥 · 120 과열 · 75 침체", dom.adr_hist ? spark(dom.adr_hist.v.slice(-60), 160, 36) : "", zkey(dom.adr_hist && { title: "ADR 20일 (상승 종목 수 ÷ 하락 종목 수)", name: "코스피", name2: "코스닥", dec: 0, noPct: true, color: "#191F28", refs: [[120, "120 과열", CH.up], [100, "100"], [75, "75 침체", CH.down]], ...dom.adr_hist, sub: { src: `data/hist/kosdaq.json?v=${encodeURIComponent(D.global_updated || "")}`, label: "코스닥 지수 (왼쪽 눈금)", unit: "", dec: 0, color: "#0891B2", overlay: true } }))}
   </section>
-  ${themeTable((D.themes || []).slice(0, 10), "테마 자금유입 상위 10")}
+  ${themeTable((D.themes || []).filter((t) => !t.broad).slice(0, 10), "테마 자금유입 상위 10")}
   ${usThemeTable(5)}
   ${newsBlock(5, true)}`;
   requestAnimationFrame(fitFocus);
 }
 
 // ───────── 테마 ─────────
-function themeTable(rows, title) {
+function themeTable(rows, title, note) {
   if (!rows.length) return `<section class="card"><h2>${title}</h2>${empty("국내 데이터 수집 전입니다.")}</section>`;
   const w = D.settings.theme.weights;
   const GRP = { "유입 확인": "유입 확인 · 자금유입이 이어지는 테마", "유입 초기": "유입 초기 · 자금이 새로 들어오기 시작한 테마", "관찰": "관찰 · 아직 기준을 다 넘지 못한 테마", "이탈": "이탈 · 유입이 끝난 테마" };
   const body = rows.map((t, i) => `${i === 0 || rows[i - 1].status !== t.status ? `<tr class="grp"><td colspan="11"><span class="g-lab g-${{"유입 확인":"conf","유입 초기":"early","관찰":"watch","이탈":"out"}[t.status] || "watch"}">${esc(t.status)}</span> <span class="g-d">${esc((GRP[t.status] || t.status).split(" · ")[1] || "")} · 같은 판정 안에서 점수순</span></td></tr>` : ""}<tr class="clickable" data-href="#theme/${encodeURIComponent(t.theme)}">
-    <td class="rank">${t.rank}</td><td><b>${esc(t.theme)}</b><div class="muted">${esc(t.region)} · ${esc(t.basis)} 기준${t.n_stocks ? " " + t.n_stocks + "종목" : ""}</div>${attBadge(t.theme, true) ? `<div>${attBadge(t.theme, true)}</div>` : ""}<div class="m-only">${statusBadge(t.status)}</div></td>
+    <td class="rank">${t.rank ?? "–"}</td><td><b>${esc(t.theme)}</b><div class="muted">${esc(t.region)} · ${esc(t.basis)} 기준${t.n_stocks ? " " + t.n_stocks + "종목" : ""}</div>${attBadge(t.theme, true) ? `<div>${attBadge(t.theme, true)}</div>` : ""}<div class="m-only">${statusBadge(t.status)}</div></td>
     <td>${scoreBar(t.score)}</td>
     <td>${ox(t.criteria.value_trend)} ${num(t.value_ratio, 2)}배 · ${t.weeks_up}주</td>
     <td>${t.criteria.flow === undefined ? '<span class="no">자료 없음</span>' : ox(t.criteria.flow) + " " + eok(t.flow_amt) + (t.flow_src === "cr" ? '<div class="faint">설정·환매</div>' : "")}</td>
@@ -270,12 +270,14 @@ function themeTable(rows, title) {
     <td>${(t.us_lead || []).length ? `<span class="badge b-ok">${t.us_lead.map(esc).join(", ")}</span>` : '<span class="faint">–</span>'}</td>
     <td>${statusBadge(t.status)}</td>
     <td>${flowCell(t)}</td></tr>`).join("");
-  return `<section class="card"><div class="card-head"><h2>${title} ${help("menus/themes")}</h2><span class="muted">통과: ${D.settings.theme.pass_ratio * 100}% 이상 · ${D.settings.theme.confirm_days}거래일 이상 이어지면 유입 확인</span></div>
+  return `<section class="card"><div class="card-head"><h2>${title} ${help("menus/themes")}</h2><span class="muted">${note ? esc(note) : `통과: ${D.settings.theme.pass_ratio * 100}% 이상 · ${D.settings.theme.confirm_days}거래일 이상 이어지면 유입 확인`}</span></div>
   <div class="tbl"><table><thead><tr><th>순위</th><th>테마</th><th>점수</th><th>거래대금 지속 <span class="faint">${w.value_trend}</span></th><th>외국인·기관 <span class="faint">${w.flow}</span></th><th>4주 초과수익 <span class="faint">${w.excess_return}</span></th><th>확산 <span class="faint">${w.breadth}</span></th><th>연속</th><th>미국 선행</th><th>판정</th><th>순매수 누계 ${D.settings.theme.flow_chart_days || 20}일</th></tr></thead><tbody>${body}</tbody></table></div></section>`;
 }
 
 function themesPage() {
-  $app.innerHTML = pageHead("테마 자금흐름", "어느 테마에 돈이 꾸준히 들어오는지") + themeTable(D.themes || [], "전체 테마") + (D.themes || []).filter((t) => t.top_stocks && t.top_stocks.length).map((t) =>
+  const TH = (D.themes || []).filter((t) => !t.broad), BR = (D.themes || []).filter((t) => t.broad);
+  $app.innerHTML = pageHead("테마 자금흐름", "어느 테마에 돈이 꾸준히 들어오는지") + themeTable(TH, "전체 테마")
+    + (BR.length ? themeTable(BR, "지수·대형주 묶음", "특정 업종이 아닌 ETF를 테마처럼 묶어 같은 기준으로 계산합니다 · 테마 순위와 개별 ETF 판정에는 넣지 않음") : "") + (D.themes || []).filter((t) => t.top_stocks && t.top_stocks.length).map((t) =>
     `<section class="card clickable" data-href="#theme/${encodeURIComponent(t.theme)}"><h3>${esc(t.theme)} ${statusBadge(t.status)} <span class="muted">ETF 보기 ›</span></h3><span class="muted">주요 구성종목: ${t.top_stocks.map((s) => esc(s.name)).join(", ")}</span>
      <span class="muted">관련 ETF: ${(D.etfs || []).filter((e) => e.themes.includes(t.theme)).map((e) => esc(e.name)).join(", ")}</span></section>`).join("");
 }
@@ -661,12 +663,10 @@ function newsPage() {
 // ───────── 목록 · 설정 ─────────
 function universePage() {
   const u = D.universe || {};
-  const ch = (u.changes || []).slice().reverse().map((c) => `<div class="kv"><span>${esc(c.date)} <b>${esc(c.change)}</b> ${esc(c.name)} (${esc(c.code)})</span></div>`).join("");
   $app.innerHTML = `${pageHead("목록 · 설정")}<section class="card"><h2>매매가능 ETF 목록</h2>
     <div class="kv"><span>기준일</span><span>${esc(u.asof)}${u.stale ? " · 갱신 필요" : ""}</span></div>
     ${Object.entries(u.by_region || {}).map(([k, v]) => `<div class="kv"><span>${esc(k)}</span><span>${v}개</span></div>`).join("")}
-    <p class="muted">퇴직연금 계좌에서 매매할 수 있는 ETF 목록입니다. 목록이 바뀌면 추가·삭제된 ETF가 아래 최근 변경에 표시됩니다.</p>
-    <h3>최근 변경</h3>${ch || empty("변경 이력 없음")}</section>
+    <p class="muted">퇴직연금 계좌에서 매매할 수 있는 ETF 목록입니다. 해외형은 선정한 7개만 추적합니다.</p></section>
     <section class="card"><h2>설정 · 기준값</h2><span class="muted">사이트가 신호와 판정에 쓰는 기준값입니다.</span>${settingsView(D.settings)}</section>`;
 }
 

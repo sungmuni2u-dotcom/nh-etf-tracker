@@ -99,8 +99,8 @@ def build() -> dict:
         u["nh_etfs"] = sum(1 for x in uni if u["theme"] in x["themes"])
 
     # 결론 ②: 새로 떠오르는 테마 = 유입 초기 우선, 그다음 유입 확인 중 오래되지 않은 것
-    rising = [t for t in themes if t["status"] == "유입 초기"]
-    rising += [t for t in themes if t["status"] == "유입 확인"]
+    rising = [t for t in themes if t["status"] == "유입 초기" and not t.get("broad")]
+    rising += [t for t in themes if t["status"] == "유입 확인" and not t.get("broad")]
     rising = rising[:5]
 
     # 결론 ③: 진입 신호 ETF (테마 전제조건 충족)

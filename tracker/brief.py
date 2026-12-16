@@ -123,7 +123,7 @@ def collect_facts(latest: dict) -> dict:
     countries = [{"name": c["name"], "chg_1d": c.get("chg_1d"), "chg_20d": c.get("chg_20d"), "above_ma60": c.get("above_ma60")}
                  for c in gl.get("countries", [])]
     themes = [{"theme": t["theme"], "status": t["status"], "score": t.get("score")}
-              for t in (latest.get("themes") or []) if t.get("status") in ("유입 확인", "유입 초기", "이탈")][:10]
+              for t in (latest.get("themes") or []) if not t.get("broad") and t.get("status") in ("유입 확인", "유입 초기", "이탈")][:10]
     reg = latest.get("regime") or {}
     return {
         "series": series, "flows": flows, "countries": countries, "themes": themes,

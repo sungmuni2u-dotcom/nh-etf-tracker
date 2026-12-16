@@ -116,7 +116,7 @@ def collect(latest: dict) -> tuple[list[dict], dict[str, list[dict]]]:
     cache: dict = {}
     items, titles = [], {}
     for t in latest.get("themes") or []:
-        if t.get("region") != "국내":
+        if t.get("region") != "국내" or t.get("broad"):
             continue
         name = t["theme"]
         ns = sorted((n for n in news if n.get("theme") == name), key=lambda n: n.get("time", ""), reverse=True)[:MAX_TITLES]
