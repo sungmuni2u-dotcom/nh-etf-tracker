@@ -310,13 +310,12 @@ function signalsPage() {
     <td>${e.ma_order === "정배열" ? '<span class="badge b-ok">정배열</span>' : `<span class="badge">${esc(e.ma_order || "–")}</span>`}</td>
     <td>${!e.aux ? "–" : e.aux.value ? '<span class="badge b-up">증가</span>' : '<span class="no">–</span>'}</td>
     </tr>`).join("");
-  $app.innerHTML = `${pageHead("기술적 신호", "매매가능 ETF " + (D.etfs || []).length + "개")}<section class="card"><h2>신호 판정 ${help("indicators")}</h2>
+  $app.innerHTML = `${pageHead("기술적 신호", "매매가능 ETF " + (D.etfs || []).length + "개")}<section class="card"><h2>신호 판정 ${help("indicators")}<span class="filters th-rg">${["전체", "국내", "해외"].map((g) => `<button class="${g === sgRegion ? "on" : ""}" data-sgr="${g}">${g} <span class="fn">${g === "전체" ? (D.etfs || []).length : (D.etfs || []).filter((e) => (g === "해외") === (e.region === "해외")).length}</span></button>`).join("")}</span></h2>
     <div class="muted">각 신호를 따로 판단합니다 (최근 ${D.settings.signal.signal_recent_days}거래일 안에 난 신호 표시).<br>
     강세 ① MACD 0선 위 눌림 후 시그널선 상향 돌파 · ② ${D.settings.signal.disparity_ma}일 이격도가 ETF별 저항값 -${D.settings.signal.disparity_band || 1} 아래에서 저항값 이상으로 확산 (저항값을 못 찾으면 ${D.settings.signal.disparity_base} → ${D.settings.signal.disparity_break}) · ④ RSI ${D.settings.signal.rsi_oversold} 이하 과매도, 상승 다이버전스면 강세 전환<br>
     강세 ⑤ 신고가 직전: 최근 ${D.settings.signal.high_quiet_days}일 신고가 없이 ${D.settings.signal.high_days}일 고점 -${D.settings.signal.high_near_pct}% 이내 + ${D.settings.signal.trend_ma}일선 ${D.settings.signal.trend_ma_days}일 이상 상승 · ⑥ 첫 ${D.settings.signal.high_days}일 신고가 + ${D.settings.signal.trend_ma}일선 상승<br>
     과열 경계 ③ RSI ${D.settings.signal.rsi_overbought} 이상 과매수에서 하락 다이버전스 (하락 예고가 아니라 과열 경계) · 이평 배열·거래대금은 참고</div>
     <div class="frows">
-      <div class="frow"><span class="flabel">지역</span><div class="filters">${["전체", "국내", "해외"].map((g) => `<button class="${g === sgRegion ? "on" : ""}" data-sgr="${g}">${g} <span class="fn">${g === "전체" ? (D.etfs || []).length : (D.etfs || []).filter((e) => (g === "해외") === (e.region === "해외")).length}</span></button>`).join("")}</div></div>
       <div class="frow"><span class="flabel">신호 판정 ${help("menus/signals")}</span><div class="filters">${groups.map((g) => `<button class="${g === sigFilter ? "on" : ""}" data-f="${esc(g)}">${esc(vl(g))} <span class="fn">${g === "전체" ? EE.length : EE.filter((e) => e.verdict === g).length}</span></button>`).join("")}</div></div>
       <div class="frow"><span class="flabel">250일 신고가 ${help("trend/structure")}</span><div class="filters">${PHS.map((g) => `<button class="${g === phFilter ? "on" : ""}" data-ph="${esc(g)}">${esc(g)} <span class="fn">${g === "전체" ? EE.length : phN(g)}</span></button>`).join("")}</div></div>
     </div>
