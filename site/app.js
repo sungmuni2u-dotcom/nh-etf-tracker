@@ -255,8 +255,8 @@ function home() {
 }
 
 // ───────── 테마 ─────────
-function themeTable(rows, title, note, flat) {
-  if (!rows.length) return `<section class="card"><h2>${title}</h2>${empty("국내 데이터 수집 전입니다.")}</section>`;
+function themeTable(rows, title, note, flat, tools) {
+  if (!rows.length) return `<section class="card"><h2>${title}${tools || ""}</h2>${empty(tools ? "해당하는 테마가 없습니다." : "국내 데이터 수집 전입니다.")}</section>`;
   const w = D.settings.theme.weights;
   const GRP = { "유입 확인": "유입 확인 · 자금유입이 이어지는 테마", "유입 초기": "유입 초기 · 자금이 새로 들어오기 시작한 테마", "관찰": "관찰 · 아직 기준을 다 넘지 못한 테마", "이탈": "이탈 · 유입이 끝난 테마" };
   const body = rows.map((t, i) => `${!flat && (i === 0 || rows[i - 1].status !== t.status) ? `<tr class="grp"><td colspan="11"><span class="g-lab g-${{"유입 확인":"conf","유입 초기":"early","관찰":"watch","이탈":"out"}[t.status] || "watch"}">${esc(t.status)}</span> <span class="g-d">${esc((GRP[t.status] || t.status).split(" · ")[1] || "")} · 같은 판정 안에서 점수순</span></td></tr>` : ""}<tr class="clickable" data-href="#theme/${encodeURIComponent(t.theme)}">
@@ -270,16 +270,20 @@ function themeTable(rows, title, note, flat) {
     <td>${(t.us_lead || []).length ? `<span class="badge b-ok">${t.us_lead.map(esc).join(", ")}</span>` : '<span class="faint">–</span>'}</td>
     <td>${statusBadge(t.status)}</td>
     <td>${flowCell(t)}</td></tr>`).join("");
-  return `<section class="card"><div class="card-head"><h2>${title} ${help("menus/themes")}</h2><span class="muted">${note ? esc(note) : `통과: ${D.settings.theme.pass_ratio * 100}% 이상 · ${D.settings.theme.confirm_days}거래일 이상 이어지면 유입 확인`}</span></div>
+  return `<section class="card"><div class="card-head"><h2>${title} ${help("menus/themes")}${tools || ""}</h2><span class="muted">${note ? esc(note) : `통과: ${D.settings.theme.pass_ratio * 100}% 이상 · ${D.settings.theme.confirm_days}거래일 이상 이어지면 유입 확인`}</span></div>
   <div class="tbl"><table><thead><tr><th>순위</th><th>테마</th><th>점수</th><th>거래대금 지속 <span class="faint">${w.value_trend}</span></th><th>외국인·기관 <span class="faint">${w.flow}</span></th><th>4주 초과수익 <span class="faint">${w.excess_return}</span></th><th>확산 <span class="faint">${w.breadth}</span></th><th>연속</th><th>미국 선행</th><th>판정</th><th>순매수 누계 ${D.settings.theme.flow_chart_days || 20}일</th></tr></thead><tbody>${body}</tbody></table></div></section>`;
 }
 
+let thRegion = "전체";
 function themesPage() {
-  const TH = (D.themes || []).filter((t) => !t.broad), BR = (D.themes || []).filter((t) => t.broad);
-  $app.innerHTML = pageHead("테마 자금흐름", "어느 테마에 돈이 꾸준히 들어오는지") + (BR.length ? themeTable(BR, "국내·해외 지수형", "코스피(KODEX 200)·코스닥(KODEX 코스닥150) · 미국 S&P500·나스닥100(TIGER) · 테마 순위와 개별 ETF 판정에는 넣지 않음", true) : "") + themeTable(TH, "전체 테마")
+  const inR = (t) => thRegion === "전체" || (thRegion === "해외" ? t.region === "해외" : t.region !== "해외");
+  const tools = `<span class="filters th-rg">${["전체", "국내", "해외"].map((r) => `<button data-thr="${r}" class="${r === thRegion ? "on" : ""}">${r}</button>`).join("")}</span>`;
+  const TH = (D.themes || []).filter((t) => !t.broad && inR(t)), BR = (D.themes || []).filter((t) => t.broad);
+  $app.innerHTML = pageHead("테마 자금흐름", "어느 테마에 돈이 꾸준히 들어오는지") + (BR.length ? themeTable(BR, "국내·해외 지수형", "코스피(KODEX 200)·코스닥(KODEX 코스닥150) · 미국 S&P500·나스닥100(TIGER) · 테마 순위와 개별 ETF 판정에는 넣지 않음", true) : "") + themeTable(TH, "전체 테마", "", false, tools)
     + (D.themes || []).filter((t) => t.top_stocks && t.top_stocks.length).map((t) =>
     `<section class="card clickable" data-href="#theme/${encodeURIComponent(t.theme)}"><h3>${esc(t.theme)} ${statusBadge(t.status)} <span class="muted">ETF 보기 ›</span></h3><span class="muted">주요 구성종목: ${t.top_stocks.map((s) => esc(s.name)).join(", ")}</span>
      <span class="muted">관련 ETF: ${themeEtfs(t.theme).map((e) => esc(e.name)).join(", ")}</span></section>`).join("");
+  $app.querySelectorAll("[data-thr]").forEach((b) => b.addEventListener("click", (ev) => { ev.stopPropagation(); const y = scrollY; thRegion = b.dataset.thr; themesPage(); scrollTo(0, y); }));
 }
 
 // ───────── 신호 ─────────
