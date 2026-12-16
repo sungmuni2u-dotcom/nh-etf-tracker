@@ -578,8 +578,9 @@ function attBars(a, w = 112, h = 24) {
     return `<rect x="${(i * bw + 1).toFixed(1)}" y="${(h - bh).toFixed(1)}" width="${Math.max(1, bw - 2).toFixed(1)}" height="${bh.toFixed(1)}" rx="1" fill="${last ? "#C5CBD3" : "var(--brand)"}"><title>${esc(a.d[i])} · ${v}건${last ? " (오늘, 수집 중)" : ""}</title></rect>`;
   }).join("")}</svg>`;
 }
-// 테마 지역: 이름이 '해외'로 시작하면 해외, 나머지(금 포함)는 국내
-const themeIsOv = (th) => th.startsWith("해외");
+// 테마 지역 (새 테마도 자동 분류): 이름이 '해외'로 시작하거나, 그 테마 ETF가 모두 해외형이면 해외.
+// 나머지(국내형·금 등 실물자산)는 국내. 국내 = 위쪽, 해외 = 아래쪽에 표시
+const themeIsOv = (th) => { if (th.startsWith("해외")) return true; const es = themeEtfs(th); return es.length > 0 && es.every((e) => e.region === "해외"); };
 const rgOk = (th, rg) => !rg || rg === "전체" || (rg === "해외") === themeIsOv(th);
 const rgBtns = (attr, cur) => `<span class="filters th-rg">${["전체", "국내", "해외"].map((r) => `<button data-${attr}="${r}" class="${r === cur ? "on" : ""}">${r}</button>`).join("")}</span>`;
 function attentionCard(rg) {
@@ -588,15 +589,19 @@ function attentionCard(rg) {
   const ord = { "크게 늘어남": 0, "늘어남": 1, "평소 수준": 2, "줄어듦": 3, "기준 쌓는 중": 4 };
   const rows = Object.entries(at).filter(([th]) => (!names.size || names.has(th)) && rgOk(th, rg))
     .sort((a, b) => (ord[a[1].level] - ord[b[1].level]) || ((b[1].ratio || 0) - (a[1].ratio || 0)) || ((b[1].recent || 0) - (a[1].recent || 0)))
-    .map(([th, a]) => { const today = a.v && a.v.length ? a.v[a.v.length - 1] : 0;
+    .map(([th, a]) => [th, a, themeIsOv(th)]);
+  const card = ([th, a]) => { const today = a.v && a.v.length ? a.v[a.v.length - 1] : 0;
       const info = (a.recent === null ? `오늘 ${today}건 (수집 중)` : `최근 ${num(a.recent, 1)}건 · 평소 ${a.base === null ? "–" : num(a.base, 1) + "건"}${a.ratio === null ? ` · 기준 ${a.base_n}/${a.min_base}일` : ""}`) + (toneLine(th, true) ? `<br>${toneLine(th, true)}` : "");
-      return `<div class="att-c clickable" data-href="#news/${encodeURIComponent(th)}" title="${esc(th)} 관련 뉴스·발언 모아 보기"><div class="att-t"><b>${esc(th)}</b>${attBadge(th, false, true) || ""}</div><div class="att-b"><span class="muted">${info}</span>${(a.v || []).length >= 2 ? attBars(a, 84, 22) : ""}</div></div>`; }).join("");
-  if (!rows && !rg) return "";
+      return `<div class="att-c clickable" data-href="#news/${encodeURIComponent(th)}" title="${esc(th)} 관련 뉴스·발언 모아 보기"><div class="att-t"><b>${esc(th)}</b>${attBadge(th, false, true) || ""}</div><div class="att-b"><span class="muted">${info}</span>${(a.v || []).length >= 2 ? attBars(a, 84, 22) : ""}</div></div>`; };
+  if (!rows.length && !rg) return "";
+  // 국내(위) · 해외(아래)로 나눠 보여줌
+  const dom = rows.filter((x) => !x[2]), ov = rows.filter((x) => x[2]);
+  const part = (lab, list) => list.length ? `<div class="att-sec"><span class="att-sl">${lab}</span><span class="uv-n">${list.length}</span></div><div class="att-g">${list.map(card).join("")}</div>` : "";
   const building = Object.values(at).some((a) => a.ratio === null);
   // 배수가 처음 나오는 날 = 시작일 + (최근 일수 + 기준 최소 일수) 일
   const firstDay = (() => { if (!c.start) return ""; const d = new Date(c.start + "T00:00:00"); d.setDate(d.getDate() + (c.recent_days || 3) + (c.min_base_days || 5)); return `${d.getMonth() + 1}월 ${d.getDate()}일`; })();
   return `<section class="card"><h2>테마별 뉴스 관심도 ${help("menus/news")}${rg ? rgBtns("nwr", rg) : ""}</h2><span class="muted">테마를 누르면 그 테마 뉴스·발언을 모아 보고, 이어서 자금흐름·기술적 신호로 넘어갈 수 있습니다. 테마 뉴스 기사 수를 그 테마의 평소와 비교합니다 (최근 ${c.recent_days || 3}일 하루 평균 ÷ 그 전 최대 ${c.base_days || 60}일 하루 평균, 오늘은 수집 중이라 제외). 보도량 참고값이며 매수·매도 신호가 아닙니다.${building ? ` 비교 기준이 ${c.min_base_days || 5}일 쌓이기 전에는 '기준 쌓는 중'으로 표시합니다.` : ""}</span>${building && c.start ? `<div class="gbox gtip" style="margin:0"><b>기준 쌓는 중</b>${esc(c.start.slice(5).replace("-", "월 "))}일부터 하루 기사 수를 새로 모으고 있습니다(수집 방식 개선). 평소 대비 배수는 <b>${firstDay}경</b>부터 표시됩니다. 그때까지는 오늘 모인 기사 수만 보여줍니다.</div>` : ""}
-  <div class="att-g">${rows}</div></section>`;
+  ${part("국내 테마", dom)}${part("해외 테마", ov)}</section>`;
 }
 
 // 주식이 아닌 ETF 테마(금 등) 보조 지표: ETF 괴리율 · (금 테마) GLD 금 보유량 — 카드를 누르면 확대 차트
