@@ -13,6 +13,7 @@ const jo = (won) => (won === null || won === undefined ? "–" : `${won > 0 ? "+
 const safeUrl = (u) => (/^https?:\/\//i.test(u || "") ? esc(u) : "#");
 
 let _sid = 0;
+const BROAD = ["시장대표지수", "국내 지수", "대형주·그룹주", "해외 지수"];   // 테마 판정에서 빠지는 묶음
 function spark(vals, w = 110, h = 28, color = null, fill = true) {
   const v = (vals || []).filter((x) => x !== null && x !== undefined);
   if (v.length < 2) return "";
@@ -848,7 +849,7 @@ function etfDetail(code) {
   const fromTh = prevHash.startsWith("#theme/") ? decodeURIComponent(prevHash.slice(7)).replace(/\/etfs$/, "") : (e && e.themes && e.themes.length ? e.themes[0] : "");
   $app.innerHTML = `<div>${back}</div>${fromTh ? flowSteps(fromTh, "chart", e ? e.name : code) : ""}
   <div class="page-head"><div><span class="muted">${esc(code)}${e ? ` · ${e.grade}등급 · ${esc(e.region)}` : ""}</span><h1>${esc(e ? e.name : code)}${e && e.mktcap ? `<span class="hcap">시가총액 <b>${capFmt(e.mktcap)}</b></span>` : ""}${e ? favBtn(e.code) : ""}</h1>
-    <div style="margin-top:6px">${e ? `${verdictBadge(e.verdict)} ${sigBadges(e)} ${(e.themes || []).map((th) => `<span class="badge">${esc(th)}</span>`).join(" ")}${e.theme_override ? ` <span class="badge tfix" title="이름 키워드로는 '${esc(e.theme_override.join(", "))}'로 잡히지만, 구성종목 성격에 맞게 테마를 직접 지정했습니다">구성종목 기준 지정 (이름 기준: ${esc(e.theme_override.join(" · ") || "–")})</span>` : ""}${(e.theme_fix && e.theme_fix.removed.length) ? ` <span class="badge tfix" title="이름에는 있지만 구성종목 중 그 테마 대표 종목 비중이 ${(D.settings.theme.holdings_fix || {}).min_exposure || 10}% 미만이라 이 테마 판정에서 제외">${e.theme_fix.removed.map((t) => `${esc(t)} 제외(구성종목 ${num(e.theme_fix.exp[t] || 0, 0)}%)`).join(" · ")}</span>` : ""}${lastSig(e)}` : ""}</div></div>
+    <div style="margin-top:6px">${e ? `${verdictBadge(e.verdict)} ${sigBadges(e)} ${(e.themes || []).map((th) => `<span class="badge">${esc(th)}</span>`).join(" ")}${e.theme_override ? ` <span class="badge tfix" title="이름 키워드로는 '${esc(e.theme_override.join(", "))}'로 잡히지만, 구성종목 성격에 맞게 테마를 직접 지정했습니다">${e.region === "해외" ? "테마 직접 지정" : "구성종목 기준 지정"} (이름 기준: ${esc(e.theme_override.join(" · ") || "–")})</span>` : ""}${(e.theme_fix && e.theme_fix.removed.length) ? ` <span class="badge tfix" title="이름에는 있지만 구성종목 중 그 테마 대표 종목 비중이 ${(D.settings.theme.holdings_fix || {}).min_exposure || 10}% 미만이라 이 테마 판정에서 제외">${e.theme_fix.removed.map((t) => `${esc(t)} 제외(구성종목 ${num(e.theme_fix.exp[t] || 0, 0)}%)`).join(" · ")}</span>` : ""}${lastSig(e)}` : ""}</div></div>
     ${e ? `<div style="text-align:right"><div class="big">${num(e.close, 0)}</div><div>${pct(e.chg_1d, 2)} <span class="muted">${esc(e.asof || "")}</span></div></div>` : ""}</div>
   ${e ? `<div class="stats s5">${stat(`이격도${D.settings.signal.disparity_ma}`, num(e.disparity))}${stat("거래대금 증가", e.aux && e.aux.value ? "예" : "아니오")}${stat("저항 이격도", num(e.disp_level) + (e.disp_level_auto ? ` <span class="muted">고점 ${e.disp_level_n}번</span>` : ' <span class="muted">기본값</span>'))}${stat("테마 판정", esc(e.theme_status || "–"))}${stat("RSI", num(e.rsi, 1))}${stat("250일 고점 대비", e.high_gap === null || e.high_gap === undefined ? "–" : num(e.high_gap, 1) + "%")}${stat("MACD 0선", e.macd_above_zero ? "위" : "아래")}${stat("국면 (250일 고점 기준)", `${phaseBadge(e.phase)} <span class="muted">20일 괴리 ${gapChgTxt(e.gap_chg)}</span>`)}${stat("횡보 기간", e.base_days === null || e.base_days === undefined ? "–" : `${e.base_days}거래일 <span class="muted">(±${D.settings.signal.base_band_pct}% 안)</span>`)}${stat(`${D.settings.signal.trend_ma}일선 연속 상승`, (e.trend_days ?? "–") + "일")}</div>${holdTile(e)}` : ""}
   <section class="card">
@@ -988,7 +989,7 @@ function repEtf(t) { return (t.etf_codes || []).map((c) => (D.etfs || []).find((
 const thChg = (p, k) => (p && p.length > k ? ((1 + p[p.length - 1] / 100) / (1 + p[p.length - 1 - k] / 100) - 1) * 100 : null);
 // ③ 기간별 테마 순위: 하루·1주·1개월 상위 7개 테마 (테마 ETF 평균 가격)
 function themeRank() {
-  const th = (D.themes || []).filter((t) => t.region === "국내" && t.price_pct && t.theme !== "시장대표지수");
+  const th = (D.themes || []).filter((t) => t.region === "국내" && t.price_pct && !BROAD.includes(t.theme));
   const col = (k) => th.map((t) => ({ t, v: thChg(t.price_pct, k) })).filter((x) => x.v !== null).sort((a, b) => b.v - a.v).slice(0, 7);
   const C = [col(1), col(5), col(20)];
   if (!C[0].length) return "";
@@ -1002,7 +1003,7 @@ function leaders() {
   (D.etfs || []).forEach((e) => ((e.holdings || {}).items || []).forEach((h) => {
     if (h.chg === null || h.chg === undefined) return;
     const s = st[h.t] || (st[h.t] = { name: h.name, chg: h.chg, th: {}, n: 0 });
-    s.n++; (e.themes || []).forEach((x) => { if (x !== "시장대표지수" && x !== "기타") s.th[x] = (s.th[x] || 0) + 1; });
+    s.n++; (e.themes || []).forEach((x) => { if (!BROAD.includes(x) && x !== "기타") s.th[x] = (s.th[x] || 0) + 1; });
   }));
   const arr = Object.values(st).filter((s) => s.n >= 2);
   if (!arr.length) return "";

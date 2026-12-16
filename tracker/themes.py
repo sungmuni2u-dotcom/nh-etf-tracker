@@ -11,7 +11,7 @@ import math
 import numpy as np
 import pandas as pd
 
-SKIP_THEMES = {"시장대표지수", "기타"}
+SKIP_THEMES = {"시장대표지수", "국내 지수", "대형주·그룹주", "해외 지수", "기타"}
 
 
 def weeks_up(value: pd.Series) -> pd.Series:
@@ -316,7 +316,7 @@ def holdings_fix(uni: list[dict], pdf: pd.DataFrame, cfg: dict) -> dict[str, dic
             continue
         cur = [t for t in u["themes"] if t not in SKIP_THEMES]
         removed = [t for t in cur if t in exp and exp[t] < hc.get("min_exposure", 10)]
-        related = [] if "시장대표지수" in u["themes"] else \
+        related = [] if any(t in SKIP_THEMES for t in u["themes"] if t != "기타") else \
             [t for t, v in sorted(exp.items(), key=lambda x: -x[1]) if v >= hc.get("related_min", 40) and t not in u["themes"]]
         out[u["code"]] = {"exp": {t: exp[t] for t in cur if t in exp}, "removed": removed, "related": related[:3]}
     return out

@@ -106,7 +106,7 @@ def build() -> dict:
     # 결론 ③: 진입 신호 ETF (테마 전제조건 충족)
     etfs = kr.get("etfs", [])
     for e in etfs:
-        only_broad = all(t in ("시장대표지수", "기타") for t in e["themes"])
+        only_broad = all(t in ("시장대표지수", "국내 지수", "대형주·그룹주", "해외 지수", "기타") for t in e["themes"])
         e["theme_ok"] = (e.get("theme_status") in EARLY) or (only_broad and regime["label"] == "공격")
     picks = sorted([e for e in etfs if e.get("verdict") == "진입 신호" and e["theme_ok"]],
                    key=lambda e: (-e["level"], e.get("disparity") or 999))
