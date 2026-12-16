@@ -836,7 +836,7 @@ function drawFgHist(el, h, n) {
   const all = h.d.length, s0 = Math.max(0, all - (n || all));
   const d = h.d.slice(s0), v = h.v.slice(s0), k = (h.kospi || []).slice(s0), N = d.length;
   const ok = (x) => x !== null && x !== undefined && isFinite(x);
-  const W = Math.max(280, el.clientWidth), H = W < 560 ? 240 : 300, PL = 52, PR = 44, PT = 10, PB = 24, HP = H - PT - PB;
+  const W = Math.max(280, el.clientWidth), H = W < 560 ? 240 : 300, PL = 8, PR = 44, PT = 10, PB = 24, HP = H - PT - PB;
   const X = (i) => PL + (N < 2 ? 0 : (i / (N - 1)) * (W - PL - PR)), Y = (q) => PT + (1 - q / 100) * HP;
   const kv = k.filter(ok), klo = Math.min(...kv) * 0.97, khi = Math.max(...kv) * 1.02, KY = (q) => PT + (1 - (q - klo) / (khi - klo)) * HP, q = [];
   let b0 = 0;
@@ -844,7 +844,6 @@ function drawFgHist(el, h, n) {
   [25, 45, 55, 75].forEach((t) => q.push(`<line x1="${PL}" x2="${W - PR}" y1="${Y(t)}" y2="${Y(t)}" stroke="#D1D6DB" stroke-dasharray="3 3"/>`));
   [0, 25, 50, 75, 100].forEach((t) => q.push(`<text x="${W - PR + 6}" y="${Y(t) + 4}" font-size="12" fill="${CH.sub}">${t}</text>`));
   if (kv.length > 1) {
-    niceTicks(klo, khi, 4).forEach((t) => { const yy = KY(t); if (yy < PT || yy > PT + HP) return; q.push(`<text x="${PL - 6}" y="${yy + 4}" font-size="12" fill="#7C3AED" text-anchor="end">${fmtN(t, 0)}</text>`); });
     let s = "", pen = false; k.forEach((x, i) => { if (!ok(x)) { pen = false; return; } s += `${pen ? "L" : "M"}${X(i).toFixed(1)},${KY(x).toFixed(1)}`; pen = true; });
     q.push(`<path d="${s}" fill="none" stroke="#7C3AED" stroke-width="1.6" opacity=".75"/>`);
   }

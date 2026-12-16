@@ -239,10 +239,25 @@ def collect_kr(cfg, mk, uni, errors, warnings=None):
     return prices, pdf, stocks, flows
 
 
+HILO_VER = 2   # 계산 기준이 바뀌면 올린다 (과거분 다시 계산)
+
+
 def _hilo_counts(closes: pd.DataFrame, dates, lb: int = 250) -> pd.DataFrame:
-    """closes(date·ticker·close)로 각 날짜의 250일 종가 신고가·신저가 종목 수.
-    그날 앞 lb 거래일 자료가 모두 있는 날만 계산하고, 앞 자료가 200일 이상인 종목만 센다."""
+    """closes(date·ticker·close·chg·value)로 각 날짜의 250일 종가 신고가·신저가 종목 수.
+    - 액면분할·병합·권리락: KRX 등락률(기준가 대비)로 과거 종가를 보정해 가짜 신고가·신저가를 막는다.
+    - 직전 250일 최고 종가를 '넘으면' 신고가, 최저 종가를 '밑돌면' 신저가 (같으면 안 셈).
+    - 그날 거래가 없는 종목(거래정지 등)은 빼고, 앞 자료가 200일 이상인 종목만 센다."""
     w = closes.pivot_table(index="date", columns="ticker", values="close").sort_index()
+    if "chg" in closes and closes["chg"].notna().any():
+        ch = closes.pivot_table(index="date", columns="ticker", values="chg").reindex_like(w)
+        base = w / (1 + ch / 100)                    # 오늘 기준으로 본 전일 가격
+        f = (base / w.ffill().shift(1))              # 1 이 아니면 분할·병합·권리락
+        g = f.where((f - 1).abs() > 0.005).fillna(1.0)
+        # 그날 이전 가격에 곱할 누적 보정값 (마지막 날 기준)
+        m = g[::-1].cumprod()[::-1].shift(-1).fillna(1.0)
+        w = w * m
+    vol = (closes.pivot_table(index="date", columns="ticker", values="value").reindex_like(w)
+           if "value" in closes and closes["value"].notna().any() else None)
     have = list(w.index)
     pos = {d: i for i, d in enumerate(have)}
     prev_hi = w.shift(1).rolling(lb, min_periods=200).max()
@@ -254,8 +269,11 @@ def _hilo_counts(closes: pd.DataFrame, dates, lb: int = 250) -> pd.DataFrame:
             continue
         c, hi, lo = w.iloc[i], prev_hi.iloc[i], prev_lo.iloc[i]
         ok = c.notna() & hi.notna()
-        rows.append({"date": d, "high": int((c[ok] >= hi[ok]).sum()), "low": int((c[ok] <= lo[ok]).sum()), "n": int(ok.sum())})
-    return pd.DataFrame(rows, columns=["date", "high", "low", "n"])
+        if vol is not None:
+            ok &= vol.iloc[i].fillna(0) > 0
+        rows.append({"date": d, "high": int((c[ok] > hi[ok]).sum()), "low": int((c[ok] < lo[ok]).sum()),
+                     "n": int(ok.sum()), "ver": HILO_VER})
+    return pd.DataFrame(rows, columns=["date", "high", "low", "n", "ver"])
 
 
 def _hilo(cfg, bdays, stocks, sleep) -> None:
@@ -264,12 +282,16 @@ def _hilo(cfg, bdays, stocks, sleep) -> None:
     n, lb = cfg["data"].get("hilo_history_bdays", 750), 250
     target = bdays[-n:]
     hilo = store.load("hilo")
+    if not hilo.empty and ("ver" not in hilo or (hilo["ver"].fillna(0) < HILO_VER).any()):
+        hilo = hilo.iloc[0:0]   # 기준이 바뀌어 과거분부터 다시 계산
+        store.save("hilo", hilo)
     done = set(hilo["date"]) if not hilo.empty else set()
     todo = [d for d in target if d not in done]
     if not todo:
         return
     raw = store.load("hilo_raw")
-    st = stocks[["date", "ticker", "close"]] if not stocks.empty else pd.DataFrame(columns=["date", "ticker", "close"])
+    cols = ["date", "ticker", "close", "chg", "value"]
+    st = stocks[cols] if not stocks.empty else pd.DataFrame(columns=cols)
     have = set(st["date"]) | (set(raw["date"]) if not raw.empty else set())
     first = bdays.index(todo[0]) if todo[0] in bdays else 0
     need = [d for d in bdays[max(0, first - lb):] if d not in have]
@@ -283,7 +305,7 @@ def _hilo(cfg, bdays, stocks, sleep) -> None:
             try:
                 x = krx.market_day(d, m)
                 if not x.empty:
-                    rows.append(x[["date", "ticker", "close"]])
+                    rows.append(x[cols])
                 fails = 0
             except Exception as e:  # noqa: BLE001
                 fails += 1
@@ -291,7 +313,8 @@ def _hilo(cfg, bdays, stocks, sleep) -> None:
             sleep()
     if rows:
         raw = pd.concat([raw] + rows, ignore_index=True) if not raw.empty else pd.concat(rows, ignore_index=True)
-        raw["close"] = raw["close"].astype("float32")
+        for k in ("close", "chg", "value"):
+            raw[k] = raw[k].astype("float32")
     closes = pd.concat([raw, st], ignore_index=True) if not raw.empty else st
     if closes.empty:
         return
@@ -524,7 +547,9 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
             brf = br if not stocks.empty else store.load("breadth")
             vk = store.load("vkospi")
             vk = vk.assign(date=pd.to_datetime(vk["date"])).set_index("date")["close"] if not vk.empty else None
-            fg = fear_greed.compute(gl.get("^KS11"), gl.get("KRW=X"), brf, flows, cfg.get("fear_greed"),
+            # 수급: 날짜마다 같은 종목 범위로 합산 (90일 이전은 추적 ETF 구성종목만 보관하므로 전 기간 구성종목 기준)
+            ffl = flows[flows["ticker"].isin(set(pdf["ticker"]))] if not flows.empty and not pdf.empty else flows
+            fg = fear_greed.compute(gl.get("^KS11"), gl.get("KRW=X"), brf, ffl, cfg.get("fear_greed"),
                                     vkospi=vk, hilo=store.load("hilo"))
             if fg:
                 dom["fear_greed"] = fg

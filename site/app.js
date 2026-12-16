@@ -426,7 +426,7 @@ function fgSection() {
     <table class="fg-t"><thead><tr><th>항목</th><th class="mx">현재 값</th><th style="width:36%">점수</th><th>상태</th></tr></thead><tbody>${rows}</tbody></table></section>
 </div>
 <section class="card"><div class="card-head"><h2>공포·탐욕 지수 추이</h2><div class="filters pbar">${rb}</div></div>
-  <div class="legend"><span><i style="background:${CH.ink}"></i>공포·탐욕 지수 (오른쪽 눈금)</span><span><i style="background:#7C3AED"></i>코스피 지수 (왼쪽 눈금)</span></div>
+  <div class="legend"><span><i style="background:${CH.ink}"></i>공포·탐욕 지수 (오른쪽 눈금)</span><span><i style="background:#7C3AED"></i>코스피 지수 (흐름 비교용)</span></div>
   <div id="fgh"></div>
   <p class="faint">7개 항목을 각각 최근 3년(${fg.window || 750}거래일) 값 중 어디쯤인지 0~100으로 바꾼 뒤 평균합니다. 25 이하 극단적 공포 · 45 이하 공포 · 55 이하 중립 · 75 이하 탐욕 · 그 위 극단적 탐욕. 시장 심리 상태를 보여주는 참고 정보이며 매수·매도 판단 기준이 아닙니다.</p></section>`;
 }
@@ -708,7 +708,7 @@ function settingsView(st) {
     ${kv("VIX", `${r.vix_low} 이하 안정 · ${r.vix_high} 이상 불안`)}
     ${kv("판정", `점수 ${r.attack_score} 이상 공격 · ${r.defend_score} 이하 방어`)}
     <h3>국내 공포·탐욕 지수 (자체 산출)</h3>
-    ${kv("항목", "모멘텀(코스피÷125일선) · 시장 폭(ADR) · 외국인·기관 20일 순매수 · VKOSPI(높을수록 공포, 못 받으면 코스피 20일 실현 변동성) · 가격 강도(52주 종가 신고가 ÷ 신고가+신저가 종목, 10일 합계) · 투자 심리도(10일 중 오른 날) · 원/달러 20일 변화(오를수록 공포)")}
+    ${kv("항목", "모멘텀(코스피÷125일선) · 시장 폭(ADR) · 외국인·기관 20일 순매수(추적 ETF 구성종목) · VKOSPI(높을수록 공포, 못 받으면 코스피 20일 실현 변동성) · 가격 강도(52주 종가 신고가 ÷ 신고가+신저가 종목, 10일 합계 · 거래정지 제외 · 분할·병합 보정) · 투자 심리도(10일 중 오른 날) · 원/달러 20일 변화(오를수록 공포)")}
     ${kv("점수", `항목별로 최근 ${(st.fear_greed || {}).window || 750}거래일 값 중 백분위(0~100) → 평균 · 비교 값 ${(st.fear_greed || {}).min_samples || 120}개 이상부터 계산`)}
     ${kv("구간", "25 이하 극단적 공포 · 45 이하 공포 · 55 이하 중립 · 75 이하 탐욕 · 그 위 극단적 탐욕")}`;
 }
