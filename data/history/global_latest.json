@@ -4,9 +4,9 @@
    "key": "sp500",
    "name": "S&P500",
    "symbol": "^GSPC",
-   "last": 6978.8301,
-   "chg_1d": 1.24,
-   "chg_20d": -4.93,
+   "last": 6983.3799,
+   "chg_1d": 1.3,
+   "chg_20d": -4.87,
    "above_ma20": false,
    "above_ma60": false,
    "asof": "2026-12-16",
@@ -70,7 +70,7 @@
     7066.1699,
     6984.5801,
     6893.46,
-    6978.8301
+    6983.3799
    ],
    "hist": true
   },
@@ -78,9 +78,9 @@
    "key": "ndx",
    "name": "나스닥100",
    "symbol": "^NDX",
-   "last": 26258.4199,
-   "chg_1d": 2.06,
-   "chg_20d": -2.75,
+   "last": 26287.5176,
+   "chg_1d": 2.17,
+   "chg_20d": -2.65,
    "above_ma20": false,
    "above_ma60": false,
    "asof": "2026-12-16",
@@ -144,7 +144,7 @@
     26312.8496,
     25951.6309,
     25728.4805,
-    26258.4199
+    26287.5176
    ],
    "hist": true
   },
@@ -152,9 +152,9 @@
    "key": "sox",
    "name": "필라델피아 반도체",
    "symbol": "^SOX",
-   "last": 9333.6172,
-   "chg_1d": 5.58,
-   "chg_20d": -3.21,
+   "last": 9362.625,
+   "chg_1d": 5.91,
+   "chg_20d": -2.91,
    "above_ma20": true,
    "above_ma60": false,
    "asof": "2026-12-16",
@@ -218,7 +218,7 @@
     9167.8398,
     8886.0801,
     8840.1904,
-    9333.6172
+    9362.625
    ],
    "hist": true
   },
@@ -226,9 +226,9 @@
    "key": "rut",
    "name": "러셀2000",
    "symbol": "^RUT",
-   "last": 2608.6111,
-   "chg_1d": 0.89,
-   "chg_20d": -3.45,
+   "last": 2608.2439,
+   "chg_1d": 0.88,
+   "chg_20d": -3.47,
    "above_ma20": false,
    "above_ma60": false,
    "asof": "2026-12-16",
@@ -292,7 +292,7 @@
     2646.1599,
     2620.5801,
     2585.55,
-    2608.6111
+    2608.2439
    ],
    "hist": true
   },
@@ -300,9 +300,9 @@
    "key": "vix",
    "name": "VIX",
    "symbol": "^VIX",
-   "last": 23.53,
-   "chg_1d": -7.36,
-   "chg_20d": -4.19,
+   "last": 23.45,
+   "chg_1d": -7.68,
+   "chg_20d": -4.52,
    "above_ma20": false,
    "above_ma60": true,
    "asof": "2026-12-16",
@@ -366,7 +366,7 @@
     23.25,
     24.61,
     25.4,
-    23.53
+    23.45
    ],
    "hist": true
   },
@@ -599,9 +599,9 @@
    "name": "원/달러",
    "unit": "원",
    "yahoo": "KRW=X",
-   "last": 1355.08,
-   "chg_1d": 2.41,
-   "chg_20d": 1.52,
+   "last": 1354.89,
+   "chg_1d": 2.39,
+   "chg_20d": 1.51,
    "above_ma20": true,
    "above_ma60": true,
    "asof": "2026-12-16",
@@ -665,7 +665,7 @@
     1325.1801,
     1323.3199,
     1323.24,
-    1355.08
+    1354.89
    ],
    "hist": true,
    "source": "Yahoo",
@@ -676,9 +676,9 @@
    "name": "미국 10년 금리",
    "unit": "%",
    "yahoo": "^TNX",
-   "last": 4.895,
-   "chg_1d": 1.16,
-   "chg_20d": -4.08,
+   "last": 4.893,
+   "chg_1d": 1.12,
+   "chg_20d": -4.12,
    "above_ma20": false,
    "above_ma60": false,
    "asof": "2026-12-16",
@@ -742,10 +742,10 @@
     4.883,
     4.859,
     4.839,
-    4.895
+    4.893
    ],
-   "chg_1d_bp": 5.6,
-   "chg_20d_bp": -20.8,
+   "chg_1d_bp": 5.4,
+   "chg_20d_bp": -21.0,
    "hist": true,
    "source": "Yahoo",
    "check": null
@@ -755,9 +755,9 @@
    "name": "금",
    "unit": "$/oz",
    "yahoo": "GC=F",
-   "last": 3653.8999,
-   "chg_1d": -2.25,
-   "chg_20d": -2.35,
+   "last": 3664.5,
+   "chg_1d": -1.97,
+   "chg_20d": -2.07,
    "above_ma20": false,
    "above_ma60": false,
    "asof": "2026-12-16",
@@ -821,7 +821,7 @@
     3724.3,
     3689.6001,
     3738.1001,
-    3653.8999
+    3664.5
    ],
    "hist": true,
    "source": "Yahoo",
@@ -832,9 +832,9 @@
    "name": "원유(WTI)",
    "unit": "$/bbl",
    "yahoo": "CL=F",
-   "last": 78.52,
-   "chg_1d": 3.21,
-   "chg_20d": -5.69,
+   "last": 78.63,
+   "chg_1d": 3.35,
+   "chg_20d": -5.56,
    "above_ma20": false,
    "above_ma60": false,
    "asof": "2026-12-16",
@@ -898,7 +898,7 @@
     77.88,
     77.52,
     76.08,
-    78.52
+    78.63
    ],
    "hist": true,
    "source": "Yahoo",
@@ -909,9 +909,9 @@
    "name": "VIX",
    "unit": "",
    "yahoo": "^VIX",
-   "last": 23.53,
-   "chg_1d": -7.36,
-   "chg_20d": -4.19,
+   "last": 23.45,
+   "chg_1d": -7.68,
+   "chg_20d": -4.52,
    "above_ma20": false,
    "above_ma60": true,
    "asof": "2026-12-16",
@@ -975,7 +975,7 @@
     23.25,
     24.61,
     25.4,
-    23.53
+    23.45
    ],
    "hist": true,
    "source": "Yahoo",
@@ -987,9 +987,9 @@
    "unit": "원",
    "yahoo": "JPYKRW=X",
    "scale": 100,
-   "last": 833.4,
-   "chg_1d": 1.89,
-   "chg_20d": -0.17,
+   "last": 833.1,
+   "chg_1d": 1.85,
+   "chg_20d": -0.21,
    "above_ma20": true,
    "above_ma60": false,
    "asof": "2026-12-16",
@@ -1053,7 +1053,7 @@
     818.7,
     819.8272,
     817.9365,
-    833.4
+    833.1
    ],
    "hist": true,
    "source": "Yahoo",
@@ -1302,9 +1302,9 @@
   {
    "name": "미국",
    "symbol": "^GSPC",
-   "last": 6978.8301,
-   "chg_1d": 1.24,
-   "chg_20d": -4.93,
+   "last": 6983.3799,
+   "chg_1d": 1.3,
+   "chg_20d": -4.87,
    "above_ma20": false,
    "above_ma60": false,
    "asof": "2026-12-16",
@@ -1368,7 +1368,7 @@
     7066.1699,
     6984.5801,
     6893.46,
-    6978.8301
+    6983.3799
    ]
   },
   {
@@ -1739,8 +1739,8 @@
     "CIBR"
    ],
    "theme": "보안·양자",
-   "excess_20d": 17.59,
-   "value_ratio": 1.28,
+   "excess_20d": 17.78,
+   "value_ratio": 1.29,
    "weeks_up": 2,
    "above_ma20_pct": 0.0,
    "streak_days": 3,
@@ -1753,8 +1753,8 @@
     "QTUM"
    ],
    "theme": "보안·양자",
-   "excess_20d": 10.64,
-   "value_ratio": 0.92,
+   "excess_20d": 10.92,
+   "value_ratio": 0.93,
    "weeks_up": 0,
    "above_ma20_pct": 0.0,
    "streak_days": 0,
@@ -1767,7 +1767,7 @@
     "XBI"
    ],
    "theme": "바이오·헬스케어",
-   "excess_20d": 10.63,
+   "excess_20d": 10.84,
    "value_ratio": 0.9,
    "weeks_up": 0,
    "above_ma20_pct": 0.0,
@@ -1782,8 +1782,22 @@
     "SOXX"
    ],
    "theme": "반도체",
-   "excess_20d": 7.98,
-   "value_ratio": 1.0,
+   "excess_20d": 8.26,
+   "value_ratio": 1.01,
+   "weeks_up": 0,
+   "above_ma20_pct": 0.0,
+   "streak_days": 0,
+   "strong": false,
+   "asof": "2026-12-16"
+  },
+  {
+   "name": "우주",
+   "symbols": [
+    "UFO"
+   ],
+   "theme": "우주항공·드론",
+   "excess_20d": 7.74,
+   "value_ratio": 0.81,
    "weeks_up": 0,
    "above_ma20_pct": 0.0,
    "streak_days": 0,
@@ -1797,7 +1811,7 @@
     "ROBO"
    ],
    "theme": "로봇·휴머노이드",
-   "excess_20d": 7.41,
+   "excess_20d": 7.56,
    "value_ratio": 1.24,
    "weeks_up": 0,
    "above_ma20_pct": 0.0,
@@ -1806,26 +1820,12 @@
    "asof": "2026-12-16"
   },
   {
-   "name": "우주",
-   "symbols": [
-    "UFO"
-   ],
-   "theme": "우주항공·드론",
-   "excess_20d": 7.27,
-   "value_ratio": 0.81,
-   "weeks_up": 0,
-   "above_ma20_pct": 0.0,
-   "streak_days": 0,
-   "strong": false,
-   "asof": "2026-12-16"
-  },
-  {
    "name": "AI 소프트웨어",
    "symbols": [
     "IGV"
    ],
    "theme": "AI·소프트웨어",
-   "excess_20d": 5.57,
+   "excess_20d": 5.94,
    "value_ratio": 1.02,
    "weeks_up": 0,
    "above_ma20_pct": 0.0,
@@ -1854,8 +1854,8 @@
     "NLR"
    ],
    "theme": "원전",
-   "excess_20d": 4.31,
-   "value_ratio": 0.93,
+   "excess_20d": 4.5,
+   "value_ratio": 0.94,
    "weeks_up": 0,
    "above_ma20_pct": 0.0,
    "streak_days": 0,
@@ -1868,22 +1868,8 @@
     "LIT"
    ],
    "theme": "2차전지·전기차",
-   "excess_20d": 4.3,
-   "value_ratio": 0.85,
-   "weeks_up": 0,
-   "above_ma20_pct": 0.0,
-   "streak_days": 0,
-   "strong": false,
-   "asof": "2026-12-16"
-  },
-  {
-   "name": "전력 인프라",
-   "symbols": [
-    "GRID"
-   ],
-   "theme": "전력설비·인프라",
-   "excess_20d": 3.69,
-   "value_ratio": 1.08,
+   "excess_20d": 4.4,
+   "value_ratio": 0.86,
    "weeks_up": 0,
    "above_ma20_pct": 0.0,
    "streak_days": 0,
@@ -1896,8 +1882,22 @@
     "ICLN"
    ],
    "theme": "친환경·수소",
-   "excess_20d": 3.66,
-   "value_ratio": 0.67,
+   "excess_20d": 3.84,
+   "value_ratio": 0.68,
+   "weeks_up": 0,
+   "above_ma20_pct": 0.0,
+   "streak_days": 0,
+   "strong": false,
+   "asof": "2026-12-16"
+  },
+  {
+   "name": "전력 인프라",
+   "symbols": [
+    "GRID"
+   ],
+   "theme": "전력설비·인프라",
+   "excess_20d": 3.72,
+   "value_ratio": 1.08,
    "weeks_up": 0,
    "above_ma20_pct": 0.0,
    "streak_days": 0,
@@ -1910,7 +1910,7 @@
     "XLF"
    ],
    "theme": "금융·증권·은행",
-   "excess_20d": -3.55,
+   "excess_20d": -3.67,
    "value_ratio": 1.12,
    "weeks_up": 1,
    "above_ma20_pct": 0.0,
@@ -1924,7 +1924,7 @@
     "XLE"
    ],
    "theme": "에너지·원자재",
-   "excess_20d": -6.35,
+   "excess_20d": -6.56,
    "value_ratio": 0.91,
    "weeks_up": 0,
    "above_ma20_pct": 0.0,
@@ -2002,5 +2002,5 @@
    1028.74
   ]
  },
- "updated": "2026-12-17 04:08"
+ "updated": "2026-12-17 05:09"
 }
