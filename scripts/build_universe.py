@@ -74,8 +74,39 @@ def _exclude() -> set[str]:
 EXCLUDE = _exclude()
 
 
+def _rows_sheets(wb, asof: str) -> list[dict]:
+    """새 양식(2026.10~): 시트 '국내형'·'해외형'·'금', 열 = 금투협코드(ISIN)·상품코드·ETF명·위험등급·…"""
+    kind = {"국내형": ("국내", "국내_주식형(ETF)"), "해외형": ("해외", "해외_주식형(ETF)"),
+            "금": ("실물자산", "국내_실물자산간접투자형(ETF)")}
+    rows = []
+    for sh, (region, cat) in kind.items():
+        if sh not in wb.sheetnames:
+            continue
+        it = wb[sh].iter_rows(values_only=True)
+        header = [str(c or "").replace("\n", "") for c in next(it)]
+        i_isin, i_name = header.index("금투협코드"), header.index("ETF명")
+        i_risk = next(i for i, h in enumerate(header) if h.startswith("위험"))
+        for r in it:
+            if not r[i_isin] or not r[i_name]:
+                continue
+            code = str(r[i_isin]).strip()[3:9]
+            if code in EXCLUDE:
+                continue
+            name = str(r[i_name]).strip()
+            rows.append({
+                "code": code, "name": name, "region": region, "risk_grade": int(str(r[i_risk])[0]),
+                "nh_category": cat, "tags": derivative_tag(name),
+                "themes": "|".join(["금"] if region == "실물자산" else themes_for(name)), "full_name": name, "asof": asof,
+            })
+    return rows
+
+
 def main(xlsx: str, asof: str):
-    ws = openpyxl.load_workbook(xlsx, data_only=True).active
+    wb = openpyxl.load_workbook(xlsx, data_only=True)
+    if "국내형" in wb.sheetnames:
+        _write(_rows_sheets(wb, asof), asof)
+        return
+    ws = wb.active
     header = [c for c in next(ws.iter_rows(min_row=1, max_row=1, values_only=True))]
     i_name, i_code = header.index("상품명"), header.index("주식종목코드")
     i_cat, i_risk = header.index("ETF중분류"), header.index("위험등급")
@@ -96,7 +127,10 @@ def main(xlsx: str, asof: str):
             "nh_category": cat, "tags": derivative_tag(full),
             "themes": "|".join(themes_for(sn)), "full_name": full, "asof": asof,
         })
+    _write(rows, asof)
 
+
+def _write(rows: list[dict], asof: str):
     old = {}
     if OUT.exists():
         with OUT.open(encoding="utf-8-sig") as f:

@@ -40,6 +40,11 @@ MACRO = {
     "금": ["gold", "dxy", "us10y"],
     "로봇·휴머노이드": ["ndx", "usdkrw"],
     "우주항공·드론": ["ndx", "usdkrw"],
+    "해외 반도체": ["sox", "ndx", "usdkrw"],
+    "해외 AI전력인프라": ["us10y", "sp500", "usdkrw"],
+    "해외 로봇·AI": ["ndx", "usdkrw"],
+    "해외 양자컴퓨팅": ["ndx", "us10y"],
+    "해외 우주항공": ["ndx", "usdkrw"],
 }
 DEFAULT_MACRO = ["kospi", "usdkrw"]
 

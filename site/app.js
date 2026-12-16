@@ -360,7 +360,7 @@ function evRows(n) {
   }).join("");
 }
 // 테마 강약: 1주·1개월 테마 가격 변화(구성 ETF 평균)와 자금흐름 판정
-// 시장 신고가 흐름: 85개 ETF 중 250일 신고가·근접 비율과 국면 분포
+// 시장 신고가 흐름: 추적 ETF 중 250일 신고가·근접 비율과 국면 분포
 function highsCard() {
   const h = (D.domestic || {}).highs;
   if (!h) return "";

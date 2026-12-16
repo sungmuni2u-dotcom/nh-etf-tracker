@@ -37,7 +37,9 @@ def universe() -> list[dict]:
         rows = list(csv.DictReader(f))
     skip = set((settings().get("data") or {}).get("exclude_codes") or [])
     regions = (settings().get("data") or {}).get("regions")
-    rows = [r for r in rows if r["code"] not in skip and (not regions or r["region"] in regions)]
+    ovs = set((settings().get("data") or {}).get("overseas_codes") or [])
+    rows = [r for r in rows if r["code"] not in skip and (not regions or r["region"] in regions)
+            and (r["region"] != "해외" or not ovs or r["code"] in ovs)]
     over = settings().get("theme_overrides") or {}   # 구성종목을 보고 직접 정한 테마 (이름 키워드 분류보다 우선)
     for r in rows:
         r["themes"] = [t for t in r["themes"].split("|") if t]
