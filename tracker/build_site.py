@@ -141,8 +141,17 @@ def build() -> dict:
         ws = rel_kw.get(n["theme"])
         return not ws or any(w in n.get("title", "").lower() for w in ws)
 
+    # 이름이 바뀐/합쳐진 테마의 지난 기사는 새 테마 이름으로 (12.16)
+    def renamed(n):
+        th = n.get("theme")
+        if th == "배당·밸류업":
+            th = "고배당"
+        elif th == "화장품·소비":
+            th = "여행·엔터" if re.search(r"여행|항공|카지노|면세|엔터|K-?팝|K-?POP|하이브|JYP|SM|YG|미디어|게임", n.get("title", ""), re.I) else "화장품·뷰티"
+        return {**n, "theme": th} if th != n.get("theme") else n
+
     per, picked = {}, []
-    for n in nw.get("themes", []):
+    for n in map(renamed, nw.get("themes", [])):
         if not relevant(n):
             continue
         if per.get(n["theme"], 0) < 25:
