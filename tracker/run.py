@@ -433,7 +433,7 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
     results = themes.score([r for r in results if r["theme"] not in themes.INDEX_GROUPS], cfg)
     theme_status = {r["theme"]: r["status"] for r in results}
     if broad:
-        broad = themes.score(broad, cfg)
+        broad = themes.score_against(broad, results, cfg)
         for r in broad:
             r["broad"] = True
             r["rank"] = None

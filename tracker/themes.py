@@ -281,6 +281,24 @@ def score(results: list[dict], cfg: dict) -> list[dict]:
     return results
 
 
+def score_against(items: list[dict], base: list[dict], cfg: dict) -> list[dict]:
+    """지수형처럼 순위 밖 묶음의 점수: 일반 테마들(base) 사이에 하나씩 넣어 본 백분위로 계산.
+    (자기들끼리만 순위를 매기면 2개 중 높은 쪽이 무조건 높게 나오므로)"""
+    w = cfg["theme"]["weights"]
+    for r in items:
+        tot = wsum = 0.0
+        for k in w:
+            v = r["raw"].get(k)
+            if v is None or pd.isna(v):
+                continue
+            vals = pd.Series([b["raw"].get(k) for b in base] + [v], dtype="float64").dropna()
+            tot += vals.rank(pct=True).iloc[-1] * w[k]
+            wsum += w[k]
+        r["score"] = round(tot / wsum * 100) if wsum else 0
+        r["rank"] = None
+    return items
+
+
 def holdings_fix(uni: list[dict], pdf: pd.DataFrame, cfg: dict) -> dict[str, dict]:
     """구성종목(PDF)으로 이름 기준 테마를 보정한다.
 
