@@ -280,19 +280,23 @@ function themesPage() {
   const tools = `<span class="filters th-rg">${["전체", "국내", "해외"].map((r) => `<button data-thr="${r}" class="${r === thRegion ? "on" : ""}">${r}</button>`).join("")}</span>`;
   const TH = (D.themes || []).filter((t) => !t.broad && inR(t)), BR = (D.themes || []).filter((t) => t.broad);
   $app.innerHTML = pageHead("테마 자금흐름", "어느 테마에 돈이 꾸준히 들어오는지") + (BR.length ? themeTable(BR, "국내·해외 지수형", "코스피(KODEX 200)·코스닥(KODEX 코스닥150) · 미국 S&P500·나스닥100(TIGER) · 테마 순위와 개별 ETF 판정에는 넣지 않음", true) : "") + themeTable(TH, "전체 테마", "", false, tools)
-    + (D.themes || []).filter((t) => t.top_stocks && t.top_stocks.length).map((t) =>
+    + (() => { const cs = (D.themes || []).filter((t) => t.top_stocks && t.top_stocks.length && inR(t)); return [...cs.filter((t) => !themeIsOv(t.theme)), ...cs.filter((t) => themeIsOv(t.theme))]; })().map((t) =>
     `<section class="card clickable" data-href="#theme/${encodeURIComponent(t.theme)}"><h3>${esc(t.theme)} ${statusBadge(t.status)} <span class="muted">ETF 보기 ›</span></h3><span class="muted">주요 구성종목: ${t.top_stocks.map((s) => esc(s.name)).join(", ")}</span>
      <span class="muted">관련 ETF: ${themeEtfs(t.theme).map((e) => esc(e.name)).join(", ")}</span></section>`).join("");
   $app.querySelectorAll("[data-thr]").forEach((b) => b.addEventListener("click", (ev) => { ev.stopPropagation(); const y = scrollY; thRegion = b.dataset.thr; themesPage(); scrollTo(0, y); }));
 }
 
 // ───────── 신호 ─────────
-let sigFilter = "전체", phFilter = "전체";
+let sigFilter = "전체", phFilter = "전체", sgRegion = "전체";
 function signalsPage() {
   const groups = ["전체", "진입 신호", "이탈 신호", "매수 검토", "매도 검토", "관찰"];
   const PHS = ["전체", "신고가권", "수렴", "반등", "횡보", "하락"];
-  const phN = (p) => (D.etfs || []).filter((e) => e.phase === p).length;
-  const rows = (D.etfs || []).filter((e) => (sigFilter === "전체" || e.verdict === sigFilter || e.region === sigFilter) && (phFilter === "전체" || e.phase === phFilter));
+  // 지역: 해외형 ETF = 해외, 나머지(국내형·금 등 실물자산) = 국내. 국내 먼저, 해외 뒤
+  const rgE = (e) => sgRegion === "전체" || (sgRegion === "해외") === (e.region === "해외");
+  const EE = (D.etfs || []).filter(rgE);
+  const phN = (p) => EE.filter((e) => e.phase === p).length;
+  const rows0 = EE.filter((e) => (sigFilter === "전체" || e.verdict === sigFilter || e.region === sigFilter) && (phFilter === "전체" || e.phase === phFilter));
+  const rows = [...rows0.filter((e) => e.region !== "해외"), ...rows0.filter((e) => e.region === "해외")];
   const body = rows.map((e) => `<tr class="clickable" data-href="#etf/${esc(e.code)}">
     <td class="wrap"><b>${esc(e.name)}</b><div class="muted">${esc(e.code)} · ${esc(e.region)} · ${e.grade}등급${e.tags ? " · " + esc(e.tags) : ""}</div>
       <div class="muted">${(e.themes || []).map(esc).join(", ")} ${statusBadge(e.theme_status)}</div></td>
@@ -312,13 +316,15 @@ function signalsPage() {
     강세 ⑤ 신고가 직전: 최근 ${D.settings.signal.high_quiet_days}일 신고가 없이 ${D.settings.signal.high_days}일 고점 -${D.settings.signal.high_near_pct}% 이내 + ${D.settings.signal.trend_ma}일선 ${D.settings.signal.trend_ma_days}일 이상 상승 · ⑥ 첫 ${D.settings.signal.high_days}일 신고가 + ${D.settings.signal.trend_ma}일선 상승<br>
     과열 경계 ③ RSI ${D.settings.signal.rsi_overbought} 이상 과매수에서 하락 다이버전스 (하락 예고가 아니라 과열 경계) · 이평 배열·거래대금은 참고</div>
     <div class="frows">
-      <div class="frow"><span class="flabel">신호 판정 ${help("menus/signals")}</span><div class="filters">${groups.map((g) => `<button class="${g === sigFilter ? "on" : ""}" data-f="${esc(g)}">${esc(vl(g))} <span class="fn">${g === "전체" ? (D.etfs || []).length : (D.etfs || []).filter((e) => e.verdict === g).length}</span></button>`).join("")}</div></div>
-      <div class="frow"><span class="flabel">250일 신고가 ${help("trend/structure")}</span><div class="filters">${PHS.map((g) => `<button class="${g === phFilter ? "on" : ""}" data-ph="${esc(g)}">${esc(g)} <span class="fn">${g === "전체" ? (D.etfs || []).length : phN(g)}</span></button>`).join("")}</div></div>
+      <div class="frow"><span class="flabel">지역</span><div class="filters">${["전체", "국내", "해외"].map((g) => `<button class="${g === sgRegion ? "on" : ""}" data-sgr="${g}">${g} <span class="fn">${g === "전체" ? (D.etfs || []).length : (D.etfs || []).filter((e) => (g === "해외") === (e.region === "해외")).length}</span></button>`).join("")}</div></div>
+      <div class="frow"><span class="flabel">신호 판정 ${help("menus/signals")}</span><div class="filters">${groups.map((g) => `<button class="${g === sigFilter ? "on" : ""}" data-f="${esc(g)}">${esc(vl(g))} <span class="fn">${g === "전체" ? EE.length : EE.filter((e) => e.verdict === g).length}</span></button>`).join("")}</div></div>
+      <div class="frow"><span class="flabel">250일 신고가 ${help("trend/structure")}</span><div class="filters">${PHS.map((g) => `<button class="${g === phFilter ? "on" : ""}" data-ph="${esc(g)}">${esc(g)} <span class="fn">${g === "전체" ? EE.length : phN(g)}</span></button>`).join("")}</div></div>
     </div>
     <div class="tbl"><table><thead><tr><th>ETF · 테마</th><th>시가총액</th><th>판정 · 신호</th><th>종가 · 60일</th><th>이격도${D.settings.signal.disparity_ma}</th><th>250일 고점 대비</th><th>MACD 0선</th><th>RSI</th><th>이평 배열 <span class="faint">참고</span></th><th>거래대금 <span class="faint">참고</span></th></tr></thead><tbody>${body || `<tr><td colspan="10">${empty(`최근 ${D.settings.signal.signal_recent_days}거래일 안에 이 조건에 해당하는 ETF가 없습니다. 하락장·횡보장에서는 강세 전환 신호가 드뭅니다. 「전체」를 누르면 ETF마다 마지막 강세 전환이 며칠 전이었는지 볼 수 있습니다.`, "해당 ETF 없음")}</td></tr>`}</tbody></table></div></section>
     ${backtestBlock()}`;
   $app.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => { sigFilter = b.dataset.f; signalsPage(); }));
   $app.querySelectorAll("[data-ph]").forEach((b) => b.addEventListener("click", () => { phFilter = b.dataset.ph; signalsPage(); }));
+  $app.querySelectorAll("[data-sgr]").forEach((b) => b.addEventListener("click", () => { const y = scrollY; sgRegion = b.dataset.sgr; signalsPage(); scrollTo(0, y); }));
 }
 
 function backtestBlock() {
@@ -648,10 +654,15 @@ function newsThemePage(name) {
       ${t ? `<div class="kv"><span>테마 판정</span><span>${statusBadge(t.status)} 점수 ${t.score}</span></div><div class="kv"><span>기준 통과</span><span>${crit}</span></div>` : `<div class="kv"><span>테마 판정</span><span class="muted">판정 자료 없음</span></div>`}
       <div class="kv"><span>이 테마 ETF</span><span>${etfs.length}개${sig.length ? ` · 진입 신호 ${sig.length}개` : ""}</span></div>
       <div class="btns"><a class="btn" href="#theme/${e}">② 테마 자금흐름 보기 ›</a><a class="btn" href="#theme/${e}/etfs">③ ETF 기술적 신호 보기 ›</a></div></section>`;
-  const names = Object.keys((D.news || {}).attention || {});
-  const chips = names.length ? `<div class="filters chips">${names.map((th) => `<a class="chip${th === name ? " on" : ""}" href="#news/${encodeURIComponent(th)}">${esc(th)}</a>`).join("")}</div>` : "";
-  $app.innerHTML = `<a href="#news" class="muted">‹ 뉴스 · 발언</a>${pageHead(`${esc(name)} 뉴스 · 발언`, "해석 없이 제목·출처·링크만")}${flowSteps(name, "news")}${chips}
+  // 테마 칩: 지금 추적 중인 테마만 (옛 이름 제외) · 국내 먼저, 해외 뒤 · 전체/국내/해외 버튼으로 거르기
+  const cur = new Set((D.themes || []).filter((x) => !x.broad).map((x) => x.theme));
+  const all = Object.keys((D.news || {}).attention || {}).filter((th) => !cur.size || cur.has(th));
+  const names = [...all.filter((th) => !themeIsOv(th)), ...all.filter((th) => themeIsOv(th))].filter((th) => rgOk(th, nwRegion));
+  const chipRow = (lab, list) => list.length ? `<div class="filters chips nt-row"><span class="nt-lab">${lab}</span>${list.map((th) => `<a class="chip${th === name ? " on" : ""}" href="#news/${encodeURIComponent(th)}">${esc(th)}</a>`).join("")}</div>` : "";
+  const chips = chipRow("국내", names.filter((th) => !themeIsOv(th))) + chipRow("해외", names.filter((th) => themeIsOv(th)));
+  $app.innerHTML = `<a href="#news" class="muted">‹ 뉴스 · 발언</a>${pageHead(`${esc(name)} 뉴스 · 발언`, "해석 없이 제목·출처·링크만")}<div class="steps-row">${flowSteps(name, "news")}${rgBtns("ntr", nwRegion)}</div>${chips}
   <div class="row">${att}${flow}</div>${themeNews(name, 40, true)}`;
+  $app.querySelectorAll("[data-ntr]").forEach((b) => b.addEventListener("click", () => { const y = scrollY; nwRegion = b.dataset.ntr; newsThemePage(name); scrollTo(0, y); }));
 }
 
 let person = "전체", personAll = false;
