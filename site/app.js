@@ -274,9 +274,9 @@ function themeTable(rows, title, note, flat, tools) {
   <div class="tbl"><table><thead><tr><th>순위</th><th>테마</th><th>점수</th><th>거래대금 지속 <span class="faint">${w.value_trend}</span></th><th>외국인·기관 <span class="faint">${w.flow}</span></th><th>4주 초과수익 <span class="faint">${w.excess_return}</span></th><th>확산 <span class="faint">${w.breadth}</span></th><th>연속</th><th>미국 선행</th><th>판정</th><th>순매수 누계 ${D.settings.theme.flow_chart_days || 20}일</th></tr></thead><tbody>${body}</tbody></table></div></section>`;
 }
 
-let thRegion = "전체";
+let thRegion = "전체", nwRegion = "전체";
 function themesPage() {
-  const inR = (t) => thRegion === "전체" || (thRegion === "해외" ? t.region === "해외" : t.region !== "해외");
+  const inR = (t) => thRegion === "전체" || (thRegion === "해외") === themeIsOv(t.theme);
   const tools = `<span class="filters th-rg">${["전체", "국내", "해외"].map((r) => `<button data-thr="${r}" class="${r === thRegion ? "on" : ""}">${r}</button>`).join("")}</span>`;
   const TH = (D.themes || []).filter((t) => !t.broad && inR(t)), BR = (D.themes || []).filter((t) => t.broad);
   $app.innerHTML = pageHead("테마 자금흐름", "어느 테마에 돈이 꾸준히 들어오는지") + (BR.length ? themeTable(BR, "국내·해외 지수형", "코스피(KODEX 200)·코스닥(KODEX 코스닥150) · 미국 S&P500·나스닥100(TIGER) · 테마 순위와 개별 ETF 판정에는 넣지 않음", true) : "") + themeTable(TH, "전체 테마", "", false, tools)
@@ -553,9 +553,9 @@ function globalPage() {
 // ───────── 뉴스 ─────────
 // 영문 기사는 번역한 한글 제목을 보여주고 원문 제목은 마우스를 올리면 보이게 (번역 실패 시 원문 그대로)
 const newsTitle = (x) => (x.title_ko ? `<span title="${esc(x.title)}">${esc(x.title_ko)}</span> <span class="badge" style="font-size:12px;padding:1px 6px">번역</span>` : esc(x.title));
-function newsBlock(limit, more) {
+function newsBlock(limit, more, rg) {
   const n = D.news || {};
-  const rows = (n.themes || []).slice(0, limit).map((x) => `<tr><td>${esc((x.time || "").slice(5))}</td><td><a href="#news/${encodeURIComponent(x.theme)}">${esc(x.theme)}</a></td><td class="wrap"><a href="${safeUrl(x.link)}" target="_blank" rel="noopener noreferrer">${newsTitle(x)}</a> <span class="muted">${esc(x.source)}</span></td><td>${x.nh_etfs}개</td><td>${x.after && x.after.d1 !== undefined ? pct(x.after.d1) : "–"} / ${x.after && x.after.w1 !== undefined ? pct(x.after.w1) : "–"}</td></tr>`).join("");
+  const rows = (n.themes || []).filter((x) => rgOk(x.theme, rg)).slice(0, limit).map((x) => `<tr><td>${esc((x.time || "").slice(5))}</td><td><a href="#news/${encodeURIComponent(x.theme)}">${esc(x.theme)}</a></td><td class="wrap"><a href="${safeUrl(x.link)}" target="_blank" rel="noopener noreferrer">${newsTitle(x)}</a> <span class="muted">${esc(x.source)}</span></td><td>${x.nh_etfs}개</td><td>${x.after && x.after.d1 !== undefined ? pct(x.after.d1) : "–"} / ${x.after && x.after.w1 !== undefined ? pct(x.after.w1) : "–"}</td></tr>`).join("");
   return `<section class="card"><div class="card-head"><h2>돈의 흐름 관련 뉴스 ${help("menus/news")}</h2>${more ? '<a href="#news" class="muted">뉴스 전체 보기 ›</a>' : ""}</div><span class="muted">테마 키워드 기준 · 제목과 링크만 · 오른쪽은 뉴스가 나온 뒤 그 테마 ETF 거래대금이 평소(뉴스 직전 20거래일 평균)보다 얼마나 늘었나·줄었나입니다. 1일 = 뉴스 뒤 첫 거래일, 1주 = 첫 5거래일 평균. 장 마감(15:30) 뒤 기사는 다음 거래일부터 세며, 아직 거래일이 오지 않았으면 –로 표시합니다</span>
   <div class="tbl"><table><thead><tr><th>시각</th><th>테마</th><th>제목 (출처)</th><th>관련 ETF</th><th>뉴스 뒤 거래대금 <span class="faint">1일 / 1주</span></th></tr></thead><tbody>${rows || `<tr><td colspan="5">${empty("뉴스 수집 전")}</td></tr>`}</tbody></table></div></section>`;
 }
@@ -578,11 +578,15 @@ function attBars(a, w = 112, h = 24) {
     return `<rect x="${(i * bw + 1).toFixed(1)}" y="${(h - bh).toFixed(1)}" width="${Math.max(1, bw - 2).toFixed(1)}" height="${bh.toFixed(1)}" rx="1" fill="${last ? "#C5CBD3" : "var(--brand)"}"><title>${esc(a.d[i])} · ${v}건${last ? " (오늘, 수집 중)" : ""}</title></rect>`;
   }).join("")}</svg>`;
 }
-function attentionCard() {
+// 테마 지역: 이름이 '해외'로 시작하면 해외, 나머지(금 포함)는 국내
+const themeIsOv = (th) => th.startsWith("해외");
+const rgOk = (th, rg) => !rg || rg === "전체" || (rg === "해외") === themeIsOv(th);
+const rgBtns = (attr, cur) => `<span class="filters th-rg">${["전체", "국내", "해외"].map((r) => `<button data-${attr}="${r}" class="${r === cur ? "on" : ""}">${r}</button>`).join("")}</span>`;
+function attentionCard(rg) {
   const at = (D.news || {}).attention || {}, c = (D.news || {}).attention_cfg || {};
   const names = new Set((D.themes || []).map((t) => t.theme));
   const ord = { "크게 늘어남": 0, "늘어남": 1, "평소 수준": 2, "줄어듦": 3, "기준 쌓는 중": 4 };
-  const rows = Object.entries(at).filter(([th]) => !names.size || names.has(th))
+  const rows = Object.entries(at).filter(([th]) => (!names.size || names.has(th)) && rgOk(th, rg))
     .sort((a, b) => (ord[a[1].level] - ord[b[1].level]) || ((b[1].ratio || 0) - (a[1].ratio || 0)) || ((b[1].recent || 0) - (a[1].recent || 0)))
     .map(([th, a]) => { const today = a.v && a.v.length ? a.v[a.v.length - 1] : 0;
       const info = (a.recent === null ? `오늘 ${today}건 (수집 중)` : `최근 ${num(a.recent, 1)}건 · 평소 ${a.base === null ? "–" : num(a.base, 1) + "건"}${a.ratio === null ? ` · 기준 ${a.base_n}/${a.min_base}일` : ""}`) + (toneLine(th, true) ? `<br>${toneLine(th, true)}` : "");
@@ -656,28 +660,41 @@ function newsPage() {
     `<div class="kv"><span class="wrap"><b>${esc(p.person)}</b> · <a href="${safeUrl(p.link)}" target="_blank" rel="noopener noreferrer">${newsTitle(p)}</a> <span class="muted">${esc(p.source)}</span></span><span class="muted" style="white-space:nowrap">${esc((p.time || "").slice(5))}</span></div>`).join("");
   const market = (n.market || []).slice(0, 20).map((p) => `<div class="kv"><span><span class="badge">${esc(p.label)}</span> <a href="${safeUrl(p.link)}" target="_blank" rel="noopener noreferrer">${newsTitle(p)}</a> <span class="muted">${esc(p.source)}</span></span><span class="muted" style="white-space:nowrap">${esc((p.time || "").slice(5))}</span></div>`).join("");
   const ev = evRows(12);
-  $app.innerHTML = `${pageHead("뉴스 · 발언", "해석 없이 제목·출처·링크만")}${attentionCard()}${newsBlock(80)}
+  $app.innerHTML = `${pageHead("뉴스 · 발언" + rgBtns("nwr", nwRegion), "해석 없이 제목·출처·링크만")}${attentionCard(nwRegion)}${newsBlock(80, false, nwRegion)}
   <div class="row"><section class="card"><h2>주요 인사 발언 (보도 제목) ${help("menus/news")}</h2><span class="muted">해석 없이 보도 제목과 출처만 보여줍니다.</span>
   <div class="filters">${people.map((g) => `<button class="${g === person ? "on" : ""}" data-p="${esc(g)}">${esc(g)}</button>`).join("")}</div>${plist || empty("수집 전")}${!personAll && pAll.length > 25 ? `<button class="more-btn" id="pmore">${pAll.length - 25 > 55 ? 55 : pAll.length - 25}개 더 보기</button>` : ""}</section>
   <section class="card"><h2>시장 뉴스</h2>${market || empty("수집 전")}<h2>주요 일정</h2>${ev || empty("등록된 주요 일정이 없습니다.")}</section></div>`;
   $app.querySelectorAll("[data-p]").forEach((b) => b.addEventListener("click", () => { person = b.dataset.p; personAll = false; newsPage(); }));
+  $app.querySelectorAll("[data-nwr]").forEach((b) => b.addEventListener("click", () => { const y = scrollY; nwRegion = b.dataset.nwr; newsPage(); scrollTo(0, y); }));
   const pm = document.getElementById("pmore"); if (pm) pm.addEventListener("click", () => { const y = window.scrollY; personAll = true; newsPage(); window.scrollTo(0, y); });
 }
 
 // ───────── 목록 · 설정 ─────────
 function universePage() {
-  const u = D.universe || {};
-  $app.innerHTML = `${pageHead("목록 · 설정")}<section class="card"><h2>매매가능 ETF 목록</h2>
-    <div class="kv"><span>기준일</span><span>${esc(u.asof)}${u.stale ? " · 갱신 필요" : ""}</span></div>
-    ${Object.entries(u.by_region || {}).map(([k, v]) => `<div class="kv"><span>${esc(k)}</span><span>${v}개</span></div>`).join("")}
-    <p class="muted">퇴직연금 계좌에서 매매할 수 있는 ETF 목록입니다. 해외형은 선정한 7개만 추적합니다.</p></section>
-    <section class="card"><h2>설정 · 기준값</h2><span class="muted">사이트가 신호와 판정에 쓰는 기준값입니다.</span>${settingsView(D.settings)}</section>`;
+  const u = D.universe || {}, br = u.by_region || {}, E = D.etfs || [];
+  const tl = (t, v, sub, cls) => `<div class="uv-t ${cls || ""}"><span class="uv-k">${t}</span><b>${v}</b>${sub ? `<span class="uv-s">${sub}</span>` : ""}</div>`;
+  // 테마별 추적 ETF (테마 순위 순, 지수형은 맨 앞)
+  const order = (D.themes || []).slice().sort((a, b) => (a.broad ? -1 : 0) - (b.broad ? -1 : 0) || (a.rank ?? 99) - (b.rank ?? 99));
+  const seen = new Set();
+  const groups = order.map((t) => { const es = themeEtfs(t.theme); es.forEach((e) => seen.add(e.code)); return [t, es]; }).filter(([, es]) => es.length);
+  const rest = E.filter((e) => !seen.has(e.code));
+  const chip = (e) => `<a class="uv-chip" href="#etf/${esc(e.code)}" title="${esc(e.code)}">${esc(e.name)}</a>`;
+  const box = ([t, es]) => `<div class="uv-g${themeIsOv(t.theme) ? " ov" : ""}${t.broad ? " ix" : ""}"><div class="uv-gh"><a href="#theme/${encodeURIComponent(t.theme)}"><b>${esc(t.theme)}</b></a><span class="uv-n">${es.length}</span></div><div class="uv-cs">${es.map(chip).join("")}</div></div>`;
+  const blk = (title, list) => list.length ? `<div class="uv-blk"><div class="uv-bt">${title}<span class="uv-n">${list.length}개 묶음</span></div><div class="uv-grid${list.length <= 3 ? " few" : ""}">${list.map(box).join("")}</div></div>` : "";
+  const grid = blk("지수형", groups.filter(([t]) => t.broad)) + blk("국내 테마", groups.filter(([t]) => !t.broad && !themeIsOv(t.theme))) + blk("해외 테마", groups.filter(([t]) => !t.broad && themeIsOv(t.theme)))
+    + (rest.length ? `<div class="uv-g"><div class="uv-gh"><b>기타</b><span class="uv-n">${rest.length}</span></div><div class="uv-cs">${rest.map(chip).join("")}</div></div>` : "");
+  $app.innerHTML = `${pageHead("목록 · 설정", "추적 ETF와 사이트가 쓰는 기준값")}
+  <section class="card"><div class="card-head"><h2>추적 ETF 목록</h2><span class="muted">퇴직연금 계좌에서 매매할 수 있는 ETF 중 추적 대상 · 해외형은 선정한 7개만</span></div>
+    <div class="uv-ts">${tl("전체", (u.count || E.length) + "개", "", "main")}${Object.entries(br).map(([k, v]) => tl(k === "실물자산" ? "금 (실물자산)" : k, v + "개")).join("")}${tl("목록 기준일", esc((u.asof || "").replace(/-/g, ".")), u.stale ? "갱신 필요" : "")}</div>
+    <h3 class="uv-h">테마별로 보기 <span class="muted">ETF를 누르면 상세 · 테마 이름을 누르면 자금흐름</span></h3>
+    ${grid}</section>
+  ${settingsView(D.settings)}`;  $app.querySelectorAll("[data-st]").forEach((b) => b.addEventListener("click", () => { const el = document.getElementById("st-" + b.dataset.st); if (el) scrollTo({ top: el.getBoundingClientRect().top + scrollY - 76, behavior: "smooth" }); }));
 }
 
 function settingsView(st) {
   const s = st.signal, t = st.theme, r = st.regime, w = t.weights;
-  const kv = (a, b) => `<div class="kv"><span>${a}</span><span><b>${b}</b></span></div>`;
-  return `<h3>강세 전환 · 과열 경계 (각각 따로 판단)</h3>
+  const kv = (a, b) => `<div class="st-i"><div class="st-k">${a}</div><div class="st-v">${b}</div></div>`;
+  return stWrap(`<h3>강세 전환 · 과열 경계 (각각 따로 판단)</h3>
     ${kv("강세 ① MACD", `MACD선이 0선 위에서 시그널선 아래로 눌렸다가(최근 ${s.macd_pullback_days}거래일 안, 눌림 동안 MACD 0선 위 유지) 시그널선을 상향 돌파한 날 · MACD ${s.macd_fast}·${s.macd_slow}·${s.macd_signal}`)}
     ${kv(`강세 ② 이격도 (${s.disparity_ma}일)`, `이격도(종가 ÷ ${s.disparity_ma}일선 × 100)가 최근 ${s.disparity_base_days}거래일 동안 (저항값 - ${s.disparity_band || 1}) 아래에 있다가 저항값 이상으로 올라선 날. 돌파 직전 ${s.disparity_approach_days || 3}일은 저항값 바로 아래까지 다가와도 인정`)}
     ${kv("② 저항값 (ETF별)", s.disparity_auto ? `이격도 고점(앞뒤 ${s.disparity_peak_window}일 중 최고)이 ${s.disparity_peak_range.join("~")} 사이에서 폭 ${s.disparity_cluster_width} 안에 ${s.disparity_cluster_min}번 이상 몰린 값의 평균. 없으면 기본값 ${s.disparity_base} → ${s.disparity_break}. 그날까지 확인된 고점만 사용` : `모든 ETF 공통 ${s.disparity_base} → ${s.disparity_break}`)}
@@ -698,7 +715,8 @@ function settingsView(st) {
     ${kv("자금 유입 늘어나는 구간", `구성종목(테마는 테마 종목) 외국인+기관 순매수 누계가 20일 평균 위 · 최근 5일 순매수 플러스 · 이 상태가 3일 이어진 날(3일째)부터 표시. 개별 ETF는 구성종목 순매수에 ETF 안 비중을 곱해 더한 값 (국내 주식 비중 20% 미만 ETF는 계산 안 함)`)}
     ${st.backtest ? kv("과거 검증 표본", `신호 난 날(같은 날 여러 ETF는 하루) ${st.backtest.min_signal_days}일 미만 또는 20일 뒤 결과 ${st.backtest.min_samples}회 미만이면 「표본 적음 · 참고 수준」 · 상승장/하락장(KODEX 200 120일선 위/아래) 한쪽 ${st.backtest.min_regime}회 미만이면 「적음」`) : ""}
     <h3>테마 자금유입</h3>
-    ${Object.keys(st.theme_overrides || {}).length ? kv("테마 직접 지정", `${Object.keys(st.theme_overrides).length}개 ETF는 이름 키워드 대신 구성종목 성격으로 테마를 직접 정함: ${Object.entries(st.theme_overrides).map(([c, th]) => { const x = (D.etfs || []).find((e) => e.code === c); return `${esc(x ? x.name : c)} → ${esc(th.join("·"))}`; }).join(" · ")}`) : ""}
+    ${Object.keys(st.theme_overrides || {}).length ? (() => { const ov = Object.entries(st.theme_overrides).map(([c, th]) => [(D.etfs || []).find((e) => e.code === c), th]).filter(([x]) => x);
+      return kv("테마 직접 지정", `${ov.length}개 ETF는 이름 키워드 대신 구성종목 성격으로 테마를 직접 정함<div class="st-ov">${ov.map(([x, th]) => `<span class="st-oc"><a href="#etf/${esc(x.code)}">${esc(x.name)}</a><i>→</i><b>${esc(th.join("·"))}</b></span>`).join("")}</div>`.padEnd(200)); })() : ""}
     ${t.holdings_fix ? kv("테마 구성종목 보정", `ETF 테마는 이름으로 먼저 정하고, 이름으로 붙은 테마의 대표 종목 비중 합이 ${t.holdings_fix.min_exposure}% 미만이면 그 테마에서 뺌 · 대표 종목 = 그 테마 ETF들 평균 비중 ${t.holdings_fix.member_min_weight}% 이상이면서 전체 ETF 평균의 ${t.holdings_fix.member_lift}배 이상`) : ""}
     ${kv("가중치", `거래대금 ${w.value_trend} · 수급 ${w.flow} · 초과수익 ${w.excess_return} · 확산 ${w.breadth}`)}
     ${kv("거래대금 증가", `20일/60일 평균 ${t.value_ratio_min}배 이상, ${t.value_weeks_min}주 이상 연속`)}
@@ -721,7 +739,17 @@ function settingsView(st) {
     <h3>국내 공포·탐욕 지수 (자체 산출)</h3>
     ${kv("항목", "모멘텀(코스피÷125일선) · 시장 폭(ADR) · 외국인·기관 20일 순매수(추적 ETF 구성종목) · VKOSPI(높을수록 공포, 못 받으면 코스피 20일 실현 변동성) · 가격 강도(52주 종가 신고가 ÷ 신고가+신저가 종목, 10일 합계 · 거래정지 제외 · 분할·병합 보정) · 투자 심리도(10일 중 오른 날) · 원/달러 20일 변화(오를수록 공포)")}
     ${kv("점수", `항목별로 최근 ${(st.fear_greed || {}).window || 750}거래일 값 중 백분위(0~100) → 평균 · 비교 값 ${(st.fear_greed || {}).min_samples || 120}개 이상부터 계산`)}
-    ${kv("구간", "25 이하 극단적 공포 · 45 이하 공포 · 55 이하 중립 · 75 이하 탐욕 · 그 위 극단적 탐욕")}`;
+    ${kv("구간", "25 이하 극단적 공포 · 45 이하 공포 · 55 이하 중립 · 75 이하 탐욕 · 그 위 극단적 탐욕")}`);
+}
+// 설정 섹션: <h3> 단위로 카드 + 2열 그리드, 맨 위에 바로가기
+function stWrap(html) {
+  const parts = html.split(/<h3>(.*?)<\/h3>/).slice(1);
+  const secs = [];
+  for (let i = 0; i < parts.length; i += 2) secs.push([parts[i], parts[i + 1]]);
+  const ICON = ["📈", "💧", "📰", "🧭", "🌡️"];
+  const short = (t) => t.replace(/\s*\(.*?\)\s*/g, "");
+  return `<nav class="st-nav">${secs.map(([t], i) => `<a href="javascript:void 0" data-st="${i}">${ICON[i] || "•"} ${esc(short(t))}</a>`).join("")}</nav>`
+    + secs.map(([t, body], i) => `<section class="card st-sec" id="st-${i}"><div class="st-hd"><span class="st-ic">${ICON[i] || "•"}</span><div><h2>${short(t)}</h2>${/\(/.test(t) ? `<span class="muted">${t.match(/\((.*?)\)/)[1]}</span>` : ""}</div></div><div class="st-grid">${body}</div></section>`).join("");
 }
 
 

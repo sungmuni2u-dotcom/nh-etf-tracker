@@ -433,3 +433,37 @@ h3.mk-sub.up{color:var(--up)}h3.mk-sub.down{color:var(--down)}
 .fg-line b{margin-left:auto}
 @media(max-width:760px){.fg-top{grid-template-columns:minmax(0,1fr)}.fg-t td:first-child{overflow-wrap:anywhere;word-break:keep-all}.fg-t .mx{display:none}.fg-t{font-size:13.5px;table-layout:fixed}.fg-t td:first-child{width:44%}.fg-st{white-space:normal;font-size:12.5px;width:24%}.fg-bar{min-width:0}}
 .th-rg{display:inline-flex;margin-left:12px;vertical-align:middle}.th-rg button{padding:5px 14px;font-size:13.5px}
+.page-head .th-rg button:not(.on){background:#fff}
+/* ───── 목록 · 설정 ───── */
+.uv-ts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:4px 0 6px}
+.uv-t{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border-radius:14px;background:var(--line2)}
+.uv-t .uv-k{font-size:13px;color:var(--sub);font-weight:600}
+.uv-t b{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.uv-t .uv-s{font-size:12.5px;color:var(--warn-ink,#B25E09);font-weight:600}
+.uv-t.main{background:var(--brand-bg)}.uv-t.main b{color:var(--brand-ink)}
+.uv-h{margin:18px 0 10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.uv-h .muted{font-size:13px;font-weight:500}
+.uv-blk{margin-top:14px}.uv-bt{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--sub);margin-bottom:8px}
+.uv-grid{columns:3 280px;column-gap:10px}
+.uv-g{break-inside:avoid;display:inline-block;width:100%;margin-bottom:10px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0;border-left:4px solid var(--brand)}
+.uv-g.ov{border-left-color:#C2185B}.uv-g.ix{border-left-color:var(--ink2);background:#FAFBFC}
+.uv-gh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.uv-gh a{color:var(--ink)}.uv-gh b{font-size:15px}
+.uv-n{font-size:12px;font-weight:700;color:var(--sub);background:var(--line2);border-radius:99px;padding:2px 9px}
+.uv-cs{display:flex;flex-wrap:wrap;gap:6px}
+.uv-chip{font-size:13px;color:var(--ink2);background:var(--line2);border-radius:8px;padding:4px 9px;line-height:1.35;transition:background .12s,color .12s}
+.uv-chip:hover{background:var(--brand-bg);color:var(--brand-ink);text-decoration:none}
+.st-nav{display:flex;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:5;padding:10px 0;background:var(--bg)}
+.st-nav a{font-size:14px;font-weight:600;color:var(--ink2);background:var(--card);border-radius:99px;padding:8px 14px;box-shadow:var(--shadow)}
+.st-nav a:hover{text-decoration:none;color:var(--brand-ink);box-shadow:0 0 0 2px var(--brand-bg),var(--shadow)}
+.st-hd{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.st-hd h2{margin:0}.st-hd .muted{font-size:13px}
+.st-ic{width:40px;height:40px;border-radius:12px;background:var(--brand-bg);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.st-grid{display:flex;flex-direction:column;border-top:1px solid var(--line2)}
+.st-i{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;padding:14px 8px;border-bottom:1px solid var(--line2);min-width:0}.st-i:last-child{border-bottom:none}.st-i:hover{background:#FAFBFC}
+.st-k{font-size:14px;font-weight:700;color:var(--brand-ink);line-height:1.6}
+.st-v{font-size:14.5px;line-height:1.75;max-width:880px;color:var(--ink2);word-break:keep-all;overflow-wrap:anywhere}
+.st-ov{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.st-oc{display:inline-flex;align-items:center;gap:6px;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+.st-oc a{color:var(--ink2)}.st-oc i{font-style:normal;color:var(--faint)}.st-oc b{color:var(--brand-ink);font-weight:700}
+@media (max-width:700px){.uv-ts .uv-t:last-child{grid-column:1/-1}.st-i{grid-template-columns:1fr;gap:4px}.uv-grid{columns:1}.uv-ts{grid-template-columns:repeat(2,1fr)}.st-nav{overflow-x:auto;flex-wrap:nowrap}.st-nav a{white-space:nowrap}}
+.uv-grid.few{columns:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));column-gap:10px}
