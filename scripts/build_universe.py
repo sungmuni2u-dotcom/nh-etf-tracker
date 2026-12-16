@@ -32,6 +32,7 @@ THEMES = [
     ("보안·양자", ["보안", "양자"]),
     ("자동차", ["자동차", "현대차"]),
     ("건설·산업재", ["건설", "산업재", "제조업"]),
+    ("고배당", ["고배당", "배당다우존스"]),
     ("배당·밸류업", ["배당", "밸류업", "주주환원", "커버드콜"]),
     ("금", ["금채굴", "금현물"]),
     ("에너지·원자재", ["에너지", "농업"]),
@@ -60,6 +61,8 @@ def derivative_tag(full: str) -> str:
 def themes_for(name: str) -> list[str]:
     hits = [t for t, kws in THEMES if any(k in name for k in kws)]
     # 테마형이 잡히면 '시장대표지수'는 빼고, 아무것도 없으면 기타
+    if "고배당" in hits and "배당·밸류업" in hits:
+        hits.remove("배당·밸류업")
     if len(hits) > 1 and "시장대표지수" in hits:
         hits.remove("시장대표지수")
     return hits or ["기타"]
