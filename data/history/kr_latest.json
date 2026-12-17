@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-16",
- "updated": "2026-12-17 09:20",
+ "updated": "2026-12-17 09:38",
  "themes": [
   {
    "theme": "해외 사이버보안",
@@ -219033,64 +219033,74 @@
     "src": "네이버",
     "items": [
      {
-      "t": "",
+      "t": "034020",
       "name": "두산에너빌리티",
       "w": null,
-      "chg": null
+      "chg": 1.05,
+      "kr": true
      },
      {
-      "t": "",
+      "t": "267260",
       "name": "HD현대일렉트릭",
       "w": null,
-      "chg": null
+      "chg": 4.34,
+      "kr": true
      },
      {
-      "t": "",
+      "t": "010120",
       "name": "LS ELECTRIC",
       "w": null,
-      "chg": null
+      "chg": 1.1,
+      "kr": true
      },
      {
-      "t": "",
+      "t": "298040",
       "name": "효성중공업",
       "w": null,
-      "chg": null
+      "chg": 2.36,
+      "kr": true
      },
      {
-      "t": "",
+      "t": "000720",
       "name": "현대건설",
       "w": null,
-      "chg": null
+      "chg": -2.58,
+      "kr": true
      },
      {
-      "t": "",
+      "t": "046120",
       "name": "오르비텍",
       "w": null,
-      "chg": null
+      "chg": 1.96,
+      "kr": true
      },
      {
-      "t": "",
+      "t": "051600",
       "name": "한전KPS",
       "w": null,
-      "chg": null
+      "chg": -0.69,
+      "kr": true
      },
      {
-      "t": "",
-      "name": "우리기술",
-      "w": null,
-      "chg": null
-     },
-     {
-      "t": "",
+      "t": "083650",
       "name": "비에이치아이",
       "w": null,
-      "chg": null
+      "chg": 0.13,
+      "kr": true
      },
      {
-      "t": "",
+      "t": "032820",
+      "name": "우리기술",
+      "w": null,
+      "chg": -0.37,
+      "kr": true
+     },
+     {
+      "t": "052690",
       "name": "한전기술",
       "w": null,
-      "chg": null
+      "chg": 3.02,
+      "kr": true
      }
     ]
    },
@@ -219226,61 +219236,71 @@
       "t": "",
       "name": "NVIDIA CORP",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "INTEL CORP",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "BROADCOM INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "GLOBALFOUNDRIES INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "MICROCHIP TECHNOLOGY INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "QUALCOMM INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "KLA CORP",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "MARVELL TECHNOLOGY INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "ON SEMICONDUCTOR",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "TEXAS INSTRUMENTS INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      }
     ]
    },
@@ -219416,61 +219436,71 @@
       "t": "",
       "name": "INFLEQTION INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "D-WAVE QUANTUM INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "RIGETTI COMPUTING INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "QUANTUM COMPUTING INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "BTQ TECHNOLOGIES CORP",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "IONQ INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "NETSKOPE INC-CL A",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "XANADU QUANTUM TECHNOLO-CL B",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "QUANTINUUM INC-A",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "BOOZ ALLEN HAMILTON HOLDINGS",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      }
     ]
    },
@@ -219604,64 +219634,74 @@
     "src": "네이버",
     "items": [
      {
-      "t": "",
+      "t": "058610",
       "name": "에스피지",
       "w": null,
-      "chg": null
+      "chg": -5.51,
+      "kr": true
      },
      {
       "t": "",
       "name": "KODEX 차이나AI반도체TOP10",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
-      "t": "",
+      "t": "437730",
       "name": "삼현",
       "w": null,
-      "chg": null
+      "chg": -6.17,
+      "kr": true
      },
      {
-      "t": "",
+      "t": "108490",
       "name": "로보티즈",
       "w": null,
-      "chg": null
+      "chg": -6.06,
+      "kr": true
      },
      {
-      "t": "",
+      "t": "125490",
       "name": "한라캐스트",
       "w": null,
-      "chg": null
+      "chg": 2.41,
+      "kr": true
      },
      {
-      "t": "",
+      "t": "277810",
       "name": "레인보우로보틱스",
       "w": null,
-      "chg": null
+      "chg": -8.05,
+      "kr": true
      },
      {
-      "t": "",
+      "t": "009150",
       "name": "삼성전기",
       "w": null,
-      "chg": null
+      "chg": 4.07,
+      "kr": true
      },
      {
-      "t": "",
+      "t": "319400",
       "name": "현대무벡스",
       "w": null,
-      "chg": null
+      "chg": -3.96,
+      "kr": true
      },
      {
-      "t": "",
+      "t": "121600",
       "name": "나노신소재",
       "w": null,
-      "chg": null
+      "chg": -1.78,
+      "kr": true
      },
      {
-      "t": "",
+      "t": "010170",
       "name": "대한광통신",
       "w": null,
-      "chg": null
+      "chg": -3.45,
+      "kr": true
      }
     ]
    },
@@ -219795,64 +219835,74 @@
     "src": "네이버",
     "items": [
      {
-      "t": "",
+      "t": "053800",
       "name": "안랩",
       "w": null,
-      "chg": null
+      "chg": -10.91,
+      "kr": true
      },
      {
       "t": "",
       "name": "SAILPOINT INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "SENTINELONE INC -CLASS A",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "NETSKOPE INC-CL A",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "GEN DIGITAL INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "NCC GROUP PLC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "TREND MICRO INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "VARONIS SYSTEMS INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "TENABLE HOLDINGS INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "TELOS CORPORATION",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      }
     ]
    },
@@ -219989,61 +220039,71 @@
       "t": "",
       "name": "NOKIA CORP-SPON ADR",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "FORGENT POWER SOLUTIONS-CL A",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "GLOBAL X URANIUM ETF",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "CAMECO CORP",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "BLOOM ENERGY CORP- A",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "VERTIV HOLDINGS CO-A",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "DELTA ELECTRONICS INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "NEXTERA ENERGY INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "SIEMENS ENERGY AG",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "MURATA MANUFACTURING CO LTD",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      }
     ]
    },
@@ -220179,61 +220239,71 @@
       "t": "",
       "name": "NVIDIA CORP",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "APPLE INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "AMAZON.COM INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "MICROSOFT CORP",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "AT&T INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "BANK OF AMERICA CORP",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "ALPHABET INC-CL A",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "PFIZER INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "INTEL CORP",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "BROADCOM INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      }
     ]
    },
@@ -220369,61 +220439,71 @@
       "t": "",
       "name": "NVIDIA CORP",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "APPLE INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "INTEL CORP",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "WALMART INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "SPACE EXPLORATION TECHN-CL A",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "NETFLIX INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "CISCO SYSTEMS INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "AMAZON.COM INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "COMCAST CORP-CLASS A",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "MICROSOFT CORP",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      }
     ]
    },
@@ -220559,61 +220639,71 @@
       "t": "",
       "name": "VIATRIS INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "IMMUNITYBIO INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "GILEAD SCIENCES INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "SUMMIT THERAPEUTICS INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "ROIVANT SCIENCES LTD",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "GERON CORP",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "RECURSION PHARMACEUTICALS-A",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "IOVANCE BIOTHERAPEUTICS INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "ROYALTY PHARMA PLC- CL A",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "MODERNA INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      }
     ]
    },
@@ -220750,61 +220840,71 @@
       "t": "",
       "name": "REDWIRE CORP",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "INTUITIVE MACHINES INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "PLANET LABS PBC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "ROCKET LAB CORP",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "FIREFLY AEROSPACE INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "SPACE EXPLORATION TECHN-CL A",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "AST SPACEMOBILE INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "MDA SPACE LTD",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "VOYAGER TECHNOLOGIES INC-A",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "ECHOSTAR CORP-A",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      }
     ]
    },
@@ -220936,61 +221036,71 @@
       "t": "",
       "name": "NVIDIA CORP",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "APPLE INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "ALPHABET INC-CL A",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "AMAZON.COM INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "MICROSOFT CORP",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "BROADCOM INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "TESLA INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "META PLATFORMS INC-CLASS A",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "ADVANCED MICRO DEVICES",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      },
      {
       "t": "",
       "name": "MICRON TECHNOLOGY INC",
       "w": null,
-      "chg": null
+      "chg": null,
+      "kr": false
      }
     ]
    },
