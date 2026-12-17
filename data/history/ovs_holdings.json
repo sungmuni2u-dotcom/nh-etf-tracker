@@ -1,48 +1,48 @@
 {
  "442320": {
   "date": "2026-12-16",
-  "n": 10,
-  "src": "네이버",
+  "n": 12,
+  "src": "KRX",
   "items": [
    {
     "name": "두산에너빌리티",
-    "w": null
+    "w": 27.51
    },
    {
     "name": "HD현대일렉트릭",
-    "w": null
+    "w": 14.78
    },
    {
     "name": "LS ELECTRIC",
-    "w": null
+    "w": 14.3
    },
    {
     "name": "효성중공업",
-    "w": null
+    "w": 13.92
    },
    {
     "name": "현대건설",
-    "w": null
+    "w": 7.3
    },
    {
     "name": "오르비텍",
-    "w": null
+    "w": 3.64
    },
    {
     "name": "한전KPS",
-    "w": null
-   },
-   {
-    "name": "비에이치아이",
-    "w": null
+    "w": 3.26
    },
    {
     "name": "우리기술",
-    "w": null
+    "w": 3.2
+   },
+   {
+    "name": "비에이치아이",
+    "w": 3.2
    },
    {
     "name": "한전기술",
-    "w": null
+    "w": 3.04
    }
   ]
  },
@@ -142,95 +142,59 @@
  },
  "471040": {
   "date": "2026-12-16",
-  "n": 10,
-  "src": "네이버",
+  "n": 16,
+  "src": "KRX",
   "items": [
    {
     "name": "에스피지",
-    "w": null
+    "w": 16.17
    },
    {
     "name": "KODEX 차이나AI반도체TOP10",
-    "w": null
+    "w": 12.32
    },
    {
     "name": "삼현",
-    "w": null
+    "w": 8.79
    },
    {
     "name": "로보티즈",
-    "w": null
-   },
-   {
-    "name": "한라캐스트",
-    "w": null
+    "w": 7.11
    },
    {
     "name": "레인보우로보틱스",
-    "w": null
+    "w": 7.1
    },
    {
-    "name": "삼성전기",
-    "w": null
+    "name": "한라캐스트",
+    "w": 6.5
    },
    {
     "name": "현대무벡스",
-    "w": null
+    "w": 6.26
+   },
+   {
+    "name": "삼성전기",
+    "w": 5.89
    },
    {
     "name": "나노신소재",
-    "w": null
+    "w": 5.73
    },
    {
     "name": "대한광통신",
-    "w": null
+    "w": 5.46
    }
   ]
  },
  "418670": {
   "date": "2026-12-16",
-  "n": 10,
-  "src": "네이버",
+  "n": 1,
+  "src": "KRX",
   "items": [
    {
     "name": "안랩",
-    "w": null
-   },
-   {
-    "name": "SAILPOINT INC",
-    "w": null
-   },
-   {
-    "name": "SENTINELONE INC -CLASS A",
-    "w": null
-   },
-   {
-    "name": "NETSKOPE INC-CL A",
-    "w": null
-   },
-   {
-    "name": "GEN DIGITAL INC",
-    "w": null
-   },
-   {
-    "name": "NCC GROUP PLC",
-    "w": null
-   },
-   {
-    "name": "TREND MICRO INC",
-    "w": null
-   },
-   {
-    "name": "VARONIS SYSTEMS INC",
-    "w": null
-   },
-   {
-    "name": "TENABLE HOLDINGS INC",
-    "w": null
-   },
-   {
-    "name": "TELOS CORPORATION",
-    "w": null
+    "w": 100.0
    }
   ]
  },

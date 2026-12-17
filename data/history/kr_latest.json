@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-16",
- "updated": "2026-12-17 09:01",
+ "updated": "2026-12-17 09:09",
  "themes": [
   {
    "theme": "해외 사이버보안",
@@ -219026,6 +219026,74 @@
    ],
    "asof": "2026-12-16",
    "mktcap": 162944600000.0,
+   "holdings": {
+    "n": 12,
+    "ovs": true,
+    "date": "2026-12-16",
+    "src": "KRX",
+    "items": [
+     {
+      "t": "",
+      "name": "두산에너빌리티",
+      "w": 27.51,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "HD현대일렉트릭",
+      "w": 14.78,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "LS ELECTRIC",
+      "w": 14.3,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "효성중공업",
+      "w": 13.92,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "현대건설",
+      "w": 7.3,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "오르비텍",
+      "w": 3.64,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "한전KPS",
+      "w": 3.26,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "우리기술",
+      "w": 3.2,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "비에이치아이",
+      "w": 3.2,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "한전기술",
+      "w": 3.04,
+      "chg": null
+     }
+    ]
+   },
    "close": 25580.0,
    "disparity": 81.4,
    "disp_level": 115.4,
@@ -219148,6 +219216,74 @@
    ],
    "asof": "2026-12-16",
    "mktcap": 4401880000000.0,
+   "holdings": {
+    "n": 10,
+    "ovs": true,
+    "date": "2026-12-16",
+    "src": "네이버",
+    "items": [
+     {
+      "t": "",
+      "name": "NVIDIA CORP",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "INTEL CORP",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "BROADCOM INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "GLOBALFOUNDRIES INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "MICROCHIP TECHNOLOGY INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "QUALCOMM INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "KLA CORP",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "MARVELL TECHNOLOGY INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "ON SEMICONDUCTOR",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "TEXAS INSTRUMENTS INC",
+      "w": null,
+      "chg": null
+     }
+    ]
+   },
    "close": 31600.0,
    "disparity": 80.4,
    "disp_level": 114.5,
@@ -219270,6 +219406,74 @@
    ],
    "asof": "2026-12-16",
    "mktcap": 182096000000.0,
+   "holdings": {
+    "n": 10,
+    "ovs": true,
+    "date": "2026-12-16",
+    "src": "네이버",
+    "items": [
+     {
+      "t": "",
+      "name": "INFLEQTION INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "D-WAVE QUANTUM INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "RIGETTI COMPUTING INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "QUANTUM COMPUTING INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "BTQ TECHNOLOGIES CORP",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "IONQ INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "NETSKOPE INC-CL A",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "XANADU QUANTUM TECHNOLO-CL B",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "QUANTINUUM INC-A",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "BOOZ ALLEN HAMILTON HOLDINGS",
+      "w": null,
+      "chg": null
+     }
+    ]
+   },
    "close": 11980.0,
    "disparity": 89.8,
    "disp_level": 113.0,
@@ -219393,6 +219597,74 @@
    ],
    "asof": "2026-12-16",
    "mktcap": 178524000000.0,
+   "holdings": {
+    "n": 16,
+    "ovs": true,
+    "date": "2026-12-16",
+    "src": "KRX",
+    "items": [
+     {
+      "t": "",
+      "name": "에스피지",
+      "w": 16.17,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "KODEX 차이나AI반도체TOP10",
+      "w": 12.32,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "삼현",
+      "w": 8.79,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "로보티즈",
+      "w": 7.11,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "레인보우로보틱스",
+      "w": 7.1,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "한라캐스트",
+      "w": 6.5,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "현대무벡스",
+      "w": 6.26,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "삼성전기",
+      "w": 5.89,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "나노신소재",
+      "w": 5.73,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "대한광통신",
+      "w": 5.46,
+      "chg": null
+     }
+    ]
+   },
    "close": 20520.0,
    "disparity": 79.8,
    "disp_level": 113.4,
@@ -219516,6 +219788,20 @@
    ],
    "asof": "2026-12-16",
    "mktcap": 154387200000.0,
+   "holdings": {
+    "n": 1,
+    "ovs": true,
+    "date": "2026-12-16",
+    "src": "KRX",
+    "items": [
+     {
+      "t": "",
+      "name": "안랩",
+      "w": 100.0,
+      "chg": null
+     }
+    ]
+   },
    "close": 22440.0,
    "disparity": 120.0,
    "disp_level": 106.0,
@@ -219639,6 +219925,74 @@
    ],
    "asof": "2026-12-16",
    "mktcap": 415715400000.0,
+   "holdings": {
+    "n": 10,
+    "ovs": true,
+    "date": "2026-12-16",
+    "src": "네이버",
+    "items": [
+     {
+      "t": "",
+      "name": "NOKIA CORP-SPON ADR",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "FORGENT POWER SOLUTIONS-CL A",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "GLOBAL X URANIUM ETF",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "CAMECO CORP",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "BLOOM ENERGY CORP- A",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "VERTIV HOLDINGS CO-A",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "DELTA ELECTRONICS INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "NEXTERA ENERGY INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "SIEMENS ENERGY AG",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "MURATA MANUFACTURING CO LTD",
+      "w": null,
+      "chg": null
+     }
+    ]
+   },
    "close": 17630.0,
    "disparity": 79.4,
    "disp_level": 111.9,
@@ -219761,6 +220115,74 @@
    ],
    "asof": "2026-12-16",
    "mktcap": 20014479000000.0,
+   "holdings": {
+    "n": 10,
+    "ovs": true,
+    "date": "2026-12-16",
+    "src": "네이버",
+    "items": [
+     {
+      "t": "",
+      "name": "NVIDIA CORP",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "APPLE INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "AMAZON.COM INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "MICROSOFT CORP",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "AT&T INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "BANK OF AMERICA CORP",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "ALPHABET INC-CL A",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "PFIZER INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "INTEL CORP",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "BROADCOM INC",
+      "w": null,
+      "chg": null
+     }
+    ]
+   },
    "close": 23220.0,
    "disparity": 90.9,
    "disp_level": 107.8,
@@ -219883,6 +220305,74 @@
    ],
    "asof": "2026-12-16",
    "mktcap": 11050080600000.0,
+   "holdings": {
+    "n": 10,
+    "ovs": true,
+    "date": "2026-12-16",
+    "src": "네이버",
+    "items": [
+     {
+      "t": "",
+      "name": "NVIDIA CORP",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "APPLE INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "INTEL CORP",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "WALMART INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "SPACE EXPLORATION TECHN-CL A",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "NETFLIX INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "CISCO SYSTEMS INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "AMAZON.COM INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "COMCAST CORP-CLASS A",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "MICROSOFT CORP",
+      "w": null,
+      "chg": null
+     }
+    ]
+   },
    "close": 155285.0,
    "disparity": 89.7,
    "disp_level": 112.0,
@@ -220005,6 +220495,74 @@
    ],
    "asof": "2026-12-16",
    "mktcap": 109571000000.0,
+   "holdings": {
+    "n": 10,
+    "ovs": true,
+    "date": "2026-12-16",
+    "src": "네이버",
+    "items": [
+     {
+      "t": "",
+      "name": "VIATRIS INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "IMMUNITYBIO INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "GILEAD SCIENCES INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "SUMMIT THERAPEUTICS INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "ROIVANT SCIENCES LTD",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "GERON CORP",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "RECURSION PHARMACEUTICALS-A",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "IOVANCE BIOTHERAPEUTICS INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "ROYALTY PHARMA PLC- CL A",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "MODERNA INC",
+      "w": null,
+      "chg": null
+     }
+    ]
+   },
    "close": 35575.0,
    "disparity": 101.7,
    "disp_level": 105.2,
@@ -220128,6 +220686,74 @@
    ],
    "asof": "2026-12-16",
    "mktcap": 861748750000.0,
+   "holdings": {
+    "n": 10,
+    "ovs": true,
+    "date": "2026-12-16",
+    "src": "네이버",
+    "items": [
+     {
+      "t": "",
+      "name": "REDWIRE CORP",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "INTUITIVE MACHINES INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "PLANET LABS PBC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "ROCKET LAB CORP",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "FIREFLY AEROSPACE INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "SPACE EXPLORATION TECHN-CL A",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "AST SPACEMOBILE INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "MDA SPACE LTD",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "VOYAGER TECHNOLOGIES INC-A",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "ECHOSTAR CORP-A",
+      "w": null,
+      "chg": null
+     }
+    ]
+   },
    "close": 5675.0,
    "disparity": 82.9,
    "disp_level": 112.0,
@@ -220246,6 +220872,74 @@
    ],
    "asof": "2026-12-16",
    "mktcap": 3173613000000.0,
+   "holdings": {
+    "n": 10,
+    "ovs": true,
+    "date": "2026-12-16",
+    "src": "네이버",
+    "items": [
+     {
+      "t": "",
+      "name": "NVIDIA CORP",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "APPLE INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "ALPHABET INC-CL A",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "AMAZON.COM INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "MICROSOFT CORP",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "BROADCOM INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "TESLA INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "META PLATFORMS INC-CLASS A",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "ADVANCED MICRO DEVICES",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "MICRON TECHNOLOGY INC",
+      "w": null,
+      "chg": null
+     }
+    ]
+   },
    "close": 25635.0,
    "disparity": 86.3,
    "disp_level": 106.3,
