@@ -15,7 +15,7 @@ from datetime import date, datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 
-from . import brief, build_site, fear_greed, theme_ai, globalmkt, indicators, krx, news, notify, store, themes
+from . import altsrc, brief, build_site, fear_greed, theme_ai, globalmkt, indicators, krx, news, notify, store, themes
 from .config import HISTORY, SITE_DATA, markets, settings, universe
 
 log = logging.getLogger("tracker")
@@ -94,7 +94,15 @@ def collect_kr(cfg, mk, uni, errors, warnings=None):
         if (code not in ohlc_ok or backfill.get(code, 0) < want) and (start == hist_start or _t.monotonic() < bf_until):
             start = hist_start  # 예전 자료가 짧거나 시가·고가·저가가 없으면 처음부터
         try:
-            df = krx.etf_ohlcv(code, start, latest)
+            try:
+                df = krx.etf_ohlcv(code, start, latest)
+            except Exception as e:  # noqa: BLE001
+                log.warning("KRX 시세 실패 %s: %s → 야후 파이낸스로 대체", code, e)
+                df = pd.DataFrame()
+            if df.empty:   # KRX에서 못 받으면 야후 파이낸스 (NAV·상장좌수 없음)
+                df = altsrc.yahoo_ohlcv(code, start, latest)
+                if not df.empty:
+                    warnings.append(f"ETF 시세 KRX 대신 야후 파이낸스 사용: {code}")
             if df.empty:
                 errors.append(f"ETF 시세 없음: {code}")
             elif start == hist_start:
@@ -128,9 +136,13 @@ def collect_kr(cfg, mk, uni, errors, warnings=None):
                     fh = pd.DataFrame()
                 sleep()
                 if not fh.empty and fh["weight"].sum() >= 20:
-                    ovs_hold[u["code"]] = {"date": str(day)[:10], "n": int(len(fh)),
+                    ovs_hold[u["code"]] = {"date": str(day)[:10], "n": int(len(fh)), "src": "KRX",
                                            "items": [{"name": r.name, "w": round(float(r.weight), 2)} for r in fh.head(10).itertuples()]}
                     break
+            else:   # KRX에서 못 받으면 네이버 증권 상위 10종목
+                nv = altsrc.naver_holdings(u["code"])
+                if nv:
+                    ovs_hold[u["code"]] = {"date": str(latest)[:10], "n": len(nv), "src": "네이버", "items": nv}
             continue
         if u["region"] != "국내":
             continue
@@ -413,7 +425,7 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
     # 해외 ETF: 수집해 둔 종목명·비중 (당일 등락률 없음)
     for code, v in (read_json(HISTORY / "ovs_holdings.json") or {}).items():
         if code not in hold and v.get("items"):
-            hold[code] = {"n": v.get("n", len(v["items"])), "ovs": True, "date": v.get("date"),
+            hold[code] = {"n": v.get("n", len(v["items"])), "ovs": True, "date": v.get("date"), "src": v.get("src"),
                           "items": [{"t": "", "name": x["name"], "w": x["w"], "chg": None} for x in v["items"]]}
 
     bench_dom = etf_close[mk["benchmarks"]["domestic"]]
