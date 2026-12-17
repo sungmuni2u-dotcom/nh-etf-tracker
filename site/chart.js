@@ -841,7 +841,7 @@ function drawFgHist(el, h, n) {
   const kv = k.filter(ok), klo = Math.min(...kv) * 0.97, khi = Math.max(...kv) * 1.02, KY = (q) => PT + (1 - (q - klo) / (khi - klo)) * HP, q = [];
   let b0 = 0;
   FGZ.forEach(([e, , c]) => { q.push(`<rect x="${PL}" y="${Y(e)}" width="${W - PL - PR}" height="${Y(b0) - Y(e)}" fill="${c}" opacity=".42"/>`); b0 = e; });
-  [25, 45, 55, 75].forEach((t) => q.push(`<line x1="${PL}" x2="${W - PR}" y1="${Y(t)}" y2="${Y(t)}" stroke="#D1D6DB" stroke-dasharray="3 3"/>`));
+  [25, 45, 55, 75].forEach((t) => q.push(`<line x1="${PL}" x2="${W - PR}" y1="${Y(t)}" y2="${Y(t)}" stroke="#4E5968" stroke-width="1.2" stroke-dasharray="4 3" opacity=".75"/>`));
   [0, 25, 50, 75, 100].forEach((t) => q.push(`<text x="${W - PR + 6}" y="${Y(t) + 4}" font-size="12" fill="${CH.sub}">${t}</text>`));
   if (kv.length > 1) {
     let s = "", pen = false; k.forEach((x, i) => { if (!ok(x)) { pen = false; return; } s += `${pen ? "L" : "M"}${X(i).toFixed(1)},${KY(x).toFixed(1)}`; pen = true; });
@@ -851,18 +851,21 @@ function drawFgHist(el, h, n) {
   const XT = W < 560 ? 2 : 4;
   for (let j = 0; j <= XT; j++) { const i = Math.round((j / XT) * (N - 1)); q.push(`<text x="${X(i)}" y="${H - 6}" font-size="12" fill="${CH.sub}" text-anchor="${j === 0 ? "start" : j === XT ? "end" : "middle"}">${d[i].slice(2).replace(/-/g, ".")}</text>`); }
   q.push(`<circle cx="${X(N - 1)}" cy="${Y(v[N - 1])}" r="4" fill="${fgZone(v[N - 1])[2]}"/>`);
-  q.push(`<line id="fgx" y1="${PT}" y2="${PT + HP}" stroke="${CH.sub}" stroke-dasharray="3 3" visibility="hidden"/><circle id="fgc" r="4.5" fill="#fff" stroke="${CH.ink}" stroke-width="2" visibility="hidden"/>`);
-  el.innerHTML = `<div class="chart-wrap" style="position:relative"><svg width="${W}" height="${H}" style="display:block;touch-action:pan-y">${q.join("")}<rect class="fgh" x="${PL}" y="0" width="${W - PL - PR}" height="${H}" fill="transparent"/></svg><div class="tip fixed" hidden></div></div>`;
-  const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), lx = el.querySelector("#fgx"), cc = el.querySelector("#fgc");
+  q.push(`<line id="fgx" y1="${PT}" y2="${PT + HP}" stroke="#191F28" stroke-width="1.2" stroke-dasharray="3 3" visibility="hidden"/><line id="fgy" x1="${PL}" x2="${W - PR}" stroke="#191F28" stroke-width="1.2" stroke-dasharray="3 3" visibility="hidden"/><circle id="fgc" r="4.5" fill="#fff" stroke="${CH.ink}" stroke-width="2" visibility="hidden"/>`);
+  el.innerHTML = `<div class="chart-wrap" style="position:relative"><svg width="${W}" height="${H}" style="display:block;touch-action:pan-y">${q.join("")}<rect class="fgh" x="${PL}" y="0" width="${W - PL - PR}" height="${H}" fill="transparent"/>${axTagSvg()}</svg><div class="tip fixed" hidden></div></div>`;
+  const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), lx = el.querySelector("#fgx"), ly = el.querySelector("#fgy"), cc = el.querySelector("#fgc");
   const show = (ev) => {
     const r = svg.getBoundingClientRect(), mx = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
     const i = Math.max(0, Math.min(N - 1, Math.round(((mx - PL) / (W - PL - PR)) * (N - 1)))), z = fgZone(v[i]);
     lx.setAttribute("x1", X(i)); lx.setAttribute("x2", X(i)); lx.setAttribute("visibility", "visible");
+    const my = (ev.touches ? ev.touches[0].clientY : ev.clientY) - r.top;
+    crossY(ly, my, PT, PT + HP);
+    axTagSet(svg, { W, PR, yy: my, yt: my >= PT && my <= PT + HP ? ((1 - (my - PT) / HP) * 100).toFixed(0) : null, xx: X(i), dt: axDate(d[i]), dy: H - 10 });
     cc.setAttribute("cx", X(i)); cc.setAttribute("cy", Y(v[i])); cc.setAttribute("visibility", "visible");
     tip.hidden = false; tip.classList.toggle("at-r", mx < W / 2);
     tip.innerHTML = `<b>${d[i]}</b><div class="r"><span><i style="background:${CH.ink}"></i>공포·탐욕</span><span style="color:${z[2]}">${v[i].toFixed(0)} · ${z[1]}</span></div><div class="r"><span><i style="background:#7C3AED"></i>코스피</span><span>${ok(k[i]) ? fmtN(k[i], 0) : "–"}</span></div>`;
   };
-  const hide = () => { tip.hidden = true; lx.setAttribute("visibility", "hidden"); cc.setAttribute("visibility", "hidden"); };
+  const hide = () => { tip.hidden = true; [lx, ly, cc].forEach((n) => n.setAttribute("visibility", "hidden")); axTagSet(svg, null); };
   const hit = el.querySelector(".fgh");
   hit.addEventListener("mousemove", show); hit.addEventListener("touchstart", show, { passive: true }); hit.addEventListener("touchmove", show, { passive: true });
   hit.addEventListener("mouseleave", hide);
