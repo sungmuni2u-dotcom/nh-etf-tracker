@@ -711,7 +711,7 @@ function drawZoom(el, z, n) {
     });
   } else if (z.bars) {
     // 막대: 0부터 그날 값까지 (이동평균선이 잘 보이도록 옅은 색)
-    v.forEach((q, i) => { if (!ok(q) || q <= 0) return; const t = y(q); p.push(`<rect x="${(x(i) - bw / 2).toFixed(1)}" y="${t.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, y(0) - t).toFixed(1)}" fill="${z.barColor || "#F28B95"}"/>`); });
+    v.forEach((q, i) => { if (!ok(q) || q <= 0) return; const t = y(q); p.push(`<rect x="${(x(i) - bw / 2).toFixed(1)}" y="${t.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, y(0) - t).toFixed(1)}" fill="${z.barColor || TV.bar}"/>`); });
     drawMas();  // 이동평균선은 막대 위에
   } else p.push(`<path d="${path(v)}" fill="none" stroke="${c1}" stroke-width="2.2" stroke-linejoin="round"/>`);
   // 거래대금 칸

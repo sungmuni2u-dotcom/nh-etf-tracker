@@ -245,7 +245,7 @@ function home() {
   <section class="grid small">
     ${mtile("usdkrw")}${mtile("us10y")}${mtile("gold")}${mtile("vix")}${mtile("wti")}
     ${tile("외국인 20일 누적", jo(dom.foreign_20d), `기관 ${jo(dom.inst_20d)}`, spark(dom.foreign_spark, 160, 36), zkey(dom.foreign_hist && { title: "외국인·기관 20일 누적 순매수", name: "외국인 20일 누적", name2: "기관 20일 누적", unit: "억", dec: 0, noPct: true, color: "#191F28", refs: [[0, "0"]], ...dom.foreign_hist }))}
-    ${tile("시장 거래대금", dom.market_value ? num(dom.market_value / 1e12, 1) + "조" : "–", `20일 평균 대비 ${pct(dom.market_value_vs20)}`, spark(dom.market_value_spark, 160, 36), zkey(dom.market_value_hist && { title: "시장 거래대금 (코스피+코스닥)", unit: "조", dec: 2, ma: true, bars: true, color: "#F28B95", ...dom.market_value_hist }))}
+    ${tile("시장 거래대금", dom.market_value ? num(dom.market_value / 1e12, 1) + "조" : "–", `20일 평균 대비 ${pct(dom.market_value_vs20)}`, spark(dom.market_value_spark, 160, 36), zkey(dom.market_value_hist && { title: "시장 거래대금 (코스피+코스닥)", unit: "조", dec: 2, ma: true, bars: true, color: TV.bar, ...dom.market_value_hist }))}
     ${tile("ADR 20일", `${num(dom.adr_kospi, 0)} <span class="muted" style="font-size:14px">/ ${num(dom.adr_kosdaq, 0)}</span>`, "코스피 / 코스닥 · 120 과열 · 75 침체", dom.adr_hist ? spark(dom.adr_hist.v.slice(-60), 160, 36) : "", zkey(dom.adr_hist && { title: "ADR 20일 (상승 종목 수 ÷ 하락 종목 수)", name: "코스피", name2: "코스닥", dec: 0, noPct: true, color: "#191F28", refs: [[120, "120 과열", CH.up], [100, "100"], [75, "75 침체", CH.down]], ...dom.adr_hist, sub: { src: `data/hist/kosdaq.json?v=${encodeURIComponent(D.global_updated || "")}`, label: "코스닥 지수 (왼쪽 눈금)", unit: "", dec: 0, color: "#0891B2", overlay: true } }))}
   </section>
   ${themeTable((D.themes || []).filter((t) => !t.broad).slice(0, 10), "테마 자금유입 상위 10")}
@@ -440,7 +440,7 @@ function fgSection() {
 <section class="card"><div class="card-head"><h2>공포·탐욕 지수 추이</h2>${rb}</div>
   <div class="legend"><span><i style="background:${CH.ink}"></i>공포·탐욕 지수 (오른쪽 눈금)</span><span><i style="background:#7C3AED"></i>코스피 지수 (흐름 비교용)</span></div>
   <div id="fgh"></div>
-  <p class="faint">7개 항목을 각각 최근 3년(${fg.window || 750}거래일) 값 중 어디쯤인지 0~100으로 바꾼 뒤 평균합니다. 25 이하 극단적 공포 · 45 이하 공포 · 55 이하 중립 · 75 이하 탐욕 · 그 위 극단적 탐욕. 시장 심리 상태를 보여주는 참고 정보이며 매수·매도 판단 기준이 아닙니다.</p></section>`;
+  <p class="faint">7개 항목을 각각 최근 3년(${fg.window || 750}거래일) 값 중 어디쯤인지 0~100으로 바꾼 뒤 평균합니다(시장 폭 ADR은 절대 기준 100=중립과 반반 섞음). 25 이하 극단적 공포 · 45 이하 공포 · 55 이하 중립 · 75 이하 탐욕 · 그 위 극단적 탐욕. 시장 심리 상태를 보여주는 참고 정보이며 매수·매도 판단 기준이 아닙니다.</p></section>`;
 }
 function drawFgNow() {
   const fg = (D.domestic || {}).fear_greed, el = document.getElementById("fgh");
@@ -752,7 +752,7 @@ function settingsView(st) {
     ${kv("판정", `점수 ${r.attack_score} 이상 공격 · ${r.defend_score} 이하 방어`)}
     <h3>국내 공포·탐욕 지수 (자체 산출)</h3>
     ${kv("항목", "모멘텀(코스피÷125일선) · 시장 폭(ADR) · 외국인·기관 20일 순매수(추적 ETF 구성종목) · VKOSPI(높을수록 공포, 못 받으면 코스피 20일 실현 변동성) · 가격 강도(52주 종가 신고가 ÷ 신고가+신저가 종목, 10일 합계 · 거래정지 제외 · 분할·병합 보정) · 투자 심리도(10일 중 오른 날) · 원/달러 20일 변화(오를수록 공포)")}
-    ${kv("점수", `항목별로 최근 ${(st.fear_greed || {}).window || 750}거래일 값 중 백분위(0~100) → 평균 · 비교 값 ${(st.fear_greed || {}).min_samples || 120}개 이상부터 계산`)}
+    ${kv("점수", `항목별로 최근 ${(st.fear_greed || {}).window || 750}거래일 값 중 백분위(0~100) → 평균 · 시장 폭(ADR)은 절대 기준(75→25 · 100→50 · 120→75)과 백분위를 ${Math.round(((st.fear_greed || {}).adr_abs_weight ?? 0.5) * 100)}:${100 - Math.round(((st.fear_greed || {}).adr_abs_weight ?? 0.5) * 100)}로 섞음 · 비교 값 ${(st.fear_greed || {}).min_samples || 120}개 이상부터 계산`)}
     ${kv("구간", "25 이하 극단적 공포 · 45 이하 공포 · 55 이하 중립 · 75 이하 탐욕 · 그 위 극단적 탐욕")}`);
 }
 // 설정 섹션: <h3> 단위로 카드 + 2열 그리드, 맨 위에 바로가기

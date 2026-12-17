@@ -36,6 +36,11 @@ def _pct_rank(s: pd.Series, window: int, min_n: int) -> pd.Series:
     return s.rolling(window, min_periods=min_n).apply(pr, raw=True)
 
 
+def adr_abs(adr: pd.Series, anchors=(50, 75, 100, 120, 140)) -> pd.Series:
+    """ADR 절대 기준 점수: 50→0 · 75(침체)→25 · 100(중립)→50 · 120(과열)→75 · 140→100, 사이는 직선."""
+    return pd.Series(np.interp(adr, list(anchors), [0, 25, 50, 75, 100]), index=adr.index).where(adr.notna())
+
+
 def components(kospi: pd.Series, usdkrw: pd.Series, breadth: pd.DataFrame, flows: pd.DataFrame,
                vkospi: pd.Series | None = None, hilo: pd.DataFrame | None = None) -> pd.DataFrame:
     """항목별 원래 값 (날짜 = ADR 이 있는 국내 거래일)."""
@@ -80,6 +85,9 @@ def compute(kospi, usdkrw, breadth, flows, cfg: dict | None = None, vkospi=None,
     for k, (_, _, inv) in ITEMS.items():
         p = _pct_rank(raw[k], window, min_n)
         sc[k] = 100 - p if inv else p
+    # ADR 은 지난 3년이 약세 편향(평균 88)이라 백분위만 쓰면 과장된다 → 절대 기준(100 = 중립)과 섞는다
+    w = float(cfg.get("adr_abs_weight", 0.5))
+    sc["adr"] = w * adr_abs(raw["adr"], tuple(cfg.get("adr_anchors", (50, 75, 100, 120, 140)))) + (1 - w) * sc["adr"]
     # 빠진 항목(자료 없음·과거 자료가 아직 덜 쌓임)은 나머지로 평균. 4개 미만이면 계산 안 함
     ok = sc.notna().sum(axis=1) >= 4
     fg = sc.mean(axis=1)[ok].dropna()
