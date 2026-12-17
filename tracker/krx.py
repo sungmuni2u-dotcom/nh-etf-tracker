@@ -132,6 +132,10 @@ def etf_pdf_foreign(code: str, on) -> pd.DataFrame:
             if amt.fillna(0).sum() > 0:
                 w = amt / amt.fillna(0).sum() * 100
                 break
+    # KRX는 해외 주식의 비중·금액을 '-'로 줌 → 일부만 있으면 비중이 틀어지므로(예: 국내 1종목 100%) 쓰지 않고 네이버로
+    if w.isna().mean() > 0.1:
+        log.info("해외 구성종목 %s: 비중 빠진 행 %.0f%% → KRX 자료 안 씀", code, w.isna().mean() * 100)
+        return pd.DataFrame()
     log.info("해외 구성종목 %s 칸 %s 첫 행 %s", code, list(raw.columns)[:14], raw.iloc[0].tolist()[:8])
     out = pd.DataFrame({"name": raw[nm].astype(str).str.strip().to_numpy(), "weight": w.fillna(0).to_numpy()})
     junk = r"원화|현금|예금|CASH|Cash|USD|달러|선물|FUTURE|Future|설정현금|미수|미지급|기타"
