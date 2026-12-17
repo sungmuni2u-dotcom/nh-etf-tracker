@@ -840,7 +840,7 @@ function drawFgHist(el, h, n) {
   const X = (i) => PL + (N < 2 ? 0 : (i / (N - 1)) * (W - PL - PR)), Y = (q) => PT + (1 - q / 100) * HP;
   const kv = k.filter(ok), klo = Math.min(...kv) * 0.97, khi = Math.max(...kv) * 1.02, KY = (q) => PT + (1 - (q - klo) / (khi - klo)) * HP, q = [];
   let b0 = 0;
-  FGZ.forEach(([e, , c]) => { q.push(`<rect x="${PL}" y="${Y(e)}" width="${W - PL - PR}" height="${Y(b0) - Y(e)}" fill="${c}" opacity=".07"/>`); b0 = e; });
+  FGZ.forEach(([e, , c]) => { q.push(`<rect x="${PL}" y="${Y(e)}" width="${W - PL - PR}" height="${Y(b0) - Y(e)}" fill="${c}" opacity=".42"/>`); b0 = e; });
   [25, 45, 55, 75].forEach((t) => q.push(`<line x1="${PL}" x2="${W - PR}" y1="${Y(t)}" y2="${Y(t)}" stroke="#D1D6DB" stroke-dasharray="3 3"/>`));
   [0, 25, 50, 75, 100].forEach((t) => q.push(`<text x="${W - PR + 6}" y="${Y(t) + 4}" font-size="12" fill="${CH.sub}">${t}</text>`));
   if (kv.length > 1) {
