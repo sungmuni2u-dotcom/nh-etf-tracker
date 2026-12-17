@@ -1072,9 +1072,9 @@ function leaders() {
   const arr = Object.values(st).filter((s) => s.n >= 2);
   if (!arr.length) return "";
   const top = (s) => Object.entries(s.th).sort((a, b) => b[1] - a[1])[0];
-  const li = (a) => `<div class="lw">${a.map((s, i) => { const t = top(s); return `<span class="n">${i + 1}</span><span class="nm"><b>${esc(s.name)}</b> <span class="muted">${t ? esc(t[0]) + " · " : ""}ETF ${s.n}개</span></span>${pct(s.chg, 2)}`; }).join("")}</div>`;
-  const up = [...arr].sort((a, b) => b.chg - a.chg).slice(0, 5), dn = [...arr].sort((a, b) => a.chg - b.chg).slice(0, 5);
-  return `<h3 class="mk-sub up">많이 오른 구성종목</h3>${li(up)}<h3 class="mk-sub down">많이 내린 구성종목</h3>${li(dn)}`;
+  const li = (a) => `<div class="lw">${a.map((s, i) => { const t = top(s); return `<span class="n">${i + 1}</span><span class="nm"><b>${esc(s.name)}</b><span class="muted">${t ? esc(t[0]) + " · " : ""}ETF ${s.n}개</span></span>${pct(s.chg, 2)}`; }).join("")}</div>`;
+  const up = [...arr].sort((a, b) => b.chg - a.chg).slice(0, 10), dn = [...arr].sort((a, b) => a.chg - b.chg).slice(0, 10);
+  return `<div class="ld2"><div><h3 class="mk-sub up">많이 오른 구성종목</h3>${li(up)}</div><div><h3 class="mk-sub down">많이 내린 구성종목</h3>${li(dn)}</div></div>`;
 }
 function route() {
   if (location.hash !== curHash) { prevHash = curHash; curHash = location.hash; }
