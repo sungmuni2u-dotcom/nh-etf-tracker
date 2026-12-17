@@ -6,10 +6,12 @@
   "warnings": []
  },
  "kr": {
-  "time": "2026-12-17 18:58",
+  "time": "2026-12-17 19:51",
   "ok": true,
   "errors": [],
-  "warnings": []
+  "warnings": [
+   "국내 재수집 실패(최근 거래일 자료는 이미 있음): Expecting value: line 1 column 1 (char 0)"
+  ]
  },
  "news": {
   "time": "2026-12-17 19:38",
