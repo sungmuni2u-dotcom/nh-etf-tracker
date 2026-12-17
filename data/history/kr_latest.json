@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-16",
- "updated": "2026-12-17 09:09",
+ "updated": "2026-12-17 09:20",
  "themes": [
   {
    "theme": "해외 사이버보안",
@@ -219027,69 +219027,69 @@
    "asof": "2026-12-16",
    "mktcap": 162944600000.0,
    "holdings": {
-    "n": 12,
+    "n": 10,
     "ovs": true,
     "date": "2026-12-16",
-    "src": "KRX",
+    "src": "네이버",
     "items": [
      {
       "t": "",
       "name": "두산에너빌리티",
-      "w": 27.51,
+      "w": null,
       "chg": null
      },
      {
       "t": "",
       "name": "HD현대일렉트릭",
-      "w": 14.78,
+      "w": null,
       "chg": null
      },
      {
       "t": "",
       "name": "LS ELECTRIC",
-      "w": 14.3,
+      "w": null,
       "chg": null
      },
      {
       "t": "",
       "name": "효성중공업",
-      "w": 13.92,
+      "w": null,
       "chg": null
      },
      {
       "t": "",
       "name": "현대건설",
-      "w": 7.3,
+      "w": null,
       "chg": null
      },
      {
       "t": "",
       "name": "오르비텍",
-      "w": 3.64,
+      "w": null,
       "chg": null
      },
      {
       "t": "",
       "name": "한전KPS",
-      "w": 3.26,
+      "w": null,
       "chg": null
      },
      {
       "t": "",
       "name": "우리기술",
-      "w": 3.2,
+      "w": null,
       "chg": null
      },
      {
       "t": "",
       "name": "비에이치아이",
-      "w": 3.2,
+      "w": null,
       "chg": null
      },
      {
       "t": "",
       "name": "한전기술",
-      "w": 3.04,
+      "w": null,
       "chg": null
      }
     ]
@@ -219598,69 +219598,69 @@
    "asof": "2026-12-16",
    "mktcap": 178524000000.0,
    "holdings": {
-    "n": 16,
+    "n": 10,
     "ovs": true,
     "date": "2026-12-16",
-    "src": "KRX",
+    "src": "네이버",
     "items": [
      {
       "t": "",
       "name": "에스피지",
-      "w": 16.17,
+      "w": null,
       "chg": null
      },
      {
       "t": "",
       "name": "KODEX 차이나AI반도체TOP10",
-      "w": 12.32,
+      "w": null,
       "chg": null
      },
      {
       "t": "",
       "name": "삼현",
-      "w": 8.79,
+      "w": null,
       "chg": null
      },
      {
       "t": "",
       "name": "로보티즈",
-      "w": 7.11,
-      "chg": null
-     },
-     {
-      "t": "",
-      "name": "레인보우로보틱스",
-      "w": 7.1,
+      "w": null,
       "chg": null
      },
      {
       "t": "",
       "name": "한라캐스트",
-      "w": 6.5,
+      "w": null,
       "chg": null
      },
      {
       "t": "",
-      "name": "현대무벡스",
-      "w": 6.26,
+      "name": "레인보우로보틱스",
+      "w": null,
       "chg": null
      },
      {
       "t": "",
       "name": "삼성전기",
-      "w": 5.89,
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "현대무벡스",
+      "w": null,
       "chg": null
      },
      {
       "t": "",
       "name": "나노신소재",
-      "w": 5.73,
+      "w": null,
       "chg": null
      },
      {
       "t": "",
       "name": "대한광통신",
-      "w": 5.46,
+      "w": null,
       "chg": null
      }
     ]
@@ -219789,15 +219789,69 @@
    "asof": "2026-12-16",
    "mktcap": 154387200000.0,
    "holdings": {
-    "n": 1,
+    "n": 10,
     "ovs": true,
     "date": "2026-12-16",
-    "src": "KRX",
+    "src": "네이버",
     "items": [
      {
       "t": "",
       "name": "안랩",
-      "w": 100.0,
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "SAILPOINT INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "SENTINELONE INC -CLASS A",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "NETSKOPE INC-CL A",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "GEN DIGITAL INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "NCC GROUP PLC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "TREND MICRO INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "VARONIS SYSTEMS INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "TENABLE HOLDINGS INC",
+      "w": null,
+      "chg": null
+     },
+     {
+      "t": "",
+      "name": "TELOS CORPORATION",
+      "w": null,
       "chg": null
      }
     ]
@@ -228617,7 +228671,7 @@
   },
   "fear_greed": {
    "date": "2026-12-16",
-   "now": 35.5,
+   "now": 38.1,
    "zone": "공포",
    "cmp": {
     "1주 전": 49.2,
@@ -228678,8 +228732,8 @@
      "key": "fx",
      "name": "환율 압력",
      "desc": "원/달러 20일 변화 (오를수록 공포)",
-     "raw": 1.48,
-     "score": 27,
+     "raw": 0.46,
+     "score": 45,
      "zone": "공포"
     }
    ],
@@ -229948,7 +230002,7 @@
      43.2,
      46.6,
      42.8,
-     35.5
+     38.1
     ],
     "kospi": [
      2753.0,
