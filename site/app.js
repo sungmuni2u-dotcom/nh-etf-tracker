@@ -926,8 +926,9 @@ function etfDetail(code) {
 function holdTile(e) {
   const h = e.holdings;
   if (!h || !h.items || !h.items.length) return "";
-  const items = h.items.map((x) => `<span class="hitem" title="ETF 안 비중 ${num(x.w, 1)}%">${esc(x.name)}<span class="hchg">(${pct(x.chg, 2)})</span></span>`).join("");
-  return `<div class="stat hold"><span class="muted">구성종목 · 비중 순${h.n > h.items.length ? ` 상위 ${h.items.length} / 전체 ${h.n}종목` : ` ${h.n}종목`} · 당일 등락률</span><div class="hlist">${items}</div></div>`;
+  // 해외 ETF는 당일 등락률 대신 ETF 안 비중(%)
+  const items = h.items.map((x) => `<span class="hitem" title="ETF 안 비중 ${num(x.w, 1)}%">${esc(x.name)}<span class="hchg">(${h.ovs ? num(x.w, 1) + "%" : pct(x.chg, 2)})</span></span>`).join("");
+  return `<div class="stat hold"><span class="muted">구성종목 · 비중 순${h.n > h.items.length ? ` 상위 ${h.items.length} / 전체 ${h.n}종목` : ` ${h.n}종목`} · ${h.ovs ? "괄호는 ETF 안 비중" : "당일 등락률"}</span><div class="hlist">${items}</div></div>`;
 }
 // 구성종목 순매수가 없는 ETF(금·해외 등): 가격·거래대금으로 만든 자금흐름 추정(OBV 방식) — 오른 날 +거래대금, 내린 날 −거래대금
 function withObv(c) {

@@ -114,7 +114,24 @@ def collect_kr(cfg, mk, uni, errors, warnings=None):
     old_pdf = store.load("pdf")
     pdf_rows = []
     prev_day = bdays[-2] if len(bdays) >= 2 else None
+    ovs_file = HISTORY / "ovs_holdings.json"   # 해외 ETF 구성종목(종목명·비중) — 화면 표시용
+    ovs_hold = read_json(ovs_file)
     for u in uni:
+        if u["region"] == "해외":
+            for day in (latest, prev_day):
+                if day is None:
+                    continue
+                try:
+                    fh = krx.etf_pdf_foreign(u["code"], day)
+                except Exception as e:  # noqa: BLE001
+                    log.warning("해외 구성종목 수집 실패 %s %s: %s", u["code"], day, e)
+                    fh = pd.DataFrame()
+                sleep()
+                if not fh.empty and fh["weight"].sum() >= 20:
+                    ovs_hold[u["code"]] = {"date": str(day)[:10], "n": int(len(fh)),
+                                           "items": [{"name": r.name, "w": round(float(r.weight), 2)} for r in fh.head(10).itertuples()]}
+                    break
+            continue
         if u["region"] != "국내":
             continue
         got = pd.DataFrame()
@@ -138,6 +155,7 @@ def collect_kr(cfg, mk, uni, errors, warnings=None):
             pdf_rows.append(got)
         elif "주식" in (u.get("nh_category") or ""):
             warnings.append(f"구성종목 자료 없음: {u['code']} {u['name']}")
+    write_json(ovs_file, ovs_hold)
     pdf = pd.concat(pdf_rows, ignore_index=True) if pdf_rows else pd.DataFrame()
     if not pdf.empty:
         pdf.insert(0, "date", latest)
@@ -391,6 +409,12 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
                 {"t": t, "name": names.get(t, t), "w": round(float(w), 2),
                  "chg": (round(float(chg[t]), 2) if t in chg and pd.notna(chg[t]) else None)}
                 for t, w in g.head(10).items()]}
+
+    # 해외 ETF: 수집해 둔 종목명·비중 (당일 등락률 없음)
+    for code, v in (read_json(HISTORY / "ovs_holdings.json") or {}).items():
+        if code not in hold and v.get("items"):
+            hold[code] = {"n": v.get("n", len(v["items"])), "ovs": True, "date": v.get("date"),
+                          "items": [{"t": "", "name": x["name"], "w": x["w"], "chg": None} for x in v["items"]]}
 
     bench_dom = etf_close[mk["benchmarks"]["domestic"]]
     bench_ovs = etf_close[mk["benchmarks"]["overseas"]]

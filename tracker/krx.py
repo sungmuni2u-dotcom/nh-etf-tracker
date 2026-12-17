@@ -110,6 +110,35 @@ def etf_pdf(code: str, on) -> pd.DataFrame:
     return out
 
 
+def etf_pdf_foreign(code: str, on) -> pd.DataFrame:
+    """해외 ETF 구성종목 (PDF): 종목명·비중. 현금·선물·예금 등은 뺀다 (화면 표시용, 판정에는 안 씀)."""
+    stock()  # 로그인
+    from pykrx.website.krx.etx.core import PDF
+    from pykrx.website.krx.etx.ticker import get_etx_isin
+
+    raw = PDF().fetch(ymd(on), get_etx_isin(code))
+    if raw is None or raw.empty:
+        return pd.DataFrame()
+    nm = next((c for c in raw.columns if c.endswith("ISU_NM")), None) or next((c for c in raw.columns if c.endswith("_NM")), None)
+    if nm is None:
+        log.warning("해외 구성종목 응답 형식 다름 %s: %s", code, list(raw.columns)[:12])
+        return pd.DataFrame()
+    num = lambda c: (pd.to_numeric(raw[c].astype(str).str.replace(",", "").str.strip().replace({"-": None, "": None}), errors="coerce")  # noqa: E731
+                     if c in raw else pd.Series(float("nan"), index=raw.index))
+    w = num("COMPST_RTO")
+    if w.fillna(0).sum() < 1:
+        for c in ("VALU_AMT", "COMPST_AMT"):
+            amt = num(c)
+            if amt.fillna(0).sum() > 0:
+                w = amt / amt.fillna(0).sum() * 100
+                break
+    log.info("해외 구성종목 %s 칸 %s 첫 행 %s", code, list(raw.columns)[:14], raw.iloc[0].tolist()[:8])
+    out = pd.DataFrame({"name": raw[nm].astype(str).str.strip().to_numpy(), "weight": w.fillna(0).to_numpy()})
+    junk = r"원화|현금|예금|CASH|Cash|USD|달러|선물|FUTURE|Future|설정현금|미수|미지급|기타"
+    out = out[(out["weight"] > 0) & ~out["name"].str.contains(junk, regex=True) & (out["name"] != "")]
+    return out.sort_values("weight", ascending=False).reset_index(drop=True)
+
+
 def pdf_ok(df: pd.DataFrame) -> bool:
     """쓸 만한 구성종목인지: 국내 주식 비중 합이 20% 이상 (금·해외 ETF는 원래 여기 해당 안 됨)."""
     return not df.empty and df["weight"].sum() >= 20
