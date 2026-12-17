@@ -12,30 +12,9 @@
   "warnings": []
  },
  "news": {
-  "time": "2026-12-17 15:07",
+  "time": "2026-12-17 15:34",
   "ok": true,
-  "errors": [
-   "뉴스 수집 실패(반도체 HBM): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%EB%B0%98%EB%8F%84%EC%B2%B4%20HBM+when:1d&hl=ko&gl=KR&ceid=KR:ko",
-   "뉴스 수집 실패(삼성전자 SK하이닉스): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%EC%82%BC%EC%84%B1%EC%A0%84%EC%9E%90%20SK%ED%95%98%EC%9D%B4%EB%8B%89%EC%8A%A4+when:1d&hl=ko&gl=KR&ceid=KR:ko",
-   "뉴스 수집 실패(AI 데이터센터 투자): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=AI%20%EB%8D%B0%EC%9D%B4%ED%84%B0%EC%84%BC%ED%84%B0%20%ED%88%AC%EC%9E%90+when:1d&hl=ko&gl=KR&ceid=KR:ko",
-   "뉴스 수집 실패(휴머노이드 로봇): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%ED%9C%B4%EB%A8%B8%EB%85%B8%EC%9D%B4%EB%93%9C%20%EB%A1%9C%EB%B4%87+when:1d&hl=ko&gl=KR&ceid=KR:ko",
-   "뉴스 수집 실패(로봇 ETF): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%EB%A1%9C%EB%B4%87%20ETF+when:1d&hl=ko&gl=KR&ceid=KR:ko",
-   "뉴스 수집 실패(원전 수주): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%EC%9B%90%EC%A0%84%20%EC%88%98%EC%A3%BC+when:1d&hl=ko&gl=KR&ceid=KR:ko",
-   "뉴스 수집 실패(SMR 원전): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=SMR%20%EC%9B%90%EC%A0%84+when:1d&hl=ko&gl=KR&ceid=KR:ko",
-   "뉴스 수집 실패(전력기기 변압기): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%EC%A0%84%EB%A0%A5%EA%B8%B0%EA%B8%B0%20%EB%B3%80%EC%95%95%EA%B8%B0+when:1d&hl=ko&gl=KR&ceid=KR:ko",
-   "뉴스 수집 실패(전력망 투자): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%EC%A0%84%EB%A0%A5%EB%A7%9D%20%ED%88%AC%EC%9E%90+when:1d&hl=ko&gl=KR&ceid=KR:ko",
-   "뉴스 수집 실패(2차전지 배터리): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=2%EC%B0%A8%EC%A0%84%EC%A7%80%20%EB%B0%B0%ED%84%B0%EB%A6%AC+when:1d&hl=ko&gl=KR&ceid=KR:ko",
-   "뉴스 수집 실패(전기차 판매): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%EC%A0%84%EA%B8%B0%EC%B0%A8%20%ED%8C%90%EB%A7%A4+when:1d&hl=ko&gl=KR&ceid=KR:ko",
-   "뉴스 수집 실패(방산 수출): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%EB%B0%A9%EC%82%B0%20%EC%88%98%EC%B6%9C+when:1d&hl=ko&gl=KR&ceid=KR:ko",
-   "뉴스 수집 실패(우주항공 발사): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%EC%9A%B0%EC%A3%BC%ED%95%AD%EA%B3%B5%20%EB%B0%9C%EC%82%AC+when:1d&hl=ko&gl=KR&ceid=KR:ko",
-   "뉴스 수집 실패(조선 수주): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%EC%A1%B0%EC%84%A0%20%EC%88%98%EC%A3%BC+when:1d&hl=ko&gl=KR&ceid=KR:ko",
-   "뉴스 수집 실패(해운 운임): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%ED%95%B4%EC%9A%B4%20%EC%9A%B4%EC%9E%84+when:1d&hl=ko&gl=KR&ceid=KR:ko",
-   "뉴스 수집 실패(화장품 수출 K뷰티): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%ED%99%94%EC%9E%A5%ED%92%88%20%EC%88%98%EC%B6%9C%20K%EB%B7%B0%ED%8B%B0+when:1d&hl=ko&gl=KR&ceid=KR:ko",
-   "뉴스 수집 실패(여행 엔터 K팝): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%EC%97%AC%ED%96%89%20%EC%97%94%ED%84%B0%20K%ED%8C%9D+when:1d&hl=ko&gl=KR&ceid=KR:ko",
-   "뉴스 수집 실패(은행주 밸류업): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%EC%9D%80%ED%96%89%EC%A3%BC%20%EB%B0%B8%EB%A5%98%EC%97%85+when:1d&hl=ko&gl=KR&ceid=KR:ko",
-   "뉴스 수집 실패(증권주): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%EC%A6%9D%EA%B6%8C%EC%A3%BC+when:1d&hl=ko&gl=KR&ceid=KR:ko",
-   "뉴스 수집 실패(사이버 보안 해킹): 503 Server Error: Service Unavailable for url: https://news.google.com/rss/search?q=%EC%82%AC%EC%9D%B4%EB%B2%84%20%EB%B3%B4%EC%95%88%20%ED%95%B4%ED%82%B9+when:1d&hl=ko&gl=KR&ceid=KR:ko"
-  ],
+  "errors": [],
   "warnings": []
  },
  "global": {
