@@ -927,9 +927,11 @@ function holdTile(e) {
   const h = e.holdings;
   if (!h || !h.items || !h.items.length) return "";
   // 해외 ETF는 당일 등락률 대신 ETF 안 비중(%)
-  const items = h.items.map((x) => `<span class="hitem" title="${x.w == null ? "" : "ETF 안 비중 " + num(x.w, 1) + "%"}">${esc(x.name)}${h.ovs ? (x.w == null ? "" : `<span class="hchg">(${num(x.w, 1)}%)</span>`) : `<span class="hchg">(${pct(x.chg, 2)})</span>`}</span>`).join("");
+  const items = h.items.map((x) => `<span class="hitem" title="${x.w == null ? "" : "ETF 안 비중 " + num(x.w, 1) + "%"}">${esc(x.name)}${h.ovs ? (x.chg != null ? `<span class="hchg">(${pct(x.chg, 2)})</span>` : x.w != null ? `<span class="hchg">(${num(x.w, 1)}%)</span>` : "") : `<span class="hchg">(${pct(x.chg, 2)})</span>`}</span>`).join("");
   const noW = h.ovs && !h.items.some((x) => x.w != null);
-  const head = noW ? `주요 구성종목 ${h.items.length}개 · 보유 주식 수 순 (해외 주식은 비중 자료가 공개되지 않음)`
+  const usD = h.us_date ? h.us_date.slice(5).replace("-", "/") : "";
+  const hasKr = h.items.some((x) => x.kr);
+  const head = noW ? `주요 구성종목 ${h.items.length}개 · 보유 주식 수 순 (해외 주식은 비중 자료 비공개)${usD ? ` · 괄호는 전일 미국장(${usD}) 등락률${hasKr ? ", 국내 주식은 당일" : ""}` : hasKr ? " · 괄호는 당일 등락률" : ""}`
     : `구성종목 · 비중 순${h.n > h.items.length ? ` 상위 ${h.items.length} / 전체 ${h.n}종목` : ` ${h.n}종목`} · ${h.ovs ? "괄호는 ETF 안 비중" : "당일 등락률"}`;
   return `<div class="stat hold"><span class="muted">${head}</span><div class="hlist">${items}</div></div>`;
 }

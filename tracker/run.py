@@ -168,6 +168,10 @@ def collect_kr(cfg, mk, uni, errors, warnings=None):
         elif "주식" in (u.get("nh_category") or ""):
             warnings.append(f"구성종목 자료 없음: {u['code']} {u['name']}")
     write_json(ovs_file, ovs_hold)
+    try:
+        altsrc.refresh_ovs_quotes(HISTORY)   # 해외 구성종목 전일 미국장 등락률
+    except Exception as e:  # noqa: BLE001
+        warnings.append(f"해외 구성종목 등락률 수집 실패: {e}")
     pdf = pd.concat(pdf_rows, ignore_index=True) if pdf_rows else pd.DataFrame()
     if not pdf.empty:
         pdf.insert(0, "date", latest)
@@ -423,10 +427,19 @@ def analyze_kr(cfg, mk, uni, prices, pdf, stocks, flows, glob_prev):
                 for t, w in g.head(10).items()]}
 
     # 해외 ETF: 수집해 둔 종목명·비중 (당일 등락률 없음)
+    rev = {n: t for t, n in names.items()}
+    kchg = {}
+    if not stocks.empty and "chg" in stocks:
+        lastk = stocks[stocks["date"] == stocks["date"].max()]
+        kchg = lastk.set_index("ticker")["chg"].to_dict()
     for code, v in (read_json(HISTORY / "ovs_holdings.json") or {}).items():
         if code not in hold and v.get("items"):
+            def _kc(n):   # 해외 ETF 안의 국내 주식은 당일 등락률
+                t = rev.get(n)
+                return round(float(kchg[t]), 2) if t in kchg and pd.notna(kchg[t]) else None
             hold[code] = {"n": v.get("n", len(v["items"])), "ovs": True, "date": v.get("date"), "src": v.get("src"),
-                          "items": [{"t": "", "name": x["name"], "w": x["w"], "chg": None} for x in v["items"]]}
+                          "items": [{"t": rev.get(x["name"], ""), "name": x["name"], "w": x["w"], "chg": _kc(x["name"]),
+                                     "kr": x["name"] in rev} for x in v["items"]]}
 
     bench_dom = etf_close[mk["benchmarks"]["domestic"]]
     bench_ovs = etf_close[mk["benchmarks"]["overseas"]]
@@ -798,6 +811,10 @@ def main(mode: str) -> int:
             g = globalmkt.collect(mk, cfg, errors, warnings)
             g["updated"] = now_kst()
             write_json(GL_FILE, g)
+            try:
+                altsrc.refresh_ovs_quotes(HISTORY)   # 미국장 마감 뒤 해외 구성종목 등락률 갱신
+            except Exception as e:  # noqa: BLE001
+                warnings.append(f"해외 구성종목 등락률 수집 실패: {e}")
         except Exception as e:  # noqa: BLE001
             log.exception("글로벌 수집 실패")
             errors.append(f"글로벌 수집 실패: {e}")

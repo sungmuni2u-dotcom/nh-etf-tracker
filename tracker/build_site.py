@@ -105,6 +105,19 @@ def build() -> dict:
 
     # 결론 ③: 진입 신호 ETF (테마 전제조건 충족)
     etfs = kr.get("etfs", [])
+    # 해외 ETF 구성종목: 전일 미국장 등락률 (글로벌 갱신 때마다 새로 받음)
+    usq = (_read(HISTORY / "ovs_quotes.json") or {}).get("by_name", {})
+    for e in etfs:
+        h = e.get("holdings") or {}
+        if not h.get("ovs"):
+            continue
+        ds = set()
+        for it in h.get("items", []):
+            q = usq.get(it.get("name"))
+            if q and not it.get("kr"):
+                it["chg"], it["us"] = q["chg"], True
+                ds.add(q["date"])
+        h["us_date"] = max(ds) if ds else None
     for e in etfs:
         only_broad = all(t in ("시장대표지수", "국내 지수", "대형주·그룹주", "해외 지수", "기타") for t in e["themes"])
         e["theme_ok"] = (e.get("theme_status") in EARLY) or (only_broad and regime["label"] == "공격")
