@@ -64,7 +64,7 @@ const TR_CLS = { "상승 추세": "tr-upk", "추세확인": "tr-cf", "추세회�
 const TR_TIP = { "상승 추세": "추세전환(추세선 시작 고점 돌파) 뒤 저점을 지키는 중", "추세확인": "하락 추세선을 넘은 뒤 눌림이 직전 저점 위에서 멈춤 — 추세선 시작 고점을 넘으면 추세전환", "추세회복": "종가가 하락 추세선 위로 올라섬 — 아직 저점 확인 전", "하락 추세": "고점·저점이 낮아지는 중, 하락 추세선 아래", "고점권": "의미 있는 하락 파동이 없음 — 고점 근처에서 움직이는 중" };
 const trendKey = (t) => (t ? t.stage : null);
 const trendBadge = (t) => !t ? '<span class="badge">–</span>' : `<span class="badge ${TR_CLS[t.stage] || ""}" title="${esc(TR_TIP[t.stage] || "")}">${esc(t.stage)}</span>${t.note ? `<span class="tr-note">${esc(t.note)}</span>` : ""}`;
-const trendLast = (t) => (t && t.last_up ? `<div class="tr-last"><span class="badge tr-up">추세전환</span> <span class="muted">${esc(t.last_up.date.slice(2).replace(/-/g, "."))}</span></div>` : "");
+const trendLast = (t) => (t && t.last_up && t.state === "up" ? `<div class="tr-last"><span class="badge tr-up">추세전환</span> <span class="muted">${esc(t.last_up.date.slice(2).replace(/-/g, "."))}</span></div>` : "");
 const trendCell = (t) => trendBadge(t) + trendLast(t);
 const phaseBadge = (p) => (p ? `<span class="badge ${PHASE_CLS[p] || ""}" title="${esc(PHASE_TIP[p] || "")}">${esc(p)}</span>` : '<span class="badge" title="상장 1년 미만이라 250일 고점이 없음">1년 미만</span>');
 const gapChgTxt = (v) => (v === null || v === undefined ? "–" : `${v > 0 ? "+" : ""}${num(v, 1)}%p`);
