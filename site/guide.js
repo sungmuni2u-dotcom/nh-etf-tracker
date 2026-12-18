@@ -321,7 +321,7 @@ ${G.tip("ETF는 여러 종목을 묶은 상품이라 개별 종목보다 '팔 �
 ${G.sec("trend", "wave", "상승추세전환 — 추세회복 → 추세확인 → 추세전환")}
 <p>하락 추세가 상승 추세로 바뀌는 과정을 다섯 단계로 봅니다. 모두 <b>종가 기준</b>이고 장중 터치는 세지 않습니다. 의미 있는 하락 파동은 ETF별 꼭지 인정 폭(20일 변동성 × ${D.settings.signal.trend_vol_mult ?? 1.2}, ${D.settings.signal.trend_th_min ?? 5}~${D.settings.signal.trend_th_max ?? 12}%)의 ${D.settings.signal.trend_min_drop ?? 1.5}배 이상 떨어진 경우입니다.</p>
 <div class="tbl"><table class="gwrap"><thead><tr><th>단계</th><th>조건</th><th>표시</th></tr></thead><tbody>
-<tr><td>–</td><td>의미 있는 하락 파동이 없음 (고점 근처)</td><td><span class="badge">고점권</span></td></tr>
+<tr><td>–</td><td>의미 있는 하락 파동이 없음 (고점 근처)</td><td><span class="badge tr-hi">고점권</span></td></tr>
 <tr><td>①</td><td>하락 파동이 나오고 고점·저점이 모두 낮아짐</td><td><span class="badge tr-dnk">하락 추세</span></td></tr>
 <tr><td>②</td><td>가장 최근 고점에서 하락 추세선을 긋기 — 그 사이 고점들이 모두 선 아래에 오는 선</td><td>차트 파란 선</td></tr>
 <tr><td>③</td><td>종가가 하락 추세선 위로 올라섬</td><td><span class="badge tr-rc">추세회복</span></td></tr>

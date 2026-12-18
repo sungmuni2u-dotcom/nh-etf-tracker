@@ -60,7 +60,7 @@ const sigBadges = (e) => (e.signals || []).map((x) => `<span class="badge ${x.st
 const PHASE_CLS = { "신고가권": "b-up-s", "수렴": "b-event", "반등": "b-in", "횡보": "", "하락": "b-down" };
 const PHASE_TIP = { "신고가권": "최근 20거래일 안에 250일 신고가", "수렴": "오래 횡보하며 250일 고점이 내려와 괴리가 줄어드는 구간", "반등": "괴리는 줄었지만 횡보(바닥 다지기) 기간이 짧음", "횡보": "괴리 변화가 작음", "하락": "250일 고점과의 괴리가 커지는 중" };
 // 상승추세전환: 하락 추세 → 추세회복 → 추세확인 → 추세전환(상승 추세). 상승 추세 안의 하락은 눌림(조정)
-const TR_CLS = { "상승 추세": "tr-upk", "추세확인": "tr-cf", "추세회복": "tr-rc", "하락 추세": "tr-dnk", "고점권": "" };
+const TR_CLS = { "상승 추세": "tr-upk", "추세확인": "tr-cf", "추세회복": "tr-rc", "하락 추세": "tr-dnk", "고점권": "tr-hi" };
 const TR_TIP = { "상승 추세": "추세전환(추세선 시작 고점 돌파) 뒤 저점을 지키는 중", "추세확인": "하락 추세선을 넘은 뒤 눌림이 직전 저점 위에서 멈춤 — 추세선 시작 고점을 넘으면 추세전환", "추세회복": "종가가 하락 추세선 위로 올라섬 — 아직 저점 확인 전", "하락 추세": "고점·저점이 낮아지는 중, 하락 추세선 아래", "고점권": "의미 있는 하락 파동이 없음 — 고점 근처에서 움직이는 중" };
 const trendKey = (t) => (t ? t.stage : null);
 const trendBadge = (t) => !t ? '<span class="badge">–</span>' : `<span class="badge ${TR_CLS[t.stage] || ""}" title="${esc(TR_TIP[t.stage] || "")}">${esc(t.stage)}</span>${t.note ? `<span class="tr-note">${esc(t.note)}</span>` : ""}`;
