@@ -285,27 +285,11 @@ function themesPage() {
   const inR = (t) => thRegion === "전체" || (thRegion === "해외") === themeIsOv(t.theme);
   const tools = `<span class="filters th-rg">${["전체", "국내", "해외"].map((r) => `<button data-thr="${r}" class="${r === thRegion ? "on" : ""}">${r}</button>`).join("")}</span>`;
   const TH = (D.themes || []).filter((t) => !t.broad && inR(t)), BR = (D.themes || []).filter((t) => t.broad);
-  $app.innerHTML = pageHead("테마 자금흐름", "어느 테마에 돈이 꾸준히 들어오는지") + (BR.length ? themeTable(BR, "국내·해외 지수형", "코스피(KODEX 200)·코스닥(KODEX 코스닥150) · 미국 S&P500·나스닥100(TIGER) · 테마 순위와 개별 ETF 판정에는 넣지 않음", true) : "") + themeTable(TH, "전체 테마", "", false, tools) + trendDist(inR)
+  $app.innerHTML = pageHead("테마 자금흐름", "어느 테마에 돈이 꾸준히 들어오는지") + (BR.length ? themeTable(BR, "국내·해외 지수형", "코스피(KODEX 200)·코스닥(KODEX 코스닥150) · 미국 S&P500·나스닥100(TIGER) · 테마 순위와 개별 ETF 판정에는 넣지 않음", true) : "") + themeTable(TH, "전체 테마", "", false, tools)
     + (() => { const cs = (D.themes || []).filter((t) => t.top_stocks && t.top_stocks.length && inR(t)); return [...cs.filter((t) => !themeIsOv(t.theme)), ...cs.filter((t) => themeIsOv(t.theme))]; })().map((t) =>
     `<section class="card clickable" data-href="#theme/${encodeURIComponent(t.theme)}"><h3>${esc(t.theme)} ${statusBadge(t.status)} <span class="muted">ETF 보기 ›</span></h3><span class="muted">주요 구성종목: ${t.top_stocks.map((s) => esc(s.name)).join(", ")}</span>
      <span class="muted">관련 ETF: ${themeEtfs(t.theme).map((e) => esc(e.name)).join(", ")}</span></section>`).join("");
   $app.querySelectorAll("[data-thr]").forEach((b) => b.addEventListener("click", (ev) => { ev.stopPropagation(); const y = scrollY; thRegion = b.dataset.thr; themesPage(); scrollTo(0, y); }));
-}
-
-// 테마별 추세(N파동) 분포: 테마 안 ETF가 상승 추세·하락 중 대기·하락 지속 중 어디에 몇 개
-function trendDist(inR) {
-  const K = ["상승 추세", "하락 중 대기", "하락 지속"], C = ["tr-s1", "tr-s3", "tr-s4"];
-  const ts = (D.themes || []).filter((t) => !t.broad && inR(t)).map((t) => {
-    const es = themeEtfs(t.theme).filter((e) => e.trend), n = K.map((k) => es.filter((e) => trendKey(e.trend) === k).length);
-    return { t, n, tot: es.length, sc: es.length ? (n[0] * 2 + n[1]) / es.length : 0 };
-  }).filter((x) => x.tot);
-  if (!ts.length) return "";
-  const ord = (a) => a.sort((p, q) => q.sc - p.sc);
-  const list = [...ord(ts.filter((x) => !themeIsOv(x.t.theme))), ...ord(ts.filter((x) => themeIsOv(x.t.theme)))];
-  const rows = list.map((x) => `<div class="trd-row clickable" data-href="#theme/${encodeURIComponent(x.t.theme)}"><span class="trd-n">${esc(x.t.theme)}</span><div class="trd-bar">${x.n.map((v, k) => (v ? `<i class="${C[k]}" style="flex:${v}" title="${K[k]} ${v}개">${v}</i>` : "")).join("")}</div></div>`).join("");
-  return `<section class="card"><div class="card-head"><h2>테마별 추세 분포 (N파동) ${help("trend/wave")} ${rgBtns("thr", thRegion)}</h2><span class="muted" style="font-size:13px">테마 안 ETF 수 · 위쪽 국내 · 아래쪽 해외</span></div>
-    <div class="trd">${rows}</div>
-    <div class="legend" style="margin-top:10px">${K.map((k, i) => `<span><i class="${C[i]}" style="width:12px;height:12px;border-radius:3px"></i>${k}</span>`).join("")}</div></section>`;
 }
 
 // ───────── 신호 ─────────
