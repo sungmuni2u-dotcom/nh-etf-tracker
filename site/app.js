@@ -340,7 +340,6 @@ function signalsPage() {
 function onePickCard() {
   const o = D.onepick || {}, c = (D.settings || {}).onepick || {}, sg = D.settings.signal;
   if (!o.asof || !c.ma) return "";
-  const s = o.stats || {}, ns = s.nostop || {}, ws = s.stop || {}, reg = (D.regime || {}).label;
   const sgn = (v) => (v === null || v === undefined ? "–" : `${v > 0 ? "+" : ""}${num(v, 1)}%`);
   const etfRow = (e, sub) => `<div class="kv clickable" data-href="#etf/${esc(e.code)}"><span style="min-width:0"><b>${esc(e.name)}</b><div class="muted">${sub}</div></span><span class="op-v">변동성 ${num(e.vol, 0)}%</span></div>`;
   const now = o.pick
@@ -349,22 +348,9 @@ function onePickCard() {
     : `<div class="op-res"><span class="badge">대기</span><b>오늘은 조건을 모두 통과한 ETF가 없습니다</b></div>
       <div class="muted op-sub">규칙상 사지 않고 기다리는 날입니다.${o.counts ? ` 조건별 통과 (전체 ${o.counts.total}개): 정배열 <b>${o.counts.arr}개</b> · ${c.ma[0]}일선 위 ${o.counts.up}개 · RSI ${c.rsi_max} 미만 ${o.counts.rsi}개 · 이격도 ${c.disp_max} 미만 ${o.counts.disp}개` : ""}</div>
       ${(o.near || []).length ? `<div class="muted op-sub">정배열이지만 조건 1개가 모자란 ETF (변동성 순 · 모자란 조건을 채우면 1순위 후보):</div>${o.near.map((e) => etfRow(e, `모자란 조건: ${esc(e.miss)}`)).join("")}` : ""}`;
-  const row = (lab, x) => (x && x.all ? `<tr><td>${lab}</td><td><b>${num(x.all.hit, 1)}%</b></td><td>${num(x.all.loss, 0)}%</td><td>${pct(x.all.mean, 1)}</td><td>${pct(x.all.worst, 0)}</td></tr>` : "");
-  const byReg = ["공격", "중립", "방어"].filter((g) => ns[g]).map((g) => (g === reg ? `<b>${g}에서 시작 ${num(ns[g].hit, 0)}% (지금 국면)</b>` : `${g}에서 시작 ${num(ns[g].hit, 0)}%`)).join(" · ");
   return `<section class="card"><div class="card-head"><h2>One Pick ${help("menus/onepick")}</h2><span class="muted" style="font-size:13px">${esc(o.asof)} 장마감 기준</span></div>
     <div class="muted">3개월 안에 +${c.target}%에 닿을 확률이 과거 자료에서 가장 높았던 규칙을 매일 그대로 적용한 결과입니다. 매수·매도 권유가 아닙니다.</div>
     ${now}
-    <h3 class="mk-sub">규칙</h3>
-    <ol class="gnum">
-      <li><b>조건</b> — 이평배열 정배열(${c.ma.join("일선 > ")}일선) · 종가가 ${c.ma[0]}일선 위 · RSI ${c.rsi_max} 미만 · 이격도${sg.disparity_ma} ${c.disp_max} 미만</li>
-      <li><b>고르기</b> — 조건을 통과한 ETF 중 최근 ${c.vol_days}일 변동성(가격이 움직인 폭) 1위 1종목 · 조건이 처음 맞은 다음 날 종가 기준</li>
-      <li><b>정리</b> — +${c.target}%에 닿으면, 못 닿으면 ${c.days}거래일(약 3개월) 뒤 · 손절 ${c.stop}%는 선택</li>
-    </ol>
-    <h3 class="mk-sub">과거 검증</h3>
-    <div class="muted">${esc(s.from || "")} ~ ${esc(s.to || "")} 사이 매일을 시작일로 3개월씩 ${num(s.windows, 0)}번 · 기간 안에 조건이 안 맞으면 사지 않은 것으로 계산</div>
-    <div class="tbl"><table><thead><tr><th>구분</th><th>+${c.target}% 도달</th><th>손실로 끝</th><th>평균</th><th>최악</th></tr></thead><tbody>${row("손절 없음", ns)}${row(`손절 ${c.stop}%`, ws)}</tbody></table></div>
-    ${byReg ? `<div class="muted op-sub">시장 국면별 +${c.target}% 도달 (손절 없음): ${byReg}</div>` : ""}
-    <div class="faint op-sub">자료 기간에 2025~26년 큰 상승장이 들어 있고 추적 ETF가 나중에 정해진 목록이라 실제보다 좋게 나왔을 수 있습니다. 50가지 규칙 중 가장 높았던 것을 고른 결과라 우연도 섞여 있습니다. 과거 확률은 앞으로를 보장하지 않습니다.</div>
   </section>`;
 }
 function backtestBlock() {
