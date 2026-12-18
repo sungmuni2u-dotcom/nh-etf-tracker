@@ -13,6 +13,7 @@ import logging
 import os
 
 from .brief import BANNED, MODEL, now, series_facts
+from . import brief
 from .config import HISTORY
 
 log = logging.getLogger(__name__)
@@ -106,7 +107,8 @@ def _macro(keys: list[str], cache: dict) -> list[dict]:
             cache[k] = series_facts(k)
         f = cache[k]
         if f:
-            out.append({x: f.get(x) for x in ("name", "last", "unit", "chg_5d", "chg_20d", "chg_60d", "chg_unit", "trend", "pos_1y")})
+            out.append({**{x: f.get(x) for x in ("name", "last", "unit", "chg_5d", "chg_20d", "chg_60d", "chg_unit", "trend")},
+                        "level_1y": brief.pos_words(f.get("pos_1y"))})   # '위치 23' 대신 쉬운 말
     return out
 
 

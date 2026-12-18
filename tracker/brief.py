@@ -140,10 +140,17 @@ def _fmt_chg(f, k):
     return f"{v:+.0f}bp" if f["chg_unit"] == "bp" else f"{v:+.1f}%"
 
 
+def pos_words(pos) -> str | None:
+    """1년 범위 안 위치(0=1년 최저 ~ 100=1년 최고)를 쉬운 말로. AI·규칙 문장 모두 숫자 대신 이 말을 쓴다."""
+    if pos is None:
+        return None
+    return ("1년 중 가장 낮은 수준 근처" if pos <= 10 else "1년 중 낮은 편" if pos <= 35 else "1년 중 중간쯤" if pos < 65
+            else "1년 중 높은 편" if pos < 90 else "1년 중 가장 높은 수준 근처")
+
+
 def _line(f: dict) -> str:
     """규칙 문장: 숫자는 표에 있으니 추세·위치·변동성을 말로."""
-    pos = f.get("pos_1y")
-    where = "1년 중 높은 쪽" if pos is not None and pos >= 80 else "1년 중 낮은 쪽" if pos is not None and pos <= 20 else "1년 범위의 중간"
+    where = pos_words(f.get("pos_1y")) or "1년 범위 정보 없음"
     vol = f.get("vol_ratio")
     vtxt = ", 최근 흔들림이 평소보다 큼" if vol and vol >= 1.3 else ", 최근 흔들림이 평소보다 작음" if vol and vol <= 0.7 else ""
     return f"{f['name']}: {f['trend']}(한 달 {_fmt_chg(f, 'chg_20d')}), {where}에 있음{vtxt}."
@@ -197,7 +204,8 @@ SYSTEM = """당신은 한국 직장인 퇴직연금 가입자를 위한 시장 �
 - 숫자는 입력에 있는 값만 씁니다. 새 숫자를 만들거나 반올림 외로 바꾸지 않습니다.
 - 뉴스 제목은 배경 설명으로만 쓰고, 출처가 제목뿐임을 감안해 단정하지 않습니다.
 - 문장은 짧고 평이하게. 전문 용어는 한 번 풀어 씁니다(예: 'VIX(변동성 지수)').
-- 입력 숫자 뜻: chg_5d/20d/60d/250d = 1주/1개월/3개월/1년 변화(금리는 bp), pos_1y = 1년 최저~최고 범위 안 위치(0~100),
+- '위치 23', '1.3배' 같은 계산용 숫자는 쓰지 않습니다. 1년 중 수준은 level_1y 의 말(예: '1년 중 낮은 편')로, 흔들림은 '평소보다 크게/작게 흔들림'처럼 말로 씁니다.
+- 입력 숫자 뜻: chg_5d/20d/60d/250d = 1주/1개월/3개월/1년 변화(금리는 bp), level_1y = 1년 최저~최고 사이 어디쯤인지(쉬운 말, 그대로 씀),
   vol_ratio = 최근 변동성 ÷ 1년 보통 수준, ma20/ma60/ma120 = 이동평균선 위(true)/아래(false), flows의 억 단위는 최근 20거래일 합계."""
 
 SCHEMA = {
@@ -238,6 +246,7 @@ def _compact(facts: dict) -> dict:
     f = json.loads(json.dumps(facts))
     for s in f["series"].values():
         s.pop("spark", None)
+        s["level_1y"] = pos_words(s.pop("pos_1y", None))   # '위치 23' 같은 숫자 대신 쉬운 말만 넘긴다
     return f
 
 
