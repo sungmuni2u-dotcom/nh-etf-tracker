@@ -193,29 +193,24 @@ function drawEtfChart(el, c, n) {
     if (es.some((e) => e.exit)) parts.push(arrow(cx, (P.y(Hi(i)) - 5).toFixed(1), -1, CH.down));
   });
   // N파동 추세: 고점·저점(꼭지)을 잇는 점선 + 추세 전환 지점 (종가 기준)
-  if (c.trend && (c.trend.piv || []).length) {
-    const cv = (j) => c.close[j];
-    const pv2 = c.trend.piv.filter(([j]) => j >= s && has(cv(j)));
-    if (pv2.length > 1) parts.push(`<polyline points="${pv2.map(([j]) => `${x(j - s).toFixed(1)},${P.y(cv(j)).toFixed(1)}`).join(" ")}" fill="none" stroke="#6B7684" stroke-width="1.3" stroke-dasharray="4 3" opacity=".85"/>`);
-    pv2.forEach(([j, t], k) => {
-      const ongoing = c.trend.ongoing && k === pv2.length - 1 && j === c.trend.piv[c.trend.piv.length - 1][0];
-      parts.push(`<circle cx="${x(j - s).toFixed(1)}" cy="${P.y(cv(j)).toFixed(1)}" r="3.2" fill="${ongoing ? "#fff" : t === "H" ? CH.up : CH.down}" stroke="${t === "H" ? CH.up : CH.down}" stroke-width="1.6"/>`);
+  // 상승추세전환: 추세전환·회복 실패·지금 추세선 (값은 차트 기간 기준 위치·가격)
+  if (c.trend && c.trend.now) {
+    const T0 = c.trend, X = (j) => x(j - s).toFixed(1), Yp = (v) => P.y(v).toFixed(1), cv = (j) => c.close[j];
+    const inR = (j) => j !== null && j !== undefined && j >= s && j < s + len && has(cv(j));
+    const seg = (L, col, dash) => { if (!L) return; let [a0, ya, b0, yb] = L; if (b0 < s) return; if (a0 < s) { ya = ya + (yb - ya) * (s - a0) / (b0 - a0); a0 = s; } parts.push(`<line x1="${X(a0)}" y1="${Yp(ya)}" x2="${X(b0)}" y2="${Yp(yb)}" stroke="${col}" stroke-width="1.8"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`); };
+    const lab = (j, txt, col, below) => { if (!inR(j)) return; parts.push(`<circle cx="${X(j)}" cy="${Yp(cv(j))}" r="3.6" fill="#fff" stroke="${col}" stroke-width="1.8"/><text x="${X(j)}" y="${(P.y(cv(j)) + (below ? 17 : -9)).toFixed(1)}" font-size="11" font-weight="700" fill="${col}" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">${txt}</text>`); };
+    (T0.fails || []).forEach((f) => { seg(f.line, "#ADB5BD", "6 4"); lab(f.brk, "회복→실패", "#868E96", true); });
+    (T0.ups || []).forEach((u) => {
+      seg(u.line, "#E8590C"); lab(u.p0, "고점", "#E8590C"); lab(u.brk, "추세회복", CH.upT, true); lab(u.conf, "추세확인", CH.downT, true);
+      if (inR(u.p0) || inR(u.at)) { const a0 = Math.max(u.p0, s); parts.push(`<line x1="${X(a0)}" x2="${X(u.at)}" y1="${Yp(cv(u.p0))}" y2="${Yp(cv(u.p0))}" stroke="${CH.upT}" stroke-width="1.3" stroke-dasharray="4 3"/>`); }
+      if (inR(u.at)) { const ex = x(u.at - s), ey = P.y(cv(u.at)); parts.push(`<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="4.5" fill="${CH.up}" stroke="#fff" stroke-width="1.5"/><rect x="${(ex - 29).toFixed(1)}" y="${(ey - 30).toFixed(1)}" width="58" height="18" rx="9" fill="${CH.up}"/><text x="${ex.toFixed(1)}" y="${(ey - 17).toFixed(1)}" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">추세전환</text>`); }
     });
-    const evs = (c.trend.ev || []).filter((e) => e.at >= s && e.type === "상승 전환");
-    evs.forEach((e, k) => {
-      const up = e.type === "상승 전환", col = up ? CH.up : CH.down, ex = x(e.at - s), ey = P.y(cv(e.at));
-      const [p1, p2, p3] = e.pts;
-      if (p2 !== null && p2 >= s) parts.push(`<line x1="${x(p2 - s).toFixed(1)}" x2="${ex.toFixed(1)}" y1="${P.y(cv(p2)).toFixed(1)}" y2="${P.y(cv(p2)).toFixed(1)}" stroke="${col}" stroke-width="1.2" stroke-dasharray="3 3"/>`);
-      if (k >= evs.length - 2) {   // 최근 두 번만 N자 지점 이름 (복잡해지지 않게)
-        const lab = (j, txt, below) => { if (j === null || j < s) return; parts.push(`<text x="${x(j - s).toFixed(1)}" y="${(P.y(cv(j)) + (below ? 16 : -9)).toFixed(1)}" font-size="11" font-weight="700" fill="${col}" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">${txt}</text>`); };
-        lab(p1, up ? "저점①" : "고점①", up);
-        lab(p2, up ? (p3 === null ? "직전 고점" : "반등 고점") : (p3 === null ? "직전 저점" : "눌림 저점"), !up);
-        lab(p3, up ? "저점②" : "고점②", up);
-      }
-      parts.push(`<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="4.5" fill="${col}" stroke="#fff" stroke-width="1.5"/>`);
-      const bw2 = 58, by = up ? ey + 10 : ey - 28;
-      parts.push(`<rect x="${(ex - bw2 / 2).toFixed(1)}" y="${by.toFixed(1)}" width="${bw2}" height="18" rx="9" fill="${col}"/><text x="${ex.toFixed(1)}" y="${(by + 13).toFixed(1)}" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">${e.type}</text>`);
-    });
+    const nw = T0.now;
+    if (nw.line) { seg(nw.line, "#3182F6"); lab(nw.p0, "고점", "#3182F6"); lab(nw.brk, "추세회복", CH.upT, true); lab(nw.conf, "추세확인", CH.downT, true); }
+    if (nw.ref !== undefined && nw.ref !== null) {
+      const a0 = Math.max(nw.ref, s); parts.push(`<line x1="${X(a0)}" x2="${X(s + len - 1)}" y1="${Yp(cv(nw.ref))}" y2="${Yp(cv(nw.ref))}" stroke="#3182F6" stroke-width="1.3" stroke-dasharray="5 3"/><text x="${X(s + len - 1)}" y="${(P.y(cv(nw.ref)) + 15).toFixed(1)}" font-size="11" font-weight="700" fill="#3182F6" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="3">상승 추세 바닥 (깨면 하락 추세)</text>`);
+      if (nw.cline) { seg(nw.cline, "#12B886"); lab(nw.mn, "눌림 저점", "#12B886", true); }
+    }
   }
 
   // 거래대금

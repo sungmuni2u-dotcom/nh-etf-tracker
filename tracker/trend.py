@@ -1,8 +1,15 @@
-"""N파동 추세 판정 (정보 표시용, 매수·매도 신호 아님).
+"""상승추세전환 판정 (정보 표시용, 매수·매도 신호 아님).
 
-하락 추세 → 상승 전환: ① 저점이 더 낮아지지 않음 → ② 반등 뒤 눌림이 직전 저점 위에서 멈춤(저점 높아짐) → ③ 반등 고점 종가 돌파
-상승 추세 → 하락 전환: ① 고점이 더 높아지지 않음 → ② 반락 뒤 반등이 직전 고점 아래에서 멈춤(고점 낮아짐) → ③ 눌림 저점 종가 이탈
-고점·저점(꼭지)은 종가가 직전 꼭지에서 일정 폭(변동성 비례, 하한·상한) 이상 되돌아올 때 확정한다.
+하락 추세 → 상승 전환 (사용자 기준):
+  ① 하락 추세: 의미 있는 하락 파동(꼭지 폭 × 1.5 이상)에서 고점·저점이 모두 낮아짐
+  ② 하락 추세선: 가장 최근 고점에서, 그 사이 고점들이 모두 선 아래에 오도록 긋는 선
+  ③ 추세회복: 종가가 하락 추세선 위로
+  ④ 추세확인: 회복 뒤 눌림이 직전 최저점을 깨지 않음 (N파동, 저점 높아짐)
+  ⑤ 추세전환: 추세선을 시작한 고점을 종가로 돌파 → 상승 추세
+  실패: 회복 뒤 최저점을 깨면 추세선을 다시 긋는다. 회복 뒤 큰 눌림이 새로 나오면 그 고점에서 새 추세선을 긋는다.
+상승 추세: 저점을 지키는 하락은 '눌림(조정)'. 지킬 저점 = 추세전환 직전 저점(이후 높아진 저점으로 올라감).
+  이 저점을 종가로 깨거나, 고점 뒤 '낮아진 고점 + 낮아진 저점'이 나오면 다시 하락 추세.
+상승 → 하락 쪽은 따로 '전환'으로 표시하지 않는다. 미래 자료는 쓰지 않는다(국소 고점·저점은 w일 뒤 확정).
 """
 from __future__ import annotations
 
@@ -51,119 +58,135 @@ def pivots(c: np.ndarray, th: float) -> tuple[list[tuple[int, str, int]], int, i
 
 
 def analyze(close: pd.Series, cfg: dict) -> dict | None:
-    """추세 상태 · 확정 판정 이력 · 꼭지. 위치는 close 의 정수 위치."""
-    s = close.dropna()
-    if len(s) < 120:
+    c = close.dropna().to_numpy(dtype=float)
+    idx = close.dropna().index
+    n = len(c)
+    if n < 60:
         return None
-    c = s.to_numpy(dtype=float)
     th = threshold(c, cfg)
-    piv, ext, d = pivots(c, th)
-    if len(piv) < 2:
-        return None
-    # 시작 추세: 첫 두 꼭지 방향 (고점 → 저점이면 하락 중)
-    state = "down" if piv[0][1] == "H" else "up"
-    ref = piv[0][0]          # 하락: 기준 저점① / 상승: 기준 고점①
-    events = []
-    k = 0
-    conf: list[tuple[int, str]] = []
-    for i in range(len(c)):
-        while k < len(piv) and piv[k][2] <= i:
-            conf.append(piv[k][:2]); k += 1
-        if not conf:
+    md = float(cfg.get("trend_min_drop", 1.5))
+    w = int(cfg.get("trend_w", 5))
+    piv, _, _ = pivots(c, th)
+    lmax = lambda j: c[j] == c[max(0, j - w):j + w + 1].max()
+    lmin = lambda j: c[j] == c[max(0, j - w):j + w + 1].min()
+    tan = lambda a, js: (lambda b: (a, b, (c[b] - c[a]) / (b - a)))(max(js, key=lambda j: (c[j] - c[a]) / (j - a))) if js else None
+    ev, st, anchor, up, ref, cur = [], [], 0, False, 0, {}
+    for i in range(n):
+        if not st:
+            if up:
+                pk = anchor + int(np.argmax(c[anchor:i + 1]))
+                cp = [(j, t) for j, t, k in piv if k <= i]
+                lb = [j for j, t in cp if t == "L" and j < pk]
+                if lb and c[lb[-1]] > c[ref]:
+                    ref = lb[-1]                      # 높아진 저점으로 바닥 올림
+                aft = [(j, t) for j, t in cp if j > pk]
+                pl = [j for j, t in aft if t == "L"]; ph = [j for j, t in aft if t == "H"]
+                if c[i] < c[ref] or (pl and ph and ph[-1] > pl[0] and c[i] < c[pl[0]]):
+                    st.append({"P0": pk, "brk": None}); up = False; ev.append({"type": "end", "i": i})
+                else:
+                    mn = pk + int(np.argmin(c[pk:i + 1])); cl = None; stg = "상승 추세"; note = None
+                    if c[mn] <= c[pk] * (1 - th):     # 눌림(조정)
+                        cl = tan(pk, [j for j in range(pk + w, i - w) if lmax(j)])
+                        rec = cl is not None and i > mn and c[i] > c[pk] + cl[2] * (i - pk)
+                        note = "눌림 후 재상승" if rec else "눌림(조정)"
+                    cur = {"stage": stg, "note": note, "ref": ref, "pk": pk, "mn": mn if cl else None, "cl": cl}
+                    continue
+            else:
+                q0 = anchor + int(np.argmax(c[anchor:i + 1]))
+                if c[i] <= c[q0] * (1 - md * th):
+                    st.append({"P0": q0, "brk": None})
+                else:
+                    cur = {"stage": "고점권", "note": None}
+                    continue
+        while len(st) > 1 and c[i] < c[st[-2]["L1"]]:   # 바깥 파동 최저점 이탈 → 안쪽 파동 실패
+            st.pop(); f = st[-1]
+            if f["brk"] is not None:
+                ev.append({"type": "fail", "i": i, "brk": f["brk"], "line": f["bline"]})
+            f["brk"] = None
+        F = st[-1]; P0 = F["P0"]
+        F["L1"] = L1 = P0 + 1 + int(np.argmin(c[P0 + 1:i + 1])) if i > P0 else P0
+        if F["brk"] is not None and L1 != F["bL1"]:      # 회복 뒤 최저점 갱신 → 실패
+            ev.append({"type": "fail", "i": i, "brk": F["brk"], "line": F["bline"]}); F["brk"] = None
+        hi = [j for j in range(P0 + w, min(L1, i - w)) if lmax(j)]
+        lo = [j for j in range(P0 + 1, min(L1, i - w)) if lmin(j)]
+        lh = [P0]
+        for j in hi:
+            if c[j] < c[lh[-1]]:
+                lh.append(j)
+        ll = []
+        for j in lo + [L1]:
+            if not ll or c[j] < c[ll[-1]]:
+                ll.append(j)
+        valid = c[L1] <= c[P0] * (1 - md * th) and len(lh) >= 2 and len(ll) >= 2
+        F["valid"] = F.get("valid") or valid
+        if c[i] > c[P0]:
+            if F["valid"] or len(st) > 1:                # ⑤ 추세선 시작 고점 돌파 = 추세전환
+                ev.append({"type": "up", "i": i, "P0": P0, "L1": L1, "brk": F["brk"], "conf": F.get("conf"), "line": F.get("bline") or F.get("line")})
+                ref = L1; st = []; anchor = i; up = True; cur = {"stage": "상승 추세", "note": None, "ref": ref, "pk": i}
+            else:                                        # 추세가 되기 전 회복 → 하락 파동 아님
+                st = []; anchor = P0; cur = {"stage": "고점권", "note": None}
             continue
-        if state == "down":
-            lows = [j for j, t in conf if t == "L" and j >= ref]
-            if lows:
-                l1 = min(lows, key=lambda j: c[j])                       # 이번 하락의 가장 낮은 저점
-                hs = [j for j, t in conf if t == "H" and j > l1]
-                l2s = [j for j, t in conf if t == "L" and j > l1 and c[j] > c[l1]]
-                ph = [j for j, t in conf if t == "H" and j < l1]                  # 하락 중 마지막 고점 (V자 반등 판정용)
-                done = False
-                if hs and l2s:
-                    l2 = l2s[-1]
-                    h = max((j for j in hs if j < l2), key=lambda j: c[j], default=None)   # 저점①과 저점② 사이 반등 고점
-                    if h is not None and c[i] > c[h]:
-                        events.append({"i": i, "type": "상승 전환", "p1": l1, "p2": h, "p3": l2})
-                        state, ref, done = "up", l2, True
-                if not done and ph and c[i] > c[ph[-1]]:                          # 눌림 없이 하락 중 마지막 고점을 넘음 (V자)
-                    events.append({"i": i, "type": "상승 전환", "p1": l1, "p2": ph[-1], "p3": None})
-                    state, ref = "up", l1
-        else:
-            highs = [j for j, t in conf if t == "H" and j >= ref]
-            if highs:
-                h1 = max(highs, key=lambda j: c[j])
-                ls = [j for j, t in conf if t == "L" and j > h1]
-                h2s = [j for j, t in conf if t == "H" and j > h1 and c[j] < c[h1]]
-                pl = [j for j, t in conf if t == "L" and j < h1]                  # 상승 중 마지막 저점 (역V자 판정용)
-                done = False
-                if ls and h2s:
-                    h2 = h2s[-1]
-                    lo = min((j for j in ls if j < h2), key=lambda j: c[j], default=None)
-                    if lo is not None and c[i] < c[lo]:
-                        events.append({"i": i, "type": "하락 전환", "p1": h1, "p2": lo, "p3": h2})
-                        state, ref, done = "down", h2, True
-                if not done and pl and c[i] < c[pl[-1]]:                          # 반등 없이 상승 중 마지막 저점을 깸 (역V자)
-                    events.append({"i": i, "type": "하락 전환", "p1": h1, "p2": pl[-1], "p3": None})
-                    state, ref = "down", h1
-    # 현재 단계
-    n = len(c) - 1
-    lows = [j for j, t, _ in piv if t == "L" and j >= ref]
-    highs = [j for j, t, _ in piv if t == "H" and j >= ref]
-    if state == "down":
-        cand = lows + ([ext] if d == -1 else [])
-        l1 = min(cand, key=lambda j: c[j]) if cand else ref
-        if d == -1 and ext == l1:
-            stage = "하락 지속"
-        elif d == -1:
-            stage = "대기②"                                      # 반등 뒤 눌림이 저점① 위
-        else:
-            stage = "대기②" if lows and lows[-1] != l1 and c[lows[-1]] > c[l1] else "대기①"
-    else:
-        cand = highs + ([ext] if d == 1 else [])
-        h1 = max(cand, key=lambda j: c[j]) if cand else ref
-        if d == 1 and ext == h1:
-            stage = "상승 지속"
-        elif d == 1:
-            stage = "대기②"
-        else:
-            stage = "대기②" if highs and highs[-1] != h1 and c[highs[-1]] < c[h1] else "대기①"
-    labels = {("down", "대기①"): "하락 멈춤", ("down", "대기②"): "저점 높아짐",
-              ("up", "대기①"): "상승 둔화", ("up", "대기②"): "고점 낮아짐"}
-    idx = s.index
-    last = events[-1] if events else None
-    ups = [e for e in events if e["type"] == "상승 전환"]   # 화면에는 하락 → 상승 전환만 표시
+        line = tan(P0, hi)
+        F["line"] = line
+        if F["brk"] is None:
+            if valid and line and i > L1 and c[i] > c[P0] + line[2] * (i - P0):
+                F["brk"], F["bL1"], F["bline"], F["conf"] = i, L1, line, None
+                cur = {"stage": "추세회복", "note": None, "frame": dict(F)}
+            else:
+                cur = {"stage": "하락 추세", "note": None if valid else "추세 형성 전", "frame": dict(F)}
+            continue
+        b = F["brk"]; q0 = b + int(np.argmax(c[b:i + 1]))
+        if q0 < i and c[i] <= c[q0] * (1 - md * th) and c[i] > c[L1]:   # 회복 뒤 새 큰 눌림 → 그 고점에서 새 추세선
+            st.append({"P0": q0, "brk": None, "L1": i})
+            cur = {"stage": "하락 추세", "note": "회복 뒤 재하락", "frame": dict(st[-1])}
+            continue
+        mins = [j for j in range(b + 1, i - w + 1) if lmin(j) and c[j] > c[L1]]
+        F["conf"] = mins[-1] if mins else None
+        cur = {"stage": "추세확인" if mins else "추세회복", "note": "저점 높아짐" if mins else None, "frame": dict(F)}
+    ups = [e for e in ev if e["type"] == "up"]
     lu = ups[-1] if ups else None
+    state = "up" if cur.get("stage") == "상승 추세" else "none" if cur.get("stage") == "고점권" else "down"
     return {
-        "state": state, "stage": stage, "note": labels.get((state, stage)),
-        "last": {"type": last["type"], "date": idx[last["i"]].strftime("%Y-%m-%d"), "days": n - last["i"]} if last else None,
+        "state": state, "stage": cur.get("stage"), "note": cur.get("note"),
         "last_up": {"date": idx[lu["i"]].strftime("%Y-%m-%d"), "days": n - lu["i"]} if lu else None,
         "th": round(th * 100, 1),
-        "_piv": [(j, t) for j, t, _ in piv] + ([(ext, "H" if d == 1 else "L")] if d else []),
-        "_events": events, "_index": idx, "_ongoing": bool(d),
+        "_c": c, "_ev": ev, "_cur": cur, "_index": idx,
     }
 
 
 def public(t: dict | None) -> dict | None:
-    """화면 목록용 요약 (꼭지·이력 제외)."""
+    """화면 목록용 요약."""
     if not t:
         return None
     return {k: v for k, v in t.items() if not k.startswith("_")}
 
 
 def chart(t: dict | None, index: pd.Index, off: int) -> dict | None:
-    """개별 차트용: 꼭지·전환 지점(차트 기간 안 위치)."""
+    """개별 차트용: 추세전환·실패·지금 추세선 (차트 기간 안 위치, 가격)."""
     if not t:
         return None
+    c, ti = t["_c"], t["_index"]
     pos = {d: i for i, d in enumerate(index)}
-    m = lambda j: pos.get(t["_index"][j], None)
-    piv = [[m(j) - off, tp] for j, tp in t["_piv"] if m(j) is not None and m(j) >= off]
-    ev = []
-    for e in t["_events"]:
-        p = [m(e[k]) if e[k] is not None else None for k in ("i", "p1", "p2", "p3")]
-        q = [x for x in p if x is not None]
-        if len(q) < 3 or min(q) < off:
-            continue
-        if e["type"] != "상승 전환":   # 하락 전환은 차트에 그리지 않음
-            continue
-        ev.append({"type": e["type"], "at": p[0] - off, "pts": [None if x is None else x - off for x in p[1:]]})
-    return {"piv": piv, "ev": ev, "ongoing": t["_ongoing"]}
+    m = lambda j: None if j is None else (pos.get(ti[j], None) if 0 <= j < len(ti) else None)
+    o = lambda j: None if m(j) is None else m(j) - off
+    def seg(line, end):
+        if not line or m(line[0]) is None or m(end) is None:
+            return None
+        a, _, sl = line
+        return [o(a), round(float(c[a]), 4), o(end), round(float(c[a] + sl * (end - a)), 4)]
+    ups, fails = [], []
+    for e in t["_ev"]:
+        if e["type"] == "up" and o(e["i"]) is not None and o(e["i"]) >= 0:
+            end = e["brk"] + 8 if e.get("brk") is not None else e["i"]
+            ups.append({"at": o(e["i"]), "p0": o(e["P0"]), "brk": o(e.get("brk")), "conf": o(e.get("conf")), "line": seg(e.get("line"), min(end, len(c) - 1))})
+        if e["type"] == "fail" and e.get("brk") is not None and o(e["brk"]) is not None and o(e["brk"]) >= 0:
+            fails.append({"brk": o(e["brk"]), "line": seg(e["line"], min(e["brk"] + 15, len(c) - 1))})
+    cu, last = t["_cur"], len(c) - 1
+    now = {"stage": cu.get("stage")}
+    f = cu.get("frame")
+    if f:
+        ln = f.get("bline") if f.get("brk") is not None else f.get("line")
+        now.update(p0=o(f["P0"]), brk=o(f.get("brk")), conf=o(f.get("conf")), line=seg(ln, last))
+    if cu.get("ref") is not None and t["state"] == "up":
+        now.update(ref=o(cu["ref"]), pk=o(cu.get("pk")), mn=o(cu.get("mn")), cline=seg(cu.get("cl"), last))
+    return {"ups": ups, "fails": fails, "now": now}

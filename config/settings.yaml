@@ -100,6 +100,8 @@ signal:
   trend_vol_mult: 1.2      # 꼭지 인정 폭 = 20일 변동성 × 이 배수
   trend_th_min: 5          # 꼭지 인정 폭 하한 (%)
   trend_th_max: 12         # 꼭지 인정 폭 상한 (%)
+  trend_min_drop: 1.5      # 하락 파동 = 꼭지 인정 폭 × 이 배수 이상 하락
+  trend_w: 5               # 국소 고점·저점 확정에 쓰는 앞뒤 일수
   trend_ma: 60
   trend_ma_days: 25
   high_trap_days: 10              # 차트: 첫 신고가 뒤 이 기간 안에 돌파 전 고점 -3% 아래로 밀리면 '돌파 실패' 표시

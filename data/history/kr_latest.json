@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-17",
- "updated": "2026-12-18 14:23",
+ "updated": "2026-12-18 15:01",
  "themes": [
   {
    "theme": "해외 사이버보안",
@@ -208744,18 +208744,10 @@
    },
    "ma_order": "정배열",
    "trend": {
-    "state": "up",
-    "stage": "상승 지속",
+    "state": "down",
+    "stage": "하락 추세",
     "note": null,
-    "last": {
-     "type": "상승 전환",
-     "date": "2026-11-18",
-     "days": 21
-    },
-    "last_up": {
-     "date": "2026-11-18",
-     "days": 21
-    },
+    "last_up": null,
     "th": 12.0
    },
    "verdict": "관찰",
@@ -208944,16 +208936,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-10-23",
-     "days": 39
-    },
+    "stage": "추세회복",
+    "note": null,
     "last_up": {
-     "date": "2026-08-12",
-     "days": 86
+     "date": "2023-07-25",
+     "days": 828
     },
     "th": 12.0
    },
@@ -209143,16 +209130,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-06-08",
-     "days": 132
-    },
+    "stage": "추세회복",
+    "note": null,
     "last_up": {
-     "date": "2026-01-22",
-     "days": 221
+     "date": "2026-01-28",
+     "days": 218
     },
     "th": 12.0
    },
@@ -209356,16 +209338,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기②",
-    "note": "저점 높아짐",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-07-08",
-     "days": 110
-    },
+    "stage": "하락 추세",
+    "note": null,
     "last_up": {
      "date": "2025-06-11",
-     "days": 373
+     "days": 374
     },
     "th": 12.0
    },
@@ -209555,16 +209532,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기②",
-    "note": "저점 높아짐",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-11-03",
-     "days": 32
-    },
+    "stage": "하락 추세",
+    "note": null,
     "last_up": {
-     "date": "2026-10-01",
-     "days": 53
+     "date": "2025-09-22",
+     "days": 302
     },
     "th": 12.0
    },
@@ -209757,16 +209729,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-11-20",
-     "days": 19
-    },
+    "stage": "하락 추세",
+    "note": null,
     "last_up": {
-     "date": "2026-08-27",
-     "days": 76
+     "date": "2025-06-09",
+     "days": 376
     },
     "th": 12.0
    },
@@ -209956,16 +209923,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "하락 지속",
+    "stage": "하락 추세",
     "note": null,
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-10-26",
-     "days": 38
-    },
     "last_up": {
-     "date": "2026-07-16",
-     "days": 104
+     "date": "2025-05-21",
+     "days": 387
     },
     "th": 12.0
    },
@@ -210155,16 +210117,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-06-08",
-     "days": 132
-    },
+    "stage": "추세회복",
+    "note": null,
     "last_up": {
-     "date": "2023-01-13",
-     "days": 957
+     "date": "2025-03-19",
+     "days": 429
     },
     "th": 12.0
    },
@@ -210354,16 +210311,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-06-08",
-     "days": 132
-    },
+    "stage": "하락 추세",
+    "note": null,
     "last_up": {
-     "date": "2025-07-15",
-     "days": 349
+     "date": "2025-11-03",
+     "days": 277
     },
     "th": 12.0
    },
@@ -210553,16 +210505,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-06-01",
-     "days": 136
-    },
+    "stage": "하락 추세",
+    "note": null,
     "last_up": {
-     "date": "2026-04-17",
-     "days": 164
+     "date": "2024-01-02",
+     "days": 722
     },
     "th": 12.0
    },
@@ -210751,17 +210698,12 @@
    },
    "ma_order": "혼조",
    "trend": {
-    "state": "up",
-    "stage": "상승 지속",
+    "state": "down",
+    "stage": "추세회복",
     "note": null,
-    "last": {
-     "type": "상승 전환",
-     "date": "2026-12-03",
-     "days": 10
-    },
     "last_up": {
-     "date": "2026-12-03",
-     "days": 10
+     "date": "2026-01-27",
+     "days": 219
     },
     "th": 12.0
    },
@@ -210950,17 +210892,12 @@
    },
    "ma_order": "혼조",
    "trend": {
-    "state": "up",
-    "stage": "대기①",
-    "note": "상승 둔화",
-    "last": {
-     "type": "상승 전환",
-     "date": "2026-12-03",
-     "days": 10
-    },
+    "state": "down",
+    "stage": "하락 추세",
+    "note": null,
     "last_up": {
-     "date": "2026-12-03",
-     "days": 10
+     "date": "2025-10-10",
+     "days": 293
     },
     "th": 12.0
    },
@@ -211153,16 +211090,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-10-12",
-     "days": 48
-    },
+    "stage": "추세회복",
+    "note": null,
     "last_up": {
-     "date": "2026-08-14",
-     "days": 84
+     "date": "2025-04-25",
+     "days": 402
     },
     "th": 12.0
    },
@@ -211352,16 +211284,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-11-20",
-     "days": 19
-    },
+    "stage": "하락 추세",
+    "note": null,
     "last_up": {
-     "date": "2026-08-07",
-     "days": 89
+     "date": "2026-02-20",
+     "days": 204
     },
     "th": 12.0
    },
@@ -211551,16 +211478,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-11-20",
-     "days": 19
-    },
+    "stage": "하락 추세",
+    "note": null,
     "last_up": {
-     "date": "2026-10-06",
-     "days": 51
+     "date": "2026-01-28",
+     "days": 218
     },
     "th": 12.0
    },
@@ -211749,17 +211671,12 @@
    },
    "ma_order": "혼조",
    "trend": {
-    "state": "up",
-    "stage": "대기①",
-    "note": "상승 둔화",
-    "last": {
-     "type": "상승 전환",
-     "date": "2026-12-03",
-     "days": 10
-    },
+    "state": "down",
+    "stage": "하락 추세",
+    "note": null,
     "last_up": {
-     "date": "2026-12-03",
-     "days": 10
+     "date": "2026-04-20",
+     "days": 164
     },
     "th": 12.0
    },
@@ -211949,16 +211866,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "up",
-    "stage": "대기②",
-    "note": "고점 낮아짐",
-    "last": {
-     "type": "상승 전환",
-     "date": "2026-04-17",
-     "days": 164
-    },
+    "stage": "상승 추세",
+    "note": "눌림 후 재상승",
     "last_up": {
-     "date": "2026-04-17",
-     "days": 164
+     "date": "2026-08-11",
+     "days": 88
     },
     "th": 12.0
    },
@@ -212152,13 +212064,8 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-06-23",
-     "days": 121
-    },
+    "stage": "추세회복",
+    "note": null,
     "last_up": null,
     "th": 12.0
    },
@@ -212348,16 +212255,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-07-08",
-     "days": 110
-    },
+    "stage": "하락 추세",
+    "note": null,
     "last_up": {
-     "date": "2026-04-14",
-     "days": 167
+     "date": "2026-04-21",
+     "days": 163
     },
     "th": 12.0
    },
@@ -212550,17 +212452,12 @@
    },
    "ma_order": "혼조",
    "trend": {
-    "state": "up",
-    "stage": "대기①",
-    "note": "상승 둔화",
-    "last": {
-     "type": "상승 전환",
-     "date": "2026-11-30",
-     "days": 13
-    },
+    "state": "down",
+    "stage": "추세회복",
+    "note": null,
     "last_up": {
-     "date": "2026-11-30",
-     "days": 13
+     "date": "2025-05-29",
+     "days": 381
     },
     "th": 12.0
    },
@@ -212750,16 +212647,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-10-12",
-     "days": 48
-    },
+    "stage": "추세회복",
+    "note": null,
     "last_up": {
-     "date": "2026-08-05",
-     "days": 91
+     "date": "2025-06-10",
+     "days": 375
     },
     "th": 12.0
    },
@@ -212949,16 +212841,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-11-03",
-     "days": 32
-    },
+    "stage": "추세회복",
+    "note": null,
     "last_up": {
-     "date": "2026-08-05",
-     "days": 91
+     "date": "2026-05-08",
+     "days": 152
     },
     "th": 12.0
    },
@@ -213148,16 +213035,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-06-23",
-     "days": 121
-    },
+    "stage": "추세회복",
+    "note": null,
     "last_up": {
-     "date": "2025-07-14",
-     "days": 350
+     "date": "2025-11-13",
+     "days": 269
     },
     "th": 12.0
    },
@@ -213347,17 +213229,9 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-11-03",
-     "days": 32
-    },
-    "last_up": {
-     "date": "2026-08-12",
-     "days": 86
-    },
+    "stage": "추세회복",
+    "note": null,
+    "last_up": null,
     "th": 12.0
    },
    "verdict": "관찰",
@@ -213546,16 +213420,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-05-07",
-     "days": 152
-    },
+    "stage": "하락 추세",
+    "note": null,
     "last_up": {
-     "date": "2026-03-26",
-     "days": 180
+     "date": "2025-07-10",
+     "days": 353
     },
     "th": 12.0
    },
@@ -213757,16 +213626,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-06-02",
-     "days": 135
-    },
+    "stage": "하락 추세",
+    "note": null,
     "last_up": {
-     "date": "2026-04-22",
-     "days": 161
+     "date": "2026-01-09",
+     "days": 231
     },
     "th": 12.0
    },
@@ -213959,15 +213823,10 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-06-23",
-     "days": 121
-    },
+    "stage": "하락 추세",
+    "note": null,
     "last_up": {
-     "date": "2024-01-31",
+     "date": "2024-02-01",
      "days": 700
     },
     "th": 10.4
@@ -214161,16 +214020,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-10-22",
-     "days": 40
-    },
+    "stage": "하락 추세",
+    "note": null,
     "last_up": {
-     "date": "2026-08-20",
-     "days": 81
+     "date": "2025-02-18",
+     "days": 449
     },
     "th": 12.0
    },
@@ -214361,16 +214215,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-10-15",
-     "days": 45
-    },
+    "stage": "하락 추세",
+    "note": null,
     "last_up": {
-     "date": "2026-08-04",
-     "days": 92
+     "date": "2025-06-23",
+     "days": 366
     },
     "th": 12.0
    },
@@ -214563,18 +214412,10 @@
    },
    "ma_order": "혼조",
    "trend": {
-    "state": "up",
-    "stage": "대기①",
-    "note": "상승 둔화",
-    "last": {
-     "type": "상승 전환",
-     "date": "2026-11-30",
-     "days": 13
-    },
-    "last_up": {
-     "date": "2026-11-30",
-     "days": 13
-    },
+    "state": "down",
+    "stage": "하락 추세",
+    "note": null,
+    "last_up": null,
     "th": 12.0
    },
    "verdict": "관찰",
@@ -214772,17 +214613,9 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-10-12",
-     "days": 48
-    },
-    "last_up": {
-     "date": "2026-08-14",
-     "days": 84
-    },
+    "stage": "추세회복",
+    "note": null,
+    "last_up": null,
     "th": 12.0
    },
    "verdict": "관찰",
@@ -214984,18 +214817,10 @@
    },
    "ma_order": "혼조",
    "trend": {
-    "state": "up",
-    "stage": "대기①",
-    "note": "상승 둔화",
-    "last": {
-     "type": "상승 전환",
-     "date": "2026-12-03",
-     "days": 10
-    },
-    "last_up": {
-     "date": "2026-12-03",
-     "days": 10
-    },
+    "state": "down",
+    "stage": "하락 추세",
+    "note": null,
+    "last_up": null,
     "th": 12.0
    },
    "verdict": "관찰",
@@ -215184,17 +215009,12 @@
    },
    "ma_order": "혼조",
    "trend": {
-    "state": "up",
-    "stage": "대기①",
-    "note": "상승 둔화",
-    "last": {
-     "type": "상승 전환",
-     "date": "2026-12-03",
-     "days": 10
-    },
+    "state": "down",
+    "stage": "추세회복",
+    "note": null,
     "last_up": {
-     "date": "2026-12-03",
-     "days": 10
+     "date": "2026-06-12",
+     "days": 129
     },
     "th": 12.0
    },
@@ -215388,16 +215208,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "하락 지속",
+    "stage": "하락 추세",
     "note": null,
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-10-23",
-     "days": 39
-    },
     "last_up": {
-     "date": "2026-07-15",
-     "days": 105
+     "date": "2025-05-14",
+     "days": 392
     },
     "th": 12.0
    },
@@ -215587,16 +215402,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-10-07",
-     "days": 50
-    },
+    "stage": "하락 추세",
+    "note": null,
     "last_up": {
-     "date": "2026-08-10",
-     "days": 88
+     "date": "2026-04-22",
+     "days": 162
     },
     "th": 12.0
    },
@@ -215789,13 +215599,8 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-06-26",
-     "days": 118
-    },
+    "stage": "하락 추세",
+    "note": null,
     "last_up": null,
     "th": 10.2
    },
@@ -215997,16 +215802,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-11-20",
-     "days": 19
-    },
+    "stage": "추세회복",
+    "note": null,
     "last_up": {
-     "date": "2026-08-05",
-     "days": 91
+     "date": "2025-05-23",
+     "days": 385
     },
     "th": 12.0
    },
@@ -216191,17 +215991,12 @@
    },
    "ma_order": "혼조",
    "trend": {
-    "state": "up",
-    "stage": "상승 지속",
-    "note": null,
-    "last": {
-     "type": "상승 전환",
-     "date": "2026-12-03",
-     "days": 10
-    },
+    "state": "down",
+    "stage": "추세확인",
+    "note": "저점 높아짐",
     "last_up": {
-     "date": "2026-12-03",
-     "days": 10
+     "date": "2025-12-08",
+     "days": 252
     },
     "th": 12.0
    },
@@ -216392,16 +216187,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-06-02",
-     "days": 135
-    },
+    "stage": "하락 추세",
+    "note": null,
     "last_up": {
-     "date": "2026-04-22",
-     "days": 161
+     "date": "2026-01-06",
+     "days": 234
     },
     "th": 12.0
    },
@@ -216591,17 +216381,9 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-03-04",
-     "days": 196
-    },
-    "last_up": {
-     "date": "2025-06-24",
-     "days": 364
-    },
+    "stage": "하락 추세",
+    "note": null,
+    "last_up": null,
     "th": 11.9
    },
    "verdict": "관찰",
@@ -216794,16 +216576,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "하락 지속",
+    "stage": "하락 추세",
     "note": null,
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-10-23",
-     "days": 39
-    },
     "last_up": {
-     "date": "2026-09-03",
-     "days": 71
+     "date": "2025-05-26",
+     "days": 384
     },
     "th": 11.6
    },
@@ -216993,16 +216770,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-10-07",
-     "days": 50
-    },
+    "stage": "하락 추세",
+    "note": null,
     "last_up": {
-     "date": "2026-08-10",
-     "days": 88
+     "date": "2026-04-23",
+     "days": 161
     },
     "th": 12.0
    },
@@ -217196,13 +216968,8 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기②",
-    "note": "저점 높아짐",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-05-29",
-     "days": 137
-    },
+    "stage": "추세회복",
+    "note": null,
     "last_up": null,
     "th": 12.0
    },
@@ -217395,13 +217162,8 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-06-24",
-     "days": 120
-    },
+    "stage": "하락 추세",
+    "note": null,
     "last_up": null,
     "th": 10.6
    },
@@ -217603,16 +217365,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-10-08",
-     "days": 49
-    },
+    "stage": "하락 추세",
+    "note": null,
     "last_up": {
-     "date": "2026-08-05",
-     "days": 91
+     "date": "2026-01-12",
+     "days": 230
     },
     "th": 12.0
    },
@@ -217798,16 +217555,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-10-13",
-     "days": 47
-    },
+    "stage": "추세확인",
+    "note": "저점 높아짐",
     "last_up": {
-     "date": "2026-08-04",
-     "days": 92
+     "date": "2026-06-01",
+     "days": 137
     },
     "th": 12.0
    },
@@ -217997,16 +217749,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-06-11",
-     "days": 129
-    },
+    "stage": "추세회복",
+    "note": null,
     "last_up": {
-     "date": "2023-04-11",
-     "days": 898
+     "date": "2024-02-02",
+     "days": 699
     },
     "th": 12.0
    },
@@ -218197,13 +217944,8 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "하락 지속",
+    "stage": "하락 추세",
     "note": null,
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-03-23",
-     "days": 183
-    },
     "last_up": null,
     "th": 10.7
    },
@@ -218409,16 +218151,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기②",
-    "note": "저점 높아짐",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-07-08",
-     "days": 110
-    },
+    "stage": "하락 추세",
+    "note": null,
     "last_up": {
      "date": "2025-05-26",
-     "days": 383
+     "days": 384
     },
     "th": 12.0
    },
@@ -218624,16 +218361,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-10-20",
-     "days": 42
-    },
+    "stage": "하락 추세",
+    "note": null,
     "last_up": {
-     "date": "2025-07-15",
-     "days": 349
+     "date": "2025-09-11",
+     "days": 309
     },
     "th": 12.0
    },
@@ -218839,16 +218571,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-10-15",
-     "days": 45
-    },
+    "stage": "하락 추세",
+    "note": null,
     "last_up": {
-     "date": "2026-04-21",
-     "days": 162
+     "date": "2026-05-22",
+     "days": 142
     },
     "th": 12.0
    },
@@ -219055,16 +218782,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-10-19",
-     "days": 43
-    },
+    "stage": "하락 추세",
+    "note": null,
     "last_up": {
      "date": "2025-08-11",
-     "days": 330
+     "days": 331
     },
     "th": 12.0
    },
@@ -219270,17 +218992,12 @@
    },
    "ma_order": "정배열",
    "trend": {
-    "state": "up",
-    "stage": "상승 지속",
+    "state": "none",
+    "stage": "고점권",
     "note": null,
-    "last": {
-     "type": "상승 전환",
-     "date": "2026-12-04",
-     "days": 9
-    },
     "last_up": {
-     "date": "2026-12-04",
-     "days": 9
+     "date": "2026-06-01",
+     "days": 137
     },
     "th": 12.0
    },
@@ -219487,16 +219204,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기②",
-    "note": "저점 높아짐",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-07-08",
-     "days": 110
-    },
+    "stage": "추세회복",
+    "note": null,
     "last_up": {
-     "date": "2026-01-16",
-     "days": 225
+     "date": "2026-02-10",
+     "days": 209
     },
     "th": 12.0
    },
@@ -219702,16 +219414,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "하락 지속",
+    "stage": "하락 추세",
     "note": null,
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-11-20",
-     "days": 19
-    },
     "last_up": {
-     "date": "2023-04-03",
-     "days": 904
+     "date": "2023-06-23",
+     "days": 850
     },
     "th": 5.0
    },
@@ -219917,16 +219624,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "하락 지속",
+    "stage": "하락 추세",
     "note": null,
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-09-14",
-     "days": 64
-    },
     "last_up": {
-     "date": "2023-05-12",
-     "days": 877
+     "date": "2023-07-03",
+     "days": 844
     },
     "th": 6.9
    },
@@ -220132,16 +219834,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-09-14",
-     "days": 64
-    },
+    "stage": "추세확인",
+    "note": "저점 높아짐",
     "last_up": {
-     "date": "2025-07-10",
-     "days": 352
+     "date": "2025-10-02",
+     "days": 294
     },
     "th": 9.1
    },
@@ -220344,17 +220041,9 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "대기①",
-    "note": "하락 멈춤",
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-06-16",
-     "days": 126
-    },
-    "last_up": {
-     "date": "2026-05-11",
-     "days": 150
-    },
+    "stage": "추세회복",
+    "note": null,
+    "last_up": null,
     "th": 12.0
    },
    "verdict": "관찰",
@@ -220559,16 +220248,11 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "하락 지속",
+    "stage": "하락 추세",
     "note": null,
-    "last": {
-     "type": "하락 전환",
-     "date": "2026-10-23",
-     "days": 39
-    },
     "last_up": {
-     "date": "2025-04-28",
-     "days": 400
+     "date": "2025-07-31",
+     "days": 338
     },
     "th": 7.6
    },

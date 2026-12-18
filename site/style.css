@@ -478,7 +478,8 @@ h3.mk-sub.up{color:var(--up)}h3.mk-sub.down{color:var(--down)}
 /* N파동 추세 판정 */
 .badge.tr-up{background:var(--up);color:#fff}.badge.tr-dn{background:var(--down);color:#fff}
 .badge.tr-upk{background:#FFE5E7;color:#D22030}.badge.tr-dnk{background:#E4EEFF;color:#1B64DA}
-.badge.tr-wait{background:#F2F4F6;color:#4E5968}.tr-note{display:block;margin-top:2px;font-size:12.5px;color:var(--sub);white-space:nowrap}
+.badge.tr-cf{background:#FFF0F1;color:#D22030;box-shadow:inset 0 0 0 1px #F7A1A8}.badge.tr-rc{background:#FFF4E6;color:#B35C00}
+.badge.tr-wait{background:#F2F4F6;color:#4E5968}.tr-note{display:block;margin-top:2px;font-size:12.5px;color:var(--sub);word-break:keep-all}
 .tr-last{margin-top:4px}.tr-last .muted{display:block;font-size:12.5px}.tr-last .badge{font-size:11.5px;padding:1px 7px}
 .tr-s1{background:var(--up)}.tr-s2{background:#F7A1A8}.tr-s3{background:#9DC0F7}.tr-s4{background:var(--down)}
 .trd{display:flex;flex-direction:column;gap:6px}.trd-row{display:flex;align-items:center;gap:12px;padding:3px 0}
