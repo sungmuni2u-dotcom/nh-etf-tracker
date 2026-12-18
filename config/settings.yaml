@@ -96,6 +96,10 @@ signal:
   base_min_days: 40        # 이만큼 이상 횡보했고 괴리가 커지지 않으면 수렴 (하락이 아닐 때)
   near_high_pct: 10        # 시장 신고가 비율에서 '근접'으로 세는 고점 대비 %
   high_quiet_days: 25
+  # N파동 추세 판정 (정보 표시용): 종가가 직전 고점·저점에서 이 폭 이상 되돌아오면 꼭지로 인정
+  trend_vol_mult: 1.2      # 꼭지 인정 폭 = 20일 변동성 × 이 배수
+  trend_th_min: 5          # 꼭지 인정 폭 하한 (%)
+  trend_th_max: 12         # 꼭지 인정 폭 상한 (%)
   trend_ma: 60
   trend_ma_days: 25
   high_trap_days: 10              # 차트: 첫 신고가 뒤 이 기간 안에 돌파 전 고점 -3% 아래로 밀리면 '돌파 실패' 표시

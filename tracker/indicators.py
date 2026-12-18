@@ -16,6 +16,8 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+from . import trend as trendmod
+
 ENTRY = {"macd": "① MACD 눌림 후 돌파", "disparity": "② 이격도 확산", "rsi_bull_div": "④ RSI 상승 다이버전스",
          "high_near": "⑤ 신고가 직전", "high_first": "⑥ 첫 250일 신고가"}
 EXIT = {"rsi_bear_div": "③ RSI 하락 다이버전스"}
@@ -519,6 +521,7 @@ def judge(ind: pd.DataFrame, cfg: dict) -> dict:
         **phase(ind, cfg),
         "aux": ref,
         "ma_order": "정배열" if all(last[f"ma{a}"] > last[f"ma{b}"] for a, b in zip(mp, mp[1:])) else "혼조",
+        "trend": trendmod.public(trendmod.analyze(ind["close"], cfg)),
         "verdict": verdict,
         "level": level,
         "reasons": reasons,

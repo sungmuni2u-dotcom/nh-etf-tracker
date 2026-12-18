@@ -15,7 +15,7 @@ from datetime import date, datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
 
-from . import altsrc, brief, build_site, fear_greed, theme_ai, globalmkt, indicators, krx, news, notify, store, themes
+from . import altsrc, brief, build_site, trend, fear_greed, theme_ai, globalmkt, indicators, krx, news, notify, store, themes
 from .config import HISTORY, SITE_DATA, markets, settings, universe
 
 log = logging.getLogger("tracker")
@@ -743,6 +743,7 @@ def write_etf_chart(u: dict, ind: pd.DataFrame, sc: dict, theme_ev: dict | None 
         "theme_events": _theme_events(u, tail, theme_ev or {}),
         "div_lines": [{**d, "pt": [i - off for i in d["pt"]], "price": [i - off for i in d["price"]], "at": d["at"] - off}
                       for d in indicators.swing_divergences(ind, sc) if min(d["price"][0], d["pt"][0]) >= off],
+        "trend": trend.chart(trend.analyze(ind["close"], sc), ind.index, off),
     }
     if flow is not None and len(flow):
         fl = flow.reindex(tail.index)

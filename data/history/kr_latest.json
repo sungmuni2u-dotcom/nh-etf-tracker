@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-17",
- "updated": "2026-12-18 01:07",
+ "updated": "2026-12-18 13:51",
  "themes": [
   {
    "theme": "해외 사이버보안",
@@ -208743,6 +208743,17 @@
     "value": false
    },
    "ma_order": "정배열",
+   "trend": {
+    "state": "up",
+    "stage": "상승 지속",
+    "note": null,
+    "last": {
+     "type": "상승 전환",
+     "date": "2026-11-18",
+     "days": 21
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -208927,6 +208938,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-10-23",
+     "days": 39
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -209111,6 +209133,17 @@
     "value": true
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-06-08",
+     "days": 132
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -209309,6 +209342,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기②",
+    "note": "저점 높아짐",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-07-08",
+     "days": 110
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -209493,6 +209537,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기②",
+    "note": "저점 높아짐",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-11-03",
+     "days": 32
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -209680,6 +209735,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-11-20",
+     "days": 19
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -209864,6 +209930,17 @@
     "value": true
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "하락 지속",
+    "note": null,
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-10-26",
+     "days": 38
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -210048,6 +210125,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-06-08",
+     "days": 132
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -210232,6 +210320,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-06-08",
+     "days": 132
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -210416,6 +210515,17 @@
     "value": true
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-06-01",
+     "days": 136
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -210600,6 +210710,17 @@
     "value": true
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "up",
+    "stage": "상승 지속",
+    "note": null,
+    "last": {
+     "type": "상승 전환",
+     "date": "2026-12-03",
+     "days": 10
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -210784,6 +210905,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "up",
+    "stage": "대기①",
+    "note": "상승 둔화",
+    "last": {
+     "type": "상승 전환",
+     "date": "2026-12-03",
+     "days": 10
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -210971,6 +211103,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-10-12",
+     "days": 48
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -211155,6 +211298,17 @@
     "value": true
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-11-20",
+     "days": 19
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -211339,6 +211493,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-11-20",
+     "days": 19
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -211523,6 +211688,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "up",
+    "stage": "대기①",
+    "note": "상승 둔화",
+    "last": {
+     "type": "상승 전환",
+     "date": "2026-12-03",
+     "days": 10
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -211707,6 +211883,17 @@
     "value": true
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "up",
+    "stage": "대기②",
+    "note": "고점 낮아짐",
+    "last": {
+     "type": "상승 전환",
+     "date": "2026-04-17",
+     "days": 164
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -211895,6 +212082,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-06-23",
+     "days": 121
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -212079,6 +212277,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-07-08",
+     "days": 110
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -212267,6 +212476,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "up",
+    "stage": "대기①",
+    "note": "상승 둔화",
+    "last": {
+     "type": "상승 전환",
+     "date": "2026-11-30",
+     "days": 13
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -212451,6 +212671,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-10-12",
+     "days": 48
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -212635,6 +212866,17 @@
     "value": true
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-11-03",
+     "days": 32
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -212819,6 +213061,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-06-23",
+     "days": 121
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -213003,6 +213256,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-11-03",
+     "days": 32
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -213187,6 +213451,17 @@
     "value": true
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-05-07",
+     "days": 152
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -213383,6 +213658,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-06-02",
+     "days": 135
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -213570,6 +213856,17 @@
     "value": true
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-06-23",
+     "days": 121
+    },
+    "th": 10.4
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -213757,6 +214054,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-10-22",
+     "days": 40
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -213942,6 +214250,17 @@
     "value": true
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-10-15",
+     "days": 45
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -214130,6 +214449,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "up",
+    "stage": "대기①",
+    "note": "상승 둔화",
+    "last": {
+     "type": "상승 전환",
+     "date": "2026-11-30",
+     "days": 13
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -214323,6 +214653,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-10-12",
+     "days": 48
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -214521,6 +214862,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "up",
+    "stage": "대기①",
+    "note": "상승 둔화",
+    "last": {
+     "type": "상승 전환",
+     "date": "2026-12-03",
+     "days": 10
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -214706,6 +215058,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "up",
+    "stage": "대기①",
+    "note": "상승 둔화",
+    "last": {
+     "type": "상승 전환",
+     "date": "2026-12-03",
+     "days": 10
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -214894,6 +215257,17 @@
     "value": true
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "하락 지속",
+    "note": null,
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-10-23",
+     "days": 39
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -215078,6 +215452,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-10-07",
+     "days": 50
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -215265,6 +215650,17 @@
     "value": true
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-06-26",
+     "days": 118
+    },
+    "th": 10.2
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -215461,6 +215857,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-11-20",
+     "days": 19
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -215641,6 +216048,17 @@
     "value": true
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "up",
+    "stage": "상승 지속",
+    "note": null,
+    "last": {
+     "type": "상승 전환",
+     "date": "2026-12-03",
+     "days": 10
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -215826,6 +216244,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-06-02",
+     "days": 135
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -216010,6 +216439,17 @@
     "value": true
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-03-04",
+     "days": 196
+    },
+    "th": 11.9
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -216198,6 +216638,17 @@
     "value": true
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "하락 지속",
+    "note": null,
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-10-23",
+     "days": 39
+    },
+    "th": 11.6
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -216382,6 +216833,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-10-07",
+     "days": 50
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -216570,6 +217032,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기②",
+    "note": "저점 높아짐",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-05-29",
+     "days": 137
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -216757,6 +217230,17 @@
     "value": true
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-06-24",
+     "days": 120
+    },
+    "th": 10.6
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -216953,6 +217437,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-10-08",
+     "days": 49
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -217133,6 +217628,17 @@
     "value": true
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-10-13",
+     "days": 47
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -217317,6 +217823,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-06-11",
+     "days": 129
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -217502,6 +218019,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "하락 지속",
+    "note": null,
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-03-23",
+     "days": 183
+    },
+    "th": 10.7
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -217702,6 +218230,17 @@
     "value": true
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기②",
+    "note": "저점 높아짐",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-07-08",
+     "days": 110
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -217902,6 +218441,17 @@
     "value": true
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-10-20",
+     "days": 42
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -218102,6 +218652,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-10-15",
+     "days": 45
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -218303,6 +218864,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-10-19",
+     "days": 43
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -218504,6 +219076,17 @@
     "value": false
    },
    "ma_order": "정배열",
+   "trend": {
+    "state": "up",
+    "stage": "상승 지속",
+    "note": null,
+    "last": {
+     "type": "상승 전환",
+     "date": "2026-12-04",
+     "days": 9
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -218705,6 +219288,17 @@
     "value": true
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기②",
+    "note": "저점 높아짐",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-07-08",
+     "days": 110
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -218905,6 +219499,17 @@
     "value": true
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "하락 지속",
+    "note": null,
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-11-20",
+     "days": 19
+    },
+    "th": 5.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -219105,6 +219710,17 @@
     "value": true
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "하락 지속",
+    "note": null,
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-09-14",
+     "days": 64
+    },
+    "th": 6.9
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -219305,6 +219921,17 @@
     "value": false
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-09-14",
+     "days": 64
+    },
+    "th": 9.1
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -219502,6 +220129,17 @@
     "value": true
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "대기①",
+    "note": "하락 멈춤",
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-06-16",
+     "days": 126
+    },
+    "th": 12.0
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -219702,6 +220340,17 @@
     "value": true
    },
    "ma_order": "혼조",
+   "trend": {
+    "state": "down",
+    "stage": "하락 지속",
+    "note": null,
+    "last": {
+     "type": "하락 전환",
+     "date": "2026-10-23",
+     "days": 39
+    },
+    "th": 7.6
+   },
    "verdict": "관찰",
    "level": 0,
    "reasons": []
@@ -227340,7 +227989,7 @@
   },
   "fear_greed": {
    "date": "2026-12-17",
-   "now": 37.3,
+   "now": 35.6,
    "zone": "공포",
    "cmp": {
     "1주 전": 51.0,
@@ -227401,9 +228050,9 @@
      "key": "fx",
      "name": "환율 압력",
      "desc": "원/달러 20일 변화 (오를수록 공포)",
-     "raw": 0.11,
-     "score": 52,
-     "zone": "중립"
+     "raw": 0.66,
+     "score": 40,
+     "zone": "공포"
     }
    ],
    "hist": {
@@ -228671,7 +229320,7 @@
      44.9,
      41.0,
      36.3,
-     37.3
+     35.6
     ],
     "kospi": [
      2724.62,
