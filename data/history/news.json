@@ -1,6 +1,15 @@
 {
  "themes": [
   {
+   "title": "외국인, 반도체 투톱 5.3조 팔았다…개인·기관은 삼성전자 매수",
+   "source": "뉴스투데이",
+   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBTaWp1eHhweWgzbWxHWTE5UHlMMlRfdGN1bG9ORExQVjYxcmN3VlptYnpLQ1diaVp0ODNLekR0OVZJdC16NDIyejB1NkhfM2RpTU1kc2JKQm95ZVEzUkE?oc=5",
+   "time": "2026-12-19 04:09",
+   "lang": "ko",
+   "theme": "반도체",
+   "kind": "국내"
+  },
+  {
    "title": "미 의회, 농지 태양광 보조금 금지 뒤집었다…'REAP' 60일 내 재개 의무화",
    "source": "유스연합",
    "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5OUlByYlZHVUxlY0JWOU9HVWdOR3U0VDVFTkFuUmtLQnQ1NE5kd2hKYzR0RlFxa25hSVFZUjVXR2R1WUcwazBtNGlId2gyUWV0bTlj?oc=5",
@@ -2130,7 +2139,7 @@
    "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBjZ2ZpWDZweUVGZEc0eEI2ZXFxTTBRUV81eUg0NEZzbWNvR3hXYWFJWU83YjEzRGFORm9GdXozcXRoWnUybFp5bUEzcExjcWNFWFHSAVNBVV95cUxPN0JRMnMxZVpaRTlKWGIxRGJjZGVuSkZkTVk3VVpjeHlxcFFyRmZVd013Zm9MbFJhdmxrclZJUlV3aEFKUEt5N0lXNUx5eGpEQVJ5OA?oc=5",
    "time": "2026-12-18 17:38",
    "lang": "ko",
-   "theme": "해외 바이오",
+   "theme": "바이오·헬스케어",
    "kind": "국내"
   },
   {
@@ -2139,7 +2148,7 @@
    "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBjZ2ZpWDZweUVGZEc0eEI2ZXFxTTBRUV81eUg0NEZzbWNvR3hXYWFJWU83YjEzRGFORm9GdXozcXRoWnUybFp5bUEzcExjcWNFWFHSAVNBVV95cUxPN0JRMnMxZVpaRTlKWGIxRGJjZGVuSkZkTVk3VVpjeHlxcFFyRmZVd013Zm9MbFJhdmxrclZJUlV3aEFKUEt5N0lXNUx5eGpEQVJ5OA?oc=5",
    "time": "2026-12-18 17:38",
    "lang": "ko",
-   "theme": "바이오·헬스케어",
+   "theme": "해외 바이오",
    "kind": "국내"
   },
   {
@@ -2206,21 +2215,21 @@
    "kind": "국내"
   },
   {
-   "title": "중고차 시장도 가성비 열풍...내년에도 경차·저가 강세 전망",
-   "source": "ER 이코노믹리뷰",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA2dDR0XzBrZm5abzJ3SHZOMUx4bzdmdjV2MUF1a2VkSVBhcmJGd0N6WTZHeHg5OWlZS0lCN1NJTkU3ZVRKS1BSMWRSU3ZielU0YmJxdTNlMG9oTGc1T3dJV3cxTEE0YjhmaHROaA?oc=5",
-   "time": "2026-12-18 17:31",
-   "lang": "ko",
-   "theme": "2차전지·전기차",
-   "kind": "국내"
-  },
-  {
    "title": "마이크론이 불붙인 메모리 '정점론'···변수는 HBM",
    "source": "현대경제신문",
    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE40Q2FkWC1ZRHRaZDNXNWpNM09PbXdvcUVZYWNPamYtaEt5S0Y2M0lsWGdQZi01MkJxU2RMUHptUFhsbUNaVy05d21qNk1EZ0NpaWUxNnUxbllvaEVpLWcyV2EtWVI3OXZY0gFrQVVfeXFMTzJvdHhNLWptUm5LUGUwS2hxYXZsZVhTT0NFQTliRm5EQUliX1hrSE1xMWlkU0hZdUhScG9EREU0ZEp3eUhWV2haUXBmMEN6WU5McnVvYTdxUURNYTgzeW42cDdRTDR0SWFseWM?oc=5",
    "time": "2026-12-18 17:31",
    "lang": "ko",
    "theme": "반도체",
+   "kind": "국내"
+  },
+  {
+   "title": "중고차 시장도 가성비 열풍...내년에도 경차·저가 강세 전망",
+   "source": "ER 이코노믹리뷰",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA2dDR0XzBrZm5abzJ3SHZOMUx4bzdmdjV2MUF1a2VkSVBhcmJGd0N6WTZHeHg5OWlZS0lCN1NJTkU3ZVRKS1BSMWRSU3ZielU0YmJxdTNlMG9oTGc1T3dJV3cxTEE0YjhmaHROaA?oc=5",
+   "time": "2026-12-18 17:31",
+   "lang": "ko",
+   "theme": "2차전지·전기차",
    "kind": "국내"
   },
   {
@@ -3229,6 +3238,15 @@
    "time": "2026-12-18 16:17",
    "lang": "ko",
    "theme": "건설·산업재",
+   "kind": "국내"
+  },
+  {
+   "title": "[마감 시황] 코스피, 마이크론 실적 경계에 '롤러코스터'…0.06% 내린 5,150.48",
+   "source": "데이터투자",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE0tc1hhNV9wVjF2NVpKWjRlYVBxMjlkMFhpeE1WVlcxZVhacFJlaHhWYWVzYW5HN1dhNjlUYktvbEVtYVdKRFhxUVItRXQwb3VkNTctc1RhNFZCWjh3ZGxkZ3VzZThzUmJsR3RaQUxBS1pPa2s?oc=5",
+   "time": "2026-12-18 16:17",
+   "lang": "ko",
+   "theme": "해외 AI·빅테크",
    "kind": "국내"
   },
   {
@@ -6463,21 +6481,21 @@
    "kind": "국내"
   },
   {
-   "title": "K치매약 기술수출 줄 잇는데…실질 수익 확보까진 ’첩첩산중’ By EBN",
-   "source": "Investing.com 한국어",
-   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9YeFpLVEpPaldJejVVamVCQ1BhbWFkeEJ3bi10a29kTUQ2UW16VkUxQnpGLVZhWlk2WmdZVktuMHhBWXgwczZWS3FQamVjdS1MR3RQT1lraWd6WGF5cElaTXI1TWNYOFpBajZGN3J3ZXg?oc=5",
-   "time": "2026-12-18 12:29",
-   "lang": "ko",
-   "theme": "바이오·헬스케어",
-   "kind": "국내"
-  },
-  {
    "title": "흔들리는 KGM 자생력···안방 뚫리면 현대차도 부담 커진다",
    "source": "뉴스프리존",
    "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9HeEl2cFRmN0VoZUtTRnVsekVEQjU2QW9wMmo0eVBKRTdERnVhVGtSWlRNZHI3SF96T2NwUlM1a2pudXY3REUzdnR6SDF2eDNCdGdLYzFsa0RFS2RyLXFoVU95RnloQ1NsNFJqSTZ6S1ZXdWfSAXdBVV95cUxOYmNVdUlXa0hzZHRBWlllQjYzTThaVFdWWWJkdG1NX2RXYkRVcFhPZ3FsU1lLWjhKbHZKY1d6TXBDVFljWDhRLWY1dGp1dkZBdzVaZEliTGdmbUVhV0tTbG1KMlRMV0dfRFVId2xoWGJ1TGlnWU1SVQ?oc=5",
    "time": "2026-12-18 12:29",
    "lang": "ko",
    "theme": "자동차",
+   "kind": "국내"
+  },
+  {
+   "title": "K치매약 기술수출 줄 잇는데…실질 수익 확보까진 ’첩첩산중’ By EBN",
+   "source": "Investing.com 한국어",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9YeFpLVEpPaldJejVVamVCQ1BhbWFkeEJ3bi10a29kTUQ2UW16VkUxQnpGLVZhWlk2WmdZVktuMHhBWXgwczZWS3FQamVjdS1MR3RQT1lraWd6WGF5cElaTXI1TWNYOFpBajZGN3J3ZXg?oc=5",
+   "time": "2026-12-18 12:29",
+   "lang": "ko",
+   "theme": "바이오·헬스케어",
    "kind": "국내"
   },
   {
@@ -8983,21 +9001,21 @@
    "kind": "국내"
   },
   {
-   "title": "[오늘의 금시세] 12월 18일 순금 한 돈 69만8000원…금값 하락, 백금·은 상승",
-   "source": "잡포스트",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1ZelFQc3VNVHpueG1PMXNXRy1JNEpkdDVuX3ZtUUh6RDNQekZ5Z2Iwc2o5Wng4NUZPVV9lb0IzekExeWk0VHVsR3lSZXRMd0R6ZGxidVNwS2tfVUhrUjVpZDRVUVFJUE5iYlotX1Fn0gFyQVVfeXFMUGcyU0k1aDYwX0JiSVdRUjlqZHFRQnNEa2R3WGh0bkdRQ25kYm9BVWY2UGhWd0pWck9jcWk2anJxdGZwOEZFaktucXpaTWZiaHpsSHRHUVZFVXpHS1VVRkxVMWxZaDcwQ2IxeVczSEJUM0lR?oc=5",
-   "time": "2026-12-18 10:31",
-   "lang": "ko",
-   "theme": "금",
-   "kind": "국내"
-  },
-  {
    "title": "트럼프 “반도체 산업 미국으로 돌아와”…한국·대만에 빼앗겼다 주장",
    "source": "주간시사매거진",
    "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBRUDRVelZIMTBVLXl3OExFOTlmN1JsQ2YxaVFHTTllVzBYTEJQdnhJSVlta2Q3YTllQ0JHUmZUT3RLUzBaVUR4MEZRZTlYZThQUGVyUkVGNFg2djZqUEljQ2RwV2xDUU1FSGJtM2FR?oc=5",
    "time": "2026-12-18 10:31",
    "lang": "ko",
    "theme": "자동차",
+   "kind": "국내"
+  },
+  {
+   "title": "[오늘의 금시세] 12월 18일 순금 한 돈 69만8000원…금값 하락, 백금·은 상승",
+   "source": "잡포스트",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1ZelFQc3VNVHpueG1PMXNXRy1JNEpkdDVuX3ZtUUh6RDNQekZ5Z2Iwc2o5Wng4NUZPVV9lb0IzekExeWk0VHVsR3lSZXRMd0R6ZGxidVNwS2tfVUhrUjVpZDRVUVFJUE5iYlotX1Fn0gFyQVVfeXFMUGcyU0k1aDYwX0JiSVdRUjlqZHFRQnNEa2R3WGh0bkdRQ25kYm9BVWY2UGhWd0pWck9jcWk2anJxdGZwOEZFaktucXpaTWZiaHpsSHRHUVZFVXpHS1VVRkxVMWxZaDcwQ2IxeVczSEJUM0lR?oc=5",
+   "time": "2026-12-18 10:31",
+   "lang": "ko",
+   "theme": "금",
    "kind": "국내"
   },
   {
@@ -9496,21 +9514,21 @@
    "kind": "국내"
   },
   {
-   "title": "美 반도체주 급등에도 코스피 약보합…삼성전자·SK하이닉스 혼조",
-   "source": "서울신문",
-   "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE82bWZDQjd3aGJyNzFKVkVrbzFuWUxRblRVZ1pwazR6ZTVPMFNRTF9lRS0xekNGRTFqX3JvRjZDbkFxWkQwQTA4ckd3VmpNRV9naVR5amVHUVBNZlNocWF0NzJiVUQzQ3pkaVJKRHFpS0E2TlM0bzhuNllB?oc=5",
-   "time": "2026-12-18 10:13",
-   "lang": "ko",
-   "theme": "반도체",
-   "kind": "국내"
-  },
-  {
    "title": "한화오션, 취소 조항 포함 액화천연가스 운반선 10척 사상 최대 수주 - 뉴스 및 통계",
    "source": "IndexBox",
    "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNem1sczZMUFRoaDJYOWtmQWgwcEg4QnlWaldHSWRFN0NjaW9mR2xrSnY2NnFscXhrOVdBQ1ZGajhpMUt3aE1INnh5UmxBeXMyX1VNaW8xZVk3SFZGVlNxU0pYQmE5TmdRWW5nU1JneW9MeE94N1NBd04zcHRkSnpBTWFuQVJPTjAtWmxjTmxRaWFSQjYtWER0eWpieTJ4YVJaSFE?oc=5",
    "time": "2026-12-18 10:13",
    "lang": "ko",
    "theme": "조선·해운",
+   "kind": "국내"
+  },
+  {
+   "title": "美 반도체주 급등에도 코스피 약보합…삼성전자·SK하이닉스 혼조",
+   "source": "서울신문",
+   "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE82bWZDQjd3aGJyNzFKVkVrbzFuWUxRblRVZ1pwazR6ZTVPMFNRTF9lRS0xekNGRTFqX3JvRjZDbkFxWkQwQTA4ckd3VmpNRV9naVR5amVHUVBNZlNocWF0NzJiVUQzQ3pkaVJKRHFpS0E2TlM0bzhuNllB?oc=5",
+   "time": "2026-12-18 10:13",
+   "lang": "ko",
+   "theme": "반도체",
    "kind": "국내"
   },
   {
@@ -9982,6 +10000,15 @@
    "kind": "국내"
   },
   {
+   "title": "[오늘 금시세] 금값 70만원 안팎 횡보…순금 한돈 가격은?",
+   "source": "키즈맘",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE90dm82TWhHRVR1S3JLTGc2RlJYR3NmZ01NTjRDQXk1YTVTUU9KejNQcHhoWmRmWGVocXBzZWUzdU9PaXlMUjZSbzJMYkZsbHBnMktnUV9UaC1menNocDEwOW03VFdQc1FQ?oc=5",
+   "time": "2026-12-18 10:00",
+   "lang": "ko",
+   "theme": "금",
+   "kind": "국내"
+  },
+  {
    "title": "\"한국판 GPS 뜬다\"…정부, 위성항법 신호 규격 푼다",
    "source": "뉴시스",
    "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1NeFlXQVFHb3VmdnpWOGxiY1hFQXZzNVEzTVRjUW1ZU0RrcnNZa2pjcW40UXZURUlNdUh1YWt2aTFJR1UwSUJ1ZEhuZU1QOUdNb2ZNd3JxTWtXeTZqUU1nZUs5M2dNRnpCRXNXZG4xTmduVVlEUzBMVNIBeEFVX3lxTE1NeFlXQVFHb3VmdnpWOGxiY1hFQXZzNVEzTVRjUW1ZU0RrcnNZa2pjcW40UXZURUlNdUh1YWt2aTFJR1UwSUJ1ZEhuZU1QOUdNb2ZNd3JxTWtXeTZqUU1nZUs5M2dNRnpCRXNXZG4xTmduVVlEUzBMVA?oc=5",
@@ -9997,15 +10024,6 @@
    "time": "2026-12-18 10:00",
    "lang": "ko",
    "theme": "해외 원자력",
-   "kind": "국내"
-  },
-  {
-   "title": "[오늘 금시세] 금값 70만원 안팎 횡보…순금 한돈 가격은?",
-   "source": "키즈맘",
-   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE90dm82TWhHRVR1S3JLTGc2RlJYR3NmZ01NTjRDQXk1YTVTUU9KejNQcHhoWmRmWGVocXBzZWUzdU9PaXlMUjZSbzJMYkZsbHBnMktnUV9UaC1menNocDEwOW03VFdQc1FQ?oc=5",
-   "time": "2026-12-18 10:00",
-   "lang": "ko",
-   "theme": "금",
    "kind": "국내"
   },
   {
@@ -11854,21 +11872,21 @@
    "kind": "국내"
   },
   {
-   "title": "[오늘의금시세] 12월 18일 오전 금값시세 69만6천원 유지…국제금값 보합",
-   "source": "톱스타뉴스",
-   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE8tUlJNRk16Qk5RV045aDIydGN6SnBYcHppcE1PTWlRV1FyZ3FDU0JlNUpXZ2tsSi1DN1RfZ1hoUERkWGN4S2xVT2VXRVNuVFV0MWwzQkE5OXdpcTBibUlDRk0ySktZWXg4WkVPWE5xWXNHUQ?oc=5",
-   "time": "2026-12-18 08:48",
-   "lang": "ko",
-   "theme": "금",
-   "kind": "국내"
-  },
-  {
    "title": "온코닉테라퓨틱스 '자큐보' 헬리코박터 제균 임상 3상 승인",
    "source": "메디칼타임즈",
    "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1zN294cG5IX1hCZlYxSTFfUlptMmlQc1dzYWVtZzVKakNVYlNDUk5mWXowamdnaXNORm4tN2xxSlVQbVpEd1djbEUwNHQ1QWE4d1Utcmx6ekxkNi1hYlFLTUtpTy05aFF3SXZGdF9vNjlaUQ?oc=5",
    "time": "2026-12-18 08:48",
    "lang": "ko",
    "theme": "바이오·헬스케어",
+   "kind": "국내"
+  },
+  {
+   "title": "[오늘의금시세] 12월 18일 오전 금값시세 69만6천원 유지…국제금값 보합",
+   "source": "톱스타뉴스",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE8tUlJNRk16Qk5RV045aDIydGN6SnBYcHppcE1PTWlRV1FyZ3FDU0JlNUpXZ2tsSi1DN1RfZ1hoUERkWGN4S2xVT2VXRVNuVFV0MWwzQkE5OXdpcTBibUlDRk0ySktZWXg4WkVPWE5xWXNHUQ?oc=5",
+   "time": "2026-12-18 08:48",
+   "lang": "ko",
+   "theme": "금",
    "kind": "국내"
   },
   {
@@ -12970,21 +12988,21 @@
    "kind": "국내"
   },
   {
-   "title": "\"내년 HBM 완판\"…마이크론, 역대급 실적에도 '급락' [지금이뉴스]",
-   "source": "YTN",
-   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE51Z2hKMWp1WkxSOUpBZHM2ZHhWZjhrYU01VWtlTi1BT0VKQlFTajc1Y3lMOHp4ZFVtSGhLLUd3UUYybTRmRzlQUS02eE9HU0VNTU5UNTY0UEF4ZmNxdm5Cc0dFSnRmTVJydjJtQ2VGdUpQQkplbnc?oc=5",
-   "time": "2026-12-18 07:50",
-   "lang": "ko",
-   "theme": "반도체",
-   "kind": "국내"
-  },
-  {
    "title": "'먹는' 안과질환 치료제, K-바이오 개발 경쟁",
    "source": "비즈워치",
    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE53NUxkc2owTjBNZkdXd1hjRjhDU2s2MzlyZjZfZ194MTlDbnoxLTBJbFQ0S3VwVldoOXFROGF0UFhhMFJ5bDJDQWxWTm9HbkVyYVFYVFpuNWNocEsxcEFTNkVyR3BVSjNVckZKMXNNVQ?oc=5",
    "time": "2026-12-18 07:50",
    "lang": "ko",
    "theme": "해외 바이오",
+   "kind": "국내"
+  },
+  {
+   "title": "\"내년 HBM 완판\"…마이크론, 역대급 실적에도 '급락' [지금이뉴스]",
+   "source": "YTN",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE51Z2hKMWp1WkxSOUpBZHM2ZHhWZjhrYU01VWtlTi1BT0VKQlFTajc1Y3lMOHp4ZFVtSGhLLUd3UUYybTRmRzlQUS02eE9HU0VNTU5UNTY0UEF4ZmNxdm5Cc0dFSnRmTVJydjJtQ2VGdUpQQkplbnc?oc=5",
+   "time": "2026-12-18 07:50",
+   "lang": "ko",
+   "theme": "반도체",
    "kind": "국내"
   },
   {
@@ -13170,7 +13188,7 @@
   {
    "title": "[12.18(금) 한국장 전망] 미·중 반도체 수출 완화 기대에 AI반도체 급등 주도",
    "source": "주달",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBId1Nza2JuVkplWkFKaGYxZkJCb1c5aDdnRE5mQ1VJQ2pfWkV2dmZaeWJsZG5Kc045b1NoUU9zd2tTcFJPTTZpb0pKT3VyT1RPcThISmNWczZacjJ6RF9GLUsyR3dIR3NhU21z?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5OMjBINm8xcGdOclJrV0Z2MlZfN2pvYUtQa3VCLXZoeXg1YXRHemhhMU52dFpJMGpGTnBOUGk1M25zbWk1WWQ5Q3lRQ3dGMlpUMnl1UGZ6dVpQVl8tdWo4LVE3bEhaOG1uSFJIVTlXTThBLXQ1Z2c?oc=5",
    "time": "2026-12-18 07:31",
    "lang": "ko",
    "theme": "해외 바이오",
@@ -102802,6 +102820,15 @@
    "lang": "en",
    "person": "트럼프",
    "title_ko": "트럼프의 무역 결렬이 어떻게 그보다 오래 지속될 것인지 보여주는 8개의 차트"
+  },
+  {
+   "title": "Elon Musk Says Saving for the Future Is ‘Pointless.’ I’ve Been Investing for 45 Years: Keep Saving",
+   "source": "Money Talks News",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOdklRQnlHWnIta2VwXzN6RWlzMm1jT2dac1FUaGhzcnFEV2NZV1IxcnE5STFnbXQzMGdmd0ZGV3ZWeDAyS3FWOFUtVUtWLXVxU3FQSjhnWWVlZVduaVNkbFZLOHdkRkw0OW43X3ZYbmhnWEs3Q2pUb21JTFZKU0htXy1TRzMwZC16RzlQN3N5X3JZOVpUdFViU2NiZl9ES3Rnc1o5TUdLaG1saUs5RmxQSWxzeklacDZJVDNiSGY2Yw?oc=5",
+   "time": "2026-12-19 03:59",
+   "lang": "en",
+   "person": "머스크",
+   "title_ko": "엘론 머스크는 미래를 위해 저축하는 것은 '무의미하다'고 말했다. 나는 45년 동안 투자해 왔다: 계속 저축하라"
   },
   {
    "title": "Nvidia Says It Had to Reinstate Jensen Huang Because No One Else Could Replace Him",
