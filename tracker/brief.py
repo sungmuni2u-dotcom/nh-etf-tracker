@@ -20,7 +20,7 @@ from .config import HISTORY, SITE_DATA
 log = logging.getLogger(__name__)
 KST = timezone(timedelta(hours=9))
 BRIEF_FILE = HISTORY / "brief.json"
-MODEL = "claude-opus-5-5"
+MODEL = "claude-sonnet-5-5"
 
 # 화면 카드 묶음: (키, 제목, 포함 시리즈)
 GROUPS = [
