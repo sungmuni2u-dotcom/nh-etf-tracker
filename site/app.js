@@ -338,19 +338,33 @@ function signalsPage() {
 // ───────── One Pick (기술적 신호 맨 위) ─────────
 // 3개월 안에 +20%에 닿을 확률이 과거 자료에서 가장 높았던 규칙을 매일 그대로 적용한 결과 (정보 제공 · 권유 아님, 12.19)
 function onePickCard() {
-  const o = D.onepick || {}, c = (D.settings || {}).onepick || {}, sg = D.settings.signal;
+  const o = D.onepick || {}, c = (D.settings || {}).onepick || {};
   if (!o.asof || !c.ma) return "";
   const sgn = (v) => (v === null || v === undefined ? "–" : `${v > 0 ? "+" : ""}${num(v, 1)}%`);
-  const etfRow = (e, sub) => `<div class="kv clickable" data-href="#etf/${esc(e.code)}"><span style="min-width:0"><b>${esc(e.name)}</b><div class="muted">${sub}</div></span><span class="op-v">변동성 ${num(e.vol, 0)}%</span></div>`;
-  const now = o.pick
-    ? `<div class="op-res"><span class="badge b-up-s">조건 통과 ${o.n_cands}개</span><span>규칙상 1순위 <b>${esc(o.pick.name)}</b></span></div>
-      ${(o.cands || []).map((e, i) => etfRow(e, [`${i + 1}순위`, `RSI ${e.rsi}`, `이격도 ${num(e.disp, 0)}`, `60일 ${sgn(e.ret60)}`].map((t) => `<span class="nw">${t}</span>`).join(" · "))).join("")}`
-    : `<div class="op-res"><span class="badge">대기</span><b>오늘은 조건을 모두 통과한 ETF가 없습니다</b></div>
-      <div class="muted op-sub">규칙상 사지 않고 기다리는 날입니다.${o.counts ? ` 조건별 통과 (전체 ${o.counts.total}개): 정배열 <b>${o.counts.arr}개</b> · ${c.ma[0]}일선 위 ${o.counts.up}개 · RSI ${c.rsi_max} 미만 ${o.counts.rsi}개 · 이격도 ${c.disp_max} 미만 ${o.counts.disp}개` : ""}</div>
-      ${(o.near || []).length ? `<div class="muted op-sub">정배열이지만 조건 1개가 모자란 ETF (변동성 순 · 모자란 조건을 채우면 1순위 후보):</div>${o.near.map((e) => etfRow(e, `모자란 조건: ${esc(e.miss)}`)).join("")}` : ""}`;
-  return `<section class="card"><div class="card-head"><h2>One Pick ${help("menus/onepick")}</h2><span class="muted" style="font-size:13px">${esc(o.asof)} 장마감 기준</span></div>
+  const conds = [["arr", "정배열", `${c.ma.join(">")}일선`], ["up", `${c.ma[0]}일선 위`, "종가 기준"], ["rsi", `RSI ${c.rsi_max} 미만`, "과열 아님"], ["disp", `이격도 ${c.disp_max} 미만`, "급등 아님"]];
+  const missKey = (m) => /이격도/.test(m) ? "disp" : /RSI/.test(m) ? "rsi" : /일선 아래/.test(m) ? "up" : "arr";
+  // 조건 4개 체크 표시 (✓ 통과 · ✕ 미달) : 색만이 아니라 기호로도 구분
+  const checks = (bad) => `<div class="op-chk">${conds.map(([k, t]) => `<span class="${k === bad ? "x" : "o"}">${k === bad ? "✕" : "✓"} ${t}</span>`).join("")}</div>`;
+  const etfCard = (e, top, bad, note) => `<div class="op-etf clickable${top ? " top" : ""}" data-href="#etf/${esc(e.code)}">
+      <div class="op-etf-h"><b>${esc(e.name)}</b>${top ? '<span class="badge b-up-s">1순위</span>' : ""}</div>
+      ${checks(bad)}
+      <div class="op-etf-n"><span>변동성 <b>${num(e.vol, 0)}%</b></span><span>RSI <b>${e.rsi ?? "–"}</b></span><span>이격도 <b>${e.disp == null ? "–" : num(e.disp, 0)}</b></span><span>60일 <b>${sgn(e.ret60)}</b></span></div>
+      ${note ? `<div class="op-miss">${note}</div>` : ""}</div>`;
+  const n = o.counts || {}, tot = n.total || 0;
+  const funnel = tot ? `<div class="op-fun">${conds.map(([k, t, d]) => { const v = n[k] || 0, w = Math.round((v / tot) * 100), lo = v === Math.min(...conds.map(([q]) => n[q] || 0));
+      return `<div class="op-f${lo ? " lo" : ""}"><div class="op-f-t">${t}<span>${d}</span></div><div class="op-f-n"><b>${v}</b> / ${tot}</div><div class="op-bar"><i style="width:${w}%"></i></div></div>`; }).join("")}
+      <div class="op-f all${o.n_cands ? " ok" : ""}"><div class="op-f-t">4개 모두 통과<span>후보</span></div><div class="op-f-n"><b>${o.n_cands || 0}</b> / ${tot}</div><div class="op-bar"><i style="width:${Math.round(((o.n_cands || 0) / tot) * 100)}%"></i></div></div></div>` : "";
+  const hero = o.pick
+    ? `<div class="op-hero pick"><div class="op-st">오늘의 One Pick</div><div class="op-name">${esc(o.pick.name)}</div><div class="op-desc">조건 4개를 모두 통과한 ${o.n_cands}개 중 변동성이 가장 큰 ETF · 목표 +${c.target}% · 손절 ${c.stop}% · 최장 3개월</div></div>`
+    : `<div class="op-hero wait"><div class="op-st">오늘은 대기</div><div class="op-name">조건을 모두 통과한 ETF가 없습니다</div><div class="op-desc">규칙상 사지 않고 기다리는 날입니다. 가장 걸리는 조건은 <b>정배열</b>(${n.arr ?? 0}개만 통과)입니다.</div></div>`;
+  const list = o.pick
+    ? `<h3 class="mk-sub">조건 통과 상위 ${Math.min(5, (o.cands || []).length)}개 <span class="muted">변동성 순</span></h3><div class="op-list">${(o.cands || []).map((e, i) => etfCard(e, i === 0, "", "")).join("")}</div>`
+    : (o.near || []).length ? `<h3 class="mk-sub">조건 1개만 모자란 ETF <span class="muted">변동성 순 · 채워지면 1순위 후보</span></h3><div class="op-list">${o.near.map((e) => etfCard(e, false, missKey(e.miss), `모자란 조건: ${esc(e.miss)}`)).join("")}</div>` : "";
+  return `<section class="card op-card"><div class="card-head"><h2>One Pick ${help("menus/onepick")}</h2><span class="muted" style="font-size:13px">${esc(o.asof)} 장마감 기준</span></div>
     <div class="muted">3개월 안에 +${c.target}%에 닿을 확률이 과거 자료에서 가장 높았던 규칙을 매일 그대로 적용한 결과입니다. 매수·매도 권유가 아닙니다.</div>
-    ${now}
+    ${hero}
+    <h3 class="mk-sub">조건별 통과 <span class="muted">전체 ${tot}개 중</span></h3>${funnel}
+    ${list}
   </section>`;
 }
 function backtestBlock() {
