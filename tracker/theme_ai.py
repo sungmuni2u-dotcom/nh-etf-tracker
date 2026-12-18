@@ -33,7 +33,6 @@ MACRO = {
     "화장품·뷰티": ["usdkrw", "kospi"],
     "여행·엔터": ["usdkrw", "kospi"],
     "바이오·헬스케어": ["us10y", "rut"],
-    "에너지·원자재": ["wti", "dxy"],
     "친환경·수소": ["us10y", "wti"],
     "고배당": ["kospi", "us10y", "t10y2y"],
     "건설·산업재": ["us10y", "usdkrw"],
@@ -197,15 +196,17 @@ def ai_call(items: list[dict]) -> dict | None:
     return None
 
 
-def _due(prev: dict, mode: str) -> bool:
+def _due(prev: dict, mode: str, kr_asof: str | None) -> bool:
+    """국내 갱신(kr/all) 때, 이전 해설이 쓴 국내 자료 날짜(kr_asof)가 지금과 다르면 새로 쓴다.
+    작성 시각의 날짜로 비교하면, 자정 넘어 늦게 돈 전날 자료 해설 때문에 그날 저녁 새 자료 해설을 건너뛰었음 (12.18)."""
     if mode not in ("kr", "all"):
         return False
-    return (prev.get("time") or "")[:10] != now().strftime("%Y-%m-%d") or not prev.get("themes")
+    return not prev.get("themes") or prev.get("kr_asof") != kr_asof
 
 
 def update(mode: str, latest: dict, warnings: list[str] | None = None) -> dict:
     prev = json.loads(FILE.read_text(encoding="utf-8")) if FILE.exists() else {}
-    if not _due(prev, mode) or not os.environ.get("ANTHROPIC_API_KEY"):
+    if not _due(prev, mode, latest.get("kr_asof")) or not os.environ.get("ANTHROPIC_API_KEY"):
         return prev
     items, titles = collect(latest)
     if not items:

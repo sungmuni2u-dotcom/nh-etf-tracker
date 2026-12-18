@@ -504,7 +504,7 @@ function marketPage() {
     <section class="card"><div class="card-head"><h2>기간별 테마 순위</h2><a href="#themes" class="muted">테마 자금흐름 ›</a></div>${themeRank() || empty("수집 전")}<span class="faint">테마 가격 = 테마 ETF 평균 · 테마 아래 = 시가총액 1위 대표 ETF(PC 화면) · 칸을 누르면 테마 상세. 순위는 지난 가격 변화이며 앞으로를 뜻하지 않습니다.</span></section>
   </div>
   <div class="mk-grid">
-    <section class="card"><div class="card-head"><h2>오늘의 주도·약세 구성종목</h2><span class="muted" style="font-size:13px">${esc(D.kr_asof || "")} 장마감</span></div>${leaders() || empty("수집 전")}<span class="faint">ETF 구성종목(비중 상위 10) 중 2개 이상 ETF에 들어 있는 종목의 당일 등락률. 테마 = 그 종목을 담은 ETF가 가장 많이 속한 테마.</span></section>
+    <section class="card"><div class="card-head"><h2>오늘의 주도·약세 구성종목</h2><span class="muted" style="font-size:13px">${esc(D.kr_asof || "")} 장마감</span></div>${leaders() || empty("수집 전")}<span class="faint">ETF 구성종목(비중 상위 10) 중 2개 이상 ETF에 들어 있는 국내 종목의 당일 등락률(해외 종목은 전일 미국장 기준이라 제외). 테마 = 그 종목을 담은 ETF가 가장 많이 속한 테마.</span></section>
     <section class="card"><div class="card-head"><h2>다가오는 주요 일정</h2><a href="#news" class="muted">전체 일정 ›</a></div><div class="list">${evRows(6) || empty("등록된 일정이 없습니다.")}</div><span class="faint">FOMC·CPI는 미국 시간 기준이라 한국에서는 다음날 새벽(밤)에 발표됩니다.</span></section>
   </div>
   ${highsCard()}
@@ -537,7 +537,7 @@ function flowGuide() {
 function usThemeTable(limit) {
   const all = (D.global || {}).us_themes || [];
   const rows = all.slice(0, limit || all.length).map((u) => `<tr><td><b>${esc(u.name)}</b><div class="muted">${u.symbols.map(esc).join(", ")}</div></td>
-    <td>${pct(u.excess_20d)}p</td><td>${num(u.value_ratio, 2)}배 · ${u.weeks_up}주</td><td>${u.streak_days}일</td><td>${esc(u.theme)}</td><td>${u.nh_etfs}개</td><td>${u.strong ? '<span class="badge b-in">강세</span>' : '<span class="badge">–</span>'}</td></tr>`).join("");
+    <td>${pct(u.excess_20d)}p</td><td>${num(u.value_ratio, 2)}배 · ${u.weeks_up}주</td><td>${u.streak_days}일</td><td>${u.theme ? esc(u.theme) : '<span class="faint">–</span>'}</td><td>${u.theme ? u.nh_etfs + "개" : '<span class="faint">–</span>'}</td><td>${u.strong ? '<span class="badge b-in">강세</span>' : '<span class="badge">–</span>'}</td></tr>`).join("");
   return `<section class="card"><div class="card-head"><h2>미국 테마 강도 → 국내 영향 ${help("menus/us")}</h2>${limit && all.length > limit ? `<a href="#global" class="muted">전체 ${all.length}개 보기 ›</a>` : ""}</div><span class="muted">미국 테마 ETF의 S&amp;P500 대비 4주 초과수익과 거래대금 추세. 미국에서 먼저 강해진 테마는 국내 선행 신호로 봅니다.</span>
   <div class="tbl"><table><thead><tr><th>미국 테마</th><th>4주 초과수익</th><th>거래대금 추세</th><th>연속</th><th>국내 영향 테마</th><th>관련 ETF</th><th>판정</th></tr></thead><tbody>${rows || `<tr><td colspan="7">${empty("글로벌 데이터 수집 전")}</td></tr>`}</tbody></table></div></section>`;
 }
@@ -660,7 +660,7 @@ function newsThemePage(name) {
     .filter(([, v]) => v !== undefined).map(([k, v]) => `${k} ${ox(v)}`).join(" · ") : "";
   const flow = `<section class="card" style="display:flex;flex-direction:column"><h2>다음 단계: 자금이 실제로 들어오나?</h2>
       ${t ? `<div class="kv"><span>테마 판정</span><span>${statusBadge(t.status)} 점수 ${t.score}</span></div><div class="kv"><span>기준 통과</span><span>${crit}</span></div>` : `<div class="kv"><span>테마 판정</span><span class="muted">판정 자료 없음</span></div>`}
-      <div class="kv"><span>이 테마 ETF</span><span>${etfs.length}개${sig.length ? ` · 진입 신호 ${sig.length}개` : ""}</span></div>
+      <div class="kv"><span>이 테마 ETF</span><span>${etfs.length}개${sig.length ? ` · 강세 전환 ${sig.length}개` : ""}</span></div>
       <div class="btns"><a class="btn" href="#theme/${e}">② 테마 자금흐름 보기 ›</a><a class="btn" href="#theme/${e}/etfs">③ ETF 기술적 신호 보기 ›</a></div></section>`;
   // 테마 칩: 지금 추적 중인 테마만 (옛 이름 제외) · 국내 먼저, 해외 뒤 · 전체/국내/해외 버튼으로 거르기
   const cur = new Set((D.themes || []).filter((x) => !x.broad).map((x) => x.theme));
@@ -1082,12 +1082,13 @@ function themeRank() {
   const rows = [0, 1, 2, 3, 4, 5, 6].map((i) => `<tr><td class="rkn">${i + 1}</td>${C.map((c) => cell(c[i])).join("")}</tr>`).join("");
   return `<div class="tbl"><table class="rk-tbl"><thead><tr><th class="rkn">순위</th><th>하루</th><th>1주 (5일)</th><th>1개월 (20일)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
-// ④ 오늘의 주도·약세 구성종목: ETF 구성종목(비중 상위 10) 중 2개 이상 ETF에 든 종목의 당일 등락률
+// ④ 오늘의 주도·약세 구성종목: ETF 구성종목(비중 상위 10) 중 2개 이상 ETF에 든 국내 종목의 당일 등락률
+// 해외 종목(us)은 전일 미국장 등락률이라 '국내 장마감' 비교에서 뺀다 (티커가 비어 한 종목으로 합쳐지던 문제 · 12.18)
 function leaders() {
   const st = {};
   (D.etfs || []).forEach((e) => ((e.holdings || {}).items || []).forEach((h) => {
-    if (h.chg === null || h.chg === undefined) return;
-    const s = st[h.t] || (st[h.t] = { name: h.name, chg: h.chg, th: {}, n: 0 });
+    if (h.chg === null || h.chg === undefined || h.us) return;
+    const k = h.t || h.name, s = st[k] || (st[k] = { name: h.name, chg: h.chg, th: {}, n: 0 });
     s.n++; (e.themes || []).forEach((x) => { if (!BROAD.includes(x) && x !== "기타") s.th[x] = (s.th[x] || 0) + 1; });
   }));
   const arr = Object.values(st).filter((s) => s.n >= 2);

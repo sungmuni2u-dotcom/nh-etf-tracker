@@ -132,6 +132,8 @@ def collect(mk: dict, errors: list[str]) -> dict:
     old = json.loads(FILE.read_text(encoding="utf-8")) if FILE.exists() else {}
     cutoff = (datetime.now(KST) - timedelta(days=14)).strftime("%Y-%m-%d")
     merged = {}
+    # 설정에서 빠진 테마(옛 테마)의 지난 기사는 버린다
+    old["themes"] = [n for n in old.get("themes", []) if n.get("theme") in cfg["theme_queries"]]
     for k in out:
         seen, rows = set(), []
         for n in sorted(out[k] + old.get(k, []), key=lambda x: x["time"], reverse=True):
