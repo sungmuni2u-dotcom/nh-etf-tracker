@@ -1030,9 +1030,9 @@ function favBtn(code) { const on = favOn(code); return `<button type="button" cl
 function favCard() {
   const es = favList().map((c) => (D.etfs || []).find((e) => e.code === c)).filter(Boolean);
   if (!es.length) return "";
-  const rows = es.map((e) => `<tr class="clickable" data-href="#etf/${esc(e.code)}"><td><b><span class="fstar">★</span> ${esc(e.name)}</b><div class="muted">${esc(e.code)}${e.mktcap ? " · 시가총액 " + capFmt(e.mktcap) : ""}</div></td><td>${num(e.close, 0)} ${pct(e.chg_1d, 2)}</td><td>${spark(e.spark, 90, 26)}</td><td>${verdictBadge(e.verdict)}</td><td>${statusBadge(e.theme_status)}</td><td>${phaseBadge(e.phase)}</td><td>${e.high_gap === null || e.high_gap === undefined ? "–" : num(e.high_gap, 1) + "%"}</td><td>${num(e.rsi, 0)}</td></tr>`).join("");
+  const rows = es.map((e) => `<tr class="clickable" data-href="#etf/${esc(e.code)}"><td><b><span class="fstar">★</span> ${esc(e.name)}</b><div class="muted">${esc(e.code)}${e.mktcap ? " · 시가총액 " + capFmt(e.mktcap) : ""}</div></td><td>${num(e.close, 0)} ${pct(e.chg_1d, 2)}</td><td>${spark(e.spark, 90, 26)}</td><td>${verdictBadge(e.verdict)}</td><td>${statusBadge(e.theme_status)}</td><td>${phaseBadge(e.phase)}</td><td>${e.high_gap === null || e.high_gap === undefined ? "–" : num(e.high_gap, 1) + "%"}</td><td>${num(e.rsi, 0)}</td><td>${e.ma_order === "정배열" ? '<span class="badge b-ok">정배열</span>' : `<span class="badge">${esc(e.ma_order || "–")}</span>`}</td></tr>`).join("");
   return `<section class="card"><div class="card-head"><h2>★ 관심 ETF <span class="muted" style="font-size:14px;font-weight:500">${es.length}개 · 이 브라우저에 저장</span></h2><span class="muted" style="font-size:13px">개별 차트에서 ☆ 버튼으로 추가·해제</span></div>
-    <div class="tbl"><table class="fav-tbl"><thead><tr><th>ETF</th><th>종가 · 1일</th><th>60일</th><th>판정</th><th>테마 판정</th><th>국면</th><th>250일 고점 대비</th><th>RSI</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+    <div class="tbl"><table class="fav-tbl"><thead><tr><th>ETF</th><th>종가 · 1일</th><th>60일</th><th>판정</th><th>테마 판정</th><th>국면</th><th>250일 고점 대비</th><th>RSI</th><th>이평 배열</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
 }
 document.addEventListener("click", (ev) => {
   const b = ev.target.closest("[data-fav]");
