@@ -6,9 +6,11 @@
   "warnings": []
  },
  "news": {
-  "time": "2026-12-19 07:30",
+  "time": "2026-12-19 08:03",
   "ok": true,
-  "errors": [],
+  "errors": [
+   "뉴스 수집 실패(원자력 SMR): 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%EC%9B%90%EC%9E%90%EB%A0%A5%20SMR+when:1d&hl=ko&gl=KR&ceid=KR:ko"
+  ],
   "warnings": []
  },
  "global": {
