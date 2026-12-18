@@ -131,9 +131,12 @@ def analyze(close: pd.Series, cfg: dict) -> dict | None:
               ("up", "대기①"): "상승 둔화", ("up", "대기②"): "고점 낮아짐"}
     idx = s.index
     last = events[-1] if events else None
+    ups = [e for e in events if e["type"] == "상승 전환"]   # 화면에는 하락 → 상승 전환만 표시
+    lu = ups[-1] if ups else None
     return {
         "state": state, "stage": stage, "note": labels.get((state, stage)),
         "last": {"type": last["type"], "date": idx[last["i"]].strftime("%Y-%m-%d"), "days": n - last["i"]} if last else None,
+        "last_up": {"date": idx[lu["i"]].strftime("%Y-%m-%d"), "days": n - lu["i"]} if lu else None,
         "th": round(th * 100, 1),
         "_piv": [(j, t) for j, t, _ in piv] + ([(ext, "H" if d == 1 else "L")] if d else []),
         "_events": events, "_index": idx, "_ongoing": bool(d),
@@ -159,6 +162,8 @@ def chart(t: dict | None, index: pd.Index, off: int) -> dict | None:
         p = [m(e[k]) if e[k] is not None else None for k in ("i", "p1", "p2", "p3")]
         q = [x for x in p if x is not None]
         if len(q) < 3 or min(q) < off:
+            continue
+        if e["type"] != "상승 전환":   # 하락 전환은 차트에 그리지 않음
             continue
         ev.append({"type": e["type"], "at": p[0] - off, "pts": [None if x is None else x - off for x in p[1:]]})
     return {"piv": piv, "ev": ev, "ongoing": t["_ongoing"]}

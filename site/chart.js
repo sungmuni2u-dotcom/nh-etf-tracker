@@ -201,7 +201,7 @@ function drawEtfChart(el, c, n) {
       const ongoing = c.trend.ongoing && k === pv2.length - 1 && j === c.trend.piv[c.trend.piv.length - 1][0];
       parts.push(`<circle cx="${x(j - s).toFixed(1)}" cy="${P.y(cv(j)).toFixed(1)}" r="3.2" fill="${ongoing ? "#fff" : t === "H" ? CH.up : CH.down}" stroke="${t === "H" ? CH.up : CH.down}" stroke-width="1.6"/>`);
     });
-    const evs = (c.trend.ev || []).filter((e) => e.at >= s);
+    const evs = (c.trend.ev || []).filter((e) => e.at >= s && e.type === "상승 전환");
     evs.forEach((e, k) => {
       const up = e.type === "상승 전환", col = up ? CH.up : CH.down, ex = x(e.at - s), ey = P.y(cv(e.at));
       const [p1, p2, p3] = e.pts;

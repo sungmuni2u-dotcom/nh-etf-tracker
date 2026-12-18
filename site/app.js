@@ -59,11 +59,11 @@ const sigBadges = (e) => (e.signals || []).map((x) => `<span class="badge ${x.st
 // 250일 고점과의 괴리로 본 국면 (정보 표시용)
 const PHASE_CLS = { "신고가권": "b-up-s", "수렴": "b-event", "반등": "b-in", "횡보": "", "하락": "b-down" };
 const PHASE_TIP = { "신고가권": "최근 20거래일 안에 250일 신고가", "수렴": "오래 횡보하며 250일 고점이 내려와 괴리가 줄어드는 구간", "반등": "괴리는 줄었지만 횡보(바닥 다지기) 기간이 짧음", "횡보": "괴리 변화가 작음", "하락": "250일 고점과의 괴리가 커지는 중" };
-// N파동 추세 판정: 현재 상태 배지 + 최근 확정 판정(전환) 날짜
-const trendKey = (t) => (!t ? null : t.stage === "상승 지속" ? "상승 지속" : t.stage === "하락 지속" ? "하락 지속" : t.state === "up" ? "상승 중 대기" : "하락 중 대기");
-const trendBadge = (t) => !t ? '<span class="badge">–</span>' : t.stage === "상승 지속" ? '<span class="badge tr-upk">상승 지속</span>' : t.stage === "하락 지속" ? '<span class="badge tr-dnk">하락 지속</span>'
-  : `<span class="badge tr-wait" title="${t.state === "up" ? "상승 추세 중 · 하락 전환 여부 판정 대기" : "하락 추세 중 · 상승 전환 여부 판정 대기"}">${esc(t.stage)}</span><span class="tr-note">${esc(t.note || "")}</span>`;
-const trendLast = (t) => (t && t.last ? `<div class="tr-last"><span class="badge ${t.last.type === "상승 전환" ? "tr-up" : "tr-dn"}">${esc(t.last.type)}</span> <span class="muted">${esc(t.last.date.slice(2).replace(/-/g, "."))}</span></div>` : "");
+// 추세(N파동): 하락 → 상승 전환만 판단·표시. 상승 추세 안의 둔화·하락 전환은 따로 나누지 않음
+const trendKey = (t) => (!t ? null : t.state === "up" ? "상승 추세" : t.stage === "하락 지속" ? "하락 지속" : "하락 중 대기");
+const trendBadge = (t) => !t ? '<span class="badge">–</span>' : t.state === "up" ? '<span class="badge tr-upk">상승 추세</span>' : t.stage === "하락 지속" ? '<span class="badge tr-dnk">하락 지속</span>'
+  : `<span class="badge tr-wait" title="하락 추세 중 · 상승 전환 여부 판정 대기">${esc(t.stage)}</span><span class="tr-note">${esc(t.note || "")}</span>`;
+const trendLast = (t) => (t && t.last_up ? `<div class="tr-last"><span class="badge tr-up">상승 전환</span> <span class="muted">${esc(t.last_up.date.slice(2).replace(/-/g, "."))}</span></div>` : "");
 const trendCell = (t) => trendBadge(t) + trendLast(t);
 const phaseBadge = (p) => (p ? `<span class="badge ${PHASE_CLS[p] || ""}" title="${esc(PHASE_TIP[p] || "")}">${esc(p)}</span>` : '<span class="badge" title="상장 1년 미만이라 250일 고점이 없음">1년 미만</span>');
 const gapChgTxt = (v) => (v === null || v === undefined ? "–" : `${v > 0 ? "+" : ""}${num(v, 1)}%p`);
@@ -292,12 +292,12 @@ function themesPage() {
   $app.querySelectorAll("[data-thr]").forEach((b) => b.addEventListener("click", (ev) => { ev.stopPropagation(); const y = scrollY; thRegion = b.dataset.thr; themesPage(); scrollTo(0, y); }));
 }
 
-// 테마별 추세(N파동) 분포: 테마 안 ETF가 상승 지속·상승 중 대기·하락 중 대기·하락 지속 중 어디에 몇 개
+// 테마별 추세(N파동) 분포: 테마 안 ETF가 상승 추세·하락 중 대기·하락 지속 중 어디에 몇 개
 function trendDist(inR) {
-  const K = ["상승 지속", "상승 중 대기", "하락 중 대기", "하락 지속"], C = ["tr-s1", "tr-s2", "tr-s3", "tr-s4"];
+  const K = ["상승 추세", "하락 중 대기", "하락 지속"], C = ["tr-s1", "tr-s3", "tr-s4"];
   const ts = (D.themes || []).filter((t) => !t.broad && inR(t)).map((t) => {
     const es = themeEtfs(t.theme).filter((e) => e.trend), n = K.map((k) => es.filter((e) => trendKey(e.trend) === k).length);
-    return { t, n, tot: es.length, sc: es.length ? (n[0] * 3 + n[1] * 2 + n[2]) / es.length : 0 };
+    return { t, n, tot: es.length, sc: es.length ? (n[0] * 2 + n[1]) / es.length : 0 };
   }).filter((x) => x.tot);
   if (!ts.length) return "";
   const ord = (a) => a.sort((p, q) => q.sc - p.sc);
@@ -312,7 +312,7 @@ function trendDist(inR) {
 let sigFilter = "전체", phFilter = "전체", sgRegion = "전체", trFilter = "전체";
 function signalsPage() {
   const groups = ["전체", "진입 신호", "이탈 신호", "매수 검토", "매도 검토", "관찰"];
-  const PHS = ["전체", "신고가권", "수렴", "반등", "횡보", "하락"], TRS = ["전체", "상승 지속", "상승 중 대기", "하락 중 대기", "하락 지속"];
+  const PHS = ["전체", "신고가권", "수렴", "반등", "횡보", "하락"], TRS = ["전체", "상승 추세", "하락 중 대기", "하락 지속"];
   // 지역: 해외형 ETF = 해외, 나머지(국내형·금 등 실물자산) = 국내. 국내 먼저, 해외 뒤
   const rgE = (e) => sgRegion === "전체" || (sgRegion === "해외") === (e.region === "해외");
   const EE = (D.etfs || []).filter(rgE);
@@ -748,7 +748,7 @@ function settingsView(st) {
     ${kv("차트 · 돌파 실패 구간", `첫 신고가 뒤 ${s.high_trap_days}일 안에 종가가 돌파 전 고점 -${s.high_near_pct}% 아래로 밀린 구간`)}
     ${kv("차트 · 이동평균선", `${(s.chart_ma || []).join(" · ")}일선 (이격도 계산은 ${s.disparity_ma}일선 기준)`)}
     ${kv("참고 · 이평 배열", `정배열 = ${s.ma_periods.slice().sort((a, b) => a - b).join("일선 > ")}일선. 아니면 혼조`)}
-    ${kv("참고 · 추세 (N파동)", `꼭지 인정 폭 = 20일 변동성 × ${s.trend_vol_mult ?? 1.2} (${s.trend_th_min ?? 5}~${s.trend_th_max ?? 12}%) · 상승 전환 = 저점 높아짐 + 반등 고점 종가 돌파(또는 하락 중 마지막 고점 돌파) · 하락 전환 = 고점 낮아짐 + 눌림 저점 종가 이탈(또는 상승 중 마지막 저점 이탈)`)}
+    ${kv("참고 · 추세 (N파동)", `꼭지 인정 폭 = 20일 변동성 × ${s.trend_vol_mult ?? 1.2} (${s.trend_th_min ?? 5}~${s.trend_th_max ?? 12}%) · 상승 전환 = 저점 높아짐 + 반등 고점 종가 돌파(또는 하락 중 마지막 고점 돌파) · 하락 전환은 표시하지 않음 (상승 추세가 끝났는지만 내부 계산에 사용)`)}
     ${kv("국면 (250일 고점 기준)", `신고가권: 최근 ${s.phase_high_days}거래일 안에 250일 신고가 · 하락: 고점과의 괴리가 ${s.phase_gap_days}거래일 전보다 ${s.phase_gap_chg}%p 넘게 커짐 · 수렴: 최고·최저 차이 ${s.base_band_pct}% 안에서 ${s.base_min_days}거래일 이상 횡보 · 반등: 괴리가 ${s.phase_gap_chg}%p 넘게 줄었지만 횡보가 짧음 · 횡보: 그 밖 (신호가 아닌 상태 표시)`)}
     ${kv("ETF 신고가 흐름", `전체 ETF 중 250일 고점 -${s.near_high_pct}% 이내 비율 (시장분석)`)}
     ${kv("참고 · 거래대금 증가", `최근 ${s.value_short || 5}일 평균 > 최근 ${(s.value_compare || [10, 20]).join("일 또는 ")}일 평균`)}
@@ -933,7 +933,7 @@ function etfDetail(code) {
   <section class="card">
     <div class="card-head"><h2>가격 차트 ${help("trend")} <span id="cflowbadge"></span></h2>${periodBar("c", chartUnit, chartRange)}</div>
     <div class="legend" id="clegend-alt" style="display:none"></div>
-    <div class="legend" id="clegend">${(D.settings.signal.chart_ma || [20, 60, 120]).map((m, k) => `<span><i style="background:${CH.ma[k]}"></i>${m}일선</span>`).join("")}<span><i style="background:repeating-linear-gradient(90deg,${CH.high} 0 2px,transparent 2px 4px)"></i>250일 고점</span><span><i style="background:repeating-linear-gradient(90deg,#6B7684 0 4px,transparent 4px 7px)"></i>파동(고점 <b style="color:${CH.upT}">●</b> · 저점 <b style="color:${CH.downT}">●</b>)</span><span><b class="badge tr-up" style="font-size:11px">상승 전환</b> <b class="badge tr-dn" style="font-size:11px">하락 전환</b> 추세 판정</span><span><i style="background:rgba(240,68,82,.18);width:12px;height:10px"></i>250일 신고가 돌파 구간</span><span><i style="background:#E5E8EB;width:12px;height:10px"></i>돌파 실패 구간</span><span><b style="color:${CH.upT}">↑</b> 강세 전환</span><span><b style="color:${CH.downT}">↓</b> 테마 이탈</span><span><b style="color:${CH.upT}">▲</b> 유입 전환 <b style="color:${CH.downT}">▼</b> 유입 둔화</span><span><i style="background:${CH.down}"></i>과매수 하락 다이버전스</span><span><i style="background:${CH.up}"></i>과매도 상승 다이버전스</span></div>
+    <div class="legend" id="clegend">${(D.settings.signal.chart_ma || [20, 60, 120]).map((m, k) => `<span><i style="background:${CH.ma[k]}"></i>${m}일선</span>`).join("")}<span><i style="background:repeating-linear-gradient(90deg,${CH.high} 0 2px,transparent 2px 4px)"></i>250일 고점</span><span><i style="background:repeating-linear-gradient(90deg,#6B7684 0 4px,transparent 4px 7px)"></i>파동(고점 <b style="color:${CH.upT}">●</b> · 저점 <b style="color:${CH.downT}">●</b>)</span><span><b class="badge tr-up" style="font-size:11px">상승 전환</b> 추세 판정 (하락 → 상승)</span><span><i style="background:rgba(240,68,82,.18);width:12px;height:10px"></i>250일 신고가 돌파 구간</span><span><i style="background:#E5E8EB;width:12px;height:10px"></i>돌파 실패 구간</span><span><b style="color:${CH.upT}">↑</b> 강세 전환</span><span><b style="color:${CH.downT}">↓</b> 테마 이탈</span><span><b style="color:${CH.upT}">▲</b> 유입 전환 <b style="color:${CH.downT}">▼</b> 유입 둔화</span><span><i style="background:${CH.down}"></i>과매수 하락 다이버전스</span><span><i style="background:${CH.up}"></i>과매도 상승 다이버전스</span></div>
     <div id="chart"><div class="empty">차트를 불러오는 중…</div></div>
     <details class="more"><summary>범례 · 신호 설명 보기</summary><span class="muted">↑ 강세 전환: ① MACD 눌림 후 돌파 · ② 이격도 확산 · ⑤ 신고가 직전 · ⑥ 첫 250일 신고가 · 테마 자금흐름 기준 통과 시작 &nbsp;|&nbsp; ↓ 테마 이탈: 테마 자금흐름 기준 통과 종료 &nbsp;|&nbsp; ③ 과열 경계는 화살표 대신 아래 다이버전스 추세선으로 표시 &nbsp;|&nbsp; 다이버전스 추세선: 과매수(RSI ${D.settings.signal.rsi_overbought} 이상 · 이격도 저항값 이상) 주가 고점 뒤 ${D.settings.signal.div_lookback}거래일 안에 주가는 같거나 높은데 RSI·이격도 고점은 낮으면 청색, 과매도(RSI ${D.settings.signal.rsi_oversold} 이하 · 이격도 ${D.settings.signal.div_disp_low} 이하) 저점 뒤 주가는 같거나 낮은데 지표 저점은 높으면 적색 (실선 지표, 점선 종가) · MACD는 0선 위 고점에서 하락(청색), 0선 아래 저점에서 상승(적색) 다이버전스를 같은 방식으로 표시 &nbsp;|&nbsp; 자금 유입 늘어나는 구간: 이 ETF 구성종목의 외국인+기관 순매수(ETF 안 비중으로 가중) 누계가 20일 평균 위에 있고 최근 5일 순매수가 플러스인 날이 3일 이어지면 3일째부터 표시하는 구간. 시작한 날 ▲ 유입 전환, 끝난 날 ▼ 유입 둔화로 순매수 칸에 표시 (250일 신고가 구간과 헷갈리지 않게 배경색은 칠하지 않음) &nbsp;|&nbsp; 차트 위에 손가락이나 마우스를 올리면 그날의 값과 신호 이름이 보입니다.</span></details>
   </section>`;
