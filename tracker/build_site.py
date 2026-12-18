@@ -203,6 +203,11 @@ def build() -> dict:
     for u in uni:
         counts[u["region"]] = counts.get(u["region"], 0) + 1
 
+    try:                                  # One Pick (기술적 신호 맨 위 카드): 국내 자료 날짜가 바뀔 때만 다시 계산
+        from . import onepick
+        op = onepick.build(cfg, etfs, kr.get("asof"))
+    except Exception:  # noqa: BLE001
+        op = {}
     out = {
         "generated": datetime.now(KST).strftime("%Y-%m-%d %H:%M"),
         "kr_asof": kr.get("asof"), "kr_updated": kr.get("updated"),
@@ -221,6 +226,7 @@ def build() -> dict:
                      "stale": stale_days is not None and stale_days > cfg["data"]["universe_stale_days"],
                      "changes": changes},
         "backtest": kr.get("backtest", {}),
+        "onepick": op,
         "settings": cfg,
         "brief": _read(HISTORY / "brief.json"),
         "theme_ai": _read(HISTORY / "theme_ai.json"),

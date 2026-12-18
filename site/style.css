@@ -489,3 +489,8 @@ h3.mk-sub.up{color:var(--up)}h3.mk-sub.down{color:var(--down)}
 .trd-bar i.tr-s2,.trd-bar i.tr-s3{color:#191F28}
 .stats.s5.s6{grid-template-columns:repeat(6,minmax(0,1fr))}
 @media (max-width:900px){.stats.s5.s6{grid-template-columns:repeat(2,minmax(0,1fr))}.trd-n{width:110px}}
+
+/* One Pick (기술적 신호 맨 위) */
+.op-res{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 6px;font-size:16px}
+.op-sub{margin:6px 0;line-height:1.6}
+.op-v{white-space:nowrap;font-weight:600;font-size:14px;color:var(--ink2)}
