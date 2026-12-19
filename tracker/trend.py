@@ -5,9 +5,10 @@
   ② 하락 추세선: 가장 최근 고점에서, 그 사이 고점들이 모두 선 아래에 오도록 긋는 선
   ③ 추세회복: 종가가 하락 추세선 위로
   ④ 추세확인: 회복 뒤 눌림이 직전 최저점을 깨지 않음 (N파동, 저점 높아짐)
-  ⑤ 추세전환: 추세선을 시작한 고점을 종가로 돌파 → 상승 추세
+  ⑤ 추세전환: 추세확인 뒤, 바로 직전 고점(추세회복 ~ 추세확인 저점 사이 최고 종가)을 종가로 돌파 → 이후 단계 이름도 '추세전환'(상승 추세가 이어지는 동안 유지)
+     (추세선을 시작한 고점 돌파는 기준이 아님. 추세확인 없이 그 고점을 넘는 V자 반등은 전환 표시 없이 '고점권')
   실패: 회복 뒤 최저점을 깨면 추세선을 다시 긋는다. 회복 뒤 큰 눌림이 새로 나오면 그 고점에서 새 추세선을 긋는다.
-상승 추세: 저점을 지키는 하락은 '눌림(조정)'. 지킬 저점 = 추세전환 직전 저점(이후 높아진 저점으로 올라감).
+추세전환 뒤(상승 추세): 저점을 지키는 하락은 '눌림(조정)'. 지킬 저점 = 추세확인 저점(이후 높아진 저점으로 올라감).
   이 저점을 종가로 깨거나, 고점 뒤 '낮아진 고점 + 낮아진 저점'이 나오면 다시 하락 추세.
 상승 → 하락 쪽은 따로 '전환'으로 표시하지 않는다. 미래 자료는 쓰지 않는다(국소 고점·저점은 w일 뒤 확정).
 """
@@ -84,7 +85,7 @@ def analyze(close: pd.Series, cfg: dict) -> dict | None:
                 if c[i] < c[ref] or (pl and ph and ph[-1] > pl[0] and c[i] < c[pl[0]]):
                     st.append({"P0": pk, "brk": None}); up = False; ev.append({"type": "end", "i": i})
                 else:
-                    mn = pk + int(np.argmin(c[pk:i + 1])); cl = None; stg = "상승 추세"; note = None
+                    mn = pk + int(np.argmin(c[pk:i + 1])); cl = None; stg = "추세전환"; note = None
                     if c[mn] <= c[pk] * (1 - th):     # 눌림(조정)
                         cl = tan(pk, [j for j in range(pk + w, i - w) if lmax(j)])
                         rec = cl is not None and i > mn and c[i] > c[pk] + cl[2] * (i - pk)
@@ -120,10 +121,11 @@ def analyze(close: pd.Series, cfg: dict) -> dict | None:
         valid = c[L1] <= c[P0] * (1 - md * th) and len(lh) >= 2 and len(ll) >= 2
         F["valid"] = F.get("valid") or valid
         if c[i] > c[P0]:
-            if F["valid"] or len(st) > 1:                # ⑤ 추세선 시작 고점 돌파 = 추세전환
-                ev.append({"type": "up", "i": i, "P0": P0, "L1": L1, "brk": F["brk"], "conf": F.get("conf"), "line": F.get("bline") or F.get("line")})
-                ref = L1; st = []; anchor = i; up = True; cur = {"stage": "상승 추세", "note": None, "ref": ref, "pk": i}
-            else:                                        # 추세가 되기 전 회복 → 하락 파동 아님
+            if len(st) > 1:      # 안쪽 파동: P0 = 회복 뒤 고점(직전 고점), L1 = 높아진 저점 → 직전 고점 돌파 = ⑤ 추세전환
+                O = st[-2]
+                ev.append({"type": "up", "i": i, "P0": O["P0"], "hi": P0, "L1": O["L1"], "brk": O.get("brk"), "conf": L1, "line": O.get("bline") or O.get("line")})
+                ref = L1; st = []; anchor = i; up = True; cur = {"stage": "추세전환", "note": None, "ref": ref, "pk": i}
+            else:                # 추세확인 없이 추세선 시작 고점 위로(V자) 또는 추세가 되기 전 회복 → 전환 표시 없이 고점권
                 st = []; anchor = P0; cur = {"stage": "고점권", "note": None}
             continue
         line = tan(P0, hi)
@@ -142,10 +144,17 @@ def analyze(close: pd.Series, cfg: dict) -> dict | None:
             continue
         mins = [j for j in range(b + 1, i - w + 1) if lmin(j) and c[j] > c[L1]]
         F["conf"] = mins[-1] if mins else None
+        F["hi"] = None
+        if mins:                                         # ⑤ 추세확인 뒤 바로 직전 고점(회복 ~ 추세확인 저점 사이 최고 종가) 돌파 = 추세전환
+            hj = b + int(np.argmax(c[b:F["conf"] + 1])); F["hi"] = hj
+            if c[i] > c[hj]:
+                ev.append({"type": "up", "i": i, "P0": P0, "hi": hj, "L1": L1, "brk": b, "conf": F["conf"], "line": F["bline"]})
+                ref = F["conf"]; st = []; anchor = i; up = True; cur = {"stage": "추세전환", "note": None, "ref": ref, "pk": i}
+                continue
         cur = {"stage": "추세확인" if mins else "추세회복", "note": "저점 높아짐" if mins else None, "frame": dict(F)}
     ups = [e for e in ev if e["type"] == "up"]
     lu = ups[-1] if ups else None
-    state = "up" if cur.get("stage") == "상승 추세" else "none" if cur.get("stage") == "고점권" else "down"
+    state = "up" if cur.get("stage") == "추세전환" else "none" if cur.get("stage") == "고점권" else "down"
     return {
         "state": state, "stage": cur.get("stage"), "note": cur.get("note"),
         "last_up": {"date": idx[lu["i"]].strftime("%Y-%m-%d"), "days": n - lu["i"]} if lu else None,
@@ -178,7 +187,7 @@ def chart(t: dict | None, index: pd.Index, off: int) -> dict | None:
     for e in t["_ev"]:
         if e["type"] == "up" and o(e["i"]) is not None and o(e["i"]) >= 0:
             end = e["brk"] + 8 if e.get("brk") is not None else e["i"]
-            ups.append({"at": o(e["i"]), "p0": o(e["P0"]), "brk": o(e.get("brk")), "conf": o(e.get("conf")), "line": seg(e.get("line"), min(end, len(c) - 1))})
+            ups.append({"at": o(e["i"]), "p0": o(e["P0"]), "hi": o(e.get("hi")), "brk": o(e.get("brk")), "conf": o(e.get("conf")), "line": seg(e.get("line"), min(end, len(c) - 1))})
         if e["type"] == "fail" and e.get("brk") is not None and o(e["brk"]) is not None and o(e["brk"]) >= 0:
             fails.append({"brk": o(e["brk"]), "line": seg(e["line"], min(e["brk"] + 15, len(c) - 1))})
     cu, last = t["_cur"], len(c) - 1
@@ -186,7 +195,7 @@ def chart(t: dict | None, index: pd.Index, off: int) -> dict | None:
     f = cu.get("frame")
     if f:
         ln = f.get("bline") if f.get("brk") is not None else f.get("line")
-        now.update(p0=o(f["P0"]), brk=o(f.get("brk")), conf=o(f.get("conf")), line=seg(ln, last))
+        now.update(p0=o(f["P0"]), brk=o(f.get("brk")), conf=o(f.get("conf")), hi=o(f.get("hi")) if f.get("brk") is not None else None, line=seg(ln, last))
     if cu.get("ref") is not None and t["state"] == "up":
         now.update(ref=o(cu["ref"]), pk=o(cu.get("pk")), mn=o(cu.get("mn")), cline=seg(cu.get("cl"), last))
     return {"ups": ups, "fails": fails, "now": now}
