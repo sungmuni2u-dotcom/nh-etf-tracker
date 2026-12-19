@@ -207,6 +207,9 @@ function drawEtfChart(el, c, n) {
     });
     const nw = T0.now;
     if (nw.line) { seg(nw.line, "#3182F6"); lab(nw.p0, "추세선 시작", "#3182F6"); lab(nw.brk, "추세회복", CH.upT, true); lab(nw.conf, "추세확인", CH.downT, true); }
+    // 추세회복·추세확인 중: 1차 지지선(돌파 지점) · 2차 지지선(회복 직전 저점)
+    const hl = (j0, v, col, txt, dy) => { if (v === null || v === undefined || j0 === null || j0 === undefined) return; const a0 = Math.max(j0, s); parts.push(`<line x1="${X(a0)}" x2="${X(s + len - 1)}" y1="${Yp(v)}" y2="${Yp(v)}" stroke="${col}" stroke-width="1.2" stroke-dasharray="2 3"/><text x="${X(s + len - 1)}" y="${(P.y(v) + dy).toFixed(1)}" font-size="11" font-weight="700" fill="${col}" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="3">${txt}</text>`); };
+    if (nw.lv !== undefined && nw.brk !== null && nw.brk !== undefined) { hl(nw.brk, nw.lv, "#7048E8", "1차 지지 (돌파 지점)", 14); if (inR(nw.l1)) hl(nw.l1, cv(nw.l1), "#868E96", "2차 지지 (회복 직전 저점)", 14); }
     if (nw.hi !== null && nw.hi !== undefined && nw.conf !== null && nw.conf !== undefined) {   // 추세확인 중: 넘으면 추세전환인 직전 고점
       const a0 = Math.max(nw.hi, s); lab(nw.hi, "직전 고점", CH.upT); parts.push(`<line x1="${X(a0)}" x2="${X(s + len - 1)}" y1="${Yp(cv(nw.hi))}" y2="${Yp(cv(nw.hi))}" stroke="${CH.upT}" stroke-width="1.3" stroke-dasharray="4 3"/><text x="${X(s + len - 1)}" y="${(P.y(cv(nw.hi)) - 6).toFixed(1)}" font-size="11" font-weight="700" fill="${CH.upT}" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="3">직전 고점 (종가로 넘으면 추세전환)</text>`); }
     if (nw.ref !== undefined && nw.ref !== null) {
