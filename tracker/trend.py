@@ -76,14 +76,14 @@ def analyze(close: pd.Series, cfg: dict) -> dict | None:
     lmin = lambda j: c[j] == c[max(0, j - w):j + w + 1].min()
     tan = lambda a, js: (lambda b: (a, b, (c[b] - c[a]) / (b - a)))(max(js, key=lambda j: (c[j] - c[a]) / (j - a))) if js else None
     ev, st, anchor, up, ref, cur = [], [], 0, False, 0, {}
-    M = None   # 큰 추세: 추세전환이 났던 하락 파동의 시작 고점(P0)·최저점(L1). 이 최저점을 깨면 큰 추세선(시작 고점 기준)으로 다시 판단
+    Ms = []    # 큰 추세들: 추세전환이 났던 하락 파동의 시작 고점(P0)·최저점(L1). 그 최저점을 깨면 그 시작 고점에서 추세선을 다시 긋는다
     def setM(p0, l1):
-        nonlocal M
-        if M is None or c[p0] >= c[M["P0"]]:
-            M = {"P0": p0, "L1": l1}
+        Ms[:] = [m for m in Ms if m["P0"] != p0] + [{"P0": p0, "L1": l1}]
+    def bigM():                                       # 오늘 종가가 최저점을 깬 큰 추세 중 가장 큰(시작 고점이 가장 높은) 것
+        cand = [m for m in Ms if c[i] < c[m["L1"]]]
+        return max(cand, key=lambda m: c[m["P0"]]) if cand else None
     for i in range(n):
-        if M is not None and c[i] > c[M["P0"]]:
-            M = None                                  # 큰 추세의 시작 고점 위 = 큰 하락 추세 끝
+        Ms[:] = [m for m in Ms if c[i] <= c[m["P0"]]]   # 큰 추세의 시작 고점 위 = 그 큰 하락 추세 끝
         if not st:
             if up:
                 pk = anchor + int(np.argmax(c[anchor:i + 1]))
@@ -94,8 +94,8 @@ def analyze(close: pd.Series, cfg: dict) -> dict | None:
                 aft = [(j, t) for j, t in cp if j > pk]
                 pl = [j for j, t in aft if t == "L"]; ph = [j for j, t in aft if t == "H"]
                 if c[i] < c[ref] or (pl and ph and ph[-1] > pl[0] and c[i] < c[pl[0]]):
-                    big = M is not None and c[i] < c[M["L1"]]   # 추세전환 뒤 큰 추세 최저점까지 이탈 → 큰 추세선으로
-                    st.append({"P0": M["P0"] if big else pk, "brk": None}); up = False; ev.append({"type": "end", "i": i})
+                    bm = bigM()                       # 추세전환 뒤 큰 추세 최저점까지 이탈 → 큰 추세선으로
+                    st.append({"P0": bm["P0"] if bm else pk, "brk": None}); up = False; ev.append({"type": "end", "i": i})
                 else:
                     mn = pk + int(np.argmin(c[pk:i + 1])); cl = None; stg = "추세전환"; note = None
                     if c[mn] <= c[pk] * (1 - th):     # 눌림(조정)
@@ -111,8 +111,9 @@ def analyze(close: pd.Series, cfg: dict) -> dict | None:
                 else:
                     cur = {"stage": "고점권", "note": None}
                     continue
-        if M is not None and st[0]["P0"] != M["P0"] and c[i] < c[M["L1"]]:   # 단기 추세 중 큰 추세 최저점 이탈 → 큰 추세선으로 다시 판단
-            st = [{"P0": M["P0"], "brk": None}]
+        bm = bigM()
+        if bm is not None and c[st[0]["P0"]] < c[bm["P0"]]:   # 단기 추세 중 큰 추세 최저점 이탈 → 큰 추세 시작 고점에서 다시 판단
+            st = [{"P0": bm["P0"], "brk": None}]
         while len(st) > 1 and c[i] < c[st[-2]["L1"]]:   # 바깥 파동 최저점 이탈 → 안쪽 파동 실패
             st.pop(); f = st[-1]
             if f["brk"] is not None:
