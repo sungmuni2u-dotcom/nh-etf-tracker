@@ -280,16 +280,22 @@ function themeTable(rows, title, note, flat, tools) {
   <div class="tbl"><table><thead><tr><th>순위</th><th>테마</th><th>점수</th><th>거래대금 지속 <span class="faint">${w.value_trend}</span></th><th>외국인·기관 <span class="faint">${w.flow}</span></th><th>4주 초과수익 <span class="faint">${w.excess_return}</span></th><th>확산 <span class="faint">${w.breadth}</span></th><th>연속</th><th>미국 선행</th><th>판정</th><th>순매수 누계 ${D.settings.theme.flow_chart_days || 20}일</th></tr></thead><tbody>${body}</tbody></table></div></section>`;
 }
 
-let thRegion = "전체", nwRegion = "전체";
+let thRegion = "전체", nwRegion = "전체", thStatus = "전체";
+// 판정 필터: 유입전환 = 지금 '유입 늘어나는 구간'(테마 차트 ▲ 유입 전환 이후, ▼ 유입 둔화 전) · 나머지는 판정
+const TH_ST = ["전체", "유입전환", "유입 초기", "유입 확인", "이탈", "이벤트성", "관찰"];
+const thStOk = (t, g) => g === "전체" || (g === "유입전환" ? !!(t.flow_cum_ma && themeFlowState(t).now) : t.status === g);
 function themesPage() {
   const inR = (t) => thRegion === "전체" || (thRegion === "해외") === themeIsOv(t.theme);
-  const tools = `<span class="filters th-rg">${["전체", "국내", "해외"].map((r) => `<button data-thr="${r}" class="${r === thRegion ? "on" : ""}">${r}</button>`).join("")}</span>`;
-  const TH = (D.themes || []).filter((t) => !t.broad && inR(t)), BR = (D.themes || []).filter((t) => t.broad);
+  const R0 = (D.themes || []).filter((t) => !t.broad && inR(t));
+  const tools = `<span class="filters th-rg">${["전체", "국내", "해외"].map((r) => `<button data-thr="${r}" class="${r === thRegion ? "on" : ""}">${r}</button>`).join("")}</span><span class="filters th-rg th-st">${TH_ST.slice(1).map((g) => `<button data-ths="${g}" class="${g === thStatus ? "on" : ""}" title="${g === "유입전환" ? "지금 유입 늘어나는 구간(테마 차트 ▲ 유입 전환 이후)인 테마" : `판정이 '${g}'인 테마`}">${g.replace(" ", "")} <span class="fn">${R0.filter((t) => thStOk(t, g)).length}</span></button>`).join("")}</span>`;
+  const TH = R0.filter((t) => thStOk(t, thStatus)), BR = (D.themes || []).filter((t) => t.broad);
   $app.innerHTML = pageHead("테마 자금흐름", "어느 테마에 돈이 꾸준히 들어오는지") + (BR.length ? themeTable(BR, "국내·해외 지수형", "코스피(KODEX 200)·코스닥(KODEX 코스닥150) · 미국 S&P500·나스닥100(TIGER) · 테마 순위와 개별 ETF 판정에는 넣지 않음", true) : "") + themeTable(TH, "전체 테마", "", false, tools)
-    + (() => { const cs = (D.themes || []).filter((t) => t.top_stocks && t.top_stocks.length && inR(t)); return [...cs.filter((t) => !themeIsOv(t.theme)), ...cs.filter((t) => themeIsOv(t.theme))]; })().map((t) =>
+    + (() => { const cs = (D.themes || []).filter((t) => t.top_stocks && t.top_stocks.length && inR(t) && !t.broad && thStOk(t, thStatus)); return [...cs.filter((t) => !themeIsOv(t.theme)), ...cs.filter((t) => themeIsOv(t.theme))]; })().map((t) =>
     `<section class="card clickable" data-href="#theme/${encodeURIComponent(t.theme)}"><h3>${esc(t.theme)} ${statusBadge(t.status)} <span class="muted">ETF 보기 ›</span></h3><span class="muted">주요 구성종목: ${t.top_stocks.map((s) => esc(s.name)).join(", ")}</span>
      <span class="muted">관련 ETF: ${themeEtfs(t.theme).map((e) => esc(e.name)).join(", ")}</span></section>`).join("");
   $app.querySelectorAll("[data-thr]").forEach((b) => b.addEventListener("click", (ev) => { ev.stopPropagation(); const y = scrollY; thRegion = b.dataset.thr; themesPage(); scrollTo(0, y); }));
+  // 판정 버튼: 다시 누르면 해제(전체)
+  $app.querySelectorAll("[data-ths]").forEach((b) => b.addEventListener("click", (ev) => { ev.stopPropagation(); const y = scrollY; thStatus = thStatus === b.dataset.ths ? "전체" : b.dataset.ths; themesPage(); scrollTo(0, y); }));
 }
 
 // ───────── 신호 ─────────

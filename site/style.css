@@ -518,3 +518,4 @@ h3.mk-sub.up{color:var(--up)}h3.mk-sub.down{color:var(--down)}
 .op-etf-n{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--sub)}.op-etf-n b{color:var(--ink);font-weight:700}
 .op-miss{font-size:13px;color:var(--warn-ink);font-weight:600}
 @media (max-width:760px){.op-fun{grid-template-columns:repeat(2,minmax(0,1fr))}.op-f.all{grid-column:1/-1}.op-name{font-size:19px}.op-list{grid-template-columns:1fr}}
+.th-st{margin-left:18px;flex-wrap:wrap;gap:4px 0}.th-st .fn{margin-left:2px}
