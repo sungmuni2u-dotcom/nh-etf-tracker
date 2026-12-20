@@ -12,6 +12,8 @@
   실패: 회복 뒤 2차 지지선(최저점)을 깨면 추세선을 다시 긋는다.
 추세전환 뒤(상승 추세): 저점을 지키는 하락은 '눌림(조정)'. 지킬 저점 = 추세확인 저점(이후 높아진 저점으로 올라감).
   이 저점을 종가로 깨거나, 고점 뒤 '낮아진 고점 + 낮아진 저점'이 나오면 다시 하락 추세.
+추세전환 뒤 큰 추세의 최저점(그 하락 파동의 최저점)을 깨면, 단기 고점이 아니라 큰 하락 추세를 시작한 고점에서 다시 추세선을 긋는다
+  (회복 실패 뒤에도 같은 고점 기준 = 장기 추세선). 큰 추세의 시작 고점을 넘으면 큰 하락 추세는 끝난 것으로 본다.
 상승 → 하락 쪽은 따로 '전환'으로 표시하지 않는다. 미래 자료는 쓰지 않는다(국소 고점·저점은 w일 뒤 확정).
 """
 from __future__ import annotations
@@ -74,7 +76,14 @@ def analyze(close: pd.Series, cfg: dict) -> dict | None:
     lmin = lambda j: c[j] == c[max(0, j - w):j + w + 1].min()
     tan = lambda a, js: (lambda b: (a, b, (c[b] - c[a]) / (b - a)))(max(js, key=lambda j: (c[j] - c[a]) / (j - a))) if js else None
     ev, st, anchor, up, ref, cur = [], [], 0, False, 0, {}
+    M = None   # 큰 추세: 추세전환이 났던 하락 파동의 시작 고점(P0)·최저점(L1). 이 최저점을 깨면 큰 추세선(시작 고점 기준)으로 다시 판단
+    def setM(p0, l1):
+        nonlocal M
+        if M is None or c[p0] >= c[M["P0"]]:
+            M = {"P0": p0, "L1": l1}
     for i in range(n):
+        if M is not None and c[i] > c[M["P0"]]:
+            M = None                                  # 큰 추세의 시작 고점 위 = 큰 하락 추세 끝
         if not st:
             if up:
                 pk = anchor + int(np.argmax(c[anchor:i + 1]))
@@ -85,7 +94,8 @@ def analyze(close: pd.Series, cfg: dict) -> dict | None:
                 aft = [(j, t) for j, t in cp if j > pk]
                 pl = [j for j, t in aft if t == "L"]; ph = [j for j, t in aft if t == "H"]
                 if c[i] < c[ref] or (pl and ph and ph[-1] > pl[0] and c[i] < c[pl[0]]):
-                    st.append({"P0": pk, "brk": None}); up = False; ev.append({"type": "end", "i": i})
+                    big = M is not None and c[i] < c[M["L1"]]   # 추세전환 뒤 큰 추세 최저점까지 이탈 → 큰 추세선으로
+                    st.append({"P0": M["P0"] if big else pk, "brk": None}); up = False; ev.append({"type": "end", "i": i})
                 else:
                     mn = pk + int(np.argmin(c[pk:i + 1])); cl = None; stg = "추세전환"; note = None
                     if c[mn] <= c[pk] * (1 - th):     # 눌림(조정)
@@ -101,6 +111,8 @@ def analyze(close: pd.Series, cfg: dict) -> dict | None:
                 else:
                     cur = {"stage": "고점권", "note": None}
                     continue
+        if M is not None and st[0]["P0"] != M["P0"] and c[i] < c[M["L1"]]:   # 단기 추세 중 큰 추세 최저점 이탈 → 큰 추세선으로 다시 판단
+            st = [{"P0": M["P0"], "brk": None}]
         while len(st) > 1 and c[i] < c[st[-2]["L1"]]:   # 바깥 파동 최저점 이탈 → 안쪽 파동 실패
             st.pop(); f = st[-1]
             if f["brk"] is not None:
@@ -125,7 +137,7 @@ def analyze(close: pd.Series, cfg: dict) -> dict | None:
         if c[i] > c[P0]:
             O = st[-2] if len(st) > 1 else None
             if O is not None:    # (옛 구조 호환) 안쪽 파동 고점 돌파 = 추세전환
-                ev.append({"type": "up", "i": i, "P0": O["P0"], "hi": P0, "L1": O["L1"], "brk": O.get("brk"), "conf": L1, "line": O.get("bline") or O.get("line")})
+                ev.append({"type": "up", "i": i, "P0": O["P0"], "hi": P0, "L1": O["L1"], "brk": O.get("brk"), "conf": L1, "line": O.get("bline") or O.get("line")}); setM(O["P0"], O["L1"])
                 ref = L1; st = []; anchor = i; up = True; cur = {"stage": "추세전환", "note": None, "ref": ref, "pk": i}
             else:                # 추세확인 없이 추세선 시작 고점 위로(V자) 또는 추세가 되기 전 회복 → 전환 표시 없이 고점권
                 st = []; anchor = P0; cur = {"stage": "고점권", "note": None}
@@ -162,7 +174,7 @@ def analyze(close: pd.Series, cfg: dict) -> dict | None:
         if F.get("conf") is not None:                     # ⑤ 추세확인 뒤 바로 직전 고점(회복 ~ 추세확인 저점 사이 최고 종가) 돌파 = 추세전환
             hj = b + int(np.argmax(c[b:F["conf"] + 1])); F["hi"] = hj
             if c[i] > c[hj]:
-                ev.append({"type": "up", "i": i, "P0": P0, "hi": hj, "L1": L1, "brk": b, "conf": F.get("cp", F["conf"]), "line": F["bline"]})
+                ev.append({"type": "up", "i": i, "P0": P0, "hi": hj, "L1": L1, "brk": b, "conf": F.get("cp", F["conf"]), "line": F["bline"]}); setM(P0, L1)
                 ref = F["conf"]; st = []; anchor = i; up = True; cur = {"stage": "추세전환", "note": None, "ref": ref, "pk": i}
                 continue
             cur = {"stage": "추세확인", "note": note, "frame": dict(F)}
