@@ -207,9 +207,16 @@ function drawEtfChart(el, c, n) {
     });
     const nw = T0.now;
     if (nw.line) { seg(nw.line, "#3182F6"); lab(nw.p0, "추세선 시작", "#3182F6"); lab(nw.brk, "추세회복", CH.upT, true); lab(nw.conf, "추세확인", CH.downT, true); }
-    // 추세회복·추세확인 중: 1차 지지선(돌파 지점) · 2차 지지선(회복 직전 저점)
-    const hl = (j0, v, col, txt, dy) => { if (v === null || v === undefined || j0 === null || j0 === undefined) return; const a0 = Math.max(j0, s); parts.push(`<line x1="${X(a0)}" x2="${X(s + len - 1)}" y1="${Yp(v)}" y2="${Yp(v)}" stroke="${col}" stroke-width="1.2" stroke-dasharray="2 3"/><text x="${X(s + len - 1)}" y="${(P.y(v) + dy).toFixed(1)}" font-size="11" font-weight="700" fill="${col}" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="3">${txt}</text>`); };
-    if (nw.lv !== undefined && nw.brk !== null && nw.brk !== undefined) { hl(nw.brk, nw.lv, "#7048E8", "1차 지지 (돌파 지점)", 14); if (inR(nw.l1)) hl(nw.l1, cv(nw.l1), "#868E96", "2차 지지 (회복 직전 저점)", 14); }
+    // 절대지지선(추세회복 때 돌파한 추세선 가격) · 추세지지선(직전 추세의 최저점): 지금 회복 + 아직 안 깨진 지난 회복
+    const used = [];
+    (T0.sup || []).filter((q) => q.p >= P.lo && q.p <= P.hi && q.at !== null).sort((m, n) => n.p - m.p).forEach((q) => {
+      const col = q.k === "abs" ? "#7048E8" : "#495057", dy = q.k === "abs" ? -5 : 14, a0 = Math.max(q.at, s), xs = x(a0 - s), xr = x(len - 1), yy = P.y(q.p);
+      parts.push(`<line x1="${xs.toFixed(1)}" x2="${xr.toFixed(1)}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}" stroke="${col}" stroke-width="1.3" stroke-dasharray="2 3"/>`);
+      const left = xr - xs > 150, tx = left ? xs + 4 : xr; let ty = yy + dy;
+      for (let k = 0; k < 6 && used.some((u) => Math.abs(u.y - ty) < 12 && Math.abs(u.x - tx) < 130); k++) ty += dy > 0 ? 12 : -12;
+      used.push({ x: tx, y: ty });
+      parts.push(`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" font-size="11" font-weight="700" fill="${col}" text-anchor="${left ? "start" : "end"}" paint-order="stroke" stroke="#fff" stroke-width="3">${q.k === "abs" ? "절대지지선" : "추세지지선"} ${fmtN(q.p, q.p < 100 ? 2 : 0)}</text>`);
+    });
     if (nw.hi !== null && nw.hi !== undefined && nw.conf !== null && nw.conf !== undefined) {   // 추세확인 중: 넘으면 추세전환인 직전 고점
       const a0 = Math.max(nw.hi, s); lab(nw.hi, "직전 고점", CH.upT); parts.push(`<line x1="${X(a0)}" x2="${X(s + len - 1)}" y1="${Yp(cv(nw.hi))}" y2="${Yp(cv(nw.hi))}" stroke="${CH.upT}" stroke-width="1.3" stroke-dasharray="4 3"/><text x="${X(s + len - 1)}" y="${(P.y(cv(nw.hi)) - 6).toFixed(1)}" font-size="11" font-weight="700" fill="${CH.upT}" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="3">직전 고점 (종가로 넘으면 추세전환)</text>`); }
     if (nw.ref !== undefined && nw.ref !== null) {
@@ -742,7 +749,9 @@ function drawZoom(el, z, n) {
   // 주봉·월봉 추세선 (주봉 종가 기준, 선만 · 판정 표시 없음): 날짜 → 그 날짜가 든 봉 위치
   if (z.tlines && z.tlines.length) {
     const fi = (ds) => { const k = periodKey(ds, uk); let j = z.d.findIndex((q) => periodKey(q, uk) === k); return j < 0 ? null : j - s0; };
-    const TS = { now: ["#3182F6", ""], low: ["#868E96", "4 3"], big: ["#495057", ""], biglow: ["#495057", "4 3"], ref: ["#3182F6", "4 3"] };
+    const TS = { now: ["#3182F6", ""], low: ["#868E96", "4 3"], big: ["#495057", ""], biglow: ["#495057", "4 3"], ref: ["#3182F6", "4 3"], past: ["#ADB5BD", ""], abs: ["#7048E8", "2 3"], trs: ["#495057", "2 3"] };
+    const HL = { abs: ["절대지지선", -5], trs: ["추세지지선", 14] };
+    const HLs = [];
     const cid = "tlc" + Math.random().toString(36).slice(2, 8);
     p.push(`<defs><clipPath id="${cid}"><rect x="${PL}" y="${PT}" width="${W - PL - PR}" height="${HP}"/></clipPath></defs><g clip-path="url(#${cid})">`);
     z.tlines.forEach((L) => {
@@ -750,10 +759,27 @@ function drawZoom(el, z, n) {
       if (a0 === null || b0 === null || b0 < 0) return;
       if (a0 < 0) { if (b0 === a0) return; ya = ya + (yb - ya) * (0 - a0) / (b0 - a0); a0 = 0; }
       const [col, dash] = TS[L.k] || TS.now;
+      if (HL[L.k]) {   // 수평 지지선: 시작 봉부터 오른쪽 끝까지 + 이름
+        if (ya < lo || ya > hi) return;
+        const xr = W - PR - 2, yy = y(ya);
+        const xs = x(Math.max(a0, 0));
+        p.push(`<line x1="${xs.toFixed(1)}" y1="${yy.toFixed(1)}" x2="${xr}" y2="${yy.toFixed(1)}" stroke="${col}" stroke-width="1.3" stroke-dasharray="${dash}"/>`);
+        HLs.push({ xs, xr, yy, col, txt: `${HL[L.k][0]} ${fmtN(ya, dd)}`, dy: HL[L.k][1] });
+        return;
+      }
       if (b0 === a0) return;
       p.push(`<line x1="${x(a0).toFixed(1)}" y1="${y(ya).toFixed(1)}" x2="${x(b0).toFixed(1)}" y2="${y(yb).toFixed(1)}" stroke="${col}" stroke-width="${L.k === "big" || L.k === "now" ? 1.8 : 1.3}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`);
     });
     p.push("</g>");
+    // 지지선 이름: 선이 시작하는 곳(왼쪽 여유가 있으면) 아니면 오른쪽 끝, 겹치면 위아래로 비켜 씀
+    const used = [];
+    HLs.sort((m, n) => m.yy - n.yy).forEach((h) => {
+      const left = h.xs < W - PR - 150, tx = left ? h.xs + 4 : h.xr;
+      let ty = h.yy + h.dy;
+      for (let k = 0; k < 6 && used.some((u) => Math.abs(u.y - ty) < 12 && Math.abs(u.x - tx) < 130); k++) ty += h.dy > 0 ? 12 : -12;
+      used.push({ x: tx, y: ty });
+      p.push(`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" font-size="11" font-weight="700" fill="${h.col}" text-anchor="${left ? "start" : "end"}" paint-order="stroke" stroke="#fff" stroke-width="3">${h.txt}</text>`);
+    });
   }
   // 거래대금 칸
   const vt = PT + HP + VG;
