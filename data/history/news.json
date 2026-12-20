@@ -1,6 +1,24 @@
 {
  "themes": [
   {
+   "title": "아마존, 美 비버밸리 원전에 SMR 12기 투자 추진",
+   "source": "에너지안전신문",
+   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBfYTZuRTdSWkF1QVhjbU9fWFRyaG5sMjlWcXZBZDByUzRhbHRTbTBnU3lfbEpONE94S2x4RVBHemptcWdMY2xwcmxoS3k0dTQzRU9DaW1kcGQ1ZnVCY3ctTGtvc2o?oc=5",
+   "time": "2026-12-21 01:01",
+   "lang": "ko",
+   "theme": "원전",
+   "kind": "국내"
+  },
+  {
+   "title": "아마존, 美 비버밸리 원전에 SMR 12기 투자 추진",
+   "source": "에너지안전신문",
+   "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBfYTZuRTdSWkF1QVhjbU9fWFRyaG5sMjlWcXZBZDByUzRhbHRTbTBnU3lfbEpONE94S2x4RVBHemptcWdMY2xwcmxoS3k0dTQzRU9DaW1kcGQ1ZnVCY3ctTGtvc2o?oc=5",
+   "time": "2026-12-21 01:01",
+   "lang": "ko",
+   "theme": "해외 원자력",
+   "kind": "국내"
+  },
+  {
    "title": "AI 사이버공격 4개월 새 91배…공포 빠진 글로벌 기업들, 핵심 자료 종이 출력 회귀",
    "source": "문화일보",
    "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9Fd2JLbEl0dGdXeVdWV21BcnI3VDV0Rm16UXhqTE1VbHRmTEs1dnVwaE9aaWxqQlFScE1mR0VjME5naEdaeC0wMzVyZk1lOGZy?oc=5",
@@ -1027,6 +1045,15 @@
    "kind": "국내"
   },
   {
+   "title": "美 아틀리, 880만달러 투자 유치…'모방학습' 기반 피지컬 AI 사업 확대",
+   "source": "로봇신문",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5wUllkMF9hSklLVnBVS0tXSVZ0ekw5bHBjZWRGUnBhWU5HM1c1M1M5UDVuY296dFRKQWY0SmZFMFNIT1ZDdG1FSVpUM1hOMk1LX2h3ZHpmZldBdUR3bFlhR29jLWowRHVmbUlGQg?oc=5",
+   "time": "2026-12-20 20:00",
+   "lang": "ko",
+   "theme": "로봇·휴머노이드",
+   "kind": "국내"
+  },
+  {
    "title": "'7% 빠졌다고? 지금 사야지'…개미들 1136억 쓸어담은 종목 [한경우의 돈 되는 데이터]",
    "source": "한국경제",
    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE80S0lhXzQ3VnBpdVRnRzhpdm1TLVVUclNUWndmMGxaM1BoSFVDTkxhVGVFTjZZWFl2QUxyWDBLMFhCaENGU3pyYkFvOE5HSTFIRzJiVkt0eWtpQQ?oc=5",
@@ -1039,15 +1066,6 @@
    "title": "외인 5.7조 던져도 버틴 코스피…개미 반도체 팔고 로봇주에 베팅 [한경우의 돈 되는 데이터]",
    "source": "한국경제",
    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE80S0lhXzQ3VnBpdVRnRzhpdm1TLVVUclNUWndmMGxaM1BoSFVDTkxhVGVFTjZZWFl2QUxyWDBLMFhCaENGU3pyYkFvOE5HSTFIRzJiVkt0eWtpQQ?oc=5",
-   "time": "2026-12-20 20:00",
-   "lang": "ko",
-   "theme": "로봇·휴머노이드",
-   "kind": "국내"
-  },
-  {
-   "title": "美 아틀리, 880만달러 투자 유치…'모방학습' 기반 피지컬 AI 사업 확대",
-   "source": "로봇신문",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5wUllkMF9hSklLVnBVS0tXSVZ0ekw5bHBjZWRGUnBhWU5HM1c1M1M5UDVuY296dFRKQWY0SmZFMFNIT1ZDdG1FSVpUM1hOMk1LX2h3ZHpmZldBdUR3bFlhR29jLWowRHVmbUlGQg?oc=5",
    "time": "2026-12-20 20:00",
    "lang": "ko",
    "theme": "로봇·휴머노이드",
@@ -112590,8 +112608,7 @@
    "time": "2026-12-21 01:08",
    "lang": "en",
    "label": "해외 증시",
-   "kind": "해외",
-   "title_ko": "예측: 월스트리트의 목표 삭감 이후 2027년 비트코인의 가치는 어떻게 될까요?"
+   "kind": "해외"
   },
   {
    "title": "A Damning New Inflation Report Spells Disaster for President Donald Trump's Economy and Wall Street's AI-Fueled Stock Market",
@@ -112600,8 +112617,7 @@
    "time": "2026-12-21 01:01",
    "lang": "en",
    "label": "해외 증시",
-   "kind": "해외",
-   "title_ko": "끔찍한 새로운 인플레이션 보고서는 도널드 트럼프 대통령의 경제와 월스트리트의 AI 기반 주식 시장에 재앙을 초래합니다."
+   "kind": "해외"
   },
   {
    "title": "The PCE Report Could Disrupt the Stock Market’s Holiday Calm",
@@ -112610,8 +112626,7 @@
    "time": "2026-12-21 00:51",
    "lang": "en",
    "label": "해외 증시",
-   "kind": "해외",
-   "title_ko": "PCE 보고서는 주식 시장의 휴일 평온을 깨뜨릴 수 있습니다"
+   "kind": "해외"
   },
   {
    "title": "S&P500 Forecast: SPX slips ahead of the FOMC rate decision & Nvidia filing deadline",
@@ -123651,8 +123666,7 @@
    "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5SOWlwRUg2UWdubXZBejdOMTg4MUF5WWJ5ZGZQQWVnUUtVOGgtQmlZeUdCdlg5d0hWdU9HdHVOcV9mdHItdDJaa2gwUVlyazNFcHphVXN2MldsLXJBbnRlY3VFRQ?oc=5",
    "time": "2026-12-21 00:44",
    "lang": "en",
-   "person": "워시",
-   "title_ko": "글로벌 통화 긴축 — 지속적인 인플레이션 속에서 중앙은행이 금리 인상을 가속화"
+   "person": "워시"
   },
   {
    "title": "Anthropic's critics say it's trying to keep the next AI breakthrough for itself",
@@ -125877,8 +125891,7 @@
    "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxONmJXVW5La1ZuQ2FJMmctNjhJODZSTk9IQ3ZRdElHWFpwNkZ1MW1Ca2luQlRnR09LeWtFUV9tWFJlaWZNNUFkSFlfOGJqcHAyR0pZa0hoeHpHQ0c5VmY2OUhZc09CRExJazRNdmhvRVVBRFZRWWlndWJ5Qmw5blIyMWt6d1U3cWtWcGF0RTlPZDUzN1RsNE9mSFZad2NKVFFodUdyaFc3ai1Uc28wVW1lck41OWhQTUnSAbMBQVVfeXFMUDQ5Q2JuUURPSU5NUXdqODU0WktGU3JLQVZoNnVaYmxreGZpVEdEZFB2bHREQlR1WlMyS2s4VVJaT1BDRE9Sek8zbFJhWnRINVQzVGNpZFo1M3oxakFwbmFpcGF0aExaZHZueTFNYzdCUXlYZlZQNEdmcVFub1Azcm85TkgyaW8yMDRvZWZVbTBDalZDaEUzYWM1ZnJDRUJTSV96T3ZPS3Nya085SjVrTWZTWkE?oc=5",
    "time": "2026-12-20 01:16",
    "lang": "en",
-   "person": "머스크",
-   "title_ko": "Elon Musk는 미래의 전통 교육에 대한 필요성에 대해 질문합니다. 그 이유는 다음과 같습니다."
+   "person": "머스크"
   },
   {
    "title": "Google CEO Sundar Pichai once made a surprising prediction about Elon Musk: Here’s what he said",
