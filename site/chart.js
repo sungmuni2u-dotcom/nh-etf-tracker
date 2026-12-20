@@ -739,6 +739,22 @@ function drawZoom(el, z, n) {
     v.forEach((q, i) => { if (!ok(q) || q <= 0) return; const t = y(q); p.push(`<rect x="${(x(i) - bw / 2).toFixed(1)}" y="${t.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, y(0) - t).toFixed(1)}" fill="${z.barColor || TV.bar}"/>`); });
     drawMas();  // 이동평균선은 막대 위에
   } else p.push(`<path d="${path(v)}" fill="none" stroke="${c1}" stroke-width="2.2" stroke-linejoin="round"/>`);
+  // 주봉·월봉 추세선 (주봉 종가 기준, 선만 · 판정 표시 없음): 날짜 → 그 날짜가 든 봉 위치
+  if (z.tlines && z.tlines.length) {
+    const fi = (ds) => { const k = periodKey(ds, uk); let j = z.d.findIndex((q) => periodKey(q, uk) === k); return j < 0 ? null : j - s0; };
+    const TS = { now: ["#3182F6", ""], low: ["#868E96", "4 3"], big: ["#495057", ""], biglow: ["#495057", "4 3"], ref: ["#3182F6", "4 3"] };
+    const cid = "tlc" + Math.random().toString(36).slice(2, 8);
+    p.push(`<defs><clipPath id="${cid}"><rect x="${PL}" y="${PT}" width="${W - PL - PR}" height="${HP}"/></clipPath></defs><g clip-path="url(#${cid})">`);
+    z.tlines.forEach((L) => {
+      let a0 = fi(L.d0), b0 = fi(L.d1), ya = L.p0, yb = L.p1;
+      if (a0 === null || b0 === null || b0 < 0) return;
+      if (a0 < 0) { if (b0 === a0) return; ya = ya + (yb - ya) * (0 - a0) / (b0 - a0); a0 = 0; }
+      const [col, dash] = TS[L.k] || TS.now;
+      if (b0 === a0) return;
+      p.push(`<line x1="${x(a0).toFixed(1)}" y1="${y(ya).toFixed(1)}" x2="${x(b0).toFixed(1)}" y2="${y(yb).toFixed(1)}" stroke="${col}" stroke-width="${L.k === "big" || L.k === "now" ? 1.8 : 1.3}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`);
+    });
+    p.push("</g>");
+  }
   // 거래대금 칸
   const vt = PT + HP + VG;
   if (vol) {

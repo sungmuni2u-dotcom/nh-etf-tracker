@@ -188,7 +188,7 @@ def analyze(close: pd.Series, cfg: dict) -> dict | None:
         "state": state, "stage": cur.get("stage"), "note": cur.get("note"),
         "last_up": {"date": idx[lu["i"]].strftime("%Y-%m-%d"), "days": n - lu["i"]} if lu else None,
         "th": round(th * 100, 1),
-        "_c": c, "_ev": ev, "_cur": cur, "_index": idx,
+        "_c": c, "_ev": ev, "_cur": cur, "_index": idx, "_Ms": [dict(m) for m in Ms], "_w": w,
     }
 
 
@@ -230,3 +230,46 @@ def chart(t: dict | None, index: pd.Index, off: int) -> dict | None:
     if cu.get("ref") is not None and t["state"] == "up":
         now.update(ref=o(cu["ref"]), pk=o(cu.get("pk")), mn=o(cu.get("mn")), cline=seg(cu.get("cl"), last))
     return {"ups": ups, "fails": fails, "now": now}
+
+
+def weekly_lines(close: pd.Series, cfg: dict) -> list | None:
+    """주봉·월봉 차트용 추세선 (주봉 종가로 같은 규칙 적용, 판정 표시는 없음). 날짜 기준 선분 목록.
+    k: now = 지금 하락 추세선 · low = 그 하락의 최저점(2차 지지) · big = 큰 추세선(시작 고점 기준) · biglow = 큰 추세 최저점 · ref = 추세전환 뒤 지킬 저점"""
+    s = close.dropna()
+    if len(s) < 60:
+        return None
+    key = s.index - pd.to_timedelta(s.index.weekday, unit="D")          # 월요일 시작 주 (화면 주봉과 같은 묶음)
+    g = s.groupby(key)
+    ws = pd.Series(g.last().to_numpy(), index=pd.DatetimeIndex([x.index[-1] for _, x in g]))   # 봉 날짜 = 그 주 마지막 거래일
+    c2 = dict(cfg); c2["trend_w"] = int(cfg.get("trend_w_weekly", 3))
+    t = analyze(ws, c2)
+    if not t:
+        return None
+    c, idx, w = t["_c"], t["_index"], t["_w"]
+    last = len(c) - 1
+    D = lambda j: idx[j].strftime("%Y-%m-%d")
+    P = lambda v: round(float(v), 2)
+    lmax = lambda j: c[j] == c[max(0, j - w):j + w + 1].max()
+    out = []
+    def line(k, ln):
+        if ln:
+            a, _, sl = ln
+            out.append({"k": k, "d0": D(a), "p0": P(c[a]), "d1": D(last), "p1": P(c[a] + sl * (last - a))})
+    def hline(k, j):
+        if j is not None and 0 <= j <= last:
+            out.append({"k": k, "d0": D(j), "p0": P(c[j]), "d1": D(last), "p1": P(c[j])})
+    cur = t["_cur"]; f = cur.get("frame")
+    if f:
+        line("now", f.get("bline") if f.get("brk") is not None else f.get("line"))
+        hline("low", f.get("L1"))
+    if t["state"] == "up":
+        hline("ref", cur.get("ref"))
+    for m in t["_Ms"]:
+        if f and m["P0"] == f["P0"]:
+            continue
+        a = m["P0"]; hs = [j for j in range(a + w, last - w + 1) if lmax(j)]
+        if hs:
+            b = max(hs, key=lambda j: (c[j] - c[a]) / (j - a))
+            line("big", (a, b, (c[b] - c[a]) / (b - a)))
+        hline("biglow", m["L1"])
+    return out

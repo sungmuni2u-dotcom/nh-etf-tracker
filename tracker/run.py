@@ -744,6 +744,7 @@ def write_etf_chart(u: dict, ind: pd.DataFrame, sc: dict, theme_ev: dict | None 
         "div_lines": [{**d, "pt": [i - off for i in d["pt"]], "price": [i - off for i in d["price"]], "at": d["at"] - off}
                       for d in indicators.swing_divergences(ind, sc) if min(d["price"][0], d["pt"][0]) >= off],
         "trend": trend.chart(trend.analyze(ind["close"], sc), ind.index, off),
+        "trend_w": trend.weekly_lines(ind["close"], sc),          # 주봉·월봉 차트용 추세선
     }
     if flow is not None and len(flow):
         fl = flow.reindex(tail.index)

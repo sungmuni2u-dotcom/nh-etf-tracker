@@ -1018,8 +1018,8 @@ function drawEtfNow() {
   if (daily) return drawEtfChart(el, c, c.dates.length - rangeStart(c.dates, chartRange));
   const mas = (c.chart_ma || [20, 60, 120]).map((m, k) => [m, CH.ma[k]]);
   const a = { ...aggregate({ title: c.name, d: c.dates, v: c.close, o: c.open, h: c.high, l: c.low, vol: c.value }, chartUnit),
-    unit: "원", dec: 0, mas, unitKey: chartUnit, volLabel: "거래대금 (억원)" };
-  if (alt) alt.innerHTML = `${mas.map(([m, col]) => `<span><i style="background:${col}"></i>${m}${UNIT_MA[chartUnit]}</span>`).join("")}<span class="muted">· 강세 전환·과열 경계 신호와 보조지표는 일봉에서 보입니다</span>`;
+    unit: "원", dec: 0, mas, unitKey: chartUnit, volLabel: "거래대금 (억원)", tlines: c.trend_w || null };
+  if (alt) alt.innerHTML = `${mas.map(([m, col]) => `<span><i style="background:${col}"></i>${m}${UNIT_MA[chartUnit]}</span>`).join("")}${(c.trend_w || []).length ? `<span><i style="background:#3182F6;height:2px"></i>하락 추세선</span><span><i style="background:#495057;height:2px"></i>큰 추세선</span><span><i style="background:repeating-linear-gradient(90deg,#868E96 0 4px,transparent 4px 7px);height:2px"></i>최저점</span><span><i style="background:repeating-linear-gradient(90deg,#495057 0 4px,transparent 4px 7px);height:2px"></i>큰 추세 최저점</span>` : ""}<span class="muted">· 추세선은 주봉 종가 기준(월봉도 같은 선) · 추세 판정과 강세 전환·과열 경계 신호, 보조지표는 일봉에서 보입니다</span>`;
   drawZoom(el, a, a.d.length - rangeStart(a.d, chartRange));
 }
 window.addEventListener("resize", () => {
