@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-18",
- "updated": "2026-12-20 17:12",
+ "updated": "2026-12-20 22:52",
  "themes": [
   {
    "theme": "해외 사이버보안",
@@ -209233,8 +209233,8 @@
    "ma_order": "혼조",
    "trend": {
     "state": "down",
-    "stage": "하락 추세",
-    "note": null,
+    "stage": "추세회복",
+    "note": "1차 지지선 아래",
     "last_up": {
      "date": "2026-08-28",
      "days": 77
@@ -210801,12 +210801,12 @@
    },
    "ma_order": "혼조",
    "trend": {
-    "state": "down",
-    "stage": "하락 추세",
-    "note": "추세 형성 전",
+    "state": "up",
+    "stage": "추세전환",
+    "note": null,
     "last_up": {
-     "date": "2026-08-28",
-     "days": 77
+     "date": "2026-12-14",
+     "days": 5
     },
     "th": 12.0
    },
@@ -211388,7 +211388,7 @@
    "trend": {
     "state": "down",
     "stage": "하락 추세",
-    "note": "추세 형성 전",
+    "note": null,
     "last_up": {
      "date": "2026-08-28",
      "days": 77
@@ -212364,8 +212364,8 @@
     "stage": "하락 추세",
     "note": null,
     "last_up": {
-     "date": "2025-01-06",
-     "days": 477
+     "date": "2025-05-27",
+     "days": 384
     },
     "th": 12.0
    },
@@ -216104,8 +216104,8 @@
     "stage": "추세전환",
     "note": null,
     "last_up": {
-     "date": "2026-11-27",
-     "days": 16
+     "date": "2026-12-08",
+     "days": 9
     },
     "th": 12.0
    },
