@@ -82,6 +82,7 @@ def analyze(close: pd.Series, cfg: dict) -> dict | None:
     def bigM():                                       # 오늘 종가가 최저점을 깬 큰 추세 중 가장 큰(시작 고점이 가장 높은) 것
         cand = [m for m in Ms if c[i] < c[m["L1"]]]
         return max(cand, key=lambda m: c[m["P0"]]) if cand else None
+    lastF = None
     for i in range(n):
         Ms[:] = [m for m in Ms if c[i] <= c[m["P0"]]]   # 큰 추세의 시작 고점 위 = 그 큰 하락 추세 끝
         if not st:
@@ -95,7 +96,14 @@ def analyze(close: pd.Series, cfg: dict) -> dict | None:
                 pl = [j for j, t in aft if t == "L"]; ph = [j for j, t in aft if t == "H"]
                 if c[i] < c[ref] or (pl and ph and ph[-1] > pl[0] and c[i] < c[pl[0]]):
                     bm = bigM()                       # 추세전환 뒤 큰 추세 최저점까지 이탈 → 큰 추세선으로
-                    st.append({"P0": bm["P0"] if bm else pk, "brk": None}); up = False; ev.append({"type": "end", "i": i})
+                    up = False; ev.append({"type": "end", "i": i})
+                    if bm is None and lastF and c[i] >= c[lastF["bL1"]] and c[i] > c[pk] * (1 - md * th) and c[pk] < c[lastF["P0"]]:
+                        # 추세확인 저점은 깼지만 추세지지선(직전 추세 최저점)은 지키고, 전환 뒤 고점에서 큰 하락 파동도 아님 → 같은 추세선 기준으로 되돌아감
+                        # (절대지지선 아래면 추세회복, 다시 올라서면 추세확인, 직전 고점 돌파면 다시 추세전환)
+                        F = dict(lastF); F.update(dip=False, dlo=None, conf=None, hi=None, dend=i); F.pop("cp", None)
+                        st.append(F)
+                    else:
+                        st.append({"P0": bm["P0"] if bm else pk, "brk": None})
                 else:
                     mn = pk + int(np.argmin(c[pk:i + 1])); cl = None; stg = "추세전환"; note = None
                     if c[mn] <= c[pk] * (1 - th):     # 눌림(조정)
@@ -191,6 +199,7 @@ def analyze(close: pd.Series, cfg: dict) -> dict | None:
             hj = b + int(np.argmax(c[b:F["conf"] + 1])); F["hi"] = hj
             if c[i] > c[hj]:
                 ev.append({"type": "up", "i": i, "P0": P0, "hi": hj, "L1": L1, "brk": b, "conf": F.get("cp", F["conf"]), "line": F["bline"], "blv": F.get("blv"), "bL1": F.get("bL1")}); setM(P0, L1)
+                lastF = dict(F)
                 ref = F["conf"]; st = []; anchor = i; up = True; cur = {"stage": "추세전환", "note": None, "ref": ref, "pk": i}
                 continue
             cur = {"stage": "추세확인", "note": note, "frame": dict(F)}
