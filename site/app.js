@@ -327,7 +327,7 @@ function signalsPage() {
     <td>${e.ma_order === "정배열" ? '<span class="badge b-ok">정배열</span>' : `<span class="badge">${esc(e.ma_order || "–")}</span>`}</td>
     <td>${!e.aux ? "–" : e.aux.value ? '<span class="badge b-up">증가</span>' : '<span class="no">–</span>'}</td>
     </tr>`).join("");
-  $app.innerHTML = `${pageHead("기술적 신호", "매매가능 ETF " + (D.etfs || []).length + "개")}${onePickCard()}<section class="card" id="sig-list"><h2>신호 판정 ${help("indicators")}<span class="filters th-rg">${["전체", "국내", "해외"].map((g) => `<button class="${g === sgRegion ? "on" : ""}" data-sgr="${g}">${g} <span class="fn">${g === "전체" ? (D.etfs || []).length : (D.etfs || []).filter((e) => (g === "해외") === (e.region === "해외")).length}</span></button>`).join("")}</span></h2>
+  $app.innerHTML = `${pageHead("기술적 신호", "매매가능 ETF " + (D.etfs || []).length + "개")}<section class="card" id="sig-list"><h2>신호 판정 ${help("indicators")}<span class="filters th-rg">${["전체", "국내", "해외"].map((g) => `<button class="${g === sgRegion ? "on" : ""}" data-sgr="${g}">${g} <span class="fn">${g === "전체" ? (D.etfs || []).length : (D.etfs || []).filter((e) => (g === "해외") === (e.region === "해외")).length}</span></button>`).join("")}</span></h2>
     <div class="muted">각 신호를 따로 판단합니다 (최근 ${D.settings.signal.signal_recent_days}거래일 안에 난 신호 표시).<br>
     강세 ① MACD 0선 위 눌림 후 시그널선 상향 돌파 · ② ${D.settings.signal.disparity_ma}일 이격도가 ETF별 저항값 -${D.settings.signal.disparity_band || 1} 아래에서 저항값 이상으로 확산 (저항값을 못 찾으면 ${D.settings.signal.disparity_base} → ${D.settings.signal.disparity_break}) · ④ RSI ${D.settings.signal.rsi_oversold} 이하 과매도, 상승 다이버전스면 강세 전환<br>
     강세 ⑤ 신고가 직전: 최근 ${D.settings.signal.high_quiet_days}일 신고가 없이 ${D.settings.signal.high_days}일 고점 -${D.settings.signal.high_near_pct}% 이내 + ${D.settings.signal.trend_ma}일선 ${D.settings.signal.trend_ma_days}일 이상 상승 · ⑥ 첫 ${D.settings.signal.high_days}일 신고가 + ${D.settings.signal.trend_ma}일선 상승<br>
@@ -345,38 +345,6 @@ function signalsPage() {
   $app.querySelectorAll("[data-sgr]").forEach((b) => b.addEventListener("click", () => { const y = scrollY; sgRegion = b.dataset.sgr; signalsPage(); scrollTo(0, y); }));
 }
 
-// ───────── One Pick (기술적 신호 맨 위) ─────────
-// 3개월 안에 +20%에 닿을 확률이 과거 자료에서 가장 높았던 규칙을 매일 그대로 적용한 결과 (정보 제공 · 권유 아님, 12.19)
-function onePickCard() {
-  const o = D.onepick || {}, c = (D.settings || {}).onepick || {};
-  if (!o.asof || !c.ma) return "";
-  const sgn = (v) => (v === null || v === undefined ? "–" : `${v > 0 ? "+" : ""}${num(v, 1)}%`);
-  const conds = [["arr", "정배열", `${c.ma.join(">")}일선`], ["up", `${c.ma[0]}일선 위`, "종가 기준"], ["rsi", `RSI ${c.rsi_max} 미만`, "과열 아님"], ["disp", `이격도 ${c.disp_max} 미만`, "급등 아님"]];
-  const missKey = (m) => /이격도/.test(m) ? "disp" : /RSI/.test(m) ? "rsi" : /일선 아래/.test(m) ? "up" : "arr";
-  // 조건 4개 체크 표시 (✓ 통과 · ✕ 미달) : 색만이 아니라 기호로도 구분
-  const checks = (bad) => `<div class="op-chk">${conds.map(([k, t]) => `<span class="${k === bad ? "x" : "o"}">${k === bad ? "✕" : "✓"} ${t}</span>`).join("")}</div>`;
-  const etfCard = (e, top, bad, note) => `<div class="op-etf clickable${top ? " top" : ""}" data-href="#etf/${esc(e.code)}">
-      <div class="op-etf-h"><b>${esc(e.name)}</b>${top ? '<span class="badge b-up-s">1순위</span>' : ""}</div>
-      ${checks(bad)}
-      <div class="op-etf-n"><span>변동성 <b>${num(e.vol, 0)}%</b></span><span>RSI <b>${e.rsi ?? "–"}</b></span><span>이격도 <b>${e.disp == null ? "–" : num(e.disp, 0)}</b></span><span>60일 <b>${sgn(e.ret60)}</b></span></div>
-      ${note ? `<div class="op-miss">${note}</div>` : ""}</div>`;
-  const n = o.counts || {}, tot = n.total || 0;
-  const funnel = tot ? `<div class="op-fun">${conds.map(([k, t, d]) => { const v = n[k] || 0, w = Math.round((v / tot) * 100), lo = v === Math.min(...conds.map(([q]) => n[q] || 0));
-      return `<div class="op-f${lo ? " lo" : ""}"><div class="op-f-t">${t}<span>${d}</span></div><div class="op-f-n"><b>${v}</b> / ${tot}</div><div class="op-bar"><i style="width:${w}%"></i></div></div>`; }).join("")}
-      <div class="op-f all${o.n_cands ? " ok" : ""}"><div class="op-f-t">4개 모두 통과<span>후보</span></div><div class="op-f-n"><b>${o.n_cands || 0}</b> / ${tot}</div><div class="op-bar"><i style="width:${Math.round(((o.n_cands || 0) / tot) * 100)}%"></i></div></div></div>` : "";
-  const hero = o.pick
-    ? `<div class="op-hero pick"><div class="op-st">오늘의 One Pick</div><div class="op-name">${esc(o.pick.name)}</div><div class="op-desc">조건 4개를 모두 통과한 ${o.n_cands}개 중 변동성이 가장 큰 ETF · 목표 +${c.target}% · 손절 ${c.stop}% · 최장 3개월</div></div>`
-    : `<div class="op-hero wait"><div class="op-st">오늘은 대기</div><div class="op-name">조건을 모두 통과한 ETF가 없습니다</div><div class="op-desc">규칙상 사지 않고 기다리는 날입니다. 가장 걸리는 조건은 <b>정배열</b>(${n.arr ?? 0}개만 통과)입니다.</div></div>`;
-  const list = o.pick
-    ? `<h3 class="mk-sub">조건 통과 상위 ${Math.min(5, (o.cands || []).length)}개 <span class="muted">변동성 순</span></h3><div class="op-list">${(o.cands || []).map((e, i) => etfCard(e, i === 0, "", "")).join("")}</div>`
-    : (o.near || []).length ? `<h3 class="mk-sub">조건 1개만 모자란 ETF <span class="muted">변동성 순 · 채워지면 1순위 후보</span></h3><div class="op-list">${o.near.map((e) => etfCard(e, false, missKey(e.miss), `모자란 조건: ${esc(e.miss)}`)).join("")}</div>` : "";
-  return `<section class="card op-card"><div class="card-head"><h2>One Pick ${help("menus/onepick")}</h2><span class="muted" style="font-size:13px">${esc(o.asof)} 장마감 기준</span></div>
-    <div class="muted">3개월 안에 +${c.target}%에 닿을 확률이 과거 자료에서 가장 높았던 규칙을 매일 그대로 적용한 결과입니다. 매수·매도 권유가 아닙니다.</div>
-    ${hero}
-    <h3 class="mk-sub">조건별 통과 <span class="muted">전체 ${tot}개 중</span></h3>${funnel}
-    ${list}
-  </section>`;
-}
 function backtestBlock() {
   const b = D.backtest || {};
   const H = ["5일", "10일", "20일"];
@@ -786,7 +754,6 @@ function settingsView(st) {
     ${kv("차트 · 이동평균선", `${(s.chart_ma || []).join(" · ")}일선 (이격도 계산은 ${s.disparity_ma}일선 기준)`)}
     ${kv("이평배열", `정배열 = ${s.ma_periods.slice().sort((a, b) => a - b).join("일선 > ")}일선. 아니면 혼조`)}
     ${kv("거래대금 증가", `최근 ${s.value_short || 5}일 평균 > 최근 ${(s.value_compare || [10, 20]).join("일 또는 ")}일 평균`)}
-    ${st.onepick ? kv("One Pick (기술적 신호 맨 위)", `조건: 이평배열 정배열(${st.onepick.ma.join("일선 > ")}일선) · 종가 ${st.onepick.ma[0]}일선 위 · RSI ${st.onepick.rsi_max} 미만 · 이격도${s.disparity_ma} ${st.onepick.disp_max} 미만 → 통과 ETF 중 최근 ${st.onepick.vol_days}일 변동성(하루 등락률의 표준편차, 1년 기준) 1위 1종목 · 정리: +${st.onepick.target}% 도달 또는 ${st.onepick.days}거래일 뒤 (손절 ${st.onepick.stop}%는 선택) · 과거 검증 ${st.onepick.backtest_from}부터 매일 시작 · 국내 갱신 때 다시 계산`) : ""}
     <h3>테마 자금유입</h3>
     ${kv("점수 비중", `거래대금 지속 ${w.value_trend} · 외국인·기관 ${w.flow} · 초과수익 ${w.excess_return} · 확산 ${w.breadth} · 점수(0~100) = 기준별 실제 값을 테마끼리 백분위로 비교해 비중대로 합침 (자료가 없는 기준은 빼고 다시 나눔)`)}
     ${kv("거래대금 지속", `거래대금 20일 평균 ÷ 60일 평균 ${t.value_ratio_min}배 이상 + 주간 거래대금이 직전 12주 평균을 넘은 주가 ${t.value_weeks_min}주 이상 연속`)}
