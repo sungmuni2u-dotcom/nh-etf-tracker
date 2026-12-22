@@ -332,7 +332,7 @@ function drawEtfChart(el, c, n) {
   parts.push(`<path d="${path(d.rsi, R.y)}" fill="none" stroke="${CH.rsi}" stroke-width="1.6"/>`);
 
   // 다이버전스 추세선 (긴 구간): 과매수 하락 다이버전스(청색) · 과매도 상승 다이버전스(적색)
-  // RSI 칸·이격도 칸은 지표 고점(저점)끼리 실선, 가격 칸은 같은 두 날의 종가를 점선으로 잇는다. 화면 밖에서 시작하면 잘라서 보여 준다.
+  // RSI 칸·이격도 칸에만 지표 고점(저점)끼리 실선으로 그린다(가격 칸에는 그리지 않음). 화면 밖에서 시작하면 잘라서 보여 준다.
   const divs = [], priceDone = new Set();
   const drawDiv = (dl) => {
     const [p1, p2] = dl.price.map((i) => i - s), [q1, q2] = (dl.pt || dl.rsi || dl.price).map((i) => i - s);
@@ -342,14 +342,9 @@ function drawEtfChart(el, c, n) {
     const src = dl.ind === "disp" ? c.disparity : dl.ind === "macd" ? c.macd : c.rsi, Pn = dl.ind === "disp" ? Dp : dl.ind === "macd" ? pk("macd") : R;
     const iv = (i) => src[i + s], cv = (i) => c.close[i + s];
     if (iv(q1) == null || iv(q2) == null) return;
-    const seg = (xa, ya, xb, yb, dash) => `<line x1="${x(xa).toFixed(1)}" y1="${ya.toFixed(1)}" x2="${x(xb).toFixed(1)}" y2="${yb.toFixed(1)}" stroke="${col}" stroke-width="2.2" stroke-linecap="round"${dash ? ' stroke-dasharray="5 4"' : ""}/>`;
-    const dot = (xi, yy) => xi >= 0 ? `<circle cx="${x(xi).toFixed(1)}" cy="${yy.toFixed(1)}" r="3.5" fill="${col}" stroke="#fff" stroke-width="1.5"/>` : "";
+    const seg = (xa, ya, xb, yb, dash) => `<line x1="${x(xa).toFixed(1)}" y1="${ya.toFixed(1)}" x2="${x(xb).toFixed(1)}" y2="${yb.toFixed(1)}" stroke="${col}" stroke-width="1.1" stroke-linecap="round"${dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    const dot = (xi, yy) => xi >= 0 ? `<circle cx="${x(xi).toFixed(1)}" cy="${yy.toFixed(1)}" r="2.5" fill="${col}" stroke="#fff" stroke-width="1"/>` : "";
     divs.push(seg(q1, Pn.y(iv(q1)), q2, Pn.y(iv(q2))), dot(q1, Pn.y(iv(q1))), dot(q2, Pn.y(iv(q2))));
-    const key = dl.type + p1 + "-" + p2;
-    if (!priceDone.has(key)) {
-      priceDone.add(key);
-      divs.push(seg(p1, P.y(cv(p1)), p2, P.y(cv(p2)), true), dot(p1, P.y(cv(p1))), dot(p2, P.y(cv(p2))));
-    }
   };
   (c.div_lines || []).filter((dl) => dl.ind !== "macd").forEach(drawDiv);
   parts.push(`<defs><clipPath id="plotclip"><rect x="${PL}" y="0" width="${W - PL - PR}" height="${H}"/></clipPath></defs><g clip-path="url(#plotclip)">${divs.join("")}</g>`);
@@ -405,9 +400,13 @@ function drawEtfChart(el, c, n) {
     const px = evt.clientX - r.left;
     const i = Math.max(0, Math.min(len - 1, Math.round((px - PL) / step)));
     const cx = x(i);
+    // 정보창은 캔들(그날 고가~저가) 위에 마우스가 있을 때만 (손가락은 여유를 더 줌)
+    const tol = evt.pointerType === "touch" ? 14 : 4, py = evt.clientY - r.top;
+    const onC = has(d.close[i]) && Math.abs(px - cx) <= Math.max(step / 2, 3) + tol / 2 && py >= P.y(Hi(i)) - tol && py <= P.y(Lo(i)) + tol;
     xh.setAttribute("x1", cx); xh.setAttribute("x2", cx); xh.setAttribute("visibility", "visible");
     crossY(yh, evt.clientY - r.top, panels[0].top, M.top + M.h);
     axTagSet(svg, { W, PR, yy: evt.clientY - r.top, yt: axVal(panels.filter((p) => p.y), evt.clientY - r.top), xx: cx, dt: axDate(d.dates[i]), dy: H - 10, dy2: P.top + P.h + 11 });
+    if (!onC) { tip.hidden = true; return; }   // 날짜·오른쪽 축 값은 항상, 정보창은 캔들 위에서만
     const prev = i > 0 ? d.close[i - 1] : null;
     const chg = prev ? ((d.close[i] / prev - 1) * 100) : null;
     // 정보창: 시가·고가 / 저가·종가는 2쌍, 나머지는 '이름 | 값' 한 줄씩 (값 칸 왼쪽 정렬)
@@ -861,10 +860,17 @@ function drawZoom(el, z, n) {
   const show = (ev) => {
     const r = svg.getBoundingClientRect(), mx = (ev.clientX - r.left) * (W / r.width);
     const i = Math.max(0, Math.min(N - 1, Math.round(((mx - PL - bw / 2) / (W - PL - PR - bw)) * (N - 1))));
+    let onC = true;
+    if (cdl) {   // 캔들 차트: 정보창은 캔들(고가~저가) 위에 마우스가 있을 때만
+      const tol = ev.pointerType === "touch" ? 14 : 4, my0 = (ev.clientY - r.top) * (H / r.height);
+      const hiV = Math.max(cdl.h[i] ?? -Infinity, cdl.o[i] ?? -Infinity, v[i]), loV = Math.min(cdl.l[i] ?? Infinity, cdl.o[i] ?? Infinity, v[i]);
+      onC = ok(v[i]) && Math.abs(mx - x(i)) <= Math.max(bw / 2, 3) + tol / 2 && my0 >= y(hiV) - tol && my0 <= y(loV) + tol;
+    }
     lx.setAttribute("x1", x(i)); lx.setAttribute("x2", x(i)); lx.setAttribute("visibility", "visible");
     const my = (ev.clientY - r.top) * (H / r.height);
     crossY(ly, my, PT, z.sub && !ov ? st + SH : vol ? vt + VH : PT + HP);
     axTagSet(svg, { W, PR, yy: my, yt: axVal(AXP, my), xx: x(i), dt: dl(d[i] || ""), dy: H - 12 });
+    if (!onC) { tip.style.display = "none"; return; }   // 날짜·오른쪽 축 값은 항상, 정보창은 캔들 위에서만
     if (ok(v[i]) && !cdl && !z.bars) { cc.setAttribute("cx", x(i)); cc.setAttribute("cy", y(v[i])); cc.setAttribute("visibility", "visible"); }
     const chg = ok(v[i]) && ok(v[0]) && v[0] !== 0 && !z.noPct ? (v[i] / v[0] - 1) * 100 : null;
     const head = uk === "D" ? d[i] : `${d[i]} ${uk === "W" ? "주봉" : "월봉"} (마지막 거래일)`;
