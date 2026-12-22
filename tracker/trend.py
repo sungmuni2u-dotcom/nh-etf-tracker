@@ -143,12 +143,23 @@ def analyze(close: pd.Series, cfg: dict) -> dict | None:
             else:                # 추세확인 없이 추세선 시작 고점 위로(V자) 또는 추세가 되기 전 회복 → 전환 표시 없이 고점권
                 st = []; anchor = P0; cur = {"stage": "고점권", "note": None}
             continue
-        line = tan(P0, hi)
+        # 하락 각도 변화: 처음 그은 선(시작 고점 기준, 큰 추세선)보다 하락이 1.5배 이상 가팔라지면
+        # 가팔라지기 시작한 고점에서 새 하락 추세선을 긋고 그 선으로 판단 (그 고점이 전체 하락폭의 절반 이상 위에 있고, 선이 8주(약 두 달) 이상 이어질 때)
+        big = tan(P0, hi); line = big; a0 = P0
+        for j in hi:
+            if line is None or c[j] < c[L1] + (c[P0] - c[L1]) / 2:
+                break
+            if j <= a0:
+                continue
+            cand = tan(j, [k for k in hi if k > j])
+            if cand and cand[2] < 0 and cand[1] - j >= 8 * w and cand[2] <= line[2] * 1.5:
+                line, a0 = cand, j
+        F["big"] = big if a0 != P0 else None
         F["line"] = line
         if F["brk"] is None:
-            if valid and line and i > L1 and c[i] > c[P0] + line[2] * (i - P0):
+            if valid and line and i > L1 and c[i] > c[line[0]] + line[2] * (i - line[0]):
                 F["brk"], F["bL1"], F["bline"], F["conf"] = i, L1, line, None
-                F["blv"] = float(c[P0] + line[2] * (i - P0))     # 절대지지선: 돌파한 날의 하락 추세선 가격
+                F["blv"] = float(c[line[0]] + line[2] * (i - line[0]))     # 절대지지선: 돌파한 날의 하락 추세선 가격
                 F["dip"], F["dlo"], F["dend"], F["hi"] = False, None, i, None
                 cur = {"stage": "추세회복", "note": None, "frame": dict(F)}
             else:
@@ -165,11 +176,15 @@ def analyze(close: pd.Series, cfg: dict) -> dict | None:
             cur = {"stage": "추세회복", "note": "절대지지선 아래", "frame": dict(F)}
             continue
         note = "저점 높아짐"
+        deep = lambda j: c[j] <= c[b:j + 1].max() * (1 - th / 4)   # 의미 있는 눌림(회복 뒤 고점에서 꼭지 폭 1/4 이상) — 하루이틀 잔흔들림은 제외
         if F.get("dip"):                                  # ④ 절대지지선 아래로 눌렸다가 다시 돌파 = 추세확인
-            F["dip"], F["conf"], F["dend"], F["cp"] = False, F["dlo"], i, i
-            note = "절대지지선 재돌파"
+            if deep(F["dlo"]):
+                F["dip"], F["conf"], F["dend"], F["cp"] = False, F["dlo"], i, i
+                note = "절대지지선 재돌파"
+            else:
+                F["dip"], F["dend"] = False, i
         elif F.get("conf") is None:                       # ④ 절대지지선 위에서 눌림이 멈춤(지지) = 추세확인
-            mins = [j for j in range(F.get("dend", b) + 1, i - w + 1) if lmin(j) and c[j] > lv]
+            mins = [j for j in range(F.get("dend", b) + 1, i - w + 1) if lmin(j) and c[j] > lv and deep(j)]
             if mins:
                 F["conf"] = F["cp"] = mins[-1]
         if F.get("conf") is not None:                     # ⑤ 추세확인 뒤 바로 직전 고점(회복 ~ 추세확인 저점 사이 최고 종가) 돌파 = 추세전환
@@ -234,7 +249,7 @@ def chart(t: dict | None, index: pd.Index, off: int) -> dict | None:
     for e in t["_ev"]:
         if e["type"] == "up" and o(e["i"]) is not None and o(e["i"]) >= 0:
             end = e["brk"] + 8 if e.get("brk") is not None else e["i"]
-            ups.append({"at": o(e["i"]), "p0": o(e["P0"]), "hi": o(e.get("hi")), "brk": o(e.get("brk")), "conf": o(e.get("conf")), "line": seg(e.get("line"), min(end, len(c) - 1))})
+            ups.append({"at": o(e["i"]), "p0": o(e["line"][0] if e.get("line") else e["P0"]), "hi": o(e.get("hi")), "brk": o(e.get("brk")), "conf": o(e.get("conf")), "line": seg(e.get("line"), min(end, len(c) - 1))})
         if e["type"] == "fail" and e.get("brk") is not None and o(e["brk"]) is not None and o(e["brk"]) >= 0:
             fails.append({"brk": o(e["brk"]), "line": seg(e["line"], min(e["brk"] + 15, len(c) - 1))})
     cu, last = t["_cur"], len(c) - 1
@@ -242,7 +257,7 @@ def chart(t: dict | None, index: pd.Index, off: int) -> dict | None:
     f = cu.get("frame")
     if f:
         ln = f.get("bline") if f.get("brk") is not None else f.get("line")
-        now.update(p0=o(f["P0"]), brk=o(f.get("brk")), conf=o(f.get("cp", f.get("conf")) if f.get("conf") is not None else None), hi=o(f.get("hi")) if f.get("brk") is not None else None, line=seg(ln, last))
+        now.update(p0=o(ln[0] if ln else f["P0"]), big=seg(f.get("big"), last), brk=o(f.get("brk")), conf=o(f.get("cp", f.get("conf")) if f.get("conf") is not None else None), hi=o(f.get("hi")) if f.get("brk") is not None else None, line=seg(ln, last))
     if cu.get("ref") is not None and t["state"] == "up":
         now.update(ref=o(cu["ref"]), pk=o(cu.get("pk")), mn=o(cu.get("mn")), cline=seg(cu.get("cl"), last))
     sup = [{"k": k, "at": o(j), "p": round(v, 4)} for k, j, v in supports(t)]
@@ -279,12 +294,13 @@ def weekly_lines(close: pd.Series, cfg: dict) -> list | None:
     seen = set()                                           # 지난 추세선: 시작 고점마다 가장 최근 것 (회색)
     for e in reversed([e for e in t["_ev"] if e["type"] == "up" and e.get("line")]):
         a, b, sl = e["line"]
-        if a in seen or (f and a == f["P0"]):
+        if a in seen or (f and a in (f["P0"], (f.get("bline") or f.get("line") or [None])[0])):
             continue
         seen.add(a); end = min(last, (e.get("brk") or e["i"]) + 3)
         out.append({"k": "past", "d0": D(a), "p0": P(c[a]), "d1": D(end), "p1": P(c[a] + sl * (end - a))})
     if f:
         line("now", f.get("bline") if f.get("brk") is not None else f.get("line"))
+        line("big", f.get("big"))
         if f.get("brk") is None:
             hline("low", f.get("L1"))
     for k, j, v in supports(t):

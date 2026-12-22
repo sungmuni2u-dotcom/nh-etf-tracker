@@ -206,6 +206,7 @@ function drawEtfChart(el, c, n) {
       if (inR(u.at)) { const ex = x(u.at - s), ey = P.y(cv(u.at)); parts.push(`<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="4.5" fill="${CH.up}" stroke="#fff" stroke-width="1.5"/><rect x="${(ex - 29).toFixed(1)}" y="${(ey - 30).toFixed(1)}" width="58" height="18" rx="9" fill="${CH.up}"/><text x="${ex.toFixed(1)}" y="${(ey - 17).toFixed(1)}" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">추세전환</text>`); }
     });
     const nw = T0.now;
+    if (nw.big) seg(nw.big, "#495057");   // 장기 추세선: 처음 그은 완만한 선 (하락이 가팔라져 새 추세선을 그은 경우)
     if (nw.line) { seg(nw.line, "#3182F6"); lab(nw.p0, "추세선 시작", "#3182F6"); lab(nw.brk, "추세회복", CH.upT, true); lab(nw.conf, "추세확인", CH.downT, true); }
     // 절대지지선(추세회복 때 돌파한 추세선 가격) · 추세지지선(직전 추세의 최저점): 지금 회복 + 아직 안 깨진 지난 회복
     const used = [];
