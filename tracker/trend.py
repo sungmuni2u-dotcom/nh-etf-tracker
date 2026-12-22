@@ -131,7 +131,7 @@ def analyze(close: pd.Series, cfg: dict) -> dict | None:
         F["L1"] = L1 = P0 + 1 + int(np.argmin(c[P0 + 1:i + 1])) if i > P0 else P0
         if F["brk"] is not None and L1 != F["bL1"]:      # 회복 뒤 최저점 갱신 → 실패
             ev.append({"type": "fail", "i": i, "brk": F["brk"], "line": F["bline"]}); F["brk"] = None
-        hi = [j for j in range(P0 + w, min(L1, i - w)) if lmax(j)]
+        hi = [j for j in range(P0 + w, i - w) if lmax(j)]          # 확정된 고점(앞뒤 w일) — 최저점 뒤 낮아진 반등 고점도 포함
         lo = [j for j in range(P0 + 1, min(L1, i - w)) if lmin(j)]
         lh = [P0]
         for j in hi:
@@ -155,9 +155,9 @@ def analyze(close: pd.Series, cfg: dict) -> dict | None:
         # 가팔라지기 시작한 고점에서 새 하락 추세선을 긋고 그 선으로 판단 (그 고점이 전체 하락폭의 절반 이상 위에 있고, 선이 8주(약 두 달) 이상 이어질 때)
         big = tan(P0, hi); line = big; a0 = P0
         for j in hi:
-            if line is None or c[j] < c[L1] + (c[P0] - c[L1]) / 2:
+            if line is None:
                 break
-            if j <= a0:
+            if j <= a0 or c[j] < c[L1] + (c[P0] - c[L1]) / 2:
                 continue
             cand = tan(j, [k for k in hi if k > j])
             if cand and cand[2] < 0 and cand[1] - j >= 8 * w and cand[2] <= line[2] * 1.5:
