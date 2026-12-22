@@ -342,7 +342,7 @@ function drawEtfChart(el, c, n) {
     const src = dl.ind === "disp" ? c.disparity : dl.ind === "macd" ? c.macd : c.rsi, Pn = dl.ind === "disp" ? Dp : dl.ind === "macd" ? pk("macd") : R;
     const iv = (i) => src[i + s], cv = (i) => c.close[i + s];
     if (iv(q1) == null || iv(q2) == null) return;
-    const seg = (xa, ya, xb, yb, dash) => `<line x1="${x(xa).toFixed(1)}" y1="${ya.toFixed(1)}" x2="${x(xb).toFixed(1)}" y2="${yb.toFixed(1)}" stroke="${col}" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.1 5"/>`;   // 도트 점선
+    const seg = (xa, ya, xb, yb, dash) => `<line x1="${x(xa).toFixed(1)}" y1="${ya.toFixed(1)}" x2="${x(xb).toFixed(1)}" y2="${yb.toFixed(1)}" stroke="${col}" stroke-width="2.2" stroke-linecap="round"/>`;
     const dot = (xi, yy) => xi >= 0 ? `<circle cx="${x(xi).toFixed(1)}" cy="${yy.toFixed(1)}" r="3.5" fill="${col}" stroke="#fff" stroke-width="1.5"/>` : "";
     divs.push(seg(q1, Pn.y(iv(q1)), q2, Pn.y(iv(q2))), dot(q1, Pn.y(iv(q1))), dot(q2, Pn.y(iv(q2))));
   };
