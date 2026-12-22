@@ -233,7 +233,7 @@ ${G.fig("signals", `기술적 신호 — ETF ${c.all}개의 차트 상태`)}
 <tr><td><b>종가 · 60일</b></td><td>종가, 하루 등락률, 최근 60일 흐름</td></tr>
 <tr><td><b>이격도100</b></td><td>가격 ÷ 100일 평균 × 100. 아래 '저항'은 이 ETF가 과거에 자주 멈춘 높이(<a href="#guide/indicators/disp">7장</a>)</td></tr>
 <tr><td><b>250일 고점 대비</b></td><td>1년 최고 종가에서 몇 % 아래인지와 국면 배지, 20일 동안 고점과의 거리 변화, 횡보 기간, 60일선 연속 상승 일수(<a href="#guide/trend/structure">6장</a>)</td></tr>
-<tr><td><b>추세 판단</b></td><td>하락 추세 · 추세회복 · 추세확인 · 추세전환 · 고점권 중 지금 단계(<a href="#guide/trend/wave">6장</a>)</td></tr>
+<tr><td><b>추세 판단</b></td><td>고점권 · 하락 추세 · 추세회복 · 추세확인 · 추세전환 중 지금 단계(<a href="#guide/trend/wave">6장</a>)</td></tr>
 <tr><td><b>MACD</b></td><td>MACD가 0선 위면 O, 아래면 X (중기 상승 힘이 우세한지)</td></tr>
 <tr><td><b>RSI</b></td><td>14일 RSI. 71 이상 과매수 · 29 이하 과매도 배지</td></tr>
 <tr><td><b>이평배열</b></td><td>20일선 > 60일선 > 120일선 순서면 정배열, 아니면 혼조 (참고)</td></tr>

@@ -306,7 +306,7 @@ function themesPage() {
 let sigFilter = "전체", phFilter = "전체", sgRegion = "전체", trFilter = "전체";
 function signalsPage() {
   const groups = ["전체", "진입 신호", "이탈 신호", "매수 검토", "매도 검토", "관찰"];
-  const PHS = ["전체", "신고가권", "수렴", "반등", "횡보", "하락"], TRS = ["전체", "하락 추세", "추세회복", "추세확인", "추세전환", "고점권"];
+  const PHS = ["전체", "신고가권", "수렴", "반등", "횡보", "하락"], TRS = ["전체", "고점권", "하락 추세", "추세회복", "추세확인", "추세전환"];
   // 지역: 해외형 ETF = 해외, 나머지(국내형·금 등 실물자산) = 국내. 국내 먼저, 해외 뒤
   const rgE = (e) => sgRegion === "전체" || (sgRegion === "해외") === (e.region === "해외");
   const EE = (D.etfs || []).filter(rgE);
