@@ -8,8 +8,16 @@
    "chg": 2.61,
    "date": "2026-12-21"
   },
+  "ALPHABET INC-CL C": {
+   "chg": 2.61,
+   "date": "2026-12-21"
+  },
   "AMAZON.COM INC": {
    "chg": 1.98,
+   "date": "2026-12-21"
+  },
+  "ANTHROPIC PBC-CL A": {
+   "chg": -4.24,
    "date": "2026-12-21"
   },
   "APPLE INC": {
@@ -61,8 +69,8 @@
    "date": "2026-12-21"
   },
   "DELTA ELECTRONICS INC": {
-   "chg": -3.19,
-   "date": "2026-12-18"
+   "chg": 0.0,
+   "date": "2026-12-21"
   },
   "ECHOSTAR CORP-A": {
    "chg": 0.08,
@@ -124,6 +132,10 @@
    "chg": -3.78,
    "date": "2026-12-21"
   },
+  "LAM RESEARCH CORP": {
+   "chg": -3.07,
+   "date": "2026-12-21"
+  },
   "MARVELL TECHNOLOGY INC": {
    "chg": -0.17,
    "date": "2026-12-21"
@@ -153,12 +165,12 @@
    "date": "2026-12-21"
   },
   "MURATA MANUFACTURING CO LTD": {
-   "chg": -1.49,
+   "chg": -1.37,
    "date": "2026-12-21"
   },
   "NCC GROUP PLC": {
-   "chg": 2.62,
-   "date": "2026-12-18"
+   "chg": 0.0,
+   "date": "2026-12-21"
   },
   "NETFLIX INC": {
    "chg": 2.5,
@@ -237,7 +249,7 @@
    "date": "2026-12-21"
   },
   "SIEMENS ENERGY AG": {
-   "chg": 2.49,
+   "chg": 2.45,
    "date": "2026-12-21"
   },
   "SPACE EXPLORATION TECHN-CL A": {
@@ -265,7 +277,7 @@
    "date": "2026-12-21"
   },
   "TREND MICRO INC": {
-   "chg": -1.22,
+   "chg": -0.7,
    "date": "2026-12-21"
   },
   "VARONIS SYSTEMS INC": {
@@ -290,18 +302,6 @@
   },
   "XANADU QUANTUM TECHNOLO-CL B": {
    "chg": -4.03,
-   "date": "2026-12-21"
-  },
-  "LAM RESEARCH CORP": {
-   "chg": -3.07,
-   "date": "2026-12-21"
-  },
-  "ALPHABET INC-CL C": {
-   "chg": 2.61,
-   "date": "2026-12-21"
-  },
-  "ANTHROPIC PBC-CL A": {
-   "chg": -4.24,
    "date": "2026-12-21"
   }
  }
