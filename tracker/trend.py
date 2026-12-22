@@ -8,7 +8,7 @@
      절대지지선 아래로 내려갔다가 다시 그 위로 올라섬. 절대지지선 아래에 있는 동안은 추세회복.
      · 추세지지선 = 직전 추세의 최저점(추세회복 직전 저점). 종가로 깨면 실패 → 하락 추세
   ⑤ 추세전환: 추세확인 뒤, 바로 직전 고점(추세회복 ~ 추세확인 저점 사이 최고 종가)을 종가로 돌파 → 이후 단계 이름도 '추세전환'(상승 추세가 이어지는 동안 유지)
-     (추세선을 시작한 고점 돌파는 기준이 아님. 추세확인 없이 그 고점을 넘는 V자 반등은 전환 표시 없이 '고점권')
+     (추세선을 시작한 고점 돌파는 기준이 아님. 추세확인 없이 그 고점을 넘는 V자 반등은 전환 표시 없이 '상승추세')
   실패: 회복 뒤 추세지지선(최저점)을 깨면 추세선을 다시 긋는다.
 추세전환 뒤(상승 추세): 저점을 지키는 하락은 '눌림(조정)'. 지킬 저점 = 추세확인 저점(이후 높아진 저점으로 올라감).
   이 저점을 종가로 깨거나, 고점 뒤 '낮아진 고점 + 낮아진 저점'이 나오면 다시 하락 추세.
@@ -117,7 +117,7 @@ def analyze(close: pd.Series, cfg: dict) -> dict | None:
                 if c[i] <= c[q0] * (1 - md * th):
                     st.append({"P0": q0, "brk": None})
                 else:
-                    cur = {"stage": "고점권", "note": None}
+                    cur = {"stage": "상승추세", "note": None}
                     continue
         bm = bigM()
         if bm is not None and c[st[0]["P0"]] < c[bm["P0"]]:   # 단기 추세 중 큰 추세 최저점 이탈 → 큰 추세 시작 고점에서 다시 판단
@@ -148,8 +148,8 @@ def analyze(close: pd.Series, cfg: dict) -> dict | None:
             if O is not None:    # (옛 구조 호환) 안쪽 파동 고점 돌파 = 추세전환
                 ev.append({"type": "up", "i": i, "P0": O["P0"], "hi": P0, "L1": O["L1"], "brk": O.get("brk"), "conf": L1, "line": O.get("bline") or O.get("line"), "blv": O.get("blv")}); setM(O["P0"], O["L1"])
                 ref = L1; st = []; anchor = i; up = True; cur = {"stage": "추세전환", "note": None, "ref": ref, "pk": i}
-            else:                # 추세확인 없이 추세선 시작 고점 위로(V자) 또는 추세가 되기 전 회복 → 전환 표시 없이 고점권
-                st = []; anchor = P0; cur = {"stage": "고점권", "note": None}
+            else:                # 추세확인 없이 추세선 시작 고점 위로(V자) 또는 추세가 되기 전 회복 → 전환 표시 없이 상승추세
+                st = []; anchor = P0; cur = {"stage": "상승추세", "note": None}
             continue
         # 하락 각도 변화: 처음 그은 선(시작 고점 기준, 큰 추세선)보다 하락이 1.5배 이상 가팔라지면
         # 가팔라지기 시작한 고점에서 새 하락 추세선을 긋고 그 선으로 판단 (그 고점에서 의미 있는 하락 파동이 나왔고, 선이 8주(약 두 달) 이상 이어질 때)
@@ -207,7 +207,7 @@ def analyze(close: pd.Series, cfg: dict) -> dict | None:
             cur = {"stage": "추세회복", "note": None, "frame": dict(F)}
     ups = [e for e in ev if e["type"] == "up"]
     lu = ups[-1] if ups else None
-    state = "up" if cur.get("stage") == "추세전환" else "none" if cur.get("stage") == "고점권" else "down"
+    state = "up" if cur.get("stage") == "추세전환" else "none" if cur.get("stage") == "상승추세" else "down"
     return {
         "state": state, "stage": cur.get("stage"), "note": cur.get("note"),
         "last_up": {"date": idx[lu["i"]].strftime("%Y-%m-%d"), "days": n - lu["i"]} if lu else None,

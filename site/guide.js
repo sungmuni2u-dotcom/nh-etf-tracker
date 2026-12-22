@@ -233,7 +233,7 @@ ${G.fig("signals", `기술적 신호 — ETF ${c.all}개의 차트 상태`)}
 <tr><td><b>종가 · 60일</b></td><td>종가, 하루 등락률, 최근 60일 흐름</td></tr>
 <tr><td><b>이격도100</b></td><td>가격 ÷ 100일 평균 × 100. 아래 '저항'은 이 ETF가 과거에 자주 멈춘 높이(<a href="#guide/indicators/disp">7장</a>)</td></tr>
 <tr><td><b>250일 고점 대비</b></td><td>1년 최고 종가에서 몇 % 아래인지와 국면 배지, 20일 동안 고점과의 거리 변화, 횡보 기간, 60일선 연속 상승 일수(<a href="#guide/trend/structure">6장</a>)</td></tr>
-<tr><td><b>추세 판단</b></td><td>고점권 · 하락 추세 · 추세회복 · 추세확인 · 추세전환 중 지금 단계(<a href="#guide/trend/wave">6장</a>)</td></tr>
+<tr><td><b>추세 판단</b></td><td>상승추세 · 하락 추세 · 추세회복 · 추세확인 · 추세전환 중 지금 단계(<a href="#guide/trend/wave">6장</a>)</td></tr>
 <tr><td><b>MACD</b></td><td>MACD가 0선 위면 O, 아래면 X (중기 상승 힘이 우세한지)</td></tr>
 <tr><td><b>RSI</b></td><td>14일 RSI. 71 이상 과매수 · 29 이하 과매도 배지</td></tr>
 <tr><td><b>이평배열</b></td><td>20일선 > 60일선 > 120일선 순서면 정배열, 아니면 혼조 (참고)</td></tr>
@@ -363,7 +363,7 @@ ${G.tip("ETF는 여러 종목을 묶은 상품이라 개별 종목보다 '팔 �
 ${G.sec("trend", "wave", "추세 판단 — 추세회복 → 추세확인 → 추세전환")}
 <p>핵심은 <b>추세회복 → 추세확인 → 추세전환</b> 세 단계입니다. 하락 추세에서 이 순서로 올라서야 추세가 바뀐 것으로 봅니다. 모두 <b>종가 기준</b>이고 장중 터치는 세지 않습니다. 의미 있는 하락 파동은 ETF별 꼭지 인정 폭(20일 변동성 × ${D.settings.signal.trend_vol_mult ?? 1.2}, ${D.settings.signal.trend_th_min ?? 5}~${D.settings.signal.trend_th_max ?? 12}%)의 ${D.settings.signal.trend_min_drop ?? 1.5}배 이상 떨어진 경우입니다.</p>
 <div class="tbl"><table class="gwrap"><thead><tr><th>단계</th><th>조건</th><th>표시</th></tr></thead><tbody>
-<tr><td>–</td><td>의미 있는 하락 파동이 없음 (고점 근처)</td><td><span class="badge tr-hi">고점권</span></td></tr>
+<tr><td>–</td><td>의미 있는 하락 파동이 없이 오르는 구간 (본격 상승 · 고점 근처)</td><td><span class="badge tr-hi">상승추세</span></td></tr>
 <tr><td>①</td><td>하락 파동이 나오고 고점·저점이 모두 낮아짐</td><td><span class="badge tr-dnk">하락 추세</span></td></tr>
 <tr><td>②</td><td>하락을 시작한 고점에서 하락 추세선을 긋기 — 그 사이 고점들이 모두 선 아래에 오는 선(<b>장기 추세선</b>, 진회색). 추세는 일정하지 않아서, 하락 각도가 1.5배 이상 <b>가팔라지면</b> 가팔라지기 시작한 고점(그 뒤 의미 있는 하락 파동이 나온 고점)에서 새 선(<b>단기 추세선</b>, 파란 선)을 긋고 판정은 이 선으로 합니다. 하락이 다시 <b>완만해지면</b> 단기 선도 새 고점에 맞춰 완만해지고, 장기 선과 차이가 없어지면 장기 선으로 돌아갑니다</td><td>차트 파란 선</td></tr>
 <tr><td>③</td><td>종가가 하락 추세선 위로 올라섬</td><td><span class="badge tr-rc">추세회복</span></td></tr>
@@ -376,7 +376,7 @@ ${G.nums([
   "<b>추세전환이 끝나는 경우</b> — 지켜야 할 저점(차트 파란 점선)을 종가로 깨거나, 고점 뒤에 '낮아진 고점 + 낮아진 저점'이 나오면 추세전환이 끝납니다. 이때 <b>추세지지선을 지키고 전환 뒤 고점에서 큰 하락 파동도 아니면</b> 같은 추세선·같은 지지선으로 다시 판단합니다 — 절대지지선 아래면 추세회복, 다시 올라서면 추세확인, 직전 고점을 넘으면 다시 추세전환. 큰 하락 파동이 나오면 새 하락 추세로 봅니다. 상승 → 하락 쪽은 따로 '전환' 배지를 달지 않습니다.",
   "<b>큰 추세로 다시 판단</b> — 추세회복이나 추세전환 뒤에 큰 하락 파동의 최저점(추세지지선)까지 깨면, 중간에 생긴 짧은 고점이 아니라 <b>큰 하락 추세를 시작한 고점</b>에서 추세선을 다시 긋습니다. 짧은 단기 추세선을 넘는 것은 큰 추세의 방향 전환으로 보지 않습니다. 큰 추세를 시작한 고점 위로 올라서면 큰 하락 추세는 끝난 것으로 봅니다.",
   "<b>어디서 보나</b> — 기술적 신호 표·관심 ETF 표의 '추세 판단' 칸(지금 단계), 기술적 신호 위쪽 버튼으로 단계별 골라 보기, 개별 ETF 화면의 칸과 가격 차트.",
-  "<b>V자 반등</b> — 추세확인(눌림) 없이 곧장 추세선 시작 고점 위로 오르면 추세전환 표시 없이 '고점권'으로 봅니다.",
+  "<b>V자 반등</b> — 추세확인(눌림) 없이 곧장 추세선 시작 고점 위로 오르면 추세전환 표시 없이 '상승추세'으로 봅니다.",
   "<b>하락이 길어질 때</b> — 나스닥100처럼 추세회복과 실패가 되풀이되며 하락이 오래 갈 수 있습니다. 추세회복만으로는 전환이 아니고, 추세확인과 직전 고점 돌파까지 확인해야 합니다.",
 ])}
 ${G.tip("추세 판정은 지금 가격 흐름의 모양을 보여주는 정보이고, 매수·매도 시점을 알려주는 신호가 아닙니다. 변동이 큰 구간에서는 전환이 짧은 간격으로 번갈아 나올 수 있습니다.")}
@@ -711,7 +711,7 @@ ${G.quiz([
 <tr><td><span class="badge b-event-s">과열 경계</span></td><td>ETF</td><td>③ RSI 하락 다이버전스: 가격은 높아졌는데 오르는 힘은 약해짐 (추격 조심)</td></tr>
 <tr><td><span class="badge b-down">과매도</span> · <span class="badge b-event">과매수</span></td><td>ETF</td><td>RSI 29 이하 · 71 이상 (참고 표시)</td></tr>
 <tr><td><span class="badge b-down">하락</span> <span class="badge b-in">반등</span> <span class="badge">횡보</span> <span class="badge b-event">수렴</span> <span class="badge b-up-s">신고가권</span></td><td>ETF 국면</td><td>250일 고점과의 괴리로 본 상태 (자세한 기준은 6장 '신고가가 만들어지는 구조')</td></tr>
-<tr><td><span class="badge tr-dnk">하락 추세</span> <span class="badge tr-rc">추세회복</span> <span class="badge tr-cf">추세확인</span> <span class="badge tr-upk">추세전환</span> <span class="badge tr-hi">고점권</span></td><td>ETF 추세</td><td>하락 추세 → 추세회복 → 추세확인 → 추세전환 단계 (자세한 기준은 6장 '추세 판단')</td></tr>
+<tr><td><span class="badge tr-dnk">하락 추세</span> <span class="badge tr-rc">추세회복</span> <span class="badge tr-cf">추세확인</span> <span class="badge tr-upk">추세전환</span> <span class="badge tr-hi">상승추세</span></td><td>ETF 추세</td><td>하락 추세 → 추세회복 → 추세확인 → 추세전환 단계 (자세한 기준은 6장 '추세 판단')</td></tr>
 <tr><td><span class="badge att-up">뉴스 평소의 N배</span></td><td>테마</td><td>뉴스 관심도: 최근 3일 기사 수가 이 테마 평소의 몇 배인지 (보도량 참고값, 신호 아님)</td></tr>
 </tbody></table></div>
 <p class="muted">판정은 과거 숫자를 정해진 규칙으로 분류한 것이며, 사고팔 때를 알려주는 것이 아닙니다.</p>
