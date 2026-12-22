@@ -152,12 +152,12 @@ def analyze(close: pd.Series, cfg: dict) -> dict | None:
                 st = []; anchor = P0; cur = {"stage": "고점권", "note": None}
             continue
         # 하락 각도 변화: 처음 그은 선(시작 고점 기준, 큰 추세선)보다 하락이 1.5배 이상 가팔라지면
-        # 가팔라지기 시작한 고점에서 새 하락 추세선을 긋고 그 선으로 판단 (그 고점이 전체 하락폭의 절반 이상 위에 있고, 선이 8주(약 두 달) 이상 이어질 때)
+        # 가팔라지기 시작한 고점에서 새 하락 추세선을 긋고 그 선으로 판단 (그 고점에서 의미 있는 하락 파동이 나왔고, 선이 8주(약 두 달) 이상 이어질 때)
         big = tan(P0, hi); line = big; a0 = P0
         for j in hi:
             if line is None:
                 break
-            if j <= a0 or c[j] < c[L1] + (c[P0] - c[L1]) / 2:
+            if j <= a0 or c[L1] > c[j] * (1 - md * th):     # 그 고점에서 의미 있는 하락 파동(꼭지 폭 × 배수) 이상 내려왔을 때만
                 continue
             cand = tan(j, [k for k in hi if k > j])
             if cand and cand[2] < 0 and cand[1] - j >= 8 * w and cand[2] <= line[2] * 1.5:
