@@ -210,7 +210,7 @@ function drawEtfChart(el, c, n) {
     const lab = (j, txt, col, below) => { if (!inR(j)) return; parts.push(`<circle cx="${X(j)}" cy="${Yp(cv(j))}" r="3.6" fill="#fff" stroke="${col}" stroke-width="1.8"/><text x="${X(j)}" y="${(P.y(cv(j)) + (below ? 17 : -9)).toFixed(1)}" font-size="11" font-weight="700" fill="${col}" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">${txt}</text>`); };
     (T0.fails || []).forEach((f) => { seg(f.line, "#ADB5BD", "6 4"); lab(f.brk, "회복→실패", "#868E96", true); });
     (T0.ups || []).forEach((u) => {
-      seg(u.line, "#E8590C"); lab(u.p0, "추세선 시작", "#E8590C"); lab(u.brk, "추세회복", CH.upT, true); lab(u.conf, "추세확인", CH.downT, true); lab(u.hi, "직전 고점", CH.upT);
+      seg(u.line, "#ADB5BD"); lab(u.p0, "추세선 시작", "#868E96");   // 지난 추세선 = 회색(주봉·월봉과 같게) lab(u.brk, "추세회복", CH.upT, true); lab(u.conf, "추세확인", CH.downT, true); lab(u.hi, "직전 고점", CH.upT);
       if (u.hi !== null && u.hi !== undefined && (inR(u.hi) || inR(u.at))) { const a0 = Math.max(u.hi, s); parts.push(`<line x1="${X(a0)}" x2="${X(u.at)}" y1="${Yp(cv(u.hi))}" y2="${Yp(cv(u.hi))}" stroke="${CH.upT}" stroke-width="1.3" stroke-dasharray="4 3"/>`); }
       if (inR(u.at)) { const ex = x(u.at - s), ey = P.y(cv(u.at)); parts.push(`<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="4.5" fill="${CH.up}" stroke="#fff" stroke-width="1.5"/><rect x="${(ex - 29).toFixed(1)}" y="${(ey - 30).toFixed(1)}" width="58" height="18" rx="9" fill="${CH.up}"/><text x="${ex.toFixed(1)}" y="${(ey - 17).toFixed(1)}" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">추세전환</text>`); }
     });
@@ -231,7 +231,7 @@ function drawEtfChart(el, c, n) {
     if (nw.hi !== null && nw.hi !== undefined && nw.conf !== null && nw.conf !== undefined) {   // 추세확인 중: 넘으면 추세전환인 직전 고점
       const a0 = Math.max(nw.hi, s); lab(nw.hi, "직전 고점", CH.upT); parts.push(`<line x1="${X(a0)}" x2="${X(s + len - 1)}" y1="${Yp(cv(nw.hi))}" y2="${Yp(cv(nw.hi))}" stroke="${CH.upT}" stroke-width="1.3" stroke-dasharray="4 3"/><text x="${X(s + len - 1)}" y="${(P.y(cv(nw.hi)) - 6).toFixed(1)}" font-size="11" font-weight="700" fill="${CH.upT}" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="3">직전 고점 (종가로 넘으면 추세전환)</text>`); }
     if (nw.ref !== undefined && nw.ref !== null) {
-      const a0 = Math.max(nw.ref, s); parts.push(`<line x1="${X(a0)}" x2="${X(s + len - 1)}" y1="${Yp(cv(nw.ref))}" y2="${Yp(cv(nw.ref))}" stroke="#3182F6" stroke-width="1.3" stroke-dasharray="5 3"/><text x="${X(s + len - 1)}" y="${(P.y(cv(nw.ref)) + 15).toFixed(1)}" font-size="11" font-weight="700" fill="#3182F6" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="3">지킬 저점 (종가로 깨면 하락 추세)</text>`);
+      const a0 = Math.max(nw.ref, s); parts.push(`<line x1="${X(a0)}" x2="${X(s + len - 1)}" y1="${Yp(cv(nw.ref))}" y2="${Yp(cv(nw.ref))}" stroke="#3182F6" stroke-width="1.3" stroke-dasharray="4 3"/><text x="${X(s + len - 1)}" y="${(P.y(cv(nw.ref)) + 15).toFixed(1)}" font-size="11" font-weight="700" fill="#3182F6" text-anchor="end" paint-order="stroke" stroke="#fff" stroke-width="3">지킬 저점 (종가로 깨면 하락 추세)</text>`);
       if (nw.cline) { seg(nw.cline, "#12B886"); lab(nw.mn, "눌림 저점", "#12B886", true); }
     }
   }
@@ -761,7 +761,7 @@ function drawZoom(el, z, n) {
   // 주봉·월봉 추세선 (주봉 종가 기준, 선만 · 판정 표시 없음): 날짜 → 그 날짜가 든 봉 위치
   if (z.tlines && z.tlines.length) {
     const fi = (ds) => { const k = periodKey(ds, uk); let j = z.d.findIndex((q) => periodKey(q, uk) === k); return j < 0 ? null : j - s0; };
-    const TS = { now: ["#3182F6", ""], low: ["#868E96", "4 3"], big: ["#495057", ""], biglow: ["#495057", "4 3"], ref: ["#3182F6", "4 3"], past: ["#ADB5BD", ""], abs: ["#7048E8", ""], trs: ["#495057", ""] };
+    const TS = { now: ["#3182F6", ""], low: ["#868E96", "4 3"], big: ["#495057", ""], biglow: ["#868E96", "4 3"], ref: ["#3182F6", "4 3"], past: ["#ADB5BD", ""], abs: ["#7048E8", ""], trs: ["#495057", ""] };
     const HL = { abs: ["절대지지선", -5], trs: ["추세지지선", 14] };
     const HLs = [];
     const cid = "tlc" + Math.random().toString(36).slice(2, 8);
