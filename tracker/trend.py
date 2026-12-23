@@ -336,7 +336,7 @@ def weekly_lines(close: pd.Series, cfg: dict) -> list | None:
     return out
 
 
-def _line_from(c: np.ndarray, a: int, w: int = 5, dd: float = 0.10, refail: int = 10 ** 6):
+def _line_from(c: np.ndarray, a: int, w: int = 5, dd: float = 0.10, refail: int = 10 ** 6, hist: list | None = None):
     """시작 고점 a에서 긋는 하락 추세선(검은 선·파란 선 공통 기준): 그 뒤 반등 고점들(앞뒤 w일 최고 종가, 시작 고점에서 dd 이상
     내려간 뒤 나온 것)이 모두 선 아래에 오는 가장 완만한 선 — 로그 가격 직선 · 종가.
     종가로 돌파하면 선 고정(돌파 뒤 작은 고점으로 다시 긋지 않음). 단 돌파 직전 저점 이탈(회복 실패)이나
@@ -358,13 +358,15 @@ def _line_from(c: np.ndarray, a: int, w: int = 5, dd: float = 0.10, refail: int 
         L = (b, (lc[b] - lc[a]) / (b - a))
         if lc[i] > lc[a] + L[1] * (i - a):
             frz, low0, ib = True, c[b:i].min(), i
+            if hist is not None and (not hist or hist[-1][0] != b):
+                hist.append((b, L[1], True))   # 돌파된 선(지난 단기 추세선)
     return None if L is None else (L[0], L[1], frz)
 
 
 def long_line(close: pd.Series, lookback: int = 250) -> dict | None:
     """추세선(12.23 사용자 확인 기준): 최고점과 그 뒤 고점을 잇고, 그 사이 모든 가격이 선 아래에 오는 선.
     검은 선(장기) = 최근 1년 최고 종가에서 시작. 파란 선(단기) = 검은 선의 마지막(닿는) 고점에서 같은 기준으로 시작.
-    날짜 기준 {d0, p0, dt, d1, p1, broken, hide, short: {...} 또는 None}.
+    날짜 기준 {d0, p0, dt, d1, p1, broken, hide, shorts: [단기 추세선들]}.
     돌파된 선(broken)도 새 장기 추세선이 확인되기 전까지 그대로 유지·표시한다. 1년 최고점 뒤 하락 추세선이 없으면(상승 추세) None(12.23 사용자)."""
     s = close.dropna()
     if len(s) < 60:
@@ -381,6 +383,16 @@ def long_line(close: pd.Series, lookback: int = 250) -> dict | None:
     if L is None:
         return None   # 1년 최고점 뒤 하락 추세선이 없음 = 신고가 근처 상승 추세 → 그리지 않음(새 고점 이전으로 거슬러 가지 않음, 12.23 사용자)
     out = pack(a, L)
-    S = _line_from(c, L[0], w=3, refail=10)   # 파란 선: 같은 기준, 단기라 고점은 앞뒤 3일로 더 촘촘히
-    out["short"] = pack(L[0], S) if S and not S[2] else None
+    # 단기 추세선(파란 선, 12.23 사용자): 장기 추세선의 마지막 고점에서 같은 기준(고점 앞뒤 3일)으로 긋는다.
+    # 그 고점 뒤 20거래일 안에 거의 같은 높이(3% 이내)의 고점이 또 나오면(쌍봉) 그 뒤 고점을 시작점으로 삼는다.
+    # 시작점에서 돌파될 때마다 새로 그어진 선들(가파른 선 → 완만한 선)과 현재 선을 모두 표시한다.
+    st = L[0]
+    for j in range(L[0] + 1, min(n - 3, L[0] + 21)):
+        if c[j] >= c[L[0]] * 0.97 and c[j] == c[j - 3:j + 4].max():
+            st = j
+    H = []
+    S = _line_from(c, st, w=3, hist=H)
+    if S is not None and not S[2] and (not H or H[-1][0] != S[0]):
+        H.append(S)
+    out["shorts"] = [pack(st, h) for h in H]
     return out
