@@ -334,7 +334,7 @@ function signalsPage() {
     <td>${e.ma_order === "정배열" ? '<span class="badge b-ok">정배열</span>' : `<span class="badge">${esc(e.ma_order || "–")}</span>`}</td>
     <td>${!e.aux ? "–" : e.aux.value ? '<span class="badge b-up">증가</span>' : '<span class="no">–</span>'}</td>
     </tr>`).join("");
-  $app.innerHTML = `${pageHead("기술적 신호", "매매가능 ETF " + (D.etfs || []).length + "개")}<section class="card" id="sig-list"><h2>신호 판정 ${help("indicators")}<span class="filters th-rg">${["전체", "국내", "해외"].map((g) => `<button class="${g === sgRegion ? "on" : ""}" data-sgr="${g}">${g} <span class="fn">${g === "전체" ? (D.etfs || []).length : (D.etfs || []).filter((e) => (g === "해외") === (e.region === "해외")).length}</span></button>`).join("")}</span></h2>
+  $app.innerHTML = `${pageHead("기술적 신호", "매매가능 ETF " + (D.etfs || []).length + "개")}<section class="card" id="sig-list"><h2>신호 판정 ${help("indicators")}<span class="filters th-rg">${["전체", "국내", "해외"].map((g) => `<button class="${g === sgRegion ? "on" : ""}" data-sgr="${g}">${g} <span class="fn">${g === "전체" ? (D.etfs || []).length : (D.etfs || []).filter((e) => (g === "해외") === (e.region === "해외")).length}</span></button>`).join("")}</span><button class="pc-open" id="pc-open" title="아래 목록의 ETF 차트를 한 종목씩 넘겨 보기">차트 전체보기</button></h2>
     <div class="muted">각 신호를 따로 판단합니다 (최근 ${D.settings.signal.signal_recent_days}거래일 안에 난 신호 표시).<br>
     강세 ① MACD 0선 위 눌림 후 시그널선 상향 돌파 · ② ${D.settings.signal.disparity_ma}일 이격도가 ETF별 저항값 -${D.settings.signal.disparity_band || 1} 아래에서 저항값 이상으로 확산 (저항값을 못 찾으면 ${D.settings.signal.disparity_base} → ${D.settings.signal.disparity_break}) · ④ RSI ${D.settings.signal.rsi_oversold} 이하 과매도, 상승 다이버전스면 강세 전환<br>
     강세 ⑤ 신고가 직전: 최근 ${D.settings.signal.high_quiet_days}일 신고가 없이 ${D.settings.signal.high_days}일 고점 -${D.settings.signal.high_near_pct}% 이내 + ${D.settings.signal.trend_ma}일선 ${D.settings.signal.trend_ma_days}일 이상 상승 · ⑥ 첫 ${D.settings.signal.high_days}일 신고가 + ${D.settings.signal.trend_ma}일선 상승<br>
@@ -351,6 +351,8 @@ function signalsPage() {
   $app.querySelectorAll("[data-dp]").forEach((b) => b.addEventListener("click", () => { dpFilter = b.dataset.dp; signalsPage(); }));
   $app.querySelectorAll("[data-ph]").forEach((b) => b.addEventListener("click", () => { phFilter = b.dataset.ph; signalsPage(); }));
   $app.querySelectorAll("[data-tr]").forEach((b) => b.addEventListener("click", () => { trFilter = b.dataset.tr; signalsPage(); }));
+  const po = document.getElementById("pc-open");
+  if (po) po.addEventListener("click", () => { const codes = [...$app.querySelectorAll("#sig-list tr[data-href]")].map((r) => r.dataset.href.replace("#etf/", "")); popChart(codes.length ? codes : (D.etfs || []).map((e) => e.code), 0); });
   $app.querySelectorAll("[data-sgr]").forEach((b) => b.addEventListener("click", () => { const y = scrollY; sgRegion = b.dataset.sgr; signalsPage(); scrollTo(0, y); }));
 }
 
@@ -982,6 +984,39 @@ function withObv(c) {
   c.flow = cl.map((x, i) => (i === 0 || x === null || cl[i - 1] === null || v[i] === null || v[i] === undefined ? null : x > cl[i - 1] ? v[i] : x < cl[i - 1] ? -v[i] : 0));
   c.flow_obv = true;
   return c;
+}
+// 차트 전체보기(12.23 사용자): 목록의 ETF 차트만 팝업으로 한 종목씩 — 이전/다음(← →), 닫기(Esc)
+let popCodes = [], popIdx = 0;
+function popChart(codes, i) {
+  popCodes = codes; popIdx = i;
+  let ov = document.getElementById("pc-ov");
+  if (!ov) {
+    ov = document.createElement("div"); ov.id = "pc-ov"; ov.className = "pc-ov";
+    document.body.appendChild(ov);
+    ov.addEventListener("click", (ev) => { if (ev.target === ov || ev.target.closest("[data-pc=x]")) popClose(); else if (ev.target.closest("[data-pc=p]")) popGo(-1); else if (ev.target.closest("[data-pc=n]")) popGo(1); else { const u = ev.target.closest("[data-pcu]"); if (u) { chartUnit = u.dataset.pcu; popShow(); } } });
+    document.addEventListener("keydown", popKey);
+    document.body.style.overflow = "hidden";
+  }
+  popShow();
+}
+function popKey(ev) { if (ev.key === "Escape") popClose(); else if (ev.key === "ArrowLeft") popGo(-1); else if (ev.key === "ArrowRight") popGo(1); }
+function popClose() { const ov = document.getElementById("pc-ov"); if (ov) ov.remove(); document.removeEventListener("keydown", popKey); document.body.style.overflow = ""; chartData = null; }
+function popGo(d) { if (!popCodes.length) return; popIdx = (popIdx + d + popCodes.length) % popCodes.length; popShow(); }
+function popShow() {
+  const ov = document.getElementById("pc-ov"); if (!ov) return;
+  const code = popCodes[popIdx], e = (D.etfs || []).find((x) => x.code === code);
+  ov.innerHTML = `<div class="pc-box" role="dialog" aria-label="차트 전체보기">
+    <div class="pc-head"><div class="pc-tt"><b>${esc(e ? e.name : code)}</b> <span class="muted">${esc(code)}</span> ${e ? trendCell(e) : ""}${e ? ` <span class="muted">${num(e.close, 0)} ${pct(e.chg_1d, 2)}</span>` : ""}</div>
+      <div class="pc-nav"><span class="filters">${["D", "W", "M"].map((u) => `<button class="${u === chartUnit ? "on" : ""}" data-pcu="${u}">${{ D: "일", W: "주", M: "월" }[u]}</button>`).join("")}</span>
+      <button data-pc="p" aria-label="이전 종목">‹ 이전</button><span class="pc-cnt">${popIdx + 1} / ${popCodes.length}</span><button data-pc="n" aria-label="다음 종목">다음 ›</button>
+      <a href="#etf/${esc(code)}" data-pc="x" class="pc-link">상세 보기</a><button data-pc="x" class="pc-x" aria-label="닫기">✕</button></div></div>
+    <div class="legend pc-leg"><span><i style="background:${CH.ink};height:2px"></i>장기 하락 추세선</span><span><i style="background:#228BE6;height:2px"></i>단기 하락 추세선</span><span><i style="background:repeating-linear-gradient(90deg,#ADB5BD 0 4px,transparent 4px 7px);height:2px"></i>지난 추세선</span><span class="muted">← → 키로 넘기기 · Esc 닫기</span></div>
+    <div id="chart" class="chart pc-chart"></div></div>`;
+  chartData = null;
+  fetch(`data/etf/${encodeURIComponent(code)}.json?v=${encodeURIComponent(D.kr_updated || "")}`)
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then((c) => { if (popCodes[popIdx] !== code || !document.getElementById("pc-ov")) return; chartData = withObv(c); drawEtfNow(); })
+    .catch(() => { const el = document.getElementById("chart"); if (el) el.innerHTML = empty("차트 자료가 아직 없습니다."); });
 }
 // 개별 ETF 차트: 일봉은 신호·보조지표 포함 전체 차트, 주봉·월봉은 캔들 · 20/60/120봉 이동평균 · 거래대금만
 function drawEtfNow() {
