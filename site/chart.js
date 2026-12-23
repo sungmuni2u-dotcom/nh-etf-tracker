@@ -201,7 +201,8 @@ function drawEtfChart(el, c, n) {
   });
   // N파동 추세: 고점·저점(꼭지)을 잇는 점선 + 추세 전환 지점 (종가 기준)
   // 상승추세전환: 추세전환·회복 실패·지금 추세선 (값은 차트 기간 기준 위치·가격)
-  if (c.trend && c.trend.now) {
+  const SHOW_TREND = false;   // 12.23 사용자 요청: 가격 차트의 추세선·수평 지지선·추세 표시 모두 숨김(기준 다시 잡는 중). 다이버전스(보조지표 칸)는 유지
+  if (SHOW_TREND && c.trend && c.trend.now) {
     const T0 = c.trend, X = (j) => x(j - s).toFixed(1), Yp = (v) => P.y(v).toFixed(1), cv = (j) => c.close[j];
     const inR = (j) => j !== null && j !== undefined && j >= s && j < s + len && has(cv(j));
     // 추세선 = 로그 가격 기준 직선(같은 % 하락): 두 끝 가격 사이를 비율로 보간해 그린다
@@ -713,6 +714,7 @@ function rangeStart(dates, months) {
 // 확대 차트: 캔들(또는 선 1~2개) + 이동평균 + 기준선 + (있으면) 거래대금, 십자선 툴팁.
 // z = {title, unit, dec, d, v, o?, h?, l?, v2?, vol?, name?, name2?, ma?:bool, mas?:[[기간,색]], refs?, unitKey?:"D"|"W"|"M"}
 const ZMA = [[20, "#D4A017"], [60, "#1B7F3B"], [120, "#4B5563"], [200, "#1E4FD8"]];
+const SHOW_TREND_W = false;
 function drawZoom(el, z, n) {
   const W = Math.max(280, el.clientWidth || 800), HP = z.hp || (W < 560 ? 260 : 340);
   const VH = z.vol ? 64 : 0, VG = z.vol ? 22 : 0;
@@ -759,7 +761,7 @@ function drawZoom(el, z, n) {
     drawMas();  // 이동평균선은 막대 위에
   } else p.push(`<path d="${path(v)}" fill="none" stroke="${c1}" stroke-width="2.2" stroke-linejoin="round"/>`);
   // 주봉·월봉 추세선 (주봉 종가 기준, 선만 · 판정 표시 없음): 날짜 → 그 날짜가 든 봉 위치
-  if (z.tlines && z.tlines.length) {
+  if (SHOW_TREND_W && z.tlines && z.tlines.length) {   // 주봉·월봉 추세선도 숨김(12.23)
     const fi = (ds) => { const k = periodKey(ds, uk); let j = z.d.findIndex((q) => periodKey(q, uk) === k); return j < 0 ? null : j - s0; };
     const TS = { now: ["#3182F6", ""], low: ["#868E96", "4 3"], big: ["#495057", ""], biglow: ["#868E96", "4 3"], ref: ["#3182F6", "4 3"], past: ["#ADB5BD", ""], abs: ["#7048E8", ""], trs: ["#495057", ""] };
     const HL = { abs: ["절대지지선", -5], trs: ["추세지지선", 14] };
