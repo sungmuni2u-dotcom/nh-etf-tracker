@@ -377,7 +377,8 @@ def long_line(close: pd.Series, lookback: int = 250) -> dict | None:
     def pack(a, L):
         b, sl, brk = L[:3]
         return {"d0": D(a), "p0": round(float(c[a]), 2), "dt": D(b), "d1": D(n - 1), "p1": round(float(np.exp(lc[a] + sl * (n - 1 - a))), 2),
-                "broken": bool(brk), "hide": False}   # 종가가 선 위로 올라와 돌파된 선도 새 장기 추세선이 확인될 때까지 지우지 않고 유지(12.23 사용자)
+                "broken": bool(brk), "hide": False,   # 종가가 선 위로 올라와 돌파된 선도 새 장기 추세선이 확인될 때까지 지우지 않고 유지(12.23 사용자)
+                **({"db": D(L[3])} if len(L) > 3 else {})}   # 지난 선: 돌파일(차트에서 돌파 뒤 조금까지만 그림)
     a = max(0, n - lookback) + int(np.argmax(c[max(0, n - lookback):]))
     HL = []
     L = _line_from(c, a, hist=HL)
@@ -402,6 +403,22 @@ def long_line(close: pd.Series, lookback: int = 250) -> dict | None:
     return out
 
 
+def _breakout(close: pd.Series, ln: dict) -> dict:
+    """선(ln)을 종가로 마지막으로 위로 넘은 날 · 그날 선 가격(절대지지선) · 닿는 고점~돌파 사이 최저 종가(직전 저점 = 추세지지선) · 경과일."""
+    s = close.dropna(); c = s.to_numpy(dtype=float); idx = s.index; n = len(c)
+    ds = [d.strftime("%Y-%m-%d") for d in idx]
+    if ln["d0"] not in ds or ln["dt"] not in ds:
+        return {}
+    ia, it = ds.index(ln["d0"]), ds.index(ln["dt"])
+    if n - 1 <= ia:
+        return {}
+    v = lambda j: ln["p0"] * (ln["p1"] / ln["p0"]) ** ((j - ia) / (n - 1 - ia))
+    k = next((j for j in range(n - 1, it, -1) if c[j] > v(j) and c[j - 1] <= v(j - 1)), None)
+    if k is None:
+        return {}
+    return {"bd": ds[k], "bp": round(float(v(k)), 2), "low": round(float(c[it:k].min()), 2), "days": n - 1 - k}
+
+
 def trend_state(close: pd.Series) -> dict:
     """추세 판정(12.23 사용자): 상승추세(1년 최고점 뒤 장기 하락 추세선 없음) · 장기추세전환(마지막 장기 추세선을 종가로
     돌파한 뒤 그 위) · 단기추세전환(마지막 단기 추세선을 돌파한 뒤 그 위) · 하락추세(그 밖). 장단기 모두면 장기추세전환."""
@@ -410,8 +427,8 @@ def trend_state(close: pd.Series) -> dict:
         return {"stage": "상승추세"}
     c = float(close.dropna().iloc[-1])
     if r["broken"] and c > r["p1"]:
-        return {"stage": "장기추세전환", "line": r["p1"]}
+        return {"stage": "장기추세전환", "line": r["p1"], **_breakout(close, r)}
     sh = (r.get("shorts") or [None])[-1]
     if sh and sh["broken"] and c > sh["p1"]:
-        return {"stage": "단기추세전환", "line": sh["p1"]}
+        return {"stage": "단기추세전환", "line": sh["p1"], **_breakout(close, sh)}
     return {"stage": "하락추세", "line": r["p1"]}

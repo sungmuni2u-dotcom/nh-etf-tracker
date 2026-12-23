@@ -244,7 +244,9 @@ function drawEtfChart(el, c, n) {
     const ia = c.dates.indexOf(TL.d0), ib = c.dates.indexOf(TL.d1);
     if (ia >= 0 && ib > ia && ib >= s) {
       const g = (j) => TL.p0 * Math.pow(TL.p1 / TL.p0, (j - ia) / (ib - ia)), j0 = Math.max(ia, s), pts = [];
-      for (let k = 0; k <= 24; k++) { const j = j0 + (ib - j0) * k / 24; pts.push(`${x(j - s).toFixed(1)},${P.y(g(j)).toFixed(1)}`); }
+      const idb = dash && TL.db ? c.dates.indexOf(TL.db) : -1, je = idb > 0 ? Math.min(ib, idb + 15) : ib;   // 지난 선은 돌파 뒤 15거래일까지만
+      if (je < j0) return;
+      for (let k = 0; k <= 24; k++) { const j = j0 + (je - j0) * k / 24; pts.push(`${x(j - s).toFixed(1)},${P.y(g(j)).toFixed(1)}`); }
       const yt = Math.min(P.y(P.hi), P.y(P.lo)), yb = Math.max(P.y(P.hi), P.y(P.lo));
       parts.push(`<defs><clipPath id="tlclip${q}"><rect x="0" y="${yt.toFixed(1)}" width="${W}" height="${(yb - yt).toFixed(1)}"/></clipPath></defs><polyline points="${pts.join(" ")}" fill="none" stroke="${tcol}" stroke-width="${dash ? 1.3 : 1.8}"${dash ? ' stroke-dasharray="5 4"' : ""} clip-path="url(#tlclip${q})"/>`);
     }
@@ -783,7 +785,9 @@ function drawZoom(el, z, n) {
     const a0 = fj(T.d0), b0 = fj(T.d1);
     if (a0 !== null && b0 !== null && b0 > a0 && b0 >= 0) {
       const val = (j) => T.p0 * Math.pow(T.p1 / T.p0, (j - a0) / (b0 - a0)), pts = [];   // 봉 위치 기준 직선(로그 눈금)
-      for (const j of [Math.max(a0, 0), b0]) pts.push(`${x(j).toFixed(1)},${y(val(j)).toFixed(1)}`);
+      const e0 = dash && T.db ? fj(T.db) : null, je = e0 !== null ? Math.min(b0, e0 + ({ W: 3, M: 1 }[uk] ?? 3)) : b0;   // 지난 선은 돌파 뒤 조금까지만
+      if (je < Math.max(a0, 0)) return;
+      for (const j of [Math.max(a0, 0), je]) pts.push(`${x(j).toFixed(1)},${y(val(j)).toFixed(1)}`);
       p.push(`<defs><clipPath id="tlw${q}"><rect x="${PL}" y="${PT}" width="${W - PL - PR}" height="${HP}"/></clipPath></defs><polyline points="${pts.join(" ")}" fill="none" stroke="${tcol}" stroke-width="${dash ? 1.3 : 1.8}"${dash ? ' stroke-dasharray="5 4"' : ""} clip-path="url(#tlw${q})"/>`);
     }
   });
