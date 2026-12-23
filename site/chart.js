@@ -212,7 +212,7 @@ function drawEtfChart(el, c, n) {
     const used = [];
     (T0.sup || []).filter((q) => q.p >= P.lo && q.p <= P.hi && q.at !== null).sort((m, n) => n.p - m.p).forEach((q) => {
       const col = q.k === "abs" ? "#7048E8" : "#495057", dy = q.k === "abs" ? -5 : 14, a0 = Math.max(q.at, s), xs = x(a0 - s), xr = x(len - 1), yy = P.y(q.p);
-      parts.push(`<line x1="${xs.toFixed(1)}" x2="${xr.toFixed(1)}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}" stroke="${col}" stroke-width="1.3" stroke-dasharray="2 3"/>`);
+      parts.push(`<line x1="${xs.toFixed(1)}" x2="${xr.toFixed(1)}" y1="${yy.toFixed(1)}" y2="${yy.toFixed(1)}" stroke="${col}" stroke-width="2.4"/>`);   // 실선 · 굵게 (12.23)
       const left = xr - xs > 150, tx = left ? xs + 4 : xr; let ty = yy + dy;
       for (let k = 0; k < 6 && used.some((u) => Math.abs(u.y - ty) < 12 && Math.abs(u.x - tx) < 130); k++) ty += dy > 0 ? 12 : -12;
       used.push({ x: tx, y: ty });
@@ -749,7 +749,7 @@ function drawZoom(el, z, n) {
   // 주봉·월봉 추세선 (주봉 종가 기준, 선만 · 판정 표시 없음): 날짜 → 그 날짜가 든 봉 위치
   if (z.tlines && z.tlines.length) {
     const fi = (ds) => { const k = periodKey(ds, uk); let j = z.d.findIndex((q) => periodKey(q, uk) === k); return j < 0 ? null : j - s0; };
-    const TS = { now: ["#3182F6", ""], low: ["#868E96", "4 3"], big: ["#495057", ""], biglow: ["#495057", "4 3"], ref: ["#3182F6", "4 3"], past: ["#ADB5BD", ""], abs: ["#7048E8", "2 3"], trs: ["#495057", "2 3"] };
+    const TS = { now: ["#3182F6", ""], low: ["#868E96", "4 3"], big: ["#495057", ""], biglow: ["#495057", "4 3"], ref: ["#3182F6", "4 3"], past: ["#ADB5BD", ""], abs: ["#7048E8", ""], trs: ["#495057", ""] };
     const HL = { abs: ["절대지지선", -5], trs: ["추세지지선", 14] };
     const HLs = [];
     const cid = "tlc" + Math.random().toString(36).slice(2, 8);
@@ -763,7 +763,7 @@ function drawZoom(el, z, n) {
         if (ya < lo || ya > hi) return;
         const xr = W - PR - 2, yy = y(ya);
         const xs = x(Math.max(a0, 0));
-        p.push(`<line x1="${xs.toFixed(1)}" y1="${yy.toFixed(1)}" x2="${xr}" y2="${yy.toFixed(1)}" stroke="${col}" stroke-width="1.3" stroke-dasharray="${dash}"/>`);
+        p.push(`<line x1="${xs.toFixed(1)}" y1="${yy.toFixed(1)}" x2="${xr}" y2="${yy.toFixed(1)}" stroke="${col}" stroke-width="2.4"/>`);   // 절대·추세지지선: 실선 · 굵게
         HLs.push({ xs, xr, yy, col, txt: `${HL[L.k][0]} ${fmtN(ya, dd)}`, dy: HL[L.k][1] });
         return;
       }
