@@ -197,9 +197,7 @@ function drawEtfChart(el, c, n) {
   if (c.trend && c.trend.now) {
     const T0 = c.trend, X = (j) => x(j - s).toFixed(1), Yp = (v) => P.y(v).toFixed(1), cv = (j) => c.close[j];
     const inR = (j) => j !== null && j !== undefined && j >= s && j < s + len && has(cv(j));
-    // 추세선 = 로그 가격 기준 직선(같은 % 하락): 두 끝 가격 사이를 비율로 보간해 그린다
-    const seg = (L, col, dash) => { if (!L) return; let [a0, ya, b0, yb] = L; if (b0 < s || b0 === a0 || ya <= 0 || yb <= 0) return; const g = (j) => ya * Math.pow(yb / ya, (j - a0) / (b0 - a0)); const j0 = Math.max(a0, s), n = 24, pts = []; for (let k = 0; k <= n; k++) { const j = j0 + (b0 - j0) * k / n; pts.push(`${X(j)},${Yp(g(j))}`); } parts.push(`<polyline points="${pts.join(" ")}" fill="none" stroke="${col}" stroke-width="1.8"${dash ? ` stroke-dasharray="${dash}"` : ""} clip-path="url(#trclip)"/>`); };
-    { const yt = Math.min(P.y(P.hi), P.y(P.lo)), yb = Math.max(P.y(P.hi), P.y(P.lo)); parts.push(`<defs><clipPath id="trclip"><rect x="0" y="${yt.toFixed(1)}" width="${W}" height="${(yb - yt).toFixed(1)}"/></clipPath></defs>`); }   // 추세선은 가격 칸 안에서만
+    const seg = (L, col, dash) => { if (!L) return; let [a0, ya, b0, yb] = L; if (b0 < s) return; if (a0 < s) { ya = ya + (yb - ya) * (s - a0) / (b0 - a0); a0 = s; } parts.push(`<line x1="${X(a0)}" y1="${Yp(ya)}" x2="${X(b0)}" y2="${Yp(yb)}" stroke="${col}" stroke-width="1.8"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`); };
     const lab = (j, txt, col, below) => { if (!inR(j)) return; parts.push(`<circle cx="${X(j)}" cy="${Yp(cv(j))}" r="3.6" fill="#fff" stroke="${col}" stroke-width="1.8"/><text x="${X(j)}" y="${(P.y(cv(j)) + (below ? 17 : -9)).toFixed(1)}" font-size="11" font-weight="700" fill="${col}" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">${txt}</text>`); };
     (T0.fails || []).forEach((f) => { seg(f.line, "#ADB5BD", "6 4"); lab(f.brk, "회복→실패", "#868E96", true); });
     (T0.ups || []).forEach((u) => {
@@ -208,7 +206,6 @@ function drawEtfChart(el, c, n) {
       if (inR(u.at)) { const ex = x(u.at - s), ey = P.y(cv(u.at)); parts.push(`<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="4.5" fill="${CH.up}" stroke="#fff" stroke-width="1.5"/><rect x="${(ex - 29).toFixed(1)}" y="${(ey - 30).toFixed(1)}" width="58" height="18" rx="9" fill="${CH.up}"/><text x="${ex.toFixed(1)}" y="${(ey - 17).toFixed(1)}" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">추세전환</text>`); }
     });
     const nw = T0.now;
-    (nw.mids || []).forEach((m) => seg(m, "#495057"));   // 장기 선과 지금 선 사이의 계단식 중간 추세선
     if (nw.big) seg(nw.big, "#495057");   // 장기 추세선: 처음 그은 완만한 선 (하락이 가팔라져 새 추세선을 그은 경우)
     if (nw.line) { seg(nw.line, "#3182F6"); lab(nw.p0, "추세선 시작", "#3182F6"); lab(nw.brk, "추세회복", CH.upT, true); lab(nw.conf, "추세확인", CH.downT, true); }
     // 절대지지선(추세회복 때 돌파한 추세선 가격) · 추세지지선(직전 추세의 최저점): 지금 회복 + 아직 안 깨진 지난 회복
@@ -760,7 +757,7 @@ function drawZoom(el, z, n) {
     z.tlines.forEach((L) => {
       let a0 = fi(L.d0), b0 = fi(L.d1), ya = L.p0, yb = L.p1;
       if (a0 === null || b0 === null || b0 < 0) return;
-      if (a0 < 0) { if (b0 === a0) return; ya = ya > 0 && yb > 0 ? ya * Math.pow(yb / ya, (0 - a0) / (b0 - a0)) : ya + (yb - ya) * (0 - a0) / (b0 - a0); a0 = 0; }   // 로그 기준 보간
+      if (a0 < 0) { if (b0 === a0) return; ya = ya + (yb - ya) * (0 - a0) / (b0 - a0); a0 = 0; }
       const [col, dash] = TS[L.k] || TS.now;
       if (HL[L.k]) {   // 수평 지지선: 시작 봉부터 오른쪽 끝까지 + 이름
         if (ya < lo || ya > hi) return;
@@ -771,8 +768,7 @@ function drawZoom(el, z, n) {
         return;
       }
       if (b0 === a0) return;
-      const pts = []; for (let k = 0; k <= 24; k++) { const j = a0 + (b0 - a0) * k / 24, v = ya > 0 && yb > 0 ? ya * Math.pow(yb / ya, k / 24) : ya + (yb - ya) * k / 24; pts.push(`${x(j).toFixed(1)},${y(v).toFixed(1)}`); }   // 로그 기준 직선
-      p.push(`<polyline points="${pts.join(" ")}" fill="none" stroke="${col}" stroke-width="${L.k === "big" || L.k === "now" ? 1.8 : 1.3}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`);
+      p.push(`<line x1="${x(a0).toFixed(1)}" y1="${y(ya).toFixed(1)}" x2="${x(b0).toFixed(1)}" y2="${y(yb).toFixed(1)}" stroke="${col}" stroke-width="${L.k === "big" || L.k === "now" ? 1.8 : 1.3}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`);
     });
     p.push("</g>");
     // 지지선 이름: 선이 시작하는 곳(왼쪽 여유가 있으면) 아니면 오른쪽 끝, 겹치면 위아래로 비켜 씀
