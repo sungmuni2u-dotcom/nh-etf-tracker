@@ -319,10 +319,10 @@ function drawEtfChart(el, c, n) {
   // 저항·지지 이격도 위·아래 음영은 그리지 않음(12.23 사용자 요청)
   parts.push(`<line x1="${PL}" x2="${W - PR}" y1="${Dp.y(100)}" y2="${Dp.y(100)}" stroke="#8B95A1"/>`);
   parts.push(`<path d="${stepPath(lvl, band)}" fill="none" stroke="#B0B8C1" stroke-dasharray="3 3"/>`);
-  parts.push(`<path d="${stepPath(lvl, 0)}" fill="none" stroke="${CH.up}" stroke-width="1.4"/>`);   // 저항 이격도: 빨간 실선
+  parts.push(`<path d="${stepPath(lvl, 0)}" fill="none" stroke="${CH.up}" stroke-width="1.2" stroke-dasharray="4 3"/>`);   // 저항 이격도: 빨간 점선
   parts.push(`<text x="${W - PR + 8}" y="${Dp.y(brk) + 4}" font-size="12" fill="${CH.upT}">${fmtN(brk, 1)}</text>`);
   if (sup) {
-    parts.push(`<path d="${stepPath(sup, 0)}" fill="none" stroke="${CH.down}" stroke-width="1.4"/>`);   // 지지 이격도: 파란 실선
+    parts.push(`<path d="${stepPath(sup, 0)}" fill="none" stroke="${CH.down}" stroke-width="1.2" stroke-dasharray="4 3"/>`);   // 지지 이격도: 파란 점선
     parts.push(`<text x="${W - PR + 8}" y="${Dp.y(sLast) + 4}" font-size="12" fill="${CH.downT}">${fmtN(sLast, 1)}</text>`);
   }
   parts.push(`<path d="${path(d.disp, Dp.y)}" fill="none" stroke="${CH.disp}" stroke-width="1.6"/>`);
