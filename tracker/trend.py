@@ -365,7 +365,7 @@ def long_line(close: pd.Series, lookback: int = 250) -> dict | None:
     """추세선(12.23 사용자 확인 기준): 최고점과 그 뒤 고점을 잇고, 그 사이 모든 가격이 선 아래에 오는 선.
     검은 선(장기) = 최근 1년 최고 종가에서 시작. 파란 선(단기) = 검은 선의 마지막(닿는) 고점에서 같은 기준으로 시작.
     날짜 기준 {d0, p0, dt, d1, p1, broken, hide, short: {...} 또는 None}.
-    돌파된 선(broken)도 새 장기 추세선이 확인되기 전까지 그대로 유지·표시한다. 새 고점 뒤 아직 새 선이 없으면 직전 선을 유지(12.23 사용자)."""
+    돌파된 선(broken)도 새 장기 추세선이 확인되기 전까지 그대로 유지·표시한다. 1년 최고점 뒤 하락 추세선이 없으면(상승 추세) None(12.23 사용자)."""
     s = close.dropna()
     if len(s) < 60:
         return None
@@ -379,15 +379,7 @@ def long_line(close: pd.Series, lookback: int = 250) -> dict | None:
     a = max(0, n - lookback) + int(np.argmax(c[max(0, n - lookback):]))
     L = _line_from(c, a)
     if L is None:
-        # 새 고점 뒤 아직 새 장기 추세선이 안 생김 → 새 선이 확인될 때까지 직전 장기 추세선(새 고점 이전 자료로 그은 선, 돌파된 상태)을 유지
-        e = a
-        while L is None and e >= 60:
-            a = max(0, e - lookback) + int(np.argmax(c[max(0, e - lookback):e]))
-            L = _line_from(c[:e], a)
-            e = a
-        if L is None:
-            return None
-        L = (L[0], L[1], True)
+        return None   # 1년 최고점 뒤 하락 추세선이 없음 = 신고가 근처 상승 추세 → 그리지 않음(새 고점 이전으로 거슬러 가지 않음, 12.23 사용자)
     out = pack(a, L)
     S = _line_from(c, L[0], w=3, refail=10)   # 파란 선: 같은 기준, 단기라 고점은 앞뒤 3일로 더 촘촘히
     out["short"] = pack(L[0], S) if S and not S[2] else None
