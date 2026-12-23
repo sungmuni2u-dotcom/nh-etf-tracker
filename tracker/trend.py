@@ -398,5 +398,5 @@ def long_line(close: pd.Series, lookback: int = 250) -> dict | None:
     S = _line_from(c, st, w=3, hist=H)
     if S is not None and not S[2] and (not H or H[-1][0] != S[0]):
         H.append(S)
-    out["shorts"] = [pack(st, h) for h in H]
+    out["shorts"] = [x for x in (pack(st, h) for h in H) if x["p1"] <= out["p1"]]   # 마지막 장기 추세선보다 위에 오는 단기 선은 그리지 않음(12.23 사용자)
     return out
