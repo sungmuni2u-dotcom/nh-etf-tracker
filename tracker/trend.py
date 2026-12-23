@@ -364,8 +364,8 @@ def _line_from(c: np.ndarray, a: int, w: int = 5, dd: float = 0.10, refail: int 
 def long_line(close: pd.Series, lookback: int = 250) -> dict | None:
     """추세선(12.23 사용자 확인 기준): 최고점과 그 뒤 고점을 잇고, 그 사이 모든 가격이 선 아래에 오는 선.
     검은 선(장기) = 최근 1년 최고 종가에서 시작. 파란 선(단기) = 검은 선의 마지막(닿는) 고점에서 같은 기준으로 시작.
-    날짜 기준 {d0, p0, dt, d1, p1, hide, short: {...} 또는 None}. 반등 고점이 없으면(신고가 부근) None.
-    가격이 선 위로 올라온(돌파된) 선은 지난 추세선이라 표시하지 않는다(hide · short=None, 12.23 사용자)."""
+    날짜 기준 {d0, p0, dt, d1, p1, broken, hide, short: {...} 또는 None}.
+    돌파된 선(broken)도 새 장기 추세선이 확인되기 전까지 그대로 유지·표시한다. 새 고점 뒤 아직 새 선이 없으면 직전 선을 유지(12.23 사용자)."""
     s = close.dropna()
     if len(s) < 60:
         return None
@@ -375,11 +375,19 @@ def long_line(close: pd.Series, lookback: int = 250) -> dict | None:
     def pack(a, L):
         b, sl, brk = L
         return {"d0": D(a), "p0": round(float(c[a]), 2), "dt": D(b), "d1": D(n - 1), "p1": round(float(np.exp(lc[a] + sl * (n - 1 - a))), 2),
-                "hide": bool(brk)}   # 가격이 선 위로 올라와(종가 돌파) 기준에서 벗어난 선 = 지난 추세선 → 차트에서 자동으로 지움
+                "broken": bool(brk), "hide": False}   # 종가가 선 위로 올라와 돌파된 선도 새 장기 추세선이 확인될 때까지 지우지 않고 유지(12.23 사용자)
     a = max(0, n - lookback) + int(np.argmax(c[max(0, n - lookback):]))
     L = _line_from(c, a)
     if L is None:
-        return None
+        # 새 고점 뒤 아직 새 장기 추세선이 안 생김 → 새 선이 확인될 때까지 직전 장기 추세선(새 고점 이전 자료로 그은 선, 돌파된 상태)을 유지
+        e = a
+        while L is None and e >= 60:
+            a = max(0, e - lookback) + int(np.argmax(c[max(0, e - lookback):e]))
+            L = _line_from(c[:e], a)
+            e = a
+        if L is None:
+            return None
+        L = (L[0], L[1], True)
     out = pack(a, L)
     S = _line_from(c, L[0], w=3, refail=10)   # 파란 선: 같은 기준, 단기라 고점은 앞뒤 3일로 더 촘촘히
     out["short"] = pack(L[0], S) if S and not S[2] else None
