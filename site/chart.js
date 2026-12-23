@@ -36,7 +36,9 @@ function axTagSvg() {
 // ps: [{top,h,lo,hi,fmt}] 중 마우스가 있는 칸의 값(눈금을 거꾸로 계산), 칸 밖이면 null
 function axVal(ps, yy) {
   const p = ps.find((q) => q && yy >= q.top && yy <= q.top + q.h);
-  return p ? p.fmt(p.lo + ((p.top + p.h - yy) / p.h) * (p.hi - p.lo)) : null;
+  if (!p) return null;
+  const f = (p.top + p.h - yy) / p.h;
+  return p.fmt(p.log ? Math.exp(Math.log(p.lo) + f * (Math.log(p.hi) - Math.log(p.lo))) : p.lo + f * (p.hi - p.lo));   // 가격 칸은 로그 눈금
 }
 const axDate = (s) => (s || "").slice(2, 10).replace(/-/g, ".");
 function axTagSet(svg, o) {
@@ -156,6 +158,11 @@ function drawEtfChart(el, c, n) {
   for (let i = 0; i < len; i++) if (ok(i)) pv.push(Hi(i), Lo(i));
   { const top = Math.max(...pv) * 1.15; d.high250.forEach((v) => { if (has(v) && v <= top) pv.push(v); }); }
   scale(P, Math.min(...pv), Math.max(...pv), 0.08);
+  if (Math.min(...pv) > 0) {   // 가격 칸 = 로그 눈금(같은 비율 = 같은 높이) → 로그 기준 추세선이 곧은 직선으로 보임
+    const L0 = Math.log(Math.min(...pv)), L1 = Math.log(Math.max(...pv)), r = L1 - L0 || 0.01, a0 = L0 - r * 0.08, a1 = L1 + r * 0.08;
+    P.lo = Math.exp(a0); P.hi = Math.exp(a1); P.log = true;
+    P.y = (v) => P.top + P.h - ((Math.log(v) - a0) / (a1 - a0)) * P.h;
+  }
   // 250일 신고가 돌파 구간: 옅은 빨강 띠 (가격 칸부터 MACD 칸까지 세로로). 띠는 아래에서 모든 칸을 그린 뒤 맨 뒤에 깔도록 따로 모은다.
   const runBands = (c.high_runs || []).map((r) => [Math.max(0, r.from - s), r.to - s]).filter(([, b]) => b >= 0);
   // 돌파 실패 구간: 첫 250일 신고가 뒤 며칠 안에 돌파 전 고점 아래로 밀린 구간을 옅은 회색으로
@@ -724,11 +731,13 @@ function drawZoom(el, z, n) {
   let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.06 || 1; lo -= pad; hi += pad;
   if (z.bars) lo = 0;  // 막대는 0에서 시작
   const N = v.length, bw = cdl || z.bars ? Math.max(1, ((W - PL - PR) / N) * 0.65) : 0;
-  const x = (i) => PL + bw / 2 + (N < 2 ? 0 : (i / (N - 1)) * (W - PL - PR - bw)), y = (val) => PT + (1 - (val - lo) / (hi - lo)) * HP;
+  const lgY = !!z.logY && !z.bars && Math.min(...vals) > 0;   // 로그 눈금(가격 차트)
+  if (lgY) { const L0 = Math.log(Math.min(...vals)), L1 = Math.log(Math.max(...vals)), r = L1 - L0 || 0.01; lo = Math.exp(L0 - r * 0.06); hi = Math.exp(L1 + r * 0.06); }
+  const x = (i) => PL + bw / 2 + (N < 2 ? 0 : (i / (N - 1)) * (W - PL - PR - bw)), y = lgY ? (val) => PT + (1 - (Math.log(val) - Math.log(lo)) / (Math.log(hi) - Math.log(lo))) * HP : (val) => PT + (1 - (val - lo) / (hi - lo)) * HP;
   const path = (a) => { let s = "", pen = false; a.forEach((val, i) => { if (!ok(val)) { pen = false; return; } s += `${pen ? "L" : "M"}${x(i).toFixed(1)},${y(val).toFixed(1)}`; pen = true; }); return s; };
   const up = v[N - 1] >= v[0], c1 = z.color || (up ? CH.up : CH.down);
   const dd = z.dec ?? 2, p = [];
-  const AXP = [{ top: PT, h: HP, lo, hi, fmt: (q) => fmtN(q, dd) }];
+  const AXP = [{ top: PT, h: HP, lo, hi, log: lgY, fmt: (q) => fmtN(q, dd) }];
   niceTicks(lo, hi, 5).forEach((t) => p.push(`<line x1="${PL}" x2="${W - PR}" y1="${y(t)}" y2="${y(t)}" stroke="${CH.grid}"/><text x="${W - PR + 8}" y="${y(t) + 4}" font-size="12" fill="${CH.sub}">${fmtN(t, dd)}</text>`));
   (z.refs || []).forEach(([rv, lbl, rc]) => { if (rv < lo || rv > hi) return; const col = rc || CH.high; p.push(`<line x1="${PL}" x2="${W - PR}" y1="${y(rv)}" y2="${y(rv)}" stroke="${col}" stroke-width="${rc ? 1.4 : 1}" stroke-dasharray="4 3"/><text x="${PL + 4}" y="${y(rv) - 4}" font-size="12" font-weight="${rc ? 700 : 400}" fill="${col}">${lbl}</text>`); });
   if (!v2 && !cdl && !z.bars) p.push(`<path d="${path(v)}L${x(N - 1)},${PT + HP}L${x(0)},${PT + HP}Z" fill="${c1}" opacity=".08"/>`);
