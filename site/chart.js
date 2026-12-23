@@ -316,16 +316,13 @@ function drawEtfChart(el, c, n) {
   // 눈금 글자가 저항값 글자와 겹치지 않게 14px 이상 떨어진 것만
   yAxis(Dp, niceTicks(Dp.lo, Dp.hi, 4).filter((t) => Math.abs(Dp.y(t) - Dp.y(brk)) >= 14 && (!has(sLast) || Math.abs(Dp.y(t) - Dp.y(sLast)) >= 14)), (t) => fmtN(t));
   const stepPath = (arr, off) => { let o = ""; arr.forEach((v, i) => { if (!has(v)) return; const yy = Dp.y(v - off).toFixed(1); o += i === 0 || !has(arr[i - 1]) ? `M${x(i).toFixed(1)},${yy}` : `L${x(i).toFixed(1)},${Dp.y(arr[i - 1] - off).toFixed(1)}L${x(i).toFixed(1)},${yy}`; }); return o; };
-  // 저항값 위쪽을 옅은 빨강으로
-  { let a = ""; lvl.forEach((v, i) => { a += `${i ? "L" : "M"}${x(i).toFixed(1)},${Dp.y(v).toFixed(1)}`; }); a += `L${x(len - 1).toFixed(1)},${Dp.top}L${x(0).toFixed(1)},${Dp.top}Z`; parts.push(`<path d="${a}" fill="rgba(240,68,82,.10)"/>`); }
-  // 지지값 아래쪽을 옅은 파랑으로
-  if (sup) { let a = ""; sup.forEach((v, i) => { a += `${i ? "L" : "M"}${x(i).toFixed(1)},${Dp.y(v).toFixed(1)}`; }); a += `L${x(len - 1).toFixed(1)},${Dp.top + Dp.h}L${x(0).toFixed(1)},${Dp.top + Dp.h}Z`; parts.push(`<path d="${a}" fill="rgba(49,130,246,.10)"/>`); }
+  // 저항·지지 이격도 위·아래 음영은 그리지 않음(12.23 사용자 요청)
   parts.push(`<line x1="${PL}" x2="${W - PR}" y1="${Dp.y(100)}" y2="${Dp.y(100)}" stroke="#8B95A1"/>`);
   parts.push(`<path d="${stepPath(lvl, band)}" fill="none" stroke="#B0B8C1" stroke-dasharray="3 3"/>`);
-  parts.push(`<path d="${stepPath(lvl, 0)}" fill="none" stroke="${CH.up}" stroke-width="1.2" stroke-dasharray="4 3"/>`);
+  parts.push(`<path d="${stepPath(lvl, 0)}" fill="none" stroke="${CH.up}" stroke-width="1.4"/>`);   // 저항 이격도: 빨간 실선
   parts.push(`<text x="${W - PR + 8}" y="${Dp.y(brk) + 4}" font-size="12" fill="${CH.upT}">${fmtN(brk, 1)}</text>`);
   if (sup) {
-    parts.push(`<path d="${stepPath(sup, 0)}" fill="none" stroke="${CH.down}" stroke-width="1.2" stroke-dasharray="4 3"/>`);
+    parts.push(`<path d="${stepPath(sup, 0)}" fill="none" stroke="${CH.down}" stroke-width="1.4"/>`);   // 지지 이격도: 파란 실선
     parts.push(`<text x="${W - PR + 8}" y="${Dp.y(sLast) + 4}" font-size="12" fill="${CH.downT}">${fmtN(sLast, 1)}</text>`);
   }
   parts.push(`<path d="${path(d.disp, Dp.y)}" fill="none" stroke="${CH.disp}" stroke-width="1.6"/>`);
