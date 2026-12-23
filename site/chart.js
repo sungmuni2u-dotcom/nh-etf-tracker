@@ -239,14 +239,14 @@ function drawEtfChart(el, c, n) {
 
   // 장기 하락 추세선(검은 선, 12.23 사용자 확인 기준): 1년 최고 종가 → 그 뒤 반등 고점들 위를 지나는 가장 완만한 선(로그·종가)
   const TL0 = c.trend_long;
-  [[TL0, CH.ink], ...((TL0 && TL0.shorts) || []).map((t) => [t, "#228BE6"])].forEach(([TL, tcol], q) => {   // 검은 선 = 장기, 파란 선 = 단기(검은 선의 마지막 고점에서 같은 기준)
+  trLines(TL0).forEach(([TL, tcol, dash], q) => {   // 검은 선 = 장기, 파란 선 = 단기(검은 선의 마지막 고점에서 같은 기준)
     if (!TL || TL.hide) return;   // 돌파된 선(지난 추세선)은 지움
     const ia = c.dates.indexOf(TL.d0), ib = c.dates.indexOf(TL.d1);
     if (ia >= 0 && ib > ia && ib >= s) {
       const g = (j) => TL.p0 * Math.pow(TL.p1 / TL.p0, (j - ia) / (ib - ia)), j0 = Math.max(ia, s), pts = [];
       for (let k = 0; k <= 24; k++) { const j = j0 + (ib - j0) * k / 24; pts.push(`${x(j - s).toFixed(1)},${P.y(g(j)).toFixed(1)}`); }
       const yt = Math.min(P.y(P.hi), P.y(P.lo)), yb = Math.max(P.y(P.hi), P.y(P.lo));
-      parts.push(`<defs><clipPath id="tlclip${q}"><rect x="0" y="${yt.toFixed(1)}" width="${W}" height="${(yb - yt).toFixed(1)}"/></clipPath></defs><polyline points="${pts.join(" ")}" fill="none" stroke="${tcol}" stroke-width="1.8" clip-path="url(#tlclip${q})"/>`);
+      parts.push(`<defs><clipPath id="tlclip${q}"><rect x="0" y="${yt.toFixed(1)}" width="${W}" height="${(yb - yt).toFixed(1)}"/></clipPath></defs><polyline points="${pts.join(" ")}" fill="none" stroke="${tcol}" stroke-width="${dash ? 1.3 : 1.8}"${dash ? ' stroke-dasharray="5 4"' : ""} clip-path="url(#tlclip${q})"/>`);
     }
   });
 
@@ -725,6 +725,12 @@ function rangeStart(dates, months) {
 // z = {title, unit, dec, d, v, o?, h?, l?, v2?, vol?, name?, name2?, ma?:bool, mas?:[[기간,색]], refs?, unitKey?:"D"|"W"|"M"}
 const ZMA = [[20, "#D4A017"], [60, "#1B7F3B"], [120, "#4B5563"], [200, "#1E4FD8"]];
 const SHOW_TREND_W = false;
+// 추세선 목록: 이전 선(회색 점선)을 먼저, 마지막 장기 선(검은 실선)·마지막 단기 선(파란 실선)을 위에 그림(12.23 사용자)
+function trLines(T) {
+  if (!T) return [];
+  const sh = T.shorts || [], G = "#ADB5BD";
+  return [...(T.prev || []).map((t) => [t, G, 1]), ...sh.slice(0, -1).map((t) => [t, G, 1]), [T, CH.ink, 0], ...sh.slice(-1).map((t) => [t, "#228BE6", 0])];
+}
 function drawZoom(el, z, n) {
   const W = Math.max(280, el.clientWidth || 800), HP = z.hp || (W < 560 ? 260 : 340);
   const VH = z.vol ? 64 : 0, VG = z.vol ? 22 : 0;
@@ -771,14 +777,14 @@ function drawZoom(el, z, n) {
     drawMas();  // 이동평균선은 막대 위에
   } else p.push(`<path d="${path(v)}" fill="none" stroke="${c1}" stroke-width="2.2" stroke-linejoin="round"/>`);
   // 주봉·월봉 추세선 (주봉 종가 기준, 선만 · 판정 표시 없음): 날짜 → 그 날짜가 든 봉 위치
-  if (z.tlong) [[z.tlong, CH.ink], ...(z.tlong.shorts || []).map((t) => [t, "#228BE6"])].forEach(([T, tcol], q) => {   // 검은 선(장기)·파란 선(단기): 일봉과 같은 선을 주봉·월봉 위치에 그림
+  if (z.tlong) trLines(z.tlong).forEach(([T, tcol, dash], q) => {   // 검은 선(장기)·파란 선(단기): 일봉과 같은 선을 주봉·월봉 위치에 그림
     if (!T || T.hide) return;
     const fj = (ds) => { const k = periodKey(ds, uk); const j = z.d.findIndex((q) => periodKey(q, uk) === k); return j < 0 ? null : j - s0; };
     const a0 = fj(T.d0), b0 = fj(T.d1);
     if (a0 !== null && b0 !== null && b0 > a0 && b0 >= 0) {
       const val = (j) => T.p0 * Math.pow(T.p1 / T.p0, (j - a0) / (b0 - a0)), pts = [];   // 봉 위치 기준 직선(로그 눈금)
       for (const j of [Math.max(a0, 0), b0]) pts.push(`${x(j).toFixed(1)},${y(val(j)).toFixed(1)}`);
-      p.push(`<defs><clipPath id="tlw${q}"><rect x="${PL}" y="${PT}" width="${W - PL - PR}" height="${HP}"/></clipPath></defs><polyline points="${pts.join(" ")}" fill="none" stroke="${tcol}" stroke-width="1.8" clip-path="url(#tlw${q})"/>`);
+      p.push(`<defs><clipPath id="tlw${q}"><rect x="${PL}" y="${PT}" width="${W - PL - PR}" height="${HP}"/></clipPath></defs><polyline points="${pts.join(" ")}" fill="none" stroke="${tcol}" stroke-width="${dash ? 1.3 : 1.8}"${dash ? ' stroke-dasharray="5 4"' : ""} clip-path="url(#tlw${q})"/>`);
     }
   });
   if (SHOW_TREND_W && z.tlines && z.tlines.length) {   // 주봉·월봉 추세선도 숨김(12.23)

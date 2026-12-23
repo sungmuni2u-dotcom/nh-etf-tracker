@@ -359,7 +359,7 @@ def _line_from(c: np.ndarray, a: int, w: int = 5, dd: float = 0.10, refail: int 
         if lc[i] > lc[a] + L[1] * (i - a):
             frz, low0, ib = True, c[b:i].min(), i
             if hist is not None and (not hist or hist[-1][0] != b):
-                hist.append((b, L[1], True))   # 돌파된 선(지난 단기 추세선)
+                hist.append((b, L[1], True, i))   # 돌파된 선(지난 추세선), i = 돌파일
     return None if L is None else (L[0], L[1], frz)
 
 
@@ -375,14 +375,18 @@ def long_line(close: pd.Series, lookback: int = 250) -> dict | None:
     n = len(c); lc = np.log(c)
     D = lambda j: idx[j].strftime("%Y-%m-%d")
     def pack(a, L):
-        b, sl, brk = L
+        b, sl, brk = L[:3]
         return {"d0": D(a), "p0": round(float(c[a]), 2), "dt": D(b), "d1": D(n - 1), "p1": round(float(np.exp(lc[a] + sl * (n - 1 - a))), 2),
                 "broken": bool(brk), "hide": False}   # 종가가 선 위로 올라와 돌파된 선도 새 장기 추세선이 확인될 때까지 지우지 않고 유지(12.23 사용자)
     a = max(0, n - lookback) + int(np.argmax(c[max(0, n - lookback):]))
-    L = _line_from(c, a)
+    HL = []
+    L = _line_from(c, a, hist=HL)
     if L is None:
         return None   # 1년 최고점 뒤 하락 추세선이 없음 = 신고가 근처 상승 추세 → 그리지 않음(새 고점 이전으로 거슬러 가지 않음, 12.23 사용자)
     out = pack(a, L)
+    # 이전 장기 추세선(돌파된 뒤 더 완만한 새 선으로 바뀜) → 회색 점선(12.23 사용자).
+    # 닿는 고점 뒤 20거래일 이상 버틴 선만(최고점 직후 며칠 만에 바뀐 작은 선은 뺌)
+    out["prev"] = [pack(a, h) for h in HL if h[0] != L[0] and h[3] - h[0] >= 20]
     # 단기 추세선(파란 선, 12.23 사용자): 장기 추세선의 마지막 고점에서 같은 기준(고점 앞뒤 3일)으로 긋는다.
     # 그 고점 뒤 20거래일 안에 거의 같은 높이(3% 이내)의 고점이 또 나오면(쌍봉) 그 뒤 고점을 시작점으로 삼는다.
     # 시작점에서 돌파될 때마다 새로 그어진 선들(가파른 선 → 완만한 선)과 현재 선을 모두 표시한다.
