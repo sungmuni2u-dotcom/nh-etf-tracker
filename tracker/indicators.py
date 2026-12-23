@@ -522,6 +522,7 @@ def judge(ind: pd.DataFrame, cfg: dict) -> dict:
         "aux": ref,
         "ma_order": "정배열" if all(last[f"ma{a}"] > last[f"ma{b}"] for a, b in zip(mp, mp[1:])) else "혼조",
         "trend": trendmod.public(trendmod.analyze(ind["close"], cfg)),
+        "trend2": trendmod.trend_state(ind["close"]),   # 추세 판정(장기·단기 하락 추세선 기준, 12.23)
         "verdict": verdict,
         "level": level,
         "reasons": reasons,

@@ -400,3 +400,18 @@ def long_line(close: pd.Series, lookback: int = 250) -> dict | None:
         H.append(S)
     out["shorts"] = [x for x in (pack(st, h) for h in H) if x["p1"] <= out["p1"]]   # 마지막 장기 추세선보다 위에 오는 단기 선은 그리지 않음(12.23 사용자)
     return out
+
+
+def trend_state(close: pd.Series) -> dict:
+    """추세 판정(12.23 사용자): 상승추세(1년 최고점 뒤 장기 하락 추세선 없음) · 장기추세전환(마지막 장기 추세선을 종가로
+    돌파한 뒤 그 위) · 단기추세전환(마지막 단기 추세선을 돌파한 뒤 그 위) · 하락추세(그 밖). 장단기 모두면 장기추세전환."""
+    r = long_line(close)
+    if r is None:
+        return {"stage": "상승추세"}
+    c = float(close.dropna().iloc[-1])
+    if r["broken"] and c > r["p1"]:
+        return {"stage": "장기추세전환", "line": r["p1"]}
+    sh = (r.get("shorts") or [None])[-1]
+    if sh and sh["broken"] and c > sh["p1"]:
+        return {"stage": "단기추세전환", "line": sh["p1"]}
+    return {"stage": "하락추세", "line": r["p1"]}
