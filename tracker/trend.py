@@ -336,25 +336,18 @@ def weekly_lines(close: pd.Series, cfg: dict) -> list | None:
     return out
 
 
-def long_line(close: pd.Series, lookback: int = 250, w: int = 5, dd: float = 0.10) -> dict | None:
-    """장기 하락 추세선(12.23 사용자 확인 기준, 검은 선): 최근 1년(250거래일) 최고 종가에서 시작해, 그 뒤 반등 고점들이 모두 선 아래에 오는
-    가장 완만한 선. 로그 가격 기준 직선 · 종가.
-    - 닿는 고점 = 앞뒤 w일 최고 종가이면서, 시작 고점에서 dd(10%) 이상 내려간 뒤 나온 반등 고점 (꼭대기 근처 잔고점으로 거의 수평선이 되지 않게)
-    - 선을 종가로 돌파하면 그 선을 고정(돌파 뒤 작은 고점으로 다시 긋지 않음). 단 돌파 뒤 돌파 직전 저점을 깨거나(회복 실패),
-      시작 고점부터의 하락폭을 절반 이상 되돌린 큰 반등 고점이 나오면 다시 고점들로 긋는다.
-    날짜 기준 {d0, p0, dt(닿는 고점), d1, p1}. 반등 고점이 없으면(신고가 부근) None."""
-    s = close.dropna()
-    if len(s) < 60:
-        return None
-    c, idx = s.to_numpy(dtype=float), s.index
+def _line_from(c: np.ndarray, a: int, w: int = 5, dd: float = 0.10, refail: int = 10 ** 6):
+    """시작 고점 a에서 긋는 하락 추세선(검은 선·파란 선 공통 기준): 그 뒤 반등 고점들(앞뒤 w일 최고 종가, 시작 고점에서 dd 이상
+    내려간 뒤 나온 것)이 모두 선 아래에 오는 가장 완만한 선 — 로그 가격 직선 · 종가.
+    종가로 돌파하면 선 고정(돌파 뒤 작은 고점으로 다시 긋지 않음). 단 돌파 직전 저점 이탈(회복 실패)이나
+    하락폭 절반 이상 되돌린 큰 반등 고점이 나오면 다시 긋는다. 반환 (닿는 고점 위치, 로그 기울기) 또는 None."""
     n = len(c); lc = np.log(c)
-    a = max(0, n - lookback) + int(np.argmax(c[max(0, n - lookback):]))
-    L, frz, low0 = None, False, None
+    L, frz, low0, ib = None, False, None, 0
     for i in range(a + 1, n):
         if frz:
             j = i - w                  # 오늘 확정된 반등 고점
             big = j > a + w and c[j] == c[j - w:i + 1].max() and c[j] - c[a:j].min() >= (c[a] - c[a:j].min()) * 0.5
-            if c[i] < low0 or big:     # 돌파 직전 저점 이탈(회복 실패) 또는 하락폭 절반 이상 되돌린 큰 반등 고점 → 선 다시 긋기
+            if (c[i] < low0 and i - ib <= refail) or big:   # 파란 선: 돌파 뒤 refail일 안에 깨지면 가짜 돌파로 보고 다시 긋고, 그 뒤 잠깐 빠지는 것(회복 실패)은 같은 선 유지
                 frz = False
             else:
                 continue
@@ -363,10 +356,29 @@ def long_line(close: pd.Series, lookback: int = 250, w: int = 5, dd: float = 0.1
             continue
         b = max(hs, key=lambda j: (lc[j] - lc[a]) / (j - a))
         L = (b, (lc[b] - lc[a]) / (b - a))
-        if lc[i] > lc[a] + L[1] * (i - a):  # 종가 돌파 → 고정
-            frz, low0 = True, c[b:i].min()
+        if lc[i] > lc[a] + L[1] * (i - a):
+            frz, low0, ib = True, c[b:i].min(), i
+    return L
+
+
+def long_line(close: pd.Series, lookback: int = 250) -> dict | None:
+    """추세선(12.23 사용자 확인 기준): 최고점과 그 뒤 고점을 잇고, 그 사이 모든 가격이 선 아래에 오는 선.
+    검은 선(장기) = 최근 1년 최고 종가에서 시작. 파란 선(단기) = 검은 선의 마지막(닿는) 고점에서 같은 기준으로 시작.
+    날짜 기준 {d0, p0, dt, d1, p1, short: {...} 또는 None}. 반등 고점이 없으면(신고가 부근) None."""
+    s = close.dropna()
+    if len(s) < 60:
+        return None
+    c, idx = s.to_numpy(dtype=float), s.index
+    n = len(c); lc = np.log(c)
+    D = lambda j: idx[j].strftime("%Y-%m-%d")
+    def pack(a, L):
+        b, sl = L
+        return {"d0": D(a), "p0": round(float(c[a]), 2), "dt": D(b), "d1": D(n - 1), "p1": round(float(np.exp(lc[a] + sl * (n - 1 - a))), 2)}
+    a = max(0, n - lookback) + int(np.argmax(c[max(0, n - lookback):]))
+    L = _line_from(c, a)
     if L is None:
         return None
-    b, sl = L
-    D = lambda j: idx[j].strftime("%Y-%m-%d")
-    return {"d0": D(a), "p0": round(float(c[a]), 2), "dt": D(b), "d1": D(n - 1), "p1": round(float(np.exp(lc[a] + sl * (n - 1 - a))), 2)}
+    out = pack(a, L)
+    S = _line_from(c, L[0], w=3, refail=10)   # 파란 선: 같은 기준, 단기라 고점은 앞뒤 3일로 더 촘촘히
+    out["short"] = pack(L[0], S) if S else None
+    return out
