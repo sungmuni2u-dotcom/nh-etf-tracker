@@ -36,7 +36,9 @@ function axTagSvg() {
 // ps: [{top,h,lo,hi,fmt}] 중 마우스가 있는 칸의 값(눈금을 거꾸로 계산), 칸 밖이면 null
 function axVal(ps, yy) {
   const p = ps.find((q) => q && yy >= q.top && yy <= q.top + q.h);
-  return p ? p.fmt(p.lo + ((p.top + p.h - yy) / p.h) * (p.hi - p.lo)) : null;
+  if (!p) return null;
+  const f = (p.top + p.h - yy) / p.h;
+  return p.fmt(p.log ? Math.exp(Math.log(p.lo) + f * (Math.log(p.hi) - Math.log(p.lo))) : p.lo + f * (p.hi - p.lo));   // 가격 칸은 로그 눈금
 }
 const axDate = (s) => (s || "").slice(2, 10).replace(/-/g, ".");
 function axTagSet(svg, o) {
@@ -156,6 +158,11 @@ function drawEtfChart(el, c, n) {
   for (let i = 0; i < len; i++) if (ok(i)) pv.push(Hi(i), Lo(i));
   { const top = Math.max(...pv) * 1.15; d.high250.forEach((v) => { if (has(v) && v <= top) pv.push(v); }); }
   scale(P, Math.min(...pv), Math.max(...pv), 0.08);
+  if (Math.min(...pv) > 0) {   // 가격 칸 = 로그 눈금(같은 비율 = 같은 높이) → 로그 기준 추세선이 곧은 직선으로 보임
+    const L0 = Math.log(Math.min(...pv)), L1 = Math.log(Math.max(...pv)), r = L1 - L0 || 0.01, a0 = L0 - r * 0.08, a1 = L1 + r * 0.08;
+    P.lo = Math.exp(a0); P.hi = Math.exp(a1); P.log = true;
+    P.y = (v) => P.top + P.h - ((Math.log(v) - a0) / (a1 - a0)) * P.h;
+  }
   // 250일 신고가 돌파 구간: 옅은 빨강 띠 (가격 칸부터 MACD 칸까지 세로로). 띠는 아래에서 모든 칸을 그린 뒤 맨 뒤에 깔도록 따로 모은다.
   const runBands = (c.high_runs || []).map((r) => [Math.max(0, r.from - s), r.to - s]).filter(([, b]) => b >= 0);
   // 돌파 실패 구간: 첫 250일 신고가 뒤 며칠 안에 돌파 전 고점 아래로 밀린 구간을 옅은 회색으로
@@ -197,7 +204,9 @@ function drawEtfChart(el, c, n) {
   if (c.trend && c.trend.now) {
     const T0 = c.trend, X = (j) => x(j - s).toFixed(1), Yp = (v) => P.y(v).toFixed(1), cv = (j) => c.close[j];
     const inR = (j) => j !== null && j !== undefined && j >= s && j < s + len && has(cv(j));
-    const seg = (L, col, dash) => { if (!L) return; let [a0, ya, b0, yb] = L; if (b0 < s) return; if (a0 < s) { ya = ya + (yb - ya) * (s - a0) / (b0 - a0); a0 = s; } parts.push(`<line x1="${X(a0)}" y1="${Yp(ya)}" x2="${X(b0)}" y2="${Yp(yb)}" stroke="${col}" stroke-width="1.8"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`); };
+    // 추세선 = 로그 가격 기준 직선(같은 % 하락): 두 끝 가격 사이를 비율로 보간해 그린다
+    const seg = (L, col, dash) => { if (!L) return; let [a0, ya, b0, yb] = L; if (b0 < s || b0 === a0 || ya <= 0 || yb <= 0) return; const g = (j) => ya * Math.pow(yb / ya, (j - a0) / (b0 - a0)); const j0 = Math.max(a0, s), n = 24, pts = []; for (let k = 0; k <= n; k++) { const j = j0 + (b0 - j0) * k / n; pts.push(`${X(j)},${Yp(g(j))}`); } parts.push(`<polyline points="${pts.join(" ")}" fill="none" stroke="${col}" stroke-width="1.8"${dash ? ` stroke-dasharray="${dash}"` : ""} clip-path="url(#trclip)"/>`); };
+    { const yt = Math.min(P.y(P.hi), P.y(P.lo)), yb = Math.max(P.y(P.hi), P.y(P.lo)); parts.push(`<defs><clipPath id="trclip"><rect x="0" y="${yt.toFixed(1)}" width="${W}" height="${(yb - yt).toFixed(1)}"/></clipPath></defs>`); }   // 추세선은 가격 칸 안에서만
     const lab = (j, txt, col, below) => { if (!inR(j)) return; parts.push(`<circle cx="${X(j)}" cy="${Yp(cv(j))}" r="3.6" fill="#fff" stroke="${col}" stroke-width="1.8"/><text x="${X(j)}" y="${(P.y(cv(j)) + (below ? 17 : -9)).toFixed(1)}" font-size="11" font-weight="700" fill="${col}" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">${txt}</text>`); };
     (T0.fails || []).forEach((f) => { seg(f.line, "#ADB5BD", "6 4"); lab(f.brk, "회복→실패", "#868E96", true); });
     (T0.ups || []).forEach((u) => {
@@ -206,6 +215,7 @@ function drawEtfChart(el, c, n) {
       if (inR(u.at)) { const ex = x(u.at - s), ey = P.y(cv(u.at)); parts.push(`<circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="4.5" fill="${CH.up}" stroke="#fff" stroke-width="1.5"/><rect x="${(ex - 29).toFixed(1)}" y="${(ey - 30).toFixed(1)}" width="58" height="18" rx="9" fill="${CH.up}"/><text x="${ex.toFixed(1)}" y="${(ey - 17).toFixed(1)}" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">추세전환</text>`); }
     });
     const nw = T0.now;
+    (nw.mids || []).forEach((m) => seg(m, "#495057"));   // 장기 선과 지금 선 사이의 계단식 중간 추세선
     if (nw.big) seg(nw.big, "#495057");   // 장기 추세선: 처음 그은 완만한 선 (하락이 가팔라져 새 추세선을 그은 경우)
     if (nw.line) { seg(nw.line, "#3182F6"); lab(nw.p0, "추세선 시작", "#3182F6"); lab(nw.brk, "추세회복", CH.upT, true); lab(nw.conf, "추세확인", CH.downT, true); }
     // 절대지지선(추세회복 때 돌파한 추세선 가격) · 추세지지선(직전 추세의 최저점): 지금 회복 + 아직 안 깨진 지난 회복
@@ -721,11 +731,13 @@ function drawZoom(el, z, n) {
   let lo = Math.min(...vals), hi = Math.max(...vals); const pad = (hi - lo) * 0.06 || 1; lo -= pad; hi += pad;
   if (z.bars) lo = 0;  // 막대는 0에서 시작
   const N = v.length, bw = cdl || z.bars ? Math.max(1, ((W - PL - PR) / N) * 0.65) : 0;
-  const x = (i) => PL + bw / 2 + (N < 2 ? 0 : (i / (N - 1)) * (W - PL - PR - bw)), y = (val) => PT + (1 - (val - lo) / (hi - lo)) * HP;
+  const lgY = !!z.logY && !z.bars && Math.min(...vals) > 0;   // 로그 눈금(가격 차트)
+  if (lgY) { const L0 = Math.log(Math.min(...vals)), L1 = Math.log(Math.max(...vals)), r = L1 - L0 || 0.01; lo = Math.exp(L0 - r * 0.06); hi = Math.exp(L1 + r * 0.06); }
+  const x = (i) => PL + bw / 2 + (N < 2 ? 0 : (i / (N - 1)) * (W - PL - PR - bw)), y = lgY ? (val) => PT + (1 - (Math.log(val) - Math.log(lo)) / (Math.log(hi) - Math.log(lo))) * HP : (val) => PT + (1 - (val - lo) / (hi - lo)) * HP;
   const path = (a) => { let s = "", pen = false; a.forEach((val, i) => { if (!ok(val)) { pen = false; return; } s += `${pen ? "L" : "M"}${x(i).toFixed(1)},${y(val).toFixed(1)}`; pen = true; }); return s; };
   const up = v[N - 1] >= v[0], c1 = z.color || (up ? CH.up : CH.down);
   const dd = z.dec ?? 2, p = [];
-  const AXP = [{ top: PT, h: HP, lo, hi, fmt: (q) => fmtN(q, dd) }];
+  const AXP = [{ top: PT, h: HP, lo, hi, log: lgY, fmt: (q) => fmtN(q, dd) }];
   niceTicks(lo, hi, 5).forEach((t) => p.push(`<line x1="${PL}" x2="${W - PR}" y1="${y(t)}" y2="${y(t)}" stroke="${CH.grid}"/><text x="${W - PR + 8}" y="${y(t) + 4}" font-size="12" fill="${CH.sub}">${fmtN(t, dd)}</text>`));
   (z.refs || []).forEach(([rv, lbl, rc]) => { if (rv < lo || rv > hi) return; const col = rc || CH.high; p.push(`<line x1="${PL}" x2="${W - PR}" y1="${y(rv)}" y2="${y(rv)}" stroke="${col}" stroke-width="${rc ? 1.4 : 1}" stroke-dasharray="4 3"/><text x="${PL + 4}" y="${y(rv) - 4}" font-size="12" font-weight="${rc ? 700 : 400}" fill="${col}">${lbl}</text>`); });
   if (!v2 && !cdl && !z.bars) p.push(`<path d="${path(v)}L${x(N - 1)},${PT + HP}L${x(0)},${PT + HP}Z" fill="${c1}" opacity=".08"/>`);
@@ -757,7 +769,7 @@ function drawZoom(el, z, n) {
     z.tlines.forEach((L) => {
       let a0 = fi(L.d0), b0 = fi(L.d1), ya = L.p0, yb = L.p1;
       if (a0 === null || b0 === null || b0 < 0) return;
-      if (a0 < 0) { if (b0 === a0) return; ya = ya + (yb - ya) * (0 - a0) / (b0 - a0); a0 = 0; }
+      if (a0 < 0) { if (b0 === a0) return; ya = ya > 0 && yb > 0 ? ya * Math.pow(yb / ya, (0 - a0) / (b0 - a0)) : ya + (yb - ya) * (0 - a0) / (b0 - a0); a0 = 0; }   // 로그 기준 보간
       const [col, dash] = TS[L.k] || TS.now;
       if (HL[L.k]) {   // 수평 지지선: 시작 봉부터 오른쪽 끝까지 + 이름
         if (ya < lo || ya > hi) return;
@@ -768,7 +780,8 @@ function drawZoom(el, z, n) {
         return;
       }
       if (b0 === a0) return;
-      p.push(`<line x1="${x(a0).toFixed(1)}" y1="${y(ya).toFixed(1)}" x2="${x(b0).toFixed(1)}" y2="${y(yb).toFixed(1)}" stroke="${col}" stroke-width="${L.k === "big" || L.k === "now" ? 1.8 : 1.3}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`);
+      const pts = []; for (let k = 0; k <= 24; k++) { const j = a0 + (b0 - a0) * k / 24, v = ya > 0 && yb > 0 ? ya * Math.pow(yb / ya, k / 24) : ya + (yb - ya) * k / 24; pts.push(`${x(j).toFixed(1)},${y(v).toFixed(1)}`); }   // 로그 기준 직선
+      p.push(`<polyline points="${pts.join(" ")}" fill="none" stroke="${col}" stroke-width="${L.k === "big" || L.k === "now" ? 1.8 : 1.3}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`);
     });
     p.push("</g>");
     // 지지선 이름: 선이 시작하는 곳(왼쪽 여유가 있으면) 아니면 오른쪽 끝, 겹치면 위아래로 비켜 씀

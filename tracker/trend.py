@@ -74,7 +74,9 @@ def analyze(close: pd.Series, cfg: dict) -> dict | None:
     piv, _, _ = pivots(c, th)
     lmax = lambda j: c[j] == c[max(0, j - w):j + w + 1].max()
     lmin = lambda j: c[j] == c[max(0, j - w):j + w + 1].min()
-    tan = lambda a, js: (lambda b: (a, b, (c[b] - c[a]) / (b - a)))(max(js, key=lambda j: (c[j] - c[a]) / (j - a))) if js else None
+    lc = np.log(c)                                    # 추세선은 로그 가격 기준 직선(같은 % 하락) · 종가 연결 — 사용자 관점(12.23)
+    V = lambda ln, i: float(np.exp(lc[ln[0]] + ln[2] * (i - ln[0])))   # 그날의 추세선 가격
+    tan = lambda a, js: (lambda b: (a, b, (lc[b] - lc[a]) / (b - a)))(max(js, key=lambda j: (lc[j] - lc[a]) / (j - a))) if js else None   # 가장 완만한 접선(로그)
     ev, st, anchor, up, ref, cur = [], [], 0, False, 0, {}
     Ms = []    # 큰 추세들: 추세전환이 났던 하락 파동의 시작 고점(P0)·최저점(L1). 그 최저점을 깨면 그 시작 고점에서 추세선을 다시 긋는다
     def setM(p0, l1):
@@ -108,7 +110,7 @@ def analyze(close: pd.Series, cfg: dict) -> dict | None:
                     mn = pk + int(np.argmin(c[pk:i + 1])); cl = None; stg = "추세전환"; note = None
                     if c[mn] <= c[pk] * (1 - th):     # 눌림(조정)
                         cl = tan(pk, [j for j in range(pk + w, i - w) if lmax(j)])
-                        rec = cl is not None and i > mn and c[i] > c[pk] + cl[2] * (i - pk)
+                        rec = cl is not None and i > mn and c[i] > V(cl, i)
                         note = "눌림 후 재상승" if rec else "눌림(조정)"
                     cur = {"stage": stg, "note": note, "ref": ref, "pk": pk, "mn": mn if cl else None, "cl": cl}
                     continue
@@ -153,7 +155,7 @@ def analyze(close: pd.Series, cfg: dict) -> dict | None:
             continue
         # 하락 각도 변화: 처음 그은 선(시작 고점 기준, 큰 추세선)보다 하락이 1.5배 이상 가팔라지면
         # 가팔라지기 시작한 고점에서 새 하락 추세선을 긋고 그 선으로 판단 (그 고점에서 의미 있는 하락 파동이 나왔고, 선이 8주(약 두 달) 이상 이어질 때)
-        big = tan(P0, hi); line = big; a0 = P0
+        big = tan(P0, hi); line = big; a0 = P0; chain = [big]
         for j in hi:
             if line is None:
                 break
@@ -161,13 +163,14 @@ def analyze(close: pd.Series, cfg: dict) -> dict | None:
                 continue
             cand = tan(j, [k for k in hi if k > j])
             if cand and cand[2] < 0 and cand[1] - j >= 8 * w and cand[2] <= line[2] * 1.5:
-                line, a0 = cand, j
+                line, a0 = cand, j; chain.append(cand)
         F["big"] = big if a0 != P0 else None
+        F["chain"] = chain[1:]           # 장기 선 다음의 계단식 선들(차트에 함께 표시)
         F["line"] = line
         if F["brk"] is None:
-            if valid and line and i > L1 and c[i] > c[line[0]] + line[2] * (i - line[0]):
+            if valid and line and i > L1 and c[i] > V(line, i):
                 F["brk"], F["bL1"], F["bline"], F["conf"] = i, L1, line, None
-                F["blv"] = float(c[line[0]] + line[2] * (i - line[0]))     # 절대지지선: 돌파한 날의 하락 추세선 가격
+                F["blv"] = V(line, i)     # 절대지지선: 돌파한 날의 하락 추세선 가격
                 F["dip"], F["dlo"], F["dend"], F["hi"] = False, None, i, None
                 cur = {"stage": "추세회복", "note": None, "frame": dict(F)}
             else:
@@ -253,7 +256,7 @@ def chart(t: dict | None, index: pd.Index, off: int) -> dict | None:
         if not line or m(line[0]) is None or m(end) is None:
             return None
         a, _, sl = line
-        return [o(a), round(float(c[a]), 4), o(end), round(float(c[a] + sl * (end - a)), 4)]
+        return [o(a), round(float(c[a]), 4), o(end), round(float(c[a] * np.exp(sl * (end - a))), 4)]
     ups, fails = [], []
     for e in t["_ev"]:
         if e["type"] == "up" and o(e["i"]) is not None and o(e["i"]) >= 0:
@@ -266,7 +269,7 @@ def chart(t: dict | None, index: pd.Index, off: int) -> dict | None:
     f = cu.get("frame")
     if f:
         ln = f.get("bline") if f.get("brk") is not None else f.get("line")
-        now.update(p0=o(ln[0] if ln else f["P0"]), big=seg(f.get("big"), last), brk=o(f.get("brk")), conf=o(f.get("cp", f.get("conf")) if f.get("conf") is not None else None), hi=o(f.get("hi")) if f.get("brk") is not None else None, line=seg(ln, last))
+        now.update(p0=o(ln[0] if ln else f["P0"]), big=seg(f.get("big"), last), mids=[seg(m, last) for m in f.get("chain") or [] if ln and m[0] != ln[0]], brk=o(f.get("brk")), conf=o(f.get("cp", f.get("conf")) if f.get("conf") is not None else None), hi=o(f.get("hi")) if f.get("brk") is not None else None, line=seg(ln, last))
     if cu.get("ref") is not None and t["state"] == "up":
         now.update(ref=o(cu["ref"]), pk=o(cu.get("pk")), mn=o(cu.get("mn")), cline=seg(cu.get("cl"), last))
     sup = [{"k": k, "at": o(j), "p": round(v, 4)} for k, j, v in supports(t)]
@@ -295,7 +298,7 @@ def weekly_lines(close: pd.Series, cfg: dict) -> list | None:
     def line(k, ln):
         if ln:
             a, _, sl = ln
-            out.append({"k": k, "d0": D(a), "p0": P(c[a]), "d1": D(last), "p1": P(c[a] + sl * (last - a))})
+            out.append({"k": k, "d0": D(a), "p0": P(c[a]), "d1": D(last), "p1": P(c[a] * np.exp(sl * (last - a)))})
     def hline(k, j):
         if j is not None and 0 <= j <= last:
             out.append({"k": k, "d0": D(j), "p0": P(c[j]), "d1": D(last), "p1": P(c[j])})
@@ -306,10 +309,14 @@ def weekly_lines(close: pd.Series, cfg: dict) -> list | None:
         if a in seen or (f and a in (f["P0"], (f.get("bline") or f.get("line") or [None])[0])):
             continue
         seen.add(a); end = min(last, (e.get("brk") or e["i"]) + 3)
-        out.append({"k": "past", "d0": D(a), "p0": P(c[a]), "d1": D(end), "p1": P(c[a] + sl * (end - a))})
+        out.append({"k": "past", "d0": D(a), "p0": P(c[a]), "d1": D(end), "p1": P(c[a] * np.exp(sl * (end - a)))})
     if f:
         line("now", f.get("bline") if f.get("brk") is not None else f.get("line"))
         line("big", f.get("big"))
+        ln0 = f.get("bline") if f.get("brk") is not None else f.get("line")
+        for m in f.get("chain") or []:
+            if ln0 and m[0] != ln0[0]:
+                line("big", m)
         if f.get("brk") is None:
             hline("low", f.get("L1"))
     for k, j, v in supports(t):
@@ -322,8 +329,8 @@ def weekly_lines(close: pd.Series, cfg: dict) -> list | None:
             continue
         a = m["P0"]; hs = [j for j in range(a + w, last - w + 1) if lmax(j)]
         if hs:
-            b = max(hs, key=lambda j: (c[j] - c[a]) / (j - a))
-            line("big", (a, b, (c[b] - c[a]) / (b - a)))
+            b = max(hs, key=lambda j: np.log(c[j] / c[a]) / (j - a))
+            line("big", (a, b, np.log(c[b] / c[a]) / (b - a)))
         if not any(x["k"] == "trs" and x["d0"] == D(m["L1"]) for x in out):
             hline("biglow", m["L1"])
     return out
