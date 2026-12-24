@@ -165,7 +165,7 @@
    "date": "2026-12-23"
   },
   "MURATA MANUFACTURING CO LTD": {
-   "chg": 0.72,
+   "chg": -2.03,
    "date": "2026-12-23"
   },
   "NCC GROUP PLC": {
@@ -253,8 +253,8 @@
    "date": "2026-12-23"
   },
   "SIEMENS ENERGY AG": {
-   "chg": 2.45,
-   "date": "2026-12-23"
+   "chg": -0.87,
+   "date": "2026-12-22"
   },
   "SPACE EXPLORATION TECHN-CL A": {
    "chg": 3.03,
@@ -281,7 +281,7 @@
    "date": "2026-12-23"
   },
   "TREND MICRO INC": {
-   "chg": -0.5,
+   "chg": -0.48,
    "date": "2026-12-23"
   },
   "VARONIS SYSTEMS INC": {
@@ -306,6 +306,10 @@
   },
   "XANADU QUANTUM TECHNOLO-CL B": {
    "chg": -6.83,
+   "date": "2026-12-23"
+  },
+  "SPACE EXPLORATION TECH CORP": {
+   "chg": 3.03,
    "date": "2026-12-23"
   }
  }
