@@ -310,6 +310,9 @@ function themesPage() {
 
 // ───────── 신호 ─────────
 let sigFilter = "전체", phFilter = "전체", sgRegion = "전체", trFilter = "전체", dpFilter = "전체";
+let sfFilter = "전체", shFilter = "전체";   // 기술적 신호: 테마 자금흐름 · 테마판정(테마 자금흐름 화면과 같은 버튼, 12.25)
+// ETF의 테마(들) 중 하나라도 유입전환이면 유입전환
+const etfFlOk = (e, g) => { if (g === "전체") return true; const ts = (D.themes || []).filter((t) => (t.etf_codes || []).includes(e.code) && t.flow_cum_ma); if (!ts.length) return false; const on = ts.some((t) => !!themeFlowState(t).now); return (g === "유입전환") === on; };
 function signalsPage() {
   const groups = ["전체", "진입 신호", "이탈 신호", "매수 검토", "매도 검토", "관찰"];
   const PHS = ["전체", "신고가권", "수렴", "반등", "횡보", "하락", "1년 미만"], TRS = ["전체", "상승추세", "장기추세전환", "단기추세전환", "하락추세"];
@@ -322,11 +325,12 @@ function signalsPage() {
   const dpOk = (e, g) => g === "전체" || (e.disparity != null && (g === DPS[1] ? e.disparity >= D.settings.signal.disparity_break : e.disp_level_auto && e.disp_level != null && e.disparity >= e.disp_level));
   // 네 기준(이격도·신호 판정·250일 신고가·추세 판정)을 서로 연결: 각 줄의 숫자는 나머지 줄에서 고른 조건을 함께 적용한 개수(12.24 사용자)
   const okD = (e) => dpOk(e, dpFilter), okS = (e) => sigFilter === "전체" || e.verdict === sigFilter || e.region === sigFilter,
-    okP = (e) => phFilter === "전체" || (phFilter === "1년 미만" ? !e.phase : e.phase === phFilter), okT = (e) => trFilter === "전체" || trendKey(e) === trFilter;
-  const fD = EE.filter((e) => okS(e) && okP(e) && okT(e)), fS = EE.filter((e) => okD(e) && okP(e) && okT(e)),
-    fP = EE.filter((e) => okD(e) && okS(e) && okT(e)), fT = EE.filter((e) => okD(e) && okS(e) && okP(e));
-  const fR = (D.etfs || []).filter((e) => okD(e) && okS(e) && okP(e) && okT(e));
-  const rows0 = EE.filter((e) => okD(e) && okS(e) && okP(e) && okT(e));
+    okP = (e) => phFilter === "전체" || (phFilter === "1년 미만" ? !e.phase : e.phase === phFilter), okT = (e) => trFilter === "전체" || trendKey(e) === trFilter,
+    okF = (e) => etfFlOk(e, sfFilter), okH = (e) => shFilter === "전체" || e.theme_status === shFilter;
+  const OK = [okD, okS, okP, okT, okF, okH], but = (f) => (e) => OK.every((g) => g === f || g(e));   // 자기 줄만 빼고 나머지 조건 모두 적용
+  const fD = EE.filter(but(okD)), fS = EE.filter(but(okS)), fP = EE.filter(but(okP)), fT = EE.filter(but(okT)), fF = EE.filter(but(okF)), fH = EE.filter(but(okH));
+  const fR = (D.etfs || []).filter(but(null));
+  const rows0 = EE.filter(but(null));
   const rows = [...rows0.filter((e) => e.region !== "해외"), ...rows0.filter((e) => e.region === "해외")];
   const body = rows.map((e) => `<tr class="clickable" data-href="#etf/${esc(e.code)}">
     <td class="wrap"><b>${esc(e.name)}</b><div class="muted">${esc(e.code)} · ${esc(e.region)} · ${e.grade}등급${e.tags ? " · " + esc(e.tags) : ""}</div>
@@ -347,11 +351,14 @@ function signalsPage() {
     강세 ① MACD 0선 위 눌림 후 시그널선 상향 돌파 · ② ${D.settings.signal.disparity_ma}일 이격도가 ETF별 저항값 -${D.settings.signal.disparity_band || 1} 아래에서 저항값 이상으로 확산 (저항값을 못 찾으면 ${D.settings.signal.disparity_base} → ${D.settings.signal.disparity_break}) · ④ RSI ${D.settings.signal.rsi_oversold} 이하 과매도, 상승 다이버전스면 강세 전환<br>
     강세 ⑤ 신고가 직전: 최근 ${D.settings.signal.high_quiet_days}일 신고가 없이 ${D.settings.signal.high_days}일 고점 -${D.settings.signal.high_near_pct}% 이내 + ${D.settings.signal.trend_ma}일선 ${D.settings.signal.trend_ma_days}일 이상 상승 · ⑥ 첫 ${D.settings.signal.high_days}일 신고가 + ${D.settings.signal.trend_ma}일선 상승<br>
     과열 경계 ③ RSI ${D.settings.signal.rsi_overbought} 이상 과매수에서 하락 다이버전스 (하락 예고가 아니라 과열 경계) · 이평배열·거래대금은 참고</div>
-    <div class="frows">
+    <div class="frows fcols"><div class="fcol">
       <div class="frow"><span class="flabel">${D.settings.signal.disparity_ma}일 이격도 ${help("indicators/disp")}</span><div class="filters">${DPS.map((g) => `<button class="${g === dpFilter ? "on" : ""}" data-dp="${esc(g)}" title="${g === DPS[1] ? `이격도가 기본 돌파 기준 ${D.settings.signal.disparity_break} 이상` : g === DPS[2] ? "이격도가 이 ETF의 평균 이격도(과거 고점이 몰린 값의 평균 = 저항 이격도) 이상 · 평균을 아직 못 찾은 ETF는 제외" : ""}">${esc(g)} <span class="fn">${fD.filter((e) => dpOk(e, g)).length}</span></button>`).join("")}</div></div>
       <div class="frow"><span class="flabel">신호 판정 ${help("menus/signals")}</span><div class="filters">${groups.map((g) => `<button class="${g === sigFilter ? "on" : ""}" data-f="${esc(g)}">${esc(vl(g))} <span class="fn">${g === "전체" ? fS.length : fS.filter((e) => e.verdict === g).length}</span></button>`).join("")}</div></div>
-      <div class="frow"><span class="flabel">250일 신고가 ${help("trend/structure")}</span><div class="filters">${PHS.map((g) => `<button class="${g === phFilter ? "on" : ""}" data-ph="${esc(g)}">${esc(g)} <span class="fn">${g === "전체" ? fP.length : fP.filter((e) => (g === "1년 미만" ? !e.phase : e.phase === g)).length}</span></button>`).join("")}</div></div>
+      <div class="frow"><span class="flabel">250일 신고가 ${help("trend/structure")}</span><div class="filters">${PHS.map((g) => `<button class="${g === phFilter ? "on" : ""}" data-ph="${esc(g)}">${esc(g)} <span class="fn">${g === "전체" ? fP.length : fP.filter((e) => (g === "1년 미만" ? !e.phase : e.phase === g)).length}</span></button>`).join("")}</div></div></div><div class="fcol">
       ${SHOW_TR ? `<div class="frow"><span class="flabel">추세 판정 ${help("trend/wave")}</span><div class="filters">${TRS.map((g) => `<button class="${g === trFilter ? "on" : ""}" data-tr="${esc(g)}">${esc(g)} <span class="fn">${g === "전체" ? fT.length : fT.filter((e) => trendKey(e) === g).length}</span></button>`).join("")}</div></div>` : ""}
+      <div class="frow"><span class="flabel">자금흐름 ${help("menus/themes")}</span><div class="filters">${["전체", ...TH_FL].map((g) => `<button class="${g === sfFilter ? "on" : ""}" data-sff="${g}" title="${g === "전체" ? "자금흐름 구분 없이 모두" : g === "유입전환" ? "이 ETF의 테마가 지금 유입 늘어나는 구간(테마 차트 ▲ 유입 전환 뒤)" : "이 ETF의 테마가 유입 늘어나는 구간이 아님(▼ 유입 둔화 뒤)"}">${g} <span class="fn">${g === "전체" ? fF.length : fF.filter((e) => etfFlOk(e, g)).length}</span></button>`).join("")}</div></div>
+      <div class="frow"><span class="flabel">테마판정 ${help("menus/themes")}</span><div class="filters">${["전체", ...TH_ST].map((g) => `<button class="${g === shFilter ? "on" : ""}" data-shf="${g}" title="${g === "전체" ? "테마판정 구분 없이 모두" : `이 ETF의 테마 판정이 '${g}'`}">${g.replace(" ", "")} <span class="fn">${g === "전체" ? fH.length : fH.filter((e) => e.theme_status === g).length}</span></button>`).join("")}</div></div>
+    </div>
     </div>
     <div class="tbl"><table><thead><tr><th>ETF · 테마</th><th>시가총액</th><th>신호판정</th><th>종가 · 60일</th><th>이격도${D.settings.signal.disparity_ma}</th><th>250일 고점 대비</th>${SHOW_TR ? "<th>추세 판정</th>" : ""}<th>MACD</th><th>RSI</th><th>이평배열</th><th>거래대금</th></tr></thead><tbody>${body || `<tr><td colspan="10">${empty(`최근 ${D.settings.signal.signal_recent_days}거래일 안에 이 조건에 해당하는 ETF가 없습니다. 하락장·횡보장에서는 강세 전환 신호가 드뭅니다. 「전체」를 누르면 ETF마다 마지막 강세 전환이 며칠 전이었는지 볼 수 있습니다.`, "해당 ETF 없음")}</td></tr>`}</tbody></table></div></section>
     ${backtestBlock()}`;
@@ -359,9 +366,11 @@ function signalsPage() {
   $app.querySelectorAll("[data-dp]").forEach((b) => b.addEventListener("click", () => { dpFilter = b.dataset.dp; signalsPage(); }));
   $app.querySelectorAll("[data-ph]").forEach((b) => b.addEventListener("click", () => { phFilter = b.dataset.ph; signalsPage(); }));
   $app.querySelectorAll("[data-tr]").forEach((b) => b.addEventListener("click", () => { trFilter = b.dataset.tr; signalsPage(); }));
+  $app.querySelectorAll("[data-sff]").forEach((b) => b.addEventListener("click", () => { const y = scrollY; sfFilter = b.dataset.sff; signalsPage(); scrollTo(0, y); }));
+  $app.querySelectorAll("[data-shf]").forEach((b) => b.addEventListener("click", () => { const y = scrollY; shFilter = b.dataset.shf; signalsPage(); scrollTo(0, y); }));
   const po = document.getElementById("pc-open");
   if (po) po.addEventListener("click", () => { const codes = [...$app.querySelectorAll("#sig-list tr[data-href]")].map((r) => r.dataset.href.replace("#etf/", ""));
-    popTitle = [sgRegion, dpFilter, sigFilter === "전체" ? "전체" : vl(sigFilter), phFilter, trFilter].filter((x) => x && x !== "전체").join(" · ") || "전체";
+    popTitle = [sgRegion, dpFilter, sigFilter === "전체" ? "전체" : vl(sigFilter), phFilter, trFilter, sfFilter, shFilter].filter((x) => x && x !== "전체").join(" · ") || "전체";
     popChart(codes.length ? codes : (D.etfs || []).map((e) => e.code), 0); });
   $app.querySelectorAll("[data-sgr]").forEach((b) => b.addEventListener("click", () => { const y = scrollY; sgRegion = b.dataset.sgr; signalsPage(); scrollTo(0, y); }));
 }
@@ -420,7 +429,7 @@ function highsCard() {
   const COL = { "신고가권": "#F04452", "수렴": "#E8A33D", "반등": "#F7B3B9", "횡보": "#C9CED6", "하락": "#3182F6" };
   const tot = PH.reduce((a, p) => a + (h.phases[p] || 0), 0) || 1;
   const bar = `<div class="phbar">${PH.filter((p) => h.phases[p]).map((p) => `<span style="flex:${h.phases[p]};background:${COL[p]}" title="${p} ${h.phases[p]}개"></span>`).join("")}</div>
-    <div class="phleg">${PH.map((p) => `<a href="#signals/list" onclick="phFilter='${p}';sigFilter='전체';trFilter='전체';sgRegion='전체'"><i style="background:${COL[p]}"></i>${p} <b>${h.phases[p] || 0}</b></a>`).join("")}${(D.etfs || []).length > tot ? `<span class="faint">1년 미만 ${(D.etfs || []).length - tot}개</span>` : ""}</div>`;
+    <div class="phleg">${PH.map((p) => `<a href="#signals/list" onclick="phFilter='${p}';sigFilter='전체';trFilter='전체';sgRegion='전체';sfFilter='전체';shFilter='전체';dpFilter='전체'"><i style="background:${COL[p]}"></i>${p} <b>${h.phases[p] || 0}</b></a>`).join("")}${(D.etfs || []).length > tot ? `<span class="faint">1년 미만 ${(D.etfs || []).length - tot}개</span>` : ""}</div>`;
   const d20 = h.near_pct_20d === null || h.near_pct_20d === undefined ? "" : ` <span class="muted" style="font-size:14px">20일 전 ${num(h.near_pct_20d, 0)}%</span>`;
   const z = zkey({ title: `250일 고점 ${h.near_high_pct}% 이내 ETF 비율 (%)`, name: `고점 ${h.near_high_pct}% 이내`, name2: "오늘 신고가", dec: 1, noPct: true, color: "#191F28", ...h.hist });
   HS_Z = z;

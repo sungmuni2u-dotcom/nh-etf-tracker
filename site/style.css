@@ -515,3 +515,7 @@ h3.mk-sub.up{color:var(--up)}h3.mk-sub.down{color:var(--down)}
 .pc-f{display:block;font-size:11px;font-weight:600;color:#8B95A1;line-height:1.2}
 @media (max-width:640px){#sig-list table th:nth-child(2),#sig-list table td:nth-child(2),#sig-list table th:nth-child(5),#sig-list table td:nth-child(5),#sig-list table th:nth-child(8),#sig-list table td:nth-child(8),#sig-list table th:nth-child(10),#sig-list table td:nth-child(10),#sig-list table th:nth-child(11),#sig-list table td:nth-child(11){display:none}}
 .pc-box{scrollbar-width:none;-ms-overflow-style:none}.pc-box::-webkit-scrollbar{display:none}   /* 팝업 스크롤바 숨김(스크롤은 그대로, 12.24) */
+/* 기술적 신호 필터: 왼쪽 3줄(이격도·신호 판정·250일 신고가) · 오른쪽 3줄(추세 판정·자금흐름·테마판정), 12.25 */
+.fcols{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px}.fcol{display:flex;flex-direction:column;gap:8px;min-width:0}
+.fcols{gap:8px 20px}.fcols .frow{gap:8px}.fcols .flabel{flex-basis:96px;font-size:13.5px;gap:4px}.fcols .filters{gap:4px;flex-wrap:nowrap}.fcols .filters button{padding:6px 10px;font-size:13px;white-space:nowrap}.fcols .fn{margin-left:1px}
+@media (max-width:1180px){.fcols{grid-template-columns:1fr}.fcols .filters{flex-wrap:wrap}}
