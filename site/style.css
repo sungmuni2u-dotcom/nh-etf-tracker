@@ -519,3 +519,6 @@ h3.mk-sub.up{color:var(--up)}h3.mk-sub.down{color:var(--down)}
 .fcols{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px}.fcol{display:flex;flex-direction:column;gap:8px;min-width:0}
 .fcols{gap:8px 20px}.fcols .frow{gap:8px}.fcols .flabel{flex-basis:96px;font-size:13.5px;gap:4px}.fcols .filters{gap:4px;flex-wrap:nowrap}.fcols .filters button{padding:6px 10px;font-size:13px;white-space:nowrap}.fcols .fn{margin-left:1px}
 @media (max-width:1180px){.fcols{grid-template-columns:1fr}.fcols .filters{flex-wrap:wrap}}
+/* 드래그 확대/축소 안내(12.25) */
+.zhint{position:absolute;left:8px;top:2px;z-index:3;font-size:11.5px;font-weight:600;color:#3182F6;background:rgba(255,255,255,.9);border:1px solid #D0E2FF;border-radius:999px;padding:2px 9px;pointer-events:none}
+#chart svg,#zchart svg,#hschart svg,#fgh svg,#tflow svg,#tvalue svg,.pc-chart svg{user-select:none;-webkit-user-select:none}

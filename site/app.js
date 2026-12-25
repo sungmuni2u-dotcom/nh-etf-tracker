@@ -136,7 +136,8 @@ function drawZoomNow() {
   const lg = [...(a.o ? [] : [[a.color || "#F04452", a.name || a.title]]), ...(a.v2 ? [[CH.sig, a.name2]] : []), ...(a.ma ? ZMA.map(([m, c]) => [c, `${m}${UNIT_MA[zoomUnit]}`]) : []), ...(a.sub ? [[a.sub.color, a.sub.label]] : []), ...(a.sub2 ? [[a.sub2.color, a.sub2.label]] : [])];
   o.querySelector("#zlegend").innerHTML = lg.map(([c, l]) => `<span><i style="background:${c}"></i>${esc(l)}</span>`).join("");
   o.querySelector("#znote").textContent = `보관 데이터 ${z.d[0]} ~ ${z.d[z.d.length - 1]} · ${zoomUnit === "D" ? "일봉" : zoomUnit === "W" ? "주봉" : "월봉"} ${n}개 · 선 위에 마우스를 올리거나 눌러 값을 확인하세요`;
-  drawZoom(o.querySelector("#zchart"), a, n);
+  const ze = o.querySelector("#zchart"), NZ = a.d.length;
+  zoomable(ze, NZ, NZ - n, NZ - 1, (x, y) => drawZoom(ze, cutZ(a, y), y - x + 1), () => drawZoom(ze, a, n));
 }
 function closeZoom() { const o = document.getElementById("zoom"); if (o) { o.remove(); document.body.style.overflow = ""; } }
 
@@ -355,9 +356,9 @@ function signalsPage() {
       <div class="frow"><span class="flabel">${D.settings.signal.disparity_ma}일 이격도 ${help("indicators/disp")}</span><div class="filters">${DPS.map((g) => `<button class="${g === dpFilter ? "on" : ""}" data-dp="${esc(g)}" title="${g === DPS[1] ? `이격도가 기본 돌파 기준 ${D.settings.signal.disparity_break} 이상` : g === DPS[2] ? "이격도가 이 ETF의 평균 이격도(과거 고점이 몰린 값의 평균 = 저항 이격도) 이상 · 평균을 아직 못 찾은 ETF는 제외" : ""}">${esc(g)} <span class="fn">${fD.filter((e) => dpOk(e, g)).length}</span></button>`).join("")}</div></div>
       <div class="frow"><span class="flabel">신호 판정 ${help("menus/signals")}</span><div class="filters">${groups.map((g) => `<button class="${g === sigFilter ? "on" : ""}" data-f="${esc(g)}">${esc(vl(g))} <span class="fn">${g === "전체" ? fS.length : fS.filter((e) => e.verdict === g).length}</span></button>`).join("")}</div></div>
       <div class="frow"><span class="flabel">250일 신고가 ${help("trend/structure")}</span><div class="filters">${PHS.map((g) => `<button class="${g === phFilter ? "on" : ""}" data-ph="${esc(g)}">${esc(g)} <span class="fn">${g === "전체" ? fP.length : fP.filter((e) => (g === "1년 미만" ? !e.phase : e.phase === g)).length}</span></button>`).join("")}</div></div></div><div class="fcol">
+      <div class="frow"><span class="flabel">자금 흐름 ${help("menus/themes")}</span><div class="filters">${["전체", ...TH_FL].map((g) => `<button class="${g === sfFilter ? "on" : ""}" data-sff="${g}" title="${g === "전체" ? "자금흐름 구분 없이 모두" : g === "유입전환" ? "이 ETF의 테마가 지금 유입 늘어나는 구간(테마 차트 ▲ 유입 전환 뒤)" : "이 ETF의 테마가 유입 늘어나는 구간이 아님(▼ 유입 둔화 뒤)"}">${g} <span class="fn">${g === "전체" ? fF.length : fF.filter((e) => etfFlOk(e, g)).length}</span></button>`).join("")}</div></div>
+      <div class="frow"><span class="flabel">테마 판정 ${help("menus/themes")}</span><div class="filters">${["전체", ...TH_ST].map((g) => `<button class="${g === shFilter ? "on" : ""}" data-shf="${g}" title="${g === "전체" ? "테마판정 구분 없이 모두" : `이 ETF의 테마 판정이 '${g}'`}">${g.replace(" ", "")} <span class="fn">${g === "전체" ? fH.length : fH.filter((e) => e.theme_status === g).length}</span></button>`).join("")}</div></div>
       ${SHOW_TR ? `<div class="frow"><span class="flabel">추세 판정 ${help("trend/wave")}</span><div class="filters">${TRS.map((g) => `<button class="${g === trFilter ? "on" : ""}" data-tr="${esc(g)}">${esc(g)} <span class="fn">${g === "전체" ? fT.length : fT.filter((e) => trendKey(e) === g).length}</span></button>`).join("")}</div></div>` : ""}
-      <div class="frow"><span class="flabel">자금흐름 ${help("menus/themes")}</span><div class="filters">${["전체", ...TH_FL].map((g) => `<button class="${g === sfFilter ? "on" : ""}" data-sff="${g}" title="${g === "전체" ? "자금흐름 구분 없이 모두" : g === "유입전환" ? "이 ETF의 테마가 지금 유입 늘어나는 구간(테마 차트 ▲ 유입 전환 뒤)" : "이 ETF의 테마가 유입 늘어나는 구간이 아님(▼ 유입 둔화 뒤)"}">${g} <span class="fn">${g === "전체" ? fF.length : fF.filter((e) => etfFlOk(e, g)).length}</span></button>`).join("")}</div></div>
-      <div class="frow"><span class="flabel">테마판정 ${help("menus/themes")}</span><div class="filters">${["전체", ...TH_ST].map((g) => `<button class="${g === shFilter ? "on" : ""}" data-shf="${g}" title="${g === "전체" ? "테마판정 구분 없이 모두" : `이 ETF의 테마 판정이 '${g}'`}">${g.replace(" ", "")} <span class="fn">${g === "전체" ? fH.length : fH.filter((e) => e.theme_status === g).length}</span></button>`).join("")}</div></div>
     </div>
     </div>
     <div class="tbl"><table><thead><tr><th>ETF · 테마</th><th>시가총액</th><th>신호판정</th><th>종가 · 60일</th><th>이격도${D.settings.signal.disparity_ma}</th><th>250일 고점 대비</th>${SHOW_TR ? "<th>추세 판정</th>" : ""}<th>MACD</th><th>RSI</th><th>이평배열</th><th>거래대금</th></tr></thead><tbody>${body || `<tr><td colspan="10">${empty(`최근 ${D.settings.signal.signal_recent_days}거래일 안에 이 조건에 해당하는 ETF가 없습니다. 하락장·횡보장에서는 강세 전환 신호가 드뭅니다. 「전체」를 누르면 ETF마다 마지막 강세 전환이 며칠 전이었는지 볼 수 있습니다.`, "해당 ETF 없음")}</td></tr>`}</tbody></table></div></section>
@@ -444,7 +445,8 @@ let HS_Z = null;
 function drawHighs() {
   const el = document.getElementById("hschart"), z = HS_Z && ZOOM[HS_Z];
   if (!el || !z || !z.d) return;
-  drawZoom(el, { ...z, unitKey: "D", hp: 200 }, Math.min(120, z.d.length));
+  const zz = { ...z, unitKey: "D", hp: 200 }, NH = z.d.length, nh = Math.min(120, NH);
+  zoomable(el, NH, NH - nh, NH - 1, (x, y) => drawZoom(el, cutZ(zz, y), y - x + 1), () => drawZoom(el, zz, nh));
 }
 function themeStrength(n) {
   const ch = (p, k) => (p && p.length > k ? ((1 + p[p.length - 1] / 100) / (1 + p[p.length - 1 - k] / 100) - 1) * 100 : null);
@@ -495,7 +497,8 @@ function drawFgNow() {
   const fg = (D.domestic || {}).fear_greed, el = document.getElementById("fgh");
   if (!fg || !el || !fg.hist) return;
   const z = aggregate({ d: fg.hist.d, v: fg.hist.v, v2: fg.hist.kospi }, fgUnit), s0 = rangeStart(z.d, fgRange);
-  drawFgHist(el, { d: z.d.slice(s0), v: z.v.slice(s0), kospi: z.v2.slice(s0) }, 0);
+  const NF = z.d.length, fgw = (a, b) => drawFgHist(el, { d: z.d.slice(a, b + 1), v: z.v.slice(a, b + 1), kospi: z.v2.slice(a, b + 1) }, 0);
+  zoomable(el, NF, s0, NF - 1, fgw, () => fgw(s0, NF - 1));
 }
 function marketPage() {
   const B = D.brief || {};
@@ -917,7 +920,8 @@ function drawThemeNow() {
     const full = themeHist && themeHist[t.theme] && themeHist[t.theme].kind === "value" ? themeHist[t.theme] : null;
     const w = themeValueWin(full || t.vp_hist, tfRange, tfUnit);
     document.querySelectorAll(".tv-u").forEach((x) => { x.textContent = w.word; });
-    drawThemeValue(tv, w);
+    const fw = themeValueWin(full || t.vp_hist, 0, tfUnit), NV = fw.d.length, v0 = Math.max(0, NV - w.d.length);
+    zoomable(tv, NV, v0, NV - 1, (a, b) => { const q = sliceAll(fw, NV, a, b), c0 = 1 + q.p[0][3] / 100; q.p = q.p.map((r) => r.map((x) => Math.round(((1 + x / 100) / c0 - 1) * 10000) / 100)); drawThemeValue(tv, q); }, () => drawThemeValue(tv, w));
     const sm = document.getElementById("tvalue-sum");
     if (sm && w.d.length) sm.innerHTML = `${w.d[0]} ~ ${w.d[w.d.length - 1]} · 테마 주가 ${pct(w.p[w.p.length - 1][3], 2)}${full ? "" : " · 최근 자료만 (전체 이력 불러오는 중)"}`;
     return;
@@ -927,7 +931,11 @@ function drawThemeNow() {
   const h = themeHist && themeHist[t.theme];
   themeData = h && h.d.length > 1 ? themeWindow(t, h, tfRange, tfUnit) : t;
   document.querySelectorAll(".tf-ma").forEach((x) => { x.textContent = `${themeData.flow_ma_days || 20}${themeData.ma_word || "일"}`; });
-  drawThemeFlow(tf, themeData);
+  { const full = h && h.d.length > 1 ? themeWindow(t, h, 0, tfUnit) : themeData, L = (full.flow_cum || []).length, f0 = Math.max(0, L - (themeData.flow_cum || []).length);
+    zoomable(tf, L, f0, L - 1, (a, b) => { const q = sliceAll(full, L, a, b), b0 = q.flow_cum[0] || 0;
+      q.flow_cum = q.flow_cum.map((v) => (v === null ? null : v - b0)); q.flow_cum_ma = (q.flow_cum_ma || []).map((v) => (v === null ? null : v - b0));
+      if (q.price_ohlc) { const c0 = 1 + q.price_ohlc[0][3] / 100; q.price_ohlc = q.price_ohlc.map((r) => r.map((x) => Math.round(((1 + x / 100) / c0 - 1) * 10000) / 100)); q.price_pct = q.price_ohlc.map((r) => r[3]); }
+      drawThemeFlow(tf, q); }, () => drawThemeFlow(tf, themeData)); }
   const sum = document.getElementById("tflow-sum"), d = themeData;
   if (sum && d.flow_cum) sum.innerHTML = `${d.flow_dates ? `${d.flow_dates[0]} ~ ${d.flow_dates[d.flow_dates.length - 1]} · ` : ""}누계 ${eok(d.flow_cum[d.flow_cum.length - 1] * 1e8)}${d.price_pct ? ` · 테마 주가 ${pct(d.price_pct[d.price_pct.length - 1], 2)}` : ""}${d.span && d.span.short ? ` · 순매수 자료는 ${d.span.from}부터 있어 그 이후만 보입니다 (매일 과거분을 더 채우는 중)` : !h ? " · 최근 60일" : ""}`;
 }
@@ -1049,12 +1057,14 @@ function drawEtfNow() {
   document.querySelectorAll(".lg-tl").forEach((x) => (x.style.display = T ? "" : "none"));   // 그 종목에 있는 선만 범례에
   document.querySelectorAll(".lg-ts").forEach((x) => (x.style.display = hasS ? "" : "none"));
   document.querySelectorAll(".lg-tp").forEach((x) => (x.style.display = hasP ? "" : "none"));
-  if (daily) return drawEtfChart(el, c, c.dates.length - rangeStart(c.dates, chartRange));
+  if (daily) { const N = c.dates.length, n0 = N - rangeStart(c.dates, chartRange);   // 드래그 확대/축소: 오른쪽 = 확대, 왼쪽 = 전체 기간
+    return zoomable(el, N, N - n0, N - 1, (a, b) => drawEtfChart(el, cutEtf(c, b), b - a + 1), () => drawEtfChart(el, c, n0)); }
   const mas = (c.chart_ma || [20, 60, 120]).map((m, k) => [m, CH.ma[k]]);
   const a = { ...aggregate({ title: c.name, d: c.dates, v: c.close, o: c.open, h: c.high, l: c.low, vol: c.value }, chartUnit),
     unit: "원", dec: 0, mas, unitKey: chartUnit, volLabel: "거래대금 (억원)", tlines: c.trend_w || null, tlong: c.trend_long || null, logY: true };
   if (alt) alt.innerHTML = `${mas.map(([m, col]) => `<span><i style="background:${col}"></i>${m}${UNIT_MA[chartUnit]}</span>`).join("")}${c.trend_long ? `<span class="lg-tl"><i style="background:${CH.ink};height:2px"></i>장기 하락 추세선</span><span class="lg-ts"><i style="background:#228BE6;height:2px"></i>단기 하락 추세선</span><span class="lg-tp"><i style="background:repeating-linear-gradient(90deg,#ADB5BD 0 4px,transparent 4px 7px);height:2px"></i>지난 추세선</span>` : ""}<span class="muted">· 추세 판정과 강세 전환·과열 경계 신호, 보조지표는 일봉에서 보입니다</span>`;
-  drawZoom(el, a, a.d.length - rangeStart(a.d, chartRange));
+  const NA = a.d.length, s0 = rangeStart(a.d, chartRange);
+  zoomable(el, NA, s0, NA - 1, (x, y) => drawZoom(el, cutZ(a, y), y - x + 1), () => drawZoom(el, a, NA - s0));
 }
 window.addEventListener("resize", () => {
   const el = document.getElementById("chart");

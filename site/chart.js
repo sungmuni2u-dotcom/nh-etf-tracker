@@ -989,3 +989,90 @@ function drawFgHist(el, h, n) {
   hit.addEventListener("mousemove", show); hit.addEventListener("touchstart", show, { passive: true }); hit.addEventListener("touchmove", show, { passive: true });
   hit.addEventListener("mouseleave", hide);
 }
+
+// ── 드래그 확대/축소(HTS식, 12.25 사용자) ─────────────────────────────
+// 마우스로 오른쪽 드래그 = 드래그한 기간만 확대, 왼쪽 드래그 = 데이터 전체 기간. 휴대폰(손가락)은 기존 기간 버튼만.
+// zoomable(el, total, a0, b0, render[, init]): render(a, b) = 전체 자료의 a~b번째(포함)만 그림. init이 있으면 처음 그림은 init().
+function zoomable(el, total, a0, b0, render, init) {
+  if (!el) return;
+  const go = (a, b, first) => {
+    el._zw = [a, b];
+    if (first && init) init(); else render(a, b);
+    el.style.position = el.style.position || "relative";
+    let hint = el.querySelector(":scope > .zhint");
+    const zoomed = !first;
+    if (zoomed && !(a === 0 && b === total - 1)) {
+      if (!hint) { hint = document.createElement("div"); hint.className = "zhint"; el.appendChild(hint); }
+      hint.textContent = "확대 중 · 왼쪽으로 드래그하면 전체 기간";
+    } else if (zoomed) {
+      if (!hint) { hint = document.createElement("div"); hint.className = "zhint"; el.appendChild(hint); }
+      hint.textContent = "전체 기간 · 오른쪽으로 드래그하면 확대";
+    }
+    hook(a, b);
+  };
+  const hook = (a, b) => {
+    const hit = el.querySelector("rect.hit, #zh, rect.fgh"); if (!hit) return;
+    const svg = hit.ownerSVGElement, len = b - a + 1;
+    let x0 = null, sel = null;
+    const fx = (cx) => { const r = hit.getBoundingClientRect(); return Math.max(0, Math.min(1, (cx - r.left) / r.width)); };
+    hit.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      x0 = e.clientX; try { hit.setPointerCapture(e.pointerId); } catch (_) {}
+      sel = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      sel.setAttribute("y", hit.getAttribute("y") || 0); sel.setAttribute("height", hit.getAttribute("height"));
+      sel.setAttribute("fill", "rgba(49,130,246,.12)"); sel.setAttribute("stroke", "rgba(49,130,246,.5)"); sel.setAttribute("pointer-events", "none");
+      sel.setAttribute("width", 0); svg.insertBefore(sel, hit);
+      e.preventDefault();
+    });
+    hit.addEventListener("pointermove", (e) => {
+      if (x0 === null || !sel) return;
+      const r = svg.getBoundingClientRect(), sx = svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width ? svg.viewBox.baseVal.width / r.width : 1;
+      const p0 = (Math.min(x0, e.clientX) - r.left) * sx, p1 = (Math.max(x0, e.clientX) - r.left) * sx;
+      sel.setAttribute("x", p0); sel.setAttribute("width", p1 - p0);
+      sel.setAttribute("fill", e.clientX >= x0 ? "rgba(49,130,246,.12)" : "rgba(139,149,161,.15)");
+    });
+    const end = (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0, f0 = fx(Math.min(x0, e.clientX)), f1 = fx(Math.max(x0, e.clientX));
+      x0 = null; if (sel) { sel.remove(); sel = null; }
+      if (dx > 8) {
+        const i0 = Math.round(f0 * (len - 1)), i1 = Math.round(f1 * (len - 1));
+        if (i1 - i0 >= 4) go(a + i0, a + i1);   // 5개 봉 이상일 때만 확대
+      } else if (dx < -8) go(0, total - 1);
+    };
+    hit.addEventListener("pointerup", end);
+    hit.addEventListener("pointercancel", () => { x0 = null; if (sel) { sel.remove(); sel = null; } });
+  };
+  go(a0, b0, true);
+}
+// 자료 객체의 길이 L인 배열을 모두 a~b로 자름(한 단계 안쪽 객체는 그대로)
+function sliceAll(o, L, a, b) { const r = {}; for (const k in o) r[k] = Array.isArray(o[k]) && o[k].length === L ? o[k].slice(a, b + 1) : o[k]; return r; }
+// 추세선(장기·단기·지난 선)을 b번째 날까지로 자름: b 뒤에 시작한 선은 빼고, 오늘까지 이어지던 선은 b에서 끝냄(로그 선)
+function cutTL(T, dates, b) {
+  if (!T) return null;
+  const idx = (ds) => { const j = dates.findIndex((q) => q >= ds); return j; };
+  const one = (L) => {
+    if (!L) return null;
+    const ja = idx(L.d0), jB = idx(L.d1); if (ja < 0 || ja > b) return null;
+    const o = { ...L };
+    if (jB < 0 || jB > b) { const J = jB < 0 ? dates.length - 1 : jB; o.p1 = J > ja ? L.p0 * Math.pow(L.p1 / L.p0, (b - ja) / (J - ja)) : L.p1; o.d1 = dates[b]; }
+    if (o.db && (idx(o.db) < 0 || idx(o.db) > b)) delete o.db;
+    return o;
+  };
+  const m = one(T); if (!m) return null;
+  m.prev = (T.prev || []).map(one).filter(Boolean); m.shorts = (T.shorts || []).map(one).filter(Boolean);
+  return m;
+}
+// 일봉 ETF 자료를 b번째 날까지로 자름(지표·신호·구간 모두)
+function cutEtf(c, b) {
+  const N = c.dates.length, o = sliceAll(c, N, 0, b), ok = (i) => i <= b;
+  o.events = Object.fromEntries(Object.entries(c.events || {}).map(([k, a]) => [k, a.filter(ok)]));
+  o.theme_events = (c.theme_events || []).filter((e) => e.i <= b);
+  o.high_runs = (c.high_runs || []).filter((r) => r.from <= b).map((r) => ({ ...r, to: Math.min(r.to, b) }));
+  o.traps = (c.traps || []).filter((r) => r.from <= b).map((r) => ({ ...r, to: Math.min(r.to, b) }));
+  o.div_lines = (c.div_lines || []).filter((d) => (d.at ?? Math.max(...(d.price || [0]))) <= b);
+  o.trend = null; o.trend_w = null; o.trend_long = cutTL(c.trend_long, c.dates, b);
+  return o;
+}
+// 확대 차트 자료(z)를 b번째 봉까지로 자름
+function cutZ(z, b) { const o = sliceAll(z, z.v.length, 0, b); if (z.tlong) o.tlong = cutTL(z.tlong, z.d, b); o.tlines = null; return o; }

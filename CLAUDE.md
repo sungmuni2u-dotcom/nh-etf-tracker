@@ -10,6 +10,7 @@
 - 수정이 끝나면 자동 배포(update.yml mode=site 등)하고 결과를 알려줄 것.
 - 이 사이트는 매수·매도 추천이 목적이 아닌 정보 제공용. 권유성 표현 금지.
 - 비밀값(KRX_ID·KRX_PW·ANTHROPIC_API_KEY 등)은 GitHub Secrets에만 둔다. 대화에 붙여넣지 않는다.
+- 모든 차트는 PC 마우스 드래그 확대/축소(오른쪽 = 그 기간 확대, 왼쪽 = 데이터 전체 기간, 12.25 사용자). 새 차트를 만들면 chart.js zoomable로 같은 기능을 붙인다.
 - 링크 안내를 요청하면 첫 화면만: https://sungmuni2u-dotcom.github.io/nh-etf-tracker/
 - 테마 국내/해외 구분(테마 자금흐름 버튼, 뉴스 관심도 위·아래 배치, 목록 화면)은 자동: 이름이 '해외'로 시작하거나 테마 ETF가 모두 해외형이면 해외, 나머지(금 포함)는 국내. 해외 테마를 새로 만들 때는 이름 앞에 '해외 '를 붙인다.
 - 해외 ETF 구성종목: KRX PDF(해외 주식 비중은 "-"라 안 씀) → 없으면 네이버 주요 구성종목 10개(보유 주식 수 순, 비중 없음). data/history/ovs_holdings.json. 종목명→미국 티커(ovs_symbols.json, 야후 검색) → 전일 미국장 등락률(ovs_quotes.json, 글로벌 갱신마다). 시세는 KRX 실패 시 야후 파이낸스.
