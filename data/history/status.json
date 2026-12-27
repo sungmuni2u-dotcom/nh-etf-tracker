@@ -6,9 +6,11 @@
   "warnings": []
  },
  "news": {
-  "time": "2026-12-28 01:47",
+  "time": "2026-12-28 02:03",
   "ok": true,
-  "errors": [],
+  "errors": [
+   "뉴스 수집 실패(전력기기 변압기): 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%EC%A0%84%EB%A0%A5%EA%B8%B0%EA%B8%B0%20%EB%B3%80%EC%95%95%EA%B8%B0+when:1d&hl=ko&gl=KR&ceid=KR:ko"
+  ],
   "warnings": []
  },
  "global": {
