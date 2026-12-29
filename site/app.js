@@ -716,6 +716,17 @@ function newsThemePage(name) {
 }
 
 let person = "전체", personAll = false;
+// 뉴스·발언 점수 3단계: 뉴스 점수와 이후 5·20거래일 테마 주가·순매수의 관계 검증 (참고 표시, 점수에는 반영 안 함)
+function newsVerifyCard() {
+  const v = D.news_verify; if (!v) return "";
+  const f2 = (x) => (x === null || x === undefined ? "–" : (x > 0 ? "+" : "") + x.toFixed(2));
+  const row = (h) => { const q = v.h[h] || {}; return `<tr><td>${h}거래일 뒤</td><td class="num">${q.n_days || 0}일</td><td class="num">${q.price ? f2(q.price.mean) : "–"}</td><td class="num">${q.flow ? f2(q.flow.mean) : "–"}</td><td class="num">${q.top_minus_bottom === null || q.top_minus_bottom === undefined ? "–" : pct(q.top_minus_bottom, 1) + "p"}</td><td class="num">${q.hit === null || q.hit === undefined ? "–" : q.hit + "%"} <span class="faint">(${q.hit_n || 0})</span></td></tr>`; };
+  const cls = v.verdict === "관계 있음(후보)" ? "b-up" : v.verdict === "관계 약함" ? "" : "tr-wait";
+  return `<section class="card"><h2>뉴스 점수 검증 (3단계) <span class="badge ${cls}">${esc(v.verdict)}</span></h2>
+  <span class="muted">날마다 쌓이는 테마별 뉴스 점수(논조 × 관심도)가 그 뒤 테마 주가·순매수와 관계가 있는지 확인합니다. <b>테마 점수에는 아직 반영하지 않습니다</b> — 관계가 확인되면 반영 여부를 따로 정합니다.</span>
+  <div class="tbl"><table><thead><tr><th>기간</th><th class="num">표본(날)</th><th class="num">주가 순위상관</th><th class="num">순매수 순위상관</th><th class="num">점수 상위−하위 주가</th><th class="num">방향 일치</th></tr></thead><tbody>${row("5")}${row("20")}</tbody></table></div>
+  <span class="muted">${esc(v.note || "")} · 표본 ${esc(v.first || "")} ~ ${esc(v.last || "")} (${v.days}일). 순위상관: +1에 가까우면 뉴스 점수가 높은 테마일수록 이후 더 오름, 0 근처면 관계 없음. 5일 결과는 날짜가 겹쳐 실제보다 강해 보일 수 있어, 판단은 20일 기준(${v.min_days}일 이상 쌓인 뒤)으로 합니다.</span></section>`;
+}
 function newsPage() {
   const n = D.news || {};
   const PORDER = ["트럼프", "워시", "머스크", "젠슨 황"];  // 버튼 순서 (목록에 없는 인물은 뒤에)
@@ -726,7 +737,7 @@ function newsPage() {
     `<div class="kv"><span class="wrap"><b>${esc(p.person)}</b> · <a href="${safeUrl(p.link)}" target="_blank" rel="noopener noreferrer">${newsTitle(p)}</a> <span class="muted">${esc(p.source)}</span></span><span class="muted" style="white-space:nowrap">${esc((p.time || "").slice(5))}</span></div>`).join("");
   const market = (n.market || []).slice(0, 20).map((p) => `<div class="kv"><span><span class="badge">${esc(p.label)}</span> <a href="${safeUrl(p.link)}" target="_blank" rel="noopener noreferrer">${newsTitle(p)}</a> <span class="muted">${esc(p.source)}</span></span><span class="muted" style="white-space:nowrap">${esc((p.time || "").slice(5))}</span></div>`).join("");
   const ev = evRows(12);
-  $app.innerHTML = `${pageHead("뉴스 · 발언", "해석 없이 제목·출처·링크만")}${attentionCard(nwRegion)}${newsBlock(80, false, nwRegion)}
+  $app.innerHTML = `${pageHead("뉴스 · 발언", "해석 없이 제목·출처·링크만")}${attentionCard(nwRegion)}${newsBlock(80, false, nwRegion)}${newsVerifyCard()}
   <div class="row"><section class="card"><h2>주요 인사 발언 (보도 제목) ${help("menus/news")}</h2><span class="muted">해석 없이 보도 제목과 출처만 보여줍니다.</span>
   <div class="filters">${people.map((g) => `<button class="${g === person ? "on" : ""}" data-p="${esc(g)}">${esc(g)}</button>`).join("")}</div>${plist || empty("수집 전")}${!personAll && pAll.length > 25 ? `<button class="more-btn" id="pmore">${pAll.length - 25 > 55 ? 55 : pAll.length - 25}개 더 보기</button>` : ""}</section>
   <section class="card"><h2>시장 뉴스</h2>${market || empty("수집 전")}<h2>주요 일정</h2>${ev || empty("등록된 주요 일정이 없습니다.")}</section></div>`;

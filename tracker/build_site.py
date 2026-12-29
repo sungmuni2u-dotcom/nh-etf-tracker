@@ -228,6 +228,11 @@ def build() -> dict:
     SITE_DATA.mkdir(parents=True, exist_ok=True)
     # 테마 화면 기간 선택용 긴 순매수 이력 (테마 화면을 열 때만 받는다)
     (SITE_DATA / "theme_flow.json").write_text(json.dumps(flow_hist, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    try:   # 뉴스·발언 점수 3단계: 뉴스 점수와 이후 테마 가격·자금흐름의 관계 검증(참고 표시만)
+        from . import news_verify
+        out["news_verify"] = news_verify.verify()
+    except Exception:  # noqa: BLE001
+        out["news_verify"] = None
     (SITE_DATA / "latest.json").write_text(json.dumps(out, ensure_ascii=False, default=str), encoding="utf-8")
     return out
 
