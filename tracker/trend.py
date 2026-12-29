@@ -336,7 +336,7 @@ def weekly_lines(close: pd.Series, cfg: dict) -> list | None:
     return out
 
 
-def _line_from(c: np.ndarray, a: int, w: int = 5, dd: float = 0.10, refail: int = 10 ** 6, hist: list | None = None):
+def _line_from(c: np.ndarray, a: int, w: int = 5, dd: float = 0.10, refail: int = 10 ** 6, hist: list | None = None, big_r: float = 0.5):
     """시작 고점 a에서 긋는 하락 추세선(검은 선·파란 선 공통 기준): 그 뒤 반등 고점들(앞뒤 w일 최고 종가, 시작 고점에서 dd 이상
     내려간 뒤 나온 것)이 모두 선 아래에 오는 가장 완만한 선 — 로그 가격 직선 · 종가.
     종가로 돌파하면 선 고정(돌파 뒤 작은 고점으로 다시 긋지 않음). 단 돌파 직전 저점 이탈(회복 실패)이나
@@ -346,7 +346,7 @@ def _line_from(c: np.ndarray, a: int, w: int = 5, dd: float = 0.10, refail: int 
     for i in range(a + 1, n):
         if frz:
             j = i - w                  # 오늘 확정된 반등 고점
-            big = j > a + w and c[j] == c[j - w:i + 1].max() and c[j] - c[a:j].min() >= (c[a] - c[a:j].min()) * 0.5
+            big = j > a + w and c[j] == c[j - w:i + 1].max() and c[j] - c[a:j].min() >= (c[a] - c[a:j].min()) * big_r
             if (c[i] < low0 and i - ib <= refail) or big:   # 파란 선: 돌파 뒤 refail일 안에 깨지면 가짜 돌파로 보고 다시 긋고, 그 뒤 잠깐 빠지는 것(회복 실패)은 같은 선 유지
                 frz = False
             else:
@@ -381,7 +381,7 @@ def long_line(close: pd.Series, lookback: int = 250) -> dict | None:
                 **({"db": D(L[3])} if len(L) > 3 else {})}   # 지난 선: 돌파일(차트에서 돌파 뒤 조금까지만 그림)
     a = max(0, n - lookback) + int(np.argmax(c[max(0, n - lookback):]))
     HL = []
-    L = _line_from(c, a, hist=HL)
+    L = _line_from(c, a, hist=HL, big_r=1 / 3)   # 돌파 뒤 하락폭 1/3 이상 되오른 반등 고점이 확정되면 그 고점으로 장기 선을 다시 긋는다(12.29 사용자, 228790)
     if L is None:
         return None   # 1년 최고점 뒤 하락 추세선이 없음 = 신고가 근처 상승 추세 → 그리지 않음(새 고점 이전으로 거슬러 가지 않음, 12.23 사용자)
     out = pack(a, L)
@@ -389,17 +389,42 @@ def long_line(close: pd.Series, lookback: int = 250) -> dict | None:
     # 닿는 고점 뒤 20거래일 이상 버틴 선만(최고점 직후 며칠 만에 바뀐 작은 선은 뺌)
     out["prev"] = [pack(a, h) for h in HL if h[0] != L[0] and h[3] - h[0] >= 20]
     # 단기 추세선(파란 선, 12.23 사용자): 장기 추세선의 마지막 고점에서 같은 기준(고점 앞뒤 3일)으로 긋는다.
-    # 그 고점 뒤 20거래일 안에 거의 같은 높이(3% 이내)의 고점이 또 나오면(쌍봉) 그 뒤 고점을 시작점으로 삼는다.
     # 시작점에서 돌파될 때마다 새로 그어진 선들(가파른 선 → 완만한 선)과 현재 선을 모두 표시한다.
-    st = L[0]
-    for j in range(L[0] + 1, min(n - 3, L[0] + 21)):
-        if c[j] >= c[L[0]] * 0.97 and c[j] == c[j - 3:j + 4].max():
-            st = j
-    H = []
-    S = _line_from(c, st, w=3, hist=H)
-    if S is not None and not S[2] and (not H or H[-1][0] != S[0]):
-        H.append(S)
-    out["shorts"] = [x for x in (pack(st, h) for h in H) if x["p1"] <= out["p1"]]   # 마지막 장기 추세선보다 위에 오는 단기 선은 그리지 않음(12.23 사용자)
+    # (12.29 사용자) 시작점 = 장기 추세선에 닿은 '마지막' 고점: 닿는 고점 뒤에도 선 가까이(선의 3% 이내)까지 올라온
+    # 반등 고점(앞뒤 3일 최고 종가)이 있으면 그중 마지막 고점에서 단기 하락 추세가 새로 시작한 것으로 본다(434730 ①②③ → ③).
+    # 선을 종가로 돌파한 뒤의 고점은 넣지 않는다.
+    def nxt(a0, b0, sl0):   # 선(a0에서 시작, 닿는 고점 b0, 기울기 sl0)의 '마지막으로 닿은 고점'
+        ln = lambda j: np.exp(lc[a0] + sl0 * (j - a0))
+        jb = next((k for k in range(b0 + 1, n) if c[k] > ln(k) * 1.0001), n)
+        st = b0
+        jl = b0 + int(np.argmin(c[b0:jb])) if jb > b0 + 1 else jb   # 하락의 최저점: 그 뒤 선까지 되오른 반등(돌파 시도)은 시작점이 아님
+        for j in range(b0 + 1, min(n - 3, jb, jl)):   # 앞 고점에서 5% 이상 눌렸다가 다시 선까지 올라온 반등 고점만(바로 옆 작은 흔들림은 같은 고점으로 봄)
+            if c[j] >= ln(j) * 0.97 and c[j] == c[j - 3:j + 4].max() and c[st:j].min() <= c[st] * 0.95:
+                st = j
+        # 쌍봉(12.23 사용자, 0101N0): 닿는 고점 뒤 20거래일 안에 거의 같은 높이(3% 이내)의 고점이 또 나오면 그 뒤 고점도 후보 — 둘 중 늦은 쪽
+        for j in range(b0 + 1, min(n - 3, b0 + 21)):
+            if j > st and c[j] >= c[b0] * 0.97 and c[j] == c[j - 3:j + 4].max():
+                st = j
+        return st
+    # 계단식(12.29 사용자, 466920 ①②③): 단기 선도 같은 방식으로 — 그 선의 마지막으로 닿은 고점에서 다음 단기 선을 또 긋는다(최대 3단).
+    shorts, par_a, par, top = [], a, L, out["p1"]
+    for lv in range(1, 4):
+        st = nxt(par_a, par[0], par[1])
+        if lv > 1 and st <= par_a:
+            break
+        H = []
+        S = _line_from(c, st, w=3, hist=H)
+        if S is not None and not S[2] and (not H or H[-1][0] != S[0]):
+            H.append(S)
+        pr = [(pack(st, h), h) for h in H]
+        pr = [(x, h) for x, h in pr if x["p1"] <= top]   # 윗단 선보다 위에 오는 선은 그리지 않음(12.23 사용자)
+        if not pr:
+            break
+        for x, _ in pr:
+            x["lv"] = lv
+        shorts += [x for x, _ in pr]
+        par_a, par, top = st, pr[-1][1], pr[-1][0]["p1"]
+    out["shorts"] = shorts
     return out
 
 

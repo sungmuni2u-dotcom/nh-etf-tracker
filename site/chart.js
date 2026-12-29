@@ -731,7 +731,9 @@ const SHOW_TREND_W = false;
 function trLines(T) {
   if (!T) return [];
   const sh = T.shorts || [], G = "#ADB5BD";
-  return [...(T.prev || []).map((t) => [t, G, 1]), ...sh.slice(0, -1).map((t) => [t, G, 1]), [T, CH.ink, 0], ...sh.slice(-1).map((t) => [t, "#228BE6", 0])];
+  // 단기 선은 단(lv)마다 마지막 선만 파란 실선(계단식, 12.29 사용자), 나머지는 회색 점선
+  const last = sh.map((t, i) => i === sh.length - 1 || (sh[i + 1].lv || 1) !== (t.lv || 1));
+  return [...(T.prev || []).map((t) => [t, G, 1]), ...sh.filter((_, i) => !last[i]).map((t) => [t, G, 1]), [T, CH.ink, 0], ...sh.filter((_, i) => last[i]).map((t) => [t, "#228BE6", 0])];
 }
 function drawZoom(el, z, n) {
   const W = Math.max(280, el.clientWidth || 800), HP = z.hp || (W < 560 ? 260 : 340);

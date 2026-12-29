@@ -1064,7 +1064,7 @@ function drawEtfNow() {
   const lg = document.getElementById("clegend"), alt = document.getElementById("clegend-alt");
   if (lg) lg.style.display = daily ? "" : "none";
   if (alt) alt.style.display = daily ? "none" : "";
-  const T = c.trend_long, hasS = !!(T && (T.shorts || []).length), hasP = !!(T && ((T.prev || []).length || (T.shorts || []).length > 1));
+  const T = c.trend_long, hasS = !!(T && (T.shorts || []).length), hasP = !!(T && ((T.prev || []).length || (T.shorts || []).some((t, i, a) => i < a.length - 1 && (a[i + 1].lv || 1) === (t.lv || 1))));
   document.querySelectorAll(".lg-tl").forEach((x) => (x.style.display = T ? "" : "none"));   // 그 종목에 있는 선만 범례에
   document.querySelectorAll(".lg-ts").forEach((x) => (x.style.display = hasS ? "" : "none"));
   document.querySelectorAll(".lg-tp").forEach((x) => (x.style.display = hasP ? "" : "none"));
