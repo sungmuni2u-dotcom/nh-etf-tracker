@@ -268,12 +268,25 @@ function home() {
 }
 
 // ───────── 테마 ─────────
+// 지수형 순위 칸: 국내 = 태극기, 해외 = 성조기(12.29 사용자). 윈도우는 국기 이모지가 글자로 보여 SVG로 그림
+function flagIcon(ov) {
+  if (ov) {
+    const st = Array.from({ length: 13 }, (_, i) => (i % 2 ? "" : `<rect y="${(i * 24 / 13).toFixed(2)}" width="36" height="${(24 / 13).toFixed(2)}" fill="#B22234"/>`)).join("");
+    const dots = Array.from({ length: 12 }, (_, i) => `<circle cx="${2 + (i % 4) * 3.4}" cy="${2 + Math.floor(i / 4) * 3.6}" r=".6" fill="#fff"/>`).join("");
+    return `<svg class="flag" viewBox="0 0 36 24" width="30" height="20" role="img" aria-label="미국"><rect width="36" height="24" fill="#fff"/>${st}<rect width="14.4" height="12.9" fill="#3C3B6E"/>${dots}<rect width="36" height="24" fill="none" stroke="#D0D5DB" stroke-width=".8"/></svg>`;
+  }
+  const bars = (p) => p.map((b, k) => { const y = (k - 1) * 1.5 - 0.45; return b ? `<rect x="-3" y="${y}" width="6" height=".9"/>` : `<rect x="-3" y="${y}" width="2.6" height=".9"/><rect x=".4" y="${y}" width="2.6" height=".9"/>`; }).join("");
+  const tri = (x, y, ang, p) => `<g transform="translate(${x} ${y}) rotate(${ang})" fill="#111">${bars(p)}</g>`;
+  return `<svg class="flag" viewBox="0 0 36 24" width="30" height="20" role="img" aria-label="대한민국"><rect width="36" height="24" fill="#fff" stroke="#D0D5DB" stroke-width=".8"/>
+    <g transform="rotate(33.69 18 12)"><path d="M12 12a6 6 0 0 1 12 0a3 3 0 0 1-6 0a3 3 0 0 0-6 0z" fill="#CD2E3A"/><path d="M12 12a6 6 0 0 0 12 0a3 3 0 0 0-6 0a3 3 0 0 1-6 0z" fill="#0047A0"/></g>
+    ${tri(9.4, 6.3, 123.69, [1, 1, 1])}${tri(26.6, 17.7, 123.69, [0, 0, 0])}${tri(26.6, 6.3, 56.31, [0, 1, 0])}${tri(9.4, 17.7, 56.31, [1, 0, 1])}</svg>`;
+}
 function themeTable(rows, title, note, flat, tools) {
   if (!rows.length) return `<section class="card"><h2>${title}${tools || ""}</h2>${empty(tools ? "해당하는 테마가 없습니다." : "국내 데이터 수집 전입니다.")}</section>`;
   const w = D.settings.theme.weights;
   const GRP = { "유입 확인": "유입 확인 · 자금유입이 이어지는 테마", "유입 초기": "유입 초기 · 자금이 새로 들어오기 시작한 테마", "관찰": "관찰 · 아직 기준을 다 넘지 못한 테마", "이탈": "이탈 · 유입이 끝난 테마" };
   const body = rows.map((t, i) => `${!flat && (i === 0 || rows[i - 1].status !== t.status) ? `<tr class="grp"><td colspan="11"><span class="g-lab g-${{"유입 확인":"conf","유입 초기":"early","관찰":"watch","이탈":"out"}[t.status] || "watch"}">${esc(t.status)}</span> <span class="g-d">${esc((GRP[t.status] || t.status).split(" · ")[1] || "")} · 같은 판정 안에서 점수순</span></td></tr>` : ""}<tr class="clickable" data-href="#theme/${encodeURIComponent(t.theme)}">
-    <td class="rank">${t.rank ?? "–"}</td><td><b>${esc(t.theme)}</b><div class="muted">${esc(t.region)} · ${esc(t.basis)} 기준${t.n_stocks ? " " + t.n_stocks + "종목" : ""}</div>${attBadge(t.theme, true) ? `<div>${attBadge(t.theme, true)}</div>` : ""}<div class="m-only">${statusBadge(t.status)}</div></td>
+    <td class="rank">${t.broad ? flagIcon(themeIsOv(t.theme)) : t.rank ?? "–"}</td><td><b>${esc(t.theme)}</b><div class="muted">${esc(t.region)} · ${esc(t.basis)} 기준${t.n_stocks ? " " + t.n_stocks + "종목" : ""}</div>${attBadge(t.theme, true) ? `<div>${attBadge(t.theme, true)}</div>` : ""}<div class="m-only">${statusBadge(t.status)}</div></td>
     <td>${scoreBar(t.score)}</td>
     <td>${ox(t.criteria.value_trend)} ${num(t.value_ratio, 2)}배 · ${t.weeks_up}주</td>
     <td>${t.criteria.flow === undefined ? '<span class="no">자료 없음</span>' : ox(t.criteria.flow) + " " + eok(t.flow_amt) + (t.flow_src === "cr" ? '<div class="faint">설정·환매</div>' : "")}</td>
