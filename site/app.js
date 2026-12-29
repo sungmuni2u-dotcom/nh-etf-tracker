@@ -360,7 +360,7 @@ function signalsPage() {
     <td>${e.ma_order === "정배열" ? '<span class="badge b-ok">정배열</span>' : `<span class="badge">${esc(e.ma_order || "–")}</span>`}</td>
     <td>${!e.aux ? "–" : e.aux.value ? '<span class="badge b-up">증가</span>' : '<span class="no">–</span>'}</td>
     </tr>`).join("");
-  $app.innerHTML = `${pageHead("기술적 신호", "매매가능 ETF " + (D.etfs || []).length + "개")}<section class="card" id="sig-list"><h2>신호 판정 ${help("indicators")}<span class="filters th-rg">${["전체", "국내", "해외"].map((g) => `<button class="${g === sgRegion ? "on" : ""}" data-sgr="${g}">${g} <span class="fn">${g === "전체" ? fR.length : fR.filter((e) => (g === "해외") === (e.region === "해외")).length}</span></button>`).join("")}</span><button class="pc-open" id="pc-open" title="아래 목록의 ETF 차트를 한 종목씩 넘겨 보기">차트 전체보기</button></h2>
+  $app.innerHTML = `${pageHead("기술적 신호", "매매가능 ETF " + (D.etfs || []).length + "개")}<section class="card" id="sig-list"><h2>신호 판정 ${help("indicators")}<span class="filters th-rg">${["전체", "국내", "해외"].map((g) => `<button class="${g === sgRegion ? "on" : ""}" data-sgr="${g}">${g} <span class="fn">${g === "전체" ? fR.length : fR.filter((e) => (g === "해외") === (e.region === "해외")).length}</span></button>`).join("")}</span><button class="pc-open" id="pc-open" title="아래 목록의 ETF 차트를 한 종목씩 넘겨 보기">차트 전체보기</button><button class="pc-open pc-brk" id="pc-brk"></button></h2>
     <div class="muted">각 신호를 따로 판단합니다 (최근 ${D.settings.signal.signal_recent_days}거래일 안에 난 신호 표시).<br>
     강세 ① MACD 0선 위 눌림 후 시그널선 상향 돌파 · ② ${D.settings.signal.disparity_ma}일 이격도가 ETF별 저항값 -${D.settings.signal.disparity_band || 1} 아래에서 저항값 이상으로 확산 (저항값을 못 찾으면 ${D.settings.signal.disparity_base} → ${D.settings.signal.disparity_break}) · ④ RSI ${D.settings.signal.rsi_oversold} 이하 과매도, 상승 다이버전스면 강세 전환<br>
     강세 ⑤ 신고가 직전: 최근 ${D.settings.signal.high_quiet_days}일 신고가 없이 ${D.settings.signal.high_days}일 고점 -${D.settings.signal.high_near_pct}% 이내 + ${D.settings.signal.trend_ma}일선 ${D.settings.signal.trend_ma_days}일 이상 상승 · ⑥ 첫 ${D.settings.signal.high_days}일 신고가 + ${D.settings.signal.trend_ma}일선 상승<br>
@@ -386,6 +386,14 @@ function signalsPage() {
   if (po) po.addEventListener("click", () => { const codes = [...$app.querySelectorAll("#sig-list tr[data-href]")].map((r) => r.dataset.href.replace("#etf/", ""));
     popTitle = [sgRegion, dpFilter, sigFilter === "전체" ? "전체" : vl(sigFilter), phFilter, trFilter, sfFilter, shFilter].filter((x) => x && x !== "전체").join(" · ") || "전체";
     popChart(codes.length ? codes : (D.etfs || []).map((e) => e.code), 0); });
+  const pb = document.getElementById("pc-brk");   // 추세선 돌파 종목만 차트로(12.29 사용자) — 아래 목록 안에서, 최신 거래일이 돌파한 날인 종목
+  if (pb) {
+    const xn = (c) => ((D.etfs || []).find((e) => e.code === c)?.trend2 || {}).xn;
+    const cs = [...$app.querySelectorAll("#sig-list tr[data-href]")].map((r) => r.dataset.href.replace("#etf/", "")).filter((c) => xn(c) === 0);
+    pb.innerHTML = `추세선 돌파 <span class="fn">${cs.length}</span>`; pb.disabled = !cs.length;
+    pb.title = "최신 거래일에 장기·단기 하락 추세선을 종가로 돌파한 ETF만 차트로 보기";
+    pb.addEventListener("click", () => { popTitle = "추세선 돌파"; popChart(cs, 0); });
+  }
   $app.querySelectorAll("[data-sgr]").forEach((b) => b.addEventListener("click", () => { const y = scrollY; sgRegion = b.dataset.sgr; signalsPage(); scrollTo(0, y); }));
 }
 

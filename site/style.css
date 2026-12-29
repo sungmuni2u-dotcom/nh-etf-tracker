@@ -523,3 +523,4 @@ h3.mk-sub.up{color:var(--up)}h3.mk-sub.down{color:var(--down)}
 .zhint{position:absolute;left:8px;top:2px;z-index:3;font-size:11.5px;font-weight:600;color:#3182F6;background:rgba(255,255,255,.9);border:1px solid #D0E2FF;border-radius:999px;padding:2px 9px;pointer-events:none}
 #chart svg,#zchart svg,#hschart svg,#fgh svg,#tflow svg,#tvalue svg,.pc-chart svg{user-select:none;-webkit-user-select:none}
 .flag{display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.04)}td.rank .flag{margin:0 auto}
+.pc-brk{margin-left:8px;border-color:#E03131;color:#E03131}.pc-brk:hover{background:#E03131;color:#fff}.pc-brk .fn{color:inherit;opacity:.8}.pc-brk:disabled{opacity:.4;pointer-events:none}

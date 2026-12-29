@@ -444,12 +444,29 @@ def _breakout(close: pd.Series, ln: dict) -> dict:
     return {"bd": ds[k], "bp": round(float(v(k)), 2), "low": round(float(c[it:k].min()), 2), "days": n - 1 - k}
 
 
+def _last_break(r: dict, days: pd.Index, bd: str | None) -> dict:
+    """장기·단기·지난 추세선 가운데 가장 최근에 종가로 돌파한 날(12.29 사용자: 추세선 돌파 종목만 보기)."""
+    ds = [d.strftime("%Y-%m-%d") for d in days]
+    c = [(bd, "")] if bd else []
+    c += [(x["db"], k) for k, L in (("장기", [r, *(r.get("prev") or [])]), ("단기", r.get("shorts") or [])) for x in L if x.get("db")]
+    c = [x for x in c if x[0] in ds]
+    if not c:
+        return {}
+    d = max(x[0] for x in c)
+    return {"xd": d, "xn": len(ds) - 1 - ds.index(d)}
+
+
 def trend_state(close: pd.Series) -> dict:
     """추세 판정(12.23 사용자): 상승추세(1년 최고점 뒤 장기 하락 추세선 없음) · 장기추세전환(마지막 장기 추세선을 종가로
     돌파한 뒤 그 위) · 단기추세전환(마지막 단기 추세선을 돌파한 뒤 그 위) · 하락추세(그 밖). 장단기 모두면 장기추세전환."""
     r = long_line(close)
     if r is None:
         return {"stage": "상승추세"}
+    o = _stage(close, r)
+    return {**o, **_last_break(r, close.dropna().index, o.get("bd"))}
+
+
+def _stage(close: pd.Series, r: dict) -> dict:
     c = float(close.dropna().iloc[-1])
     if r["broken"] and c > r["p1"]:
         return {"stage": "장기추세전환", "line": r["p1"], **_breakout(close, r)}
