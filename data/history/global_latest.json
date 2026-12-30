@@ -374,9 +374,9 @@
    "key": "dxy",
    "name": "달러인덱스",
    "symbol": "DX-Y.NYB",
-   "last": 106.953,
-   "chg_1d": 0.13,
-   "chg_20d": 1.96,
+   "last": 106.981,
+   "chg_1d": 0.16,
+   "chg_20d": 1.98,
    "above_ma20": true,
    "above_ma60": true,
    "asof": "2026-12-30",
@@ -440,7 +440,7 @@
     106.36,
     106.4,
     106.81,
-    106.953
+    106.981
    ],
    "hist": true
   },
@@ -599,10 +599,10 @@
    "name": "원/달러",
    "unit": "원",
    "yahoo": "KRW=X",
-   "last": 1334.83,
-   "chg_1d": -0.17,
-   "chg_20d": 1.35,
-   "above_ma20": true,
+   "last": 1334.3,
+   "chg_1d": -0.21,
+   "chg_20d": 1.31,
+   "above_ma20": false,
    "above_ma60": true,
    "asof": "2026-12-30",
    "spark": [
@@ -665,7 +665,7 @@
     1333.14,
     1333.25,
     1337.14,
-    1334.83
+    1334.3
    ],
    "hist": true,
    "source": "Yahoo",
@@ -755,9 +755,9 @@
    "name": "금",
    "unit": "$/oz",
    "yahoo": "GC=F",
-   "last": 3537.0,
-   "chg_1d": -0.76,
-   "chg_20d": -6.51,
+   "last": 3534.5,
+   "chg_1d": -0.83,
+   "chg_20d": -6.58,
    "above_ma20": false,
    "above_ma60": false,
    "asof": "2026-12-30",
@@ -821,7 +821,7 @@
     3599.8,
     3603.1001,
     3564.2,
-    3537.0
+    3534.5
    ],
    "hist": true,
    "source": "Yahoo",
@@ -832,9 +832,9 @@
    "name": "원유(WTI)",
    "unit": "$/bbl",
    "yahoo": "CL=F",
-   "last": 77.43,
-   "chg_1d": -1.9,
-   "chg_20d": -6.88,
+   "last": 77.42,
+   "chg_1d": -1.91,
+   "chg_20d": -6.89,
    "above_ma20": false,
    "above_ma60": false,
    "asof": "2026-12-30",
@@ -898,7 +898,7 @@
     81.03,
     79.89,
     78.93,
-    77.43
+    77.42
    ],
    "hist": true,
    "source": "Yahoo",
@@ -987,9 +987,9 @@
    "unit": "원",
    "yahoo": "JPYKRW=X",
    "scale": 100,
-   "last": 819.9,
-   "chg_1d": -0.3,
-   "chg_20d": 0.13,
+   "last": 819.3,
+   "chg_1d": -0.37,
+   "chg_20d": 0.06,
    "above_ma20": false,
    "above_ma60": false,
    "asof": "2026-12-30",
@@ -1053,7 +1053,7 @@
     821.2,
     822.3222,
     822.3652,
-    819.9
+    819.3
    ],
    "hist": true,
    "source": "Yahoo",
@@ -2002,5 +2002,5 @@
    1035.5
   ]
  },
- "updated": "2026-12-31 07:44"
+ "updated": "2026-12-31 08:41"
 }
