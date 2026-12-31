@@ -1,6 +1,6 @@
 {
  "asof": "2026-12-30",
- "updated": "2026-12-31 02:24",
+ "updated": "2026-12-31 19:05",
  "themes": [
   {
    "theme": "해외 사이버보안",
@@ -219034,17 +219034,17 @@
       "kr": true
      },
      {
-      "t": "052690",
-      "name": "한전기술",
-      "w": null,
-      "chg": -2.03,
-      "kr": true
-     },
-     {
       "t": "051600",
       "name": "한전KPS",
       "w": null,
       "chg": -0.14,
+      "kr": true
+     },
+     {
+      "t": "052690",
+      "name": "한전기술",
+      "w": null,
+      "chg": -2.03,
       "kr": true
      }
     ]
@@ -219670,6 +219670,13 @@
       "kr": true
      },
      {
+      "t": "121600",
+      "name": "나노신소재",
+      "w": null,
+      "chg": 6.59,
+      "kr": true
+     },
+     {
       "t": "277810",
       "name": "레인보우로보틱스",
       "w": null,
@@ -219681,13 +219688,6 @@
       "name": "현대무벡스",
       "w": null,
       "chg": 0.47,
-      "kr": true
-     },
-     {
-      "t": "121600",
-      "name": "나노신소재",
-      "w": null,
-      "chg": 6.59,
       "kr": true
      },
      {
@@ -219906,13 +219906,6 @@
      },
      {
       "t": "",
-      "name": "VARONIS SYSTEMS INC",
-      "w": null,
-      "chg": null,
-      "kr": false
-     },
-     {
-      "t": "",
       "name": "TENABLE HOLDINGS INC",
       "w": null,
       "chg": null,
@@ -219921,6 +219914,13 @@
      {
       "t": "",
       "name": "TELOS CORPORATION",
+      "w": null,
+      "chg": null,
+      "kr": false
+     },
+     {
+      "t": "",
+      "name": "AKAMAI TECHNOLOGIES INC",
       "w": null,
       "chg": null,
       "kr": false
@@ -228934,7 +228934,7 @@
   },
   "fear_greed": {
    "date": "2026-12-30",
-   "now": 39.0,
+   "now": 39.7,
    "zone": "공포",
    "cmp": {
     "1주 전": 40.3,
@@ -228995,8 +228995,8 @@
      "key": "fx",
      "name": "환율 압력",
      "desc": "원/달러 20일 변화 (오를수록 공포)",
-     "raw": 1.38,
-     "score": 30,
+     "raw": 1.02,
+     "score": 35,
      "zone": "공포"
     }
    ],
@@ -230265,7 +230265,7 @@
      44.1,
      41.1,
      37.9,
-     39.0
+     39.7
     ],
     "kospi": [
      2677.3,
