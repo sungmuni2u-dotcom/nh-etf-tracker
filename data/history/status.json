@@ -12,10 +12,12 @@
   "warnings": []
  },
  "global": {
-  "time": "2026-12-31 23:49",
+  "time": "2027-01-01 00:24",
   "ok": true,
   "errors": [],
-  "warnings": []
+  "warnings": [
+   "미국 재무부 금리 수집 실패: HTTPError"
+  ]
  },
  "kr": {
   "time": "2026-12-31 19:06",
