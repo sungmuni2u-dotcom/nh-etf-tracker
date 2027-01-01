@@ -599,14 +599,13 @@
    "name": "원/달러",
    "unit": "원",
    "yahoo": "KRW=X",
-   "last": 1333.61,
-   "chg_1d": 0.23,
-   "chg_20d": 0.58,
+   "last": 1326.8,
+   "chg_1d": -0.51,
+   "chg_20d": 0.23,
    "above_ma20": false,
-   "above_ma60": true,
-   "asof": "2026-12-31",
+   "above_ma60": false,
+   "asof": "2027-01-01",
    "spark": [
-    1333.4301,
     1330.0,
     1323.9399,
     1325.59,
@@ -665,7 +664,8 @@
     1333.25,
     1337.14,
     1330.55,
-    1333.61
+    1333.61,
+    1326.8
    ],
    "hist": true,
    "source": "Yahoo",
@@ -987,14 +987,13 @@
    "unit": "원",
    "yahoo": "JPYKRW=X",
    "scale": 100,
-   "last": 821.0483,
-   "chg_1d": 0.42,
-   "chg_20d": 0.36,
+   "last": 812.0,
+   "chg_1d": -1.1,
+   "chg_20d": -0.91,
    "above_ma20": false,
    "above_ma60": false,
-   "asof": "2026-12-31",
+   "asof": "2027-01-01",
    "spark": [
-    846.5301,
     848.0494,
     847.7414,
     844.9764,
@@ -1053,7 +1052,8 @@
     822.3222,
     822.3652,
     817.6062,
-    821.0483
+    821.0483,
+    812.0
    ],
    "hist": true,
    "source": "Yahoo",
@@ -1584,7 +1584,7 @@
    "value_ratio": 1.36,
    "weeks_up": 4,
    "above_ma20_pct": 0.0,
-   "streak_days": 4,
+   "streak_days": 0,
    "strong": true,
    "asof": "2026-12-31"
   },
@@ -1656,7 +1656,7 @@
    "value_ratio": 1.13,
    "weeks_up": 0,
    "above_ma20_pct": 0.0,
-   "streak_days": 2,
+   "streak_days": 0,
    "strong": true,
    "asof": "2026-12-31"
   },
@@ -1843,5 +1843,5 @@
    1034.36
   ]
  },
- "updated": "2027-01-01 11:48"
+ "updated": "2027-01-01 12:44"
 }
