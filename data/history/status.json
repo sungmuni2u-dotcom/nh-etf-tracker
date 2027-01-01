@@ -6,11 +6,9 @@
   "warnings": []
  },
  "news": {
-  "time": "2027-01-01 14:03",
+  "time": "2027-01-01 14:17",
   "ok": true,
-  "errors": [
-   "뉴스 수집 실패(화장품 수출 K뷰티): 429 Client Error: Too Many Requests for url: https://news.google.com/rss/search?q=%ED%99%94%EC%9E%A5%ED%92%88%20%EC%88%98%EC%B6%9C%20K%EB%B7%B0%ED%8B%B0+when:1d&hl=ko&gl=KR&ceid=KR:ko"
-  ],
+  "errors": [],
   "warnings": []
  },
  "global": {
