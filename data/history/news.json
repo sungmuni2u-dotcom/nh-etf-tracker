@@ -1,12 +1,102 @@
 {
  "themes": [
   {
+   "title": "64﻿「휴머노이드(Humanoid) 시대」Ⅶ. 보건·의료·돌봄-﻿독거노인 방문 케어",
+   "source": "문경시민신문",
+   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9tVUlScTR0Z0lOSXdaNTJFUWhCQUEtTHFoSXZzdVU4eHZhVXk2UW4xVVRicS00Zk5QX01TWUxCWGxZS3lsZnNVYkxxbk01UzJMVHZIY3Q5TE5NVzU1UDhBYjVyb3ZQWFQ4VUFlTS1vUFQzYmNSZndndjFzWQ?oc=5",
+   "time": "2027-01-01 16:46",
+   "lang": "ko",
+   "theme": "로봇·휴머노이드",
+   "kind": "국내"
+  },
+  {
+   "title": "2026 K-뷰티, 역대 최대 수출…이제는 국가 경제적 위상을 논할 때",
+   "source": "뷰티경제",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE14REVZMGYtQkRWUzBacFRwQ1dyVDFLb3hTMnlSVHFrRjBVWmhybTd1YUhRRFlWNS1JWVZVN200UXdXOUdvQlE0d1Y0Yzg4U2ZrWVR0VmJEVXJULUczRmthRElRSDFqM0JKWXc?oc=5",
+   "time": "2027-01-01 16:44",
+   "lang": "ko",
+   "theme": "화장품·뷰티",
+   "kind": "국내"
+  },
+  {
+   "title": "美 전기차 성장 둔화 직격탄 … K배터리 계약해지에 '흔들'",
+   "source": "매일경제",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9taXJYUmJMVC0xMmFFYm95c2hEejdNTVdmblBzcFlzZ29fVkJKZDBRV19vdHNXMjdZV3N3aU0yc3hTV25rRkFxY2kxcVQzbnA0UVdlSXNB?oc=5",
+   "time": "2027-01-01 16:40",
+   "lang": "ko",
+   "theme": "2차전지·전기차",
+   "kind": "국내"
+  },
+  {
+   "title": "오늘의 프리미엄9 콘텐츠 다이제스트(1월 1일)",
+   "source": "한국경제",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB3djFrWlJSZkNVcTRTSk5rMmVjVDZoZWJ0X1JjZkQ2TUJtZnNqQ3ZnN01RTXNDVEY0Z3pfQjhPVXhNU0psUEx5YlVMLWNLQmpLdDFXSFZMbDhQQQ?oc=5",
+   "time": "2027-01-01 16:40",
+   "lang": "ko",
+   "theme": "방산",
+   "kind": "국내"
+  },
+  {
+   "title": "테슬라 또 올랐다…국내판매 모델3-모델Y 최대 170만원 인상",
+   "source": "동아일보",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA4b0Z2ODJsWEQwaE5UWnhDbXNuZzUzWnFEaU5zWVlVcW4xYlRKeTdOazUtdy1rTTkzOE1MSFVBajhYWGxMdndzZzc1cWlVLVUtNHFHTjNsa1E3VTcySDhPWml6dk5QbWJGWmF0SVo2WWNINHBrM2fSAWZBVV95cUxNeVdCYTVoUkhPNlBwbG9ORzI0dU1ibmpHSmxxYVV2ckJaSzhucGkzZzdTRUpGUTZLWkd5cnNMaFl5TGpSYnBvUzJGVUotblNPUWNZem9RSHBjSjBjWkF1MnN4d19VV0E?oc=5",
+   "time": "2027-01-01 16:38",
+   "lang": "ko",
+   "theme": "2차전지·전기차",
+   "kind": "국내"
+  },
+  {
+   "title": "SK하이닉스 용인 반도체클러스터, 공업용수 공급 본격화…10월 HBM 수출 전망",
+   "source": "폴리타임즈",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9MZlYwbUpURUFnMjl1ZkpDbTJaNmVLM2VNNzdqR1hvNkJsaHRyV3lLMXA2OWhLLVA1SXJPVGhqbzk2UVRtTU5pdDlPVFpxX0NkVGE0ZWtjTkswSzFvYU9ZSTJFMzB6QzBkaTBEWA?oc=5",
+   "time": "2027-01-01 16:37",
+   "lang": "ko",
+   "theme": "반도체",
+   "kind": "국내"
+  },
+  {
+   "title": "[세계 수소경제 대전환 ⑬] 두산퓨얼셀의 승부수…AI 데이터센터가 연료전지 산업을 구할 것인가",
+   "source": "https://www.climatepol.com/",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1nTDB6VG94UHQtRXRPZm9BMFRqR0ViRkNvUWdLNVFBNXhzSEF3UWZtTDFPTHJpQ0ZrSEtHWElYV3pOSlNMNjAtamhLMnZrR3NIdWhRMVVqbWpnZW1rMl9IU3FzdUdvLUh3MWFSTg?oc=5",
+   "time": "2027-01-01 16:32",
+   "lang": "ko",
+   "theme": "친환경·수소",
+   "kind": "국내"
+  },
+  {
+   "title": "[세계 수소경제 대전환 ⑬] 두산퓨얼셀의 승부수…AI 데이터센터가 연료전지 산업을 구할 것인가",
+   "source": "https://www.climatepol.com/",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1nTDB6VG94UHQtRXRPZm9BMFRqR0ViRkNvUWdLNVFBNXhzSEF3UWZtTDFPTHJpQ0ZrSEtHWElYV3pOSlNMNjAtamhLMnZrR3NIdWhRMVVqbWpnZW1rMl9IU3FzdUdvLUh3MWFSTg?oc=5",
+   "time": "2027-01-01 16:32",
+   "lang": "ko",
+   "theme": "해외 AI전력인프라",
+   "kind": "국내"
+  },
+  {
+   "title": "[쇼츠] 로봇도 축구하다 '알까기'?…또 진화한 옵티머스 3세대",
+   "source": "연합뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBydDFXMWhPOExQWDI1UF9wb25CbTh4eWN5MVJKclBxaTBvd0RHZEJGMndzOUZjWHpXdVBaSnd6U0xDTldmQW95Wl8yV1BIeWw5dHMtMFE3ZmRqa1nSAWBBVV95cUxPM0tNeGF1c0Z0c1pBbzdDU2NRbU1icFlFSVRSdG9seTJNVjBMUlp4bHpnNThvRDhhV19tT2hvM0J0UjlFVkF3SHRCdlJVUzY0UHRtMU5iZ1lrM3VrREJzZ0E?oc=5",
+   "time": "2027-01-01 16:30",
+   "lang": "ko",
+   "theme": "로봇·휴머노이드",
+   "kind": "국내"
+  },
+  {
    "title": "[신년기획] 일본은 세금으로, 한국은 한전이…전기료의 숨은 청구서",
    "source": "에너지안전신문",
    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBMMmgtdEtHUmhnbVFRTzhqS0hmUkZpaVpONWVibkpDUG9rRzZ2ZTRpbWd0VExjTWY4Xy1LS3d0Zlpoa0lGNVZZbXNwLU5XcVdFRFdEc1U1dkpJV3dwU2dTWUdoSm0?oc=5",
    "time": "2027-01-01 16:23",
    "lang": "ko",
    "theme": "해외 원자력",
+   "kind": "국내"
+  },
+  {
+   "title": "금융위·검찰 사이버보안 최하 등급…과기정통부 양호로 두 단계 상승",
+   "source": "지디넷코리아",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1Id2ZLSllHOG84d19NUDBWQksySVFWa2RiMy1WNl9wMWJSWGFicFp6aFl5UWtmbjRfR0hkalQ2ZVlybmRQMGhZQVo0NFEwQUFKaDNvTEln?oc=5",
+   "time": "2027-01-01 16:22",
+   "lang": "ko",
+   "theme": "해외 사이버보안",
    "kind": "국내"
   },
   {
@@ -52,6 +142,15 @@
    "time": "2027-01-01 16:09",
    "lang": "ko",
    "theme": "자동차",
+   "kind": "국내"
+  },
+  {
+   "title": "미국 반도체지수 1.60% 하락…국내 반도체·전력기기 보유자, 4일 개장 전 수급 확인을",
+   "source": "https://www.newscenterkorea.com/",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9jTHNabkh0S2ktYzZuU1dpX0F6Nkt1azcyWDBHRlM5N2VGTlliMWRWZU5DSzgtajJvU0FjWldMZTJlRndQT2V0UzFZekV2UWtRSE82STNsT3hnU3V2a2VqTzFYTHJ4R3V6MVdFeWlqN2k4QQ?oc=5",
+   "time": "2027-01-01 16:08",
+   "lang": "ko",
+   "theme": "해외 반도체",
    "kind": "국내"
   },
   {
@@ -132,7 +231,7 @@
    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5ZbXVCUlVWYjNPcUxDLTBpdHZoR1k0eFdBdk1sdVB1bTQyTmttRUZIRjFldjZrQ3F4bkNCVEF6dXhIYVRtOEpJbldaVjRHUWxONmlzNEMzZUJXOXV5TkpjUURYZmg?oc=5",
    "time": "2027-01-01 15:58",
    "lang": "ko",
-   "theme": "2차전지·전기차",
+   "theme": "친환경·수소",
    "kind": "국내"
   },
   {
@@ -141,7 +240,7 @@
    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5ZbXVCUlVWYjNPcUxDLTBpdHZoR1k0eFdBdk1sdVB1bTQyTmttRUZIRjFldjZrQ3F4bkNCVEF6dXhIYVRtOEpJbldaVjRHUWxONmlzNEMzZUJXOXV5TkpjUURYZmg?oc=5",
    "time": "2027-01-01 15:58",
    "lang": "ko",
-   "theme": "친환경·수소",
+   "theme": "2차전지·전기차",
    "kind": "국내"
   },
   {
@@ -325,21 +424,21 @@
    "kind": "국내"
   },
   {
-   "title": "[인터뷰] 송재도 에경연 원장 “지역별 전기요금제 조속히 도입해야…전력시스템 비용 낮출 것”",
-   "source": "기후에너지데이터뱅크",
-   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1QMC1HSWtmQTVrWFBYU2JRXzJiR2NXWk5WWUJTanowN3d4WEtEcVhoRlhlM1MwczdCUmtoT3Z6T1pMRjZhMmRwMF9rTW5BbVhVVUVKR1ludFdUVElwMnc?oc=5",
-   "time": "2027-01-01 15:10",
-   "lang": "ko",
-   "theme": "해외 AI전력인프라",
-   "kind": "국내"
-  },
-  {
    "title": "송재도 에경연 원장 “석유·가스 공급 불확실성 커져…화석연료 의존도 낮춰야”",
    "source": "기후에너지데이터뱅크",
    "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9jQ3IzZXV2a256TFk1ejFXdVVsWkdSMlRwTlV5aFFONFdhM3ktSEFYUjZTb1pqaUdtenFDX3Nzelc5SklvakFZMXo0LXVwM1JYMmhGQ2FPNVltdTJhVnc?oc=5",
    "time": "2027-01-01 15:10",
    "lang": "ko",
    "theme": "해외 원자력",
+   "kind": "국내"
+  },
+  {
+   "title": "[인터뷰] 송재도 에경연 원장 “지역별 전기요금제 조속히 도입해야…전력시스템 비용 낮출 것”",
+   "source": "기후에너지데이터뱅크",
+   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1QMC1HSWtmQTVrWFBYU2JRXzJiR2NXWk5WWUJTanowN3d4WEtEcVhoRlhlM1MwczdCUmtoT3Z6T1pMRjZhMmRwMF9rTW5BbVhVVUVKR1ludFdUVElwMnc?oc=5",
+   "time": "2027-01-01 15:10",
+   "lang": "ko",
+   "theme": "해외 AI전력인프라",
    "kind": "국내"
   },
   {
@@ -352,21 +451,21 @@
    "kind": "국내"
   },
   {
-   "title": "12월 반도체 수출 사상 첫 700억 달러 돌파",
-   "source": "부산일보",
-   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5saDZKOF9pb1dkWndQMlNYWTNKNnVXc0x2bXI3TFFQT1F0UXZkSlhhS0xrRWFDTUp4TURiOEZQMlhqTURwVEphYm9pa01UbFR0U0tBaDR1czk3ZGFBWlU2MFFmdFVLaTlTblZEVE40UGozMGdf?oc=5",
-   "time": "2027-01-01 15:06",
-   "lang": "ko",
-   "theme": "해외 AI·빅테크",
-   "kind": "국내"
-  },
-  {
    "title": "[단독] AI 회의론에도 K전력기기 수주 릴레이…노후망 교체·리쇼어링 업고 질주",
    "source": "한국경제",
    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE43VEdneGdxTWNRcmUtMVlCcEdSM1dMTzZ2WTBJSUQ0eFByMXltU3hlQVowb2FTRHU3ZUx2b0xKNmg4eFBYbGxiemdOSWUyWDhqaDNGdFpXYTk5dw?oc=5",
    "time": "2027-01-01 15:06",
    "lang": "ko",
    "theme": "전력설비·인프라",
+   "kind": "국내"
+  },
+  {
+   "title": "12월 반도체 수출 사상 첫 700억 달러 돌파",
+   "source": "부산일보",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5saDZKOF9pb1dkWndQMlNYWTNKNnVXc0x2bXI3TFFQT1F0UXZkSlhhS0xrRWFDTUp4TURiOEZQMlhqTURwVEphYm9pa01UbFR0U0tBaDR1czk3ZGFBWlU2MFFmdFVLaTlTblZEVE40UGozMGdf?oc=5",
+   "time": "2027-01-01 15:06",
+   "lang": "ko",
+   "theme": "해외 AI·빅테크",
    "kind": "국내"
   },
   {
@@ -447,7 +546,7 @@
    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1VVDVkZDVOd0E3MXNsU21VWjhCQnpvckNvb0dkWTBIQUEwVml3WkUwbDV6dTRlOGNrdGhVZXFUczRGOW9TTUpURTdLRjZ0UHVCeC1zVzJjY29melFmSENsaGpSX2VYcUNqaU1ReHp4bDjSAXRBVV95cUxPUElNOWdZcC1DSV9nbXBmSUJSY2R4NFJJVWp4cUpJNzlDMWExLW1lSVptRnVUdHVabTQta09PRlgtdHpwUENYQjloTnRpN1Y4aHBQYnl4ZlNpZHNVaTdITWExUy1sak5WVEo5ajhBX2tSaWhCbg?oc=5",
    "time": "2027-01-01 15:00",
    "lang": "ko",
-   "theme": "해외 우주항공",
+   "theme": "해외 AI전력인프라",
    "kind": "국내"
   },
   {
@@ -456,7 +555,7 @@
    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1VVDVkZDVOd0E3MXNsU21VWjhCQnpvckNvb0dkWTBIQUEwVml3WkUwbDV6dTRlOGNrdGhVZXFUczRGOW9TTUpURTdLRjZ0UHVCeC1zVzJjY29melFmSENsaGpSX2VYcUNqaU1ReHp4bDjSAXRBVV95cUxPUElNOWdZcC1DSV9nbXBmSUJSY2R4NFJJVWp4cUpJNzlDMWExLW1lSVptRnVUdHVabTQta09PRlgtdHpwUENYQjloTnRpN1Y4aHBQYnl4ZlNpZHNVaTdITWExUy1sak5WVEo5ajhBX2tSaWhCbg?oc=5",
    "time": "2027-01-01 15:00",
    "lang": "ko",
-   "theme": "해외 AI전력인프라",
+   "theme": "해외 우주항공",
    "kind": "국내"
   },
   {
@@ -604,6 +703,15 @@
    "kind": "국내"
   },
   {
+   "title": "최저치 찍은 국제 금값…국내 금시세",
+   "source": "이투데이",
+   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE94NlcwbERNcG9wdkF2NzdJWXhvbjRRU2ZveVBkUmFDc2hmNWZIX2ViTTVsN3MydWtZZ1c3ZVI0QXlIRXd2d1NBaXhxb3VKdmxyQTlqODN4dWdOdWl4WHJWWmJtR2ZDSEVYNXlrVFkyTEFULTJvSGxOMV82ak8?oc=5",
+   "time": "2027-01-01 14:38",
+   "lang": "ko",
+   "theme": "금",
+   "kind": "국내"
+  },
+  {
    "title": "서울대 구글 메일 개인정보 유출…대학가 사이버 보안 비상",
    "source": "전자신문",
    "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5jT2VLNDVPTDczcGE1MW5weV9LX3hIR2NKT3c0Zk5CMjZmdmc4UXJJV1FGWnhoTEtXU1U5MlUtajJ2TzZxUHNqRm41ZjZ6Zw?oc=5",
@@ -667,15 +775,6 @@
    "kind": "국내"
   },
   {
-   "title": "[K-원전의 힘] ② 일자리 늘고 세수도 '쑥'…지역경제 살리는 원전",
-   "source": "뉴스핌",
-   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5VZkk5VjdvN1A0VnFaTklzdzZ0SmpjenQxQXRhYS1hUHBNcU5xR0tkOWFuWU9nLXFkNWRDcklaX3pfdUNKOUU0UE5rYTRoaEV2VVpic3I4WDBtZzZm?oc=5",
-   "time": "2027-01-01 14:30",
-   "lang": "ko",
-   "theme": "원전",
-   "kind": "국내"
-  },
-  {
    "title": "[신년사]오태석 우주항공청장 “올해 누리호 6차 발사…우주 신산업 육성”",
    "source": "매일일보",
    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBHazR4LXZsUHZRenltVktSeTl5dDhQeEFXcFVxak8xSWJQT0hZcGwyX3huemVYcDRrQWhwVWVHNTd6MGQwSEFBMGNORXZKMHlWTnBad1FfeTExSUhzUTF3enVvQWY?oc=5",
@@ -698,6 +797,24 @@
    "source": "뉴스핌",
    "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5veUF6X1dPbmFkdUpQZ0gxR2d6N1NpV3k0OFNvcl9WVEJwWEhDRnNVZDNVZHprWFkyaXVONFBSYk5OLTJHRlF6ampvTktyVjh0MEFQYlh2WEFsUklB?oc=5",
    "time": "2027-01-01 14:30",
+   "lang": "ko",
+   "theme": "해외 원자력",
+   "kind": "국내"
+  },
+  {
+   "title": "[K-원전의 힘] ② 일자리 늘고 세수도 '쑥'…지역경제 살리는 원전",
+   "source": "뉴스핌",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5VZkk5VjdvN1A0VnFaTklzdzZ0SmpjenQxQXRhYS1hUHBNcU5xR0tkOWFuWU9nLXFkNWRDcklaX3pfdUNKOUU0UE5rYTRoaEV2VVpic3I4WDBtZzZm?oc=5",
+   "time": "2027-01-01 14:30",
+   "lang": "ko",
+   "theme": "원전",
+   "kind": "국내"
+  },
+  {
+   "title": "리스테크놀로지스 LIS(LIS TECHNOLOGIES INC) | 개요",
+   "source": "초이스스탁US",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBpZkNzQ3hnVUtPMU9SZWhUY011WVd5TDhValRCWFVyU1cyZVJBN2dhVm1JRFA0MGJPU1ZYemg3ajVmX1RaLWR5cl8zVmpVZGFtMEdVc1prNnIydnhH?oc=5",
+   "time": "2027-01-01 14:29",
    "lang": "ko",
    "theme": "해외 원자력",
    "kind": "국내"
@@ -736,6 +853,15 @@
    "time": "2027-01-01 14:25",
    "lang": "ko",
    "theme": "바이오·헬스케어",
+   "kind": "국내"
+  },
+  {
+   "title": "공영민 고흥군수, 우주산업부터 기본소득까지…2027년 군정 6대 과제 제시",
+   "source": "미디어이슈",
+   "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFB5UkgxdjZPR2EtVDBfY1FuamF4YmpwRDlCM3RxQ0hmYjItQzNfYnBGZGZmN1NBblpfbEhaRzdrd1c2VkFiUUgxcw?oc=5",
+   "time": "2027-01-01 14:24",
+   "lang": "ko",
+   "theme": "우주항공·드론",
    "kind": "국내"
   },
   {
@@ -829,21 +955,21 @@
    "kind": "국내"
   },
   {
+   "title": "휴온스바이오파마, 황반변성 점안제 개발 본격화…국가신약개발과제 선정",
+   "source": "약업닷컴",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQYmhDdXNEUUZwbk9teHF3N2V3cjU5ZXdNNElWaUF5M3BHTmJVWWdSWDhkWWFPd3dPNjdNVFhKdHVSVlBYUWRELVVZbXRnRUhFSVBiOF91azR0bHhIREdvOFByaURoeDVYSnQ0eGtsZlV1ZVlLYW9CMnJPLXFkdzBIRWg1NzEtZzlGaDl5T3JtSEdmeDVGMU5BV0tVcHVMMFJ2WmpWWVZZNGRFZW1ZSE1USncxanR0ODQwSldv?oc=5",
+   "time": "2027-01-01 14:07",
+   "lang": "ko",
+   "theme": "해외 바이오",
+   "kind": "국내"
+  },
+  {
    "title": "새해 로봇주가 상승 기대…전문가 로봇 ETF 주목",
    "source": "재경일보",
    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9VRDU3NzJ4WlBENl9IZEp2WllfV1RNbi1oRXkxSXZUVzBLRXJGQkk2bnpqekFOZ1B0MEtFN3BoNHRzRWV6ZTZINzBNZw?oc=5",
    "time": "2027-01-01 14:01",
    "lang": "ko",
    "theme": "로봇·휴머노이드",
-   "kind": "국내"
-  },
-  {
-   "title": "정기선號 HD현대, 사상 첫 연간 영업익 10조 시대 연다…\"미래사업 고도화 집중\"",
-   "source": "뉴시스",
-   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE00eVBEMGdtOWs1QjVrV3I2akNGaGhDb1BwUHJVTndzRm5USWcxV3RPQ05wdTFtbTZRS2laNmo2NmhfYkMzNjBVUGU1SW1XNmlDRjR3TTItTnFKSS1laDlzcNIBeEFVX3lxTFA3cWxFdGZlOUd3UzJTX2JqWGtzUkQwcHQxSG9ZcjdqUWYtUTRvbWNNOU56NzF1TDhOUGo3aHZSMngzYjd0ZHVWX2JmUmhnZC1ibkdqVDRnb0dlVE9oY2tsaUY4N2VXYXphTkhNd3VicFVkT2hydlprNQ?oc=5",
-   "time": "2027-01-01 14:00",
-   "lang": "ko",
-   "theme": "원전",
    "kind": "국내"
   },
   {
@@ -889,6 +1015,15 @@
    "time": "2027-01-01 14:00",
    "lang": "ko",
    "theme": "해외 원자력",
+   "kind": "국내"
+  },
+  {
+   "title": "정기선號 HD현대, 사상 첫 연간 영업익 10조 시대 연다…\"미래사업 고도화 집중\"",
+   "source": "뉴시스",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE00eVBEMGdtOWs1QjVrV3I2akNGaGhDb1BwUHJVTndzRm5USWcxV3RPQ05wdTFtbTZRS2laNmo2NmhfYkMzNjBVUGU1SW1XNmlDRjR3TTItTnFKSS1laDlzcNIBeEFVX3lxTFA3cWxFdGZlOUd3UzJTX2JqWGtzUkQwcHQxSG9ZcjdqUWYtUTRvbWNNOU56NzF1TDhOUGo3aHZSMngzYjd0ZHVWX2JmUmhnZC1ibkdqVDRnb0dlVE9oY2tsaUY4N2VXYXphTkhNd3VicFVkT2hydlprNQ?oc=5",
+   "time": "2027-01-01 14:00",
+   "lang": "ko",
+   "theme": "원전",
    "kind": "국내"
   },
   {
@@ -1090,6 +1225,15 @@
    "kind": "국내"
   },
   {
+   "title": "아우디, 컴팩트 프리미엄 EV 'A2 e-트론' 공개… 3만 8,200유로부터 시작",
+   "source": "다나와 자동차",
+   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1yX2gyLXlDQTdCTWpxZk83enpXVUpEZzVDcXpIYWN3WnZkYXItTUxqUXcwVk5kN0FqdEFsS3UwQTh0Tnl3TFBpWXdtQkJ5VlcwVW56cVF2U2p4b0xQbTdBNGMwODY5bW94MVFCUmp1akpkUUFIYno1Mg?oc=5",
+   "time": "2027-01-01 13:28",
+   "lang": "ko",
+   "theme": "2차전지·전기차",
+   "kind": "국내"
+  },
+  {
    "title": "트럼프, 캐나다산 자동차 관세 35%로 인상…새해부터 무역전쟁 재격화",
    "source": "한겨레",
    "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQRHBWUXNvSEhoandhU0NqcUtKb1BpUkJ2SlN4NUtjQ2huSUh6dFJnWGF4ZENsbGQ5ZmhKZ2tIaVdVVDNENlVVRTVXN2NVU0xsTmMxSFVRN1d5aTJuVVNHY3pqUVJkMFpGTnhPeFBrSmxwUWJPZ1hzU3V4MjltUWplay1R?oc=5",
@@ -1164,7 +1308,7 @@
   {
    "title": "[기획] 전력기기 산업, 올해도 슈퍼사이클 이어가나",
    "source": "투데이에너지",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1DYTR0dmZlZFRFMU96MHR0LVVfczBEOVBhQ1VNSDQ4Mjh2OHJxUG1tcE5COHNLSmJIYjJzSmtzelJZYjhRSENCR2RzUEtzRmlma0hSS1VrYjhIOEUyLUV1NTdDUFEzY3NsdmVkbQ?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1nTHdDRzgwcHZuVGJwOERlSDRBckNraERHa0tqZzVxNTM4dWc3NnRQdTBXbzlsOHh2U1F6WHBZd3BIdDlrVEo3VFhXYnlUbWNBLWItZUtncm5DZHNrZWpJd1hIVGFTMzNwbV8yN0xB?oc=5",
    "time": "2027-01-01 13:12",
    "lang": "ko",
    "theme": "전력설비·인프라",
@@ -1173,7 +1317,7 @@
   {
    "title": "[기획] 전력기기 산업, 올해도 슈퍼사이클 이어가나",
    "source": "투데이에너지",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1DYTR0dmZlZFRFMU96MHR0LVVfczBEOVBhQ1VNSDQ4Mjh2OHJxUG1tcE5COHNLSmJIYjJzSmtzelJZYjhRSENCR2RzUEtzRmlma0hSS1VrYjhIOEUyLUV1NTdDUFEzY3NsdmVkbQ?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1nTHdDRzgwcHZuVGJwOERlSDRBckNraERHa0tqZzVxNTM4dWc3NnRQdTBXbzlsOHh2U1F6WHBZd3BIdDlrVEo3VFhXYnlUbWNBLWItZUtncm5DZHNrZWpJd1hIVGFTMzNwbV8yN0xB?oc=5",
    "time": "2027-01-01 13:12",
    "lang": "ko",
    "theme": "해외 AI전력인프라",
@@ -1272,7 +1416,7 @@
   {
    "title": "[탐방] 가온전선",
    "source": "투데이에너지",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5xOHNYcFFDeTVPci1CaFFZVWtEUlpYMGpKNmZUS0J1ZHdXcnVFV1FKd2JsR012TzR4d2gyZFNoeHZLNWJrY2xmeEN0cFA4dDNFZ3NFNHVVaDNXY2ZfeGN4VEVZVDRDYmM0RkFKRg?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1KWm9xaHVvd09IMVd3LUNmTzVuRVRTcjdYcHU3WHBfLVFMN2pWN1hYVUoxeW5wM3pTR21fa1U0eGFqUDZsSlc4ZUZqbXdNbzdHN3pFM3dQNEVMVjZHNjBiV1B4UXVIcExyZkw3ZldR?oc=5",
    "time": "2027-01-01 12:57",
    "lang": "ko",
    "theme": "AI·소프트웨어",
@@ -1281,7 +1425,7 @@
   {
    "title": "[탐방] 가온전선",
    "source": "투데이에너지",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5xOHNYcFFDeTVPci1CaFFZVWtEUlpYMGpKNmZUS0J1ZHdXcnVFV1FKd2JsR012TzR4d2gyZFNoeHZLNWJrY2xmeEN0cFA4dDNFZ3NFNHVVaDNXY2ZfeGN4VEVZVDRDYmM0RkFKRg?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1KWm9xaHVvd09IMVd3LUNmTzVuRVRTcjdYcHU3WHBfLVFMN2pWN1hYVUoxeW5wM3pTR21fa1U0eGFqUDZsSlc4ZUZqbXdNbzdHN3pFM3dQNEVMVjZHNjBiV1B4UXVIcExyZkw3ZldR?oc=5",
    "time": "2027-01-01 12:57",
    "lang": "ko",
    "theme": "해외 AI전력인프라",
@@ -1648,21 +1792,21 @@
    "kind": "국내"
   },
   {
-   "title": "금융위·검찰 사이버보안 최하 등급…과기정통부 양호로 두 단계 상승",
-   "source": "지디넷코리아",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1Id2ZLSllHOG84d19NUDBWQksySVFWa2RiMy1WNl9wMWJSWGFicFp6aFl5UWtmbjRfR0hkalQ2ZVlybmRQMGhZQVo0NFEwQUFKaDNvTEln?oc=5",
-   "time": "2027-01-01 12:00",
-   "lang": "ko",
-   "theme": "해외 사이버보안",
-   "kind": "국내"
-  },
-  {
    "title": "수출 1조 달러 절반이 반도체…메모리값 꺾이는데 '다음 먹거리'는",
    "source": "파이낸셜뉴스",
    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0tVlI4bng0WTJ5LXFCSEl0VUZ4b1k2U0wyRjZvR19YbHNMenM2dDRiRjJUcVBnS0xFWkN1eTdmTnAzSUs2dGh3NUVJRU0wYWY0WUtpUTFqUFJHZw?oc=5",
    "time": "2027-01-01 11:59",
    "lang": "ko",
    "theme": "방산",
+   "kind": "국내"
+  },
+  {
+   "title": "뉴욕증시, 2026년 마지막 거래일 나흘째 하락…이란 공습 검토·구리 관세·국채금리 5.2%↑",
+   "source": "메가경제",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5ZaTduZENNQzdNSGQzenhsVXpLbnZod1BjZkVRWl9sRnJBY0o3VzEwOElucUo2YVZiMU05dzY0cHdPM1pCbm9fVnhHWFVTYjZiel9PTHVmeEZ3VmpLUVpZWExOVk9NNDBIMk1VeC1EdGNid9IBckFVX3lxTE5ZaTduZENNQzdNSGQzenhsVXpLbnZod1BjZkVRWl9sRnJBY0o3VzEwOElucUo2YVZiMU05dzY0cHdPM1pCbm9fVnhHWFVTYjZiel9PTHVmeEZ3VmpLUVpZWExOVk9NNDBIMk1VeC1EdGNidw?oc=5",
+   "time": "2027-01-01 11:56",
+   "lang": "ko",
+   "theme": "해외 반도체",
    "kind": "국내"
   },
   {
@@ -1882,21 +2026,21 @@
    "kind": "국내"
   },
   {
-   "title": "휘발유 가격 상한 빗장 풀렸다…새해 첫날 0시 공급가 자율 전환",
-   "source": "CBC뉴스",
-   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE55RVFwRFR4WGlGUlUwNkMyeGZrNEtTYzhnTzJWa0RIUjg1aVI2ekJISktTTzBuWUNyMXl3R0h1MHp5a1NQU3RzeVhaSENwcXpNeTZXdS1yb0dqdzc0Yk9vOUlnNmhhLVFj?oc=5",
-   "time": "2027-01-01 11:23",
-   "lang": "ko",
-   "theme": "금",
-   "kind": "국내"
-  },
-  {
    "title": "대우건설, 80MW 규모 북천안 AI 데이터센터 수주",
    "source": "시장경제신문",
    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBWeVZvYUlnUTQtR2tXbndHZHVBU0VpeTVJSGVLZ29LREMtXzZFZEd2eW1OUnJOLUxoZVptMm5yR3lhUnhBZXFHTVZyb2ZtOW5BRTc2VE9wZ1VrZzdVRkV6UHdOU3oteDNOS25vbTllRHg?oc=5",
    "time": "2027-01-01 11:23",
    "lang": "ko",
    "theme": "건설·산업재",
+   "kind": "국내"
+  },
+  {
+   "title": "휘발유 가격 상한 빗장 풀렸다…새해 첫날 0시 공급가 자율 전환",
+   "source": "CBC뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE55RVFwRFR4WGlGUlUwNkMyeGZrNEtTYzhnTzJWa0RIUjg1aVI2ekJISktTTzBuWUNyMXl3R0h1MHp5a1NQU3RzeVhaSENwcXpNeTZXdS1yb0dqdzc0Yk9vOUlnNmhhLVFj?oc=5",
+   "time": "2027-01-01 11:23",
+   "lang": "ko",
+   "theme": "금",
    "kind": "국내"
   },
   {
@@ -2026,21 +2170,21 @@
    "kind": "국내"
   },
   {
-   "title": "[평가와전망: 사이버 보안] 취약점 관리",
-   "source": "데이터넷",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBNOGhCalp3Qk5SYmFCaHJaVVY1VERPZ0FndFVEQU5XSmFpOTU4UnRRUjdsTVh5R2loV0preVdRdXltWEpMZUh4d2ZxQzZOYWIyeFk4UU11UGh1R1RBWEowTlprSzFaelNOWEMzTQ?oc=5",
-   "time": "2027-01-01 11:10",
-   "lang": "ko",
-   "theme": "해외 사이버보안",
-   "kind": "국내"
-  },
-  {
    "title": "박정원 두산 회장 \"적기 투자와 실행으로 AI 시대 성장 공고히\"",
    "source": "머니투데이",
    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBXNXhzc0JwWjJEVTAxY3o1MFM0OUtTQzJKc2U1MG1oSGxJMjhmT2tRWHlUc2tXUTc0QjBMdmZfNmxRLWNqTHdzTkpfU0k0eWlaRjhlQkdnbGlnM2hYVmhHQWFLbXVTQkF6R3dONNIBckFVX3lxTE9oUzFlTzA2Q3hadHo5bnBYU0tPY3Y3QnlHOVRybzBoaTZBd3E5cHFrYnRhNUViMDZsRVdTVVFSazJqaFJQV3ZEczh2ZzhGUjZzYUlUVURGdXAtQ1hlMXVOX3BNcUEzRnVOOUZXdDJrelNXdw?oc=5",
    "time": "2027-01-01 11:10",
    "lang": "ko",
    "theme": "AI·소프트웨어",
+   "kind": "국내"
+  },
+  {
+   "title": "[평가와전망: 사이버 보안] 취약점 관리",
+   "source": "데이터넷",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBNOGhCalp3Qk5SYmFCaHJaVVY1VERPZ0FndFVEQU5XSmFpOTU4UnRRUjdsTVh5R2loV0preVdRdXltWEpMZUh4d2ZxQzZOYWIyeFk4UU11UGh1R1RBWEowTlprSzFaelNOWEMzTQ?oc=5",
+   "time": "2027-01-01 11:10",
+   "lang": "ko",
+   "theme": "해외 사이버보안",
    "kind": "국내"
   },
   {
@@ -2149,15 +2293,6 @@
    "time": "2027-01-01 10:57",
    "lang": "ko",
    "theme": "바이오·헬스케어",
-   "kind": "국내"
-  },
-  {
-   "title": "최저치 찍은 국제 금값…국내 금시세",
-   "source": "이투데이",
-   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5XUjB2ZFhaXzdmRlBxbGgzUTVTNU5CV0FWTHRUUmY4UExNa0NURnNqc2l2OHF0YnB5WjZaLVRfODNJLWxjOUpoOTZDZFprM0V5OUEzbDloTnRBVHJrQU45OWRIVHdGOXlr?oc=5",
-   "time": "2027-01-01 10:56",
-   "lang": "ko",
-   "theme": "금",
    "kind": "국내"
   },
   {
@@ -2548,21 +2683,21 @@
    "kind": "국내"
   },
   {
-   "title": "신년사〉최태원 SK 회장 \"AI 플라이휠 힘차게…인프라·전기화로 새 길 열자\"",
-   "source": "전남일보|진일보",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1Va3ljd0R4U2JncFZpTm5ySXBWSkt3QVdzXzJGT3ZTeHBkMTJWakEwNjcwN3VFWmoxM0s2V09WZWQyeFV1d0RnbzVxZmlNalVCUzZaV1JFWldhdFN2VFpzMXF0UTBUTzNDLXMwalNBUQ?oc=5",
-   "time": "2027-01-01 10:23",
-   "lang": "ko",
-   "theme": "해외 AI전력인프라",
-   "kind": "국내"
-  },
-  {
    "title": "삼성 휴머노이드 공개 예고에 레인보우로보틱스 주가 55% 상승",
    "source": "재경일보",
    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1ZeE11c3JUbGQwZlUzS1VQT2U5NF9qczhVZkRBYW02MnRnQ3pzdXBCbXlKMnl1Wl9vcld2Q0U0UjNMVFl2ZWEzRi02MA?oc=5",
    "time": "2027-01-01 10:23",
    "lang": "ko",
    "theme": "로봇·휴머노이드",
+   "kind": "국내"
+  },
+  {
+   "title": "신년사〉최태원 SK 회장 \"AI 플라이휠 힘차게…인프라·전기화로 새 길 열자\"",
+   "source": "전남일보|진일보",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1Va3ljd0R4U2JncFZpTm5ySXBWSkt3QVdzXzJGT3ZTeHBkMTJWakEwNjcwN3VFWmoxM0s2V09WZWQyeFV1d0RnbzVxZmlNalVCUzZaV1JFWldhdFN2VFpzMXF0UTBUTzNDLXMwalNBUQ?oc=5",
+   "time": "2027-01-01 10:23",
+   "lang": "ko",
+   "theme": "해외 AI전력인프라",
    "kind": "국내"
   },
   {
@@ -3214,15 +3349,6 @@
    "kind": "국내"
   },
   {
-   "title": "[SHOT+] K-피지컬 AI 시대의 개막을 알리는 2027",
-   "source": "이데일리",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQSWFlWDJfa1NLQ3RFUlZPUU44bGo1eWpmUXVEcWtPMDdpLXM2a2JCVXFsajZnTVJDb3NsSVlIVHJfdHFfMkxpQ3gyRmp0djlmcUVGT01xdVd6QzBVcjcxZHh1c3dRR05Eam1COUUyR2dHZ1c5TjRBUDJLNmV5TUR5ZA?oc=5",
-   "time": "2027-01-01 09:31",
-   "lang": "ko",
-   "theme": "로봇·휴머노이드",
-   "kind": "국내"
-  },
-  {
    "title": "사상 최대 실적 쓴 비에이치아이(BHI), 2조원대 수주잔고에 수소·MMR까지 다 잡았다",
    "source": "https://www.2news.co.kr/",
    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB6d1owaHdUYXhIMUpIeFZTejBaM1l3Y29fVG1ONlktWlhPUk45Qmxiem83Q2I4RHN6bXREODJDeUZKM09EcTc3c2tRRlJITTUwbURaem1aX2ZXYmFnNDhVR2VzLUdpaDBC?oc=5",
@@ -3238,6 +3364,15 @@
    "time": "2027-01-01 09:31",
    "lang": "ko",
    "theme": "친환경·수소",
+   "kind": "국내"
+  },
+  {
+   "title": "[SHOT+] K-피지컬 AI 시대의 개막을 알리는 2027",
+   "source": "이데일리",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQSWFlWDJfa1NLQ3RFUlZPUU44bGo1eWpmUXVEcWtPMDdpLXM2a2JCVXFsajZnTVJDb3NsSVlIVHJfdHFfMkxpQ3gyRmp0djlmcUVGT01xdVd6QzBVcjcxZHh1c3dRR05Eam1COUUyR2dHZ1c5TjRBUDJLNmV5TUR5ZA?oc=5",
+   "time": "2027-01-01 09:31",
+   "lang": "ko",
+   "theme": "로봇·휴머노이드",
    "kind": "국내"
   },
   {
@@ -3351,7 +3486,7 @@
   {
    "title": "게임주, 카카오게임즈 4%대 오름…NC·넷마블도 1%대 상승, 위메이드 3%대 내림",
    "source": "CBC뉴스",
-   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAyYk5PX1VGMTh6T1hVU3dzdU0tcHJaM1JCenVGU2t6bGpVRXV6bGVSbzY2S1FfR1lOWmQ3ZmhFa1ZRZmMweEhxZm0ydURzdG5MbEdwaEVJekxWc3NnbnlyVGo4blZfN3pG?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE93V1RYR0U2T2lrbWVVNTFaNEgwcHZ4T2lkMFJVcmZwOFZ2cVN2d2pZOGh1N09pcFh5LWZQY3BDRk44TTRIVFBLX0NidUNwTE9oUjM5R3QwZ3lkOWJIVnhTRm1mcVlqTkk?oc=5",
    "time": "2027-01-01 09:16",
    "lang": "ko",
    "theme": "금",
@@ -4546,15 +4681,6 @@
    "kind": "국내"
   },
   {
-   "title": "[GAM]2027년 분수령 맞는 하일리온 ① 해군 계약에 AI 전력 수혜 '돌파구'",
-   "source": "뉴스핌",
-   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9WRzJVLWJ5dmFocG9vQzZvcWc0dmZNT29Remc5eDhxWVVuY29sNUVCeXN0LUJ5czBJc21jN0Nwa1RiR3ViSDZlMWtodFI0SlA5ZFNzSk14X0YxcWdG?oc=5",
-   "time": "2027-01-01 08:00",
-   "lang": "ko",
-   "theme": "해외 AI전력인프라",
-   "kind": "국내"
-  },
-  {
    "title": "[미리보는 제약바이오]K바이오, 수출 넘어 현지 생산 시대",
    "source": "비즈워치",
    "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9fb2RpZ2w3a0lVT0RGNWRIYVltSEQtYjNjQ1Nkc3BfbnU1TTFaMFdLMk85bVdZS0ZWM2JCdTNHR3lCOFdTSGtDUmxnNldTQlhaY2U5bUZSbndPNzFaQ3Z1ZVRDMTd0c2pfM1A0ZnV3UQ?oc=5",
@@ -4570,6 +4696,15 @@
    "time": "2027-01-01 08:00",
    "lang": "ko",
    "theme": "해외 사이버보안",
+   "kind": "국내"
+  },
+  {
+   "title": "[GAM]2027년 분수령 맞는 하일리온 ① 해군 계약에 AI 전력 수혜 '돌파구'",
+   "source": "뉴스핌",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9WRzJVLWJ5dmFocG9vQzZvcWc0dmZNT29Remc5eDhxWVVuY29sNUVCeXN0LUJ5czBJc21jN0Nwa1RiR3ViSDZlMWtodFI0SlA5ZFNzSk14X0YxcWdG?oc=5",
+   "time": "2027-01-01 08:00",
+   "lang": "ko",
+   "theme": "해외 AI전력인프라",
    "kind": "국내"
   },
   {
@@ -4650,15 +4785,6 @@
    "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1pdXpvQ2RQbTVRWVdmaVZkQldUcXJfV0VRdUdVeFpJT2ZFYWZwWUx0ZGNSYzExTXVtdU5HTzItY244dFV3NS1NTEptUmRIdjFmYV91NEMzeXlYU1U0SlktdjJxeDJBZHIwYmFEWTdPQklQSHc?oc=5",
    "time": "2027-01-01 07:54",
    "lang": "ko",
-   "theme": "반도체",
-   "kind": "국내"
-  },
-  {
-   "title": "엔비디아·마이크론에 369억달러 몰렸다…월가 돈의 방향은 AI 반도체",
-   "source": "핀포인트뉴스",
-   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1pdXpvQ2RQbTVRWVdmaVZkQldUcXJfV0VRdUdVeFpJT2ZFYWZwWUx0ZGNSYzExTXVtdU5HTzItY244dFV3NS1NTEptUmRIdjFmYV91NEMzeXlYU1U0SlktdjJxeDJBZHIwYmFEWTdPQklQSHc?oc=5",
-   "time": "2027-01-01 07:54",
-   "lang": "ko",
    "theme": "AI·소프트웨어",
    "kind": "국내"
   },
@@ -4669,6 +4795,15 @@
    "time": "2027-01-01 07:54",
    "lang": "ko",
    "theme": "해외 반도체",
+   "kind": "국내"
+  },
+  {
+   "title": "엔비디아·마이크론에 369억달러 몰렸다…월가 돈의 방향은 AI 반도체",
+   "source": "핀포인트뉴스",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1pdXpvQ2RQbTVRWVdmaVZkQldUcXJfV0VRdUdVeFpJT2ZFYWZwWUx0ZGNSYzExTXVtdU5HTzItY244dFV3NS1NTEptUmRIdjFmYV91NEMzeXlYU1U0SlktdjJxeDJBZHIwYmFEWTdPQklQSHc?oc=5",
+   "time": "2027-01-01 07:54",
+   "lang": "ko",
+   "theme": "반도체",
    "kind": "국내"
   },
   {
@@ -4809,7 +4944,7 @@
   {
    "title": "中애지봇, 아이돌 휴머노이드 출시…엔터테인먼트·유통시장 겨냥",
    "source": "더구루",
-   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9rQWpiSFNHaTU4V1VQYWlXbUg4Uy00NFlnQ3pLYjVYX0xvNkcwZ3A3bGtDVTVsLUg4NGpYMFNmMWdRcU9fM0pzY2VDWUpiN1RLb0llejhOaW02cDl5ZkRUSHBRUQ?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5mVm43bVFOMlJoNTFWM05tS2QtanIxZVJIWUdFMWpBdXJYYVptM0hqU1RvTHdoVzJfN0Jld2w5UXc4WUlwdGxERFRwWGxBSkxoTlhla3RaNVZhelVZRFE?oc=5",
    "time": "2027-01-01 07:40",
    "lang": "ko",
    "theme": "로봇·휴머노이드",
@@ -5374,6 +5509,15 @@
    "kind": "국내"
   },
   {
+   "title": "'삼전닉스 직원들 7억씩 받는다는데'…속 타는 사장님들 [이광식의 칩코노미]",
+   "source": "한국경제",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFByVXF6Rmw2SmlMYUZNOEkwQ0ljekkxdkd4OWFxbS02OU03dEV0X2g1Q2VGSTE3MldvS29PQUYyRjk4NjJIN183NkhSbzB6MzRsbk9aek9GWHhIUQ?oc=5",
+   "time": "2027-01-01 07:00",
+   "lang": "ko",
+   "theme": "반도체",
+   "kind": "국내"
+  },
+  {
    "title": "[2027 건설산업 전망] 건설사, 도시정비 넘어 첨단산업으로…반도체·AI·원전 미래 먹거리 경쟁",
    "source": "글로벌이코노믹",
    "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPM0lNMExwWkVFQlJsX3NLX3F4cWpKTE5jR2RaSkZRT2ozSzZlY3VWeWtFRm5VWUlYX0o0c0dRaFk2bWZEYVZxc054dC1KNVdPLXMwVlM0Nks3djZhb295NVFscTJINDJuVkpZRHJteTk5b1BpVjFMQ3dRdFh4UVV0TVozcFQ?oc=5",
@@ -5545,6 +5689,15 @@
    "kind": "국내"
   },
   {
+   "title": "오태석 청장 “올해 우주항공, 대규모 성장 자금 공급” [신년사]",
+   "source": "데일리안",
+   "link": "https://news.google.com/rss/articles/CBMilwJBVV95cUxPN3l6MUc2U2REUnZ5X2hGZkhlbF9JLXZMbnl5b2xqazREWnZ6YlZhT0VRdTNLZC0yME5YWFdoNFF0RS1VLWh2QTdPOHN1eWgxUU9WcE9EMXBEaVdKM0hLdzlTVUVEOEthd2NuUnRzS3pNOXRIYkFaeEpVVl9pNnItV29KSlZzZzBDSlFnWlVPUXZiSm12VlpTRU5LN2UyOVEwWmFXaFJYakxvamZlbHZvSWV3UFZNWFNyNEFZZ2pQZ2x2N2hvOUJzYXMwUkpUa3JiNXIydDh0ODBCNl8tRlhWTFhDT2FzUEktT0lUOHY5eHE4YmZ1N3cwemFYdG9LTTF2ZjZMel90VE1SOEpCcF9GdkxSbjM4TGM?oc=5",
+   "time": "2027-01-01 07:00",
+   "lang": "ko",
+   "theme": "해외 우주항공",
+   "kind": "국내"
+  },
+  {
    "title": "[2027 증시 전망] 반도체 독주 이어질까…새해 눈여겨볼 유망 업종은",
    "source": "굿모닝경제",
    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE54ZGNvUm5lM2otMDlSbmRSLWxVaXlfNENCQmhYNURrRmowSm0yYWtQMmJTS1ludFo3V2NXLThncEQtTlowY2NFZnpRU3dBSXBiczdTdVdpS2VBRkNzSWsxU3VTMGFLX2NQQ0JVNA?oc=5",
@@ -5569,24 +5722,6 @@
    "time": "2027-01-01 07:00",
    "lang": "ko",
    "theme": "해외 사이버보안",
-   "kind": "국내"
-  },
-  {
-   "title": "오태석 청장 “올해 우주항공, 대규모 성장 자금 공급” [신년사]",
-   "source": "데일리안",
-   "link": "https://news.google.com/rss/articles/CBMilwJBVV95cUxPN3l6MUc2U2REUnZ5X2hGZkhlbF9JLXZMbnl5b2xqazREWnZ6YlZhT0VRdTNLZC0yME5YWFdoNFF0RS1VLWh2QTdPOHN1eWgxUU9WcE9EMXBEaVdKM0hLdzlTVUVEOEthd2NuUnRzS3pNOXRIYkFaeEpVVl9pNnItV29KSlZzZzBDSlFnWlVPUXZiSm12VlpTRU5LN2UyOVEwWmFXaFJYakxvamZlbHZvSWV3UFZNWFNyNEFZZ2pQZ2x2N2hvOUJzYXMwUkpUa3JiNXIydDh0ODBCNl8tRlhWTFhDT2FzUEktT0lUOHY5eHE4YmZ1N3cwemFYdG9LTTF2ZjZMel90VE1SOEpCcF9GdkxSbjM4TGM?oc=5",
-   "time": "2027-01-01 07:00",
-   "lang": "ko",
-   "theme": "해외 우주항공",
-   "kind": "국내"
-  },
-  {
-   "title": "'삼전닉스 직원들 7억씩 받는다는데'…속 타는 사장님들 [이광식의 칩코노미]",
-   "source": "한국경제",
-   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFByVXF6Rmw2SmlMYUZNOEkwQ0ljekkxdkd4OWFxbS02OU03dEV0X2g1Q2VGSTE3MldvS29PQUYyRjk4NjJIN183NkhSbzB6MzRsbk9aek9GWHhIUQ?oc=5",
-   "time": "2027-01-01 07:00",
-   "lang": "ko",
-   "theme": "반도체",
    "kind": "국내"
   },
   {
@@ -5842,12 +5977,12 @@
    "kind": "국내"
   },
   {
-   "title": "인도 나이카, 발리우드 디피카의 스킨케어 브랜드 '82°E' 품는다",
-   "source": "더구루",
-   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE8zNmZDNk5FdkMxZ2FicHc0TTNNNVYxdUEwR3Z4bmZwQnYzbzRVRjNnMEhmdHE0Rk5yZEQ5d1F5WVpPNnpRb3dxVjRSTVd6M1FEQk51VzBid1lHMTNOUzBwWjlTTQ?oc=5",
+   "title": "농산물 생산지에서 세계 식품산업 거점으로…경북의 대전환",
+   "source": "매일신문",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5kYjZIQXIzRmJqdUVRSWVua2RJV3B4dU04QnJNOFVrRVByYk5NeXl5bWItUE9XYlR4QlhPaU9XLUtjazJSdWlYODFBRTNjNXRpOFNlZXdUaUZOLTRSWGFHcWdR?oc=5",
    "time": "2027-01-01 06:30",
    "lang": "ko",
-   "theme": "방산",
+   "theme": "바이오·헬스케어",
    "kind": "국내"
   },
   {
@@ -5860,12 +5995,12 @@
    "kind": "국내"
   },
   {
-   "title": "농산물 생산지에서 세계 식품산업 거점으로…경북의 대전환",
-   "source": "매일신문",
-   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5kYjZIQXIzRmJqdUVRSWVua2RJV3B4dU04QnJNOFVrRVByYk5NeXl5bWItUE9XYlR4QlhPaU9XLUtjazJSdWlYODFBRTNjNXRpOFNlZXdUaUZOLTRSWGFHcWdR?oc=5",
+   "title": "인도 나이카, 발리우드 디피카의 스킨케어 브랜드 '82°E' 품는다",
+   "source": "더구루",
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE8zNmZDNk5FdkMxZ2FicHc0TTNNNVYxdUEwR3Z4bmZwQnYzbzRVRjNnMEhmdHE0Rk5yZEQ5d1F5WVpPNnpRb3dxVjRSTVd6M1FEQk51VzBid1lHMTNOUzBwWjlTTQ?oc=5",
    "time": "2027-01-01 06:30",
    "lang": "ko",
-   "theme": "바이오·헬스케어",
+   "theme": "방산",
    "kind": "국내"
   },
   {
@@ -6774,7 +6909,7 @@
    "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE00blJ0SG1CaGlVR3RKaDhCNXk3QXFpRzdIZ2pmX1R4OHJyeEl0akRtUzN4eGxYOTNUV0g3MHlRNGpRdndCTWE2dV95YXd4X09Jamc?oc=5",
    "time": "2027-01-01 04:11",
    "lang": "ko",
-   "theme": "친환경·수소",
+   "theme": "해외 AI·빅테크",
    "kind": "국내"
   },
   {
@@ -6783,7 +6918,7 @@
    "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE00blJ0SG1CaGlVR3RKaDhCNXk3QXFpRzdIZ2pmX1R4OHJyeEl0akRtUzN4eGxYOTNUV0g3MHlRNGpRdndCTWE2dV95YXd4X09Jamc?oc=5",
    "time": "2027-01-01 04:11",
    "lang": "ko",
-   "theme": "해외 AI·빅테크",
+   "theme": "친환경·수소",
    "kind": "국내"
   },
   {
@@ -7018,6 +7153,15 @@
    "time": "2027-01-01 01:37",
    "lang": "ko",
    "theme": "건설·산업재",
+   "kind": "국내"
+  },
+  {
+   "title": "[탐방] 한국가스기술공사, 친환경 에너지·AX로 미래 연다",
+   "source": "투데이에너지",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9jWEJoT3ctNk55bTJpbGZINk9fWGlyY3RTNlNXUE5sektXNnlNLUtDYUhhOTRZbkY1clpSZ1NibGpVZE12MlBLdXBhUGd0WHhXcFlpYmtESlkyREFnT0p6b21VUEZndGY2ZGxhQ2JB?oc=5",
+   "time": "2027-01-01 01:30",
+   "lang": "ko",
+   "theme": "친환경·수소",
    "kind": "국내"
   },
   {
@@ -7320,7 +7464,7 @@
   {
    "title": "[신년기획] 2027년 ‘한국의 에너지 지도’ 바뀐다(1) -전력·원자력·SMR",
    "source": "투데이에너지",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9YbmEyT053TC1rNEpOR3dBdmVULTZLS1B0U3VUTHoxb3h0ajN3MEpubVRWaGhzX0wyOUZ5bVd2cnJocVpMNnFaOVF2WTdxeWVfbDVYVko3cmsteGVMX1A5WmRHRFhNMDJSZ25LRw?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9zcVhpZFp4Ri03eWJWTVM0VVVCM0I3d3BwZC1oa2VkaEJyd04tUnBIcDNPTXhUZXJFTFpQaW9Jc0czNWdKRnBMTEh1NHJXUnpSUlMxRUNaLWVPdG9RMkh1cEVNRDFDUFg0TWgybnJ3?oc=5",
    "time": "2027-01-01 00:15",
    "lang": "ko",
    "theme": "전력설비·인프라",
@@ -7347,7 +7491,7 @@
   {
    "title": "[신년기획] 2027년 ‘한국의 에너지 지도’ 바뀐다(1) -전력·원자력·SMR",
    "source": "투데이에너지",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9YbmEyT053TC1rNEpOR3dBdmVULTZLS1B0U3VUTHoxb3h0ajN3MEpubVRWaGhzX0wyOUZ5bVd2cnJocVpMNnFaOVF2WTdxeWVfbDVYVko3cmsteGVMX1A5WmRHRFhNMDJSZ25LRw?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9zcVhpZFp4Ri03eWJWTVM0VVVCM0I3d3BwZC1oa2VkaEJyd04tUnBIcDNPTXhUZXJFTFpQaW9Jc0czNWdKRnBMTEh1NHJXUnpSUlMxRUNaLWVPdG9RMkh1cEVNRDFDUFg0TWgybnJ3?oc=5",
    "time": "2027-01-01 00:15",
    "lang": "ko",
    "theme": "해외 AI전력인프라",
@@ -7356,7 +7500,7 @@
   {
    "title": "[신년기획] 2027년 ‘한국의 에너지 지도’ 바뀐다(1) -전력·원자력·SMR",
    "source": "투데이에너지",
-   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9YbmEyT053TC1rNEpOR3dBdmVULTZLS1B0U3VUTHoxb3h0ajN3MEpubVRWaGhzX0wyOUZ5bVd2cnJocVpMNnFaOVF2WTdxeWVfbDVYVko3cmsteGVMX1A5WmRHRFhNMDJSZ25LRw?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9zcVhpZFp4Ri03eWJWTVM0VVVCM0I3d3BwZC1oa2VkaEJyd04tUnBIcDNPTXhUZXJFTFpQaW9Jc0czNWdKRnBMTEh1NHJXUnpSUlMxRUNaLWVPdG9RMkh1cEVNRDFDUFg0TWgybnJ3?oc=5",
    "time": "2027-01-01 00:15",
    "lang": "ko",
    "theme": "해외 원자력",
@@ -7588,15 +7732,6 @@
    "kind": "국내"
   },
   {
-   "title": "30억 로또 '디에이치 반포124' 분양 시작...1월에 전국 1.2만 아파트 분양",
-   "source": "더구루",
-   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1kd1dlUF9ULTROUHZMSXV5XzZTTG9wbzV4V3JjUTZYLVdiakVjZHRCRXFrc2VkbEZOcmJtcHZFbXlQMWhWRmJ1SExucWxBMDNfUHluTm9EYkp0NFl0cEpGUF9lUQ?oc=5",
-   "time": "2027-01-01 00:00",
-   "lang": "ko",
-   "theme": "방산",
-   "kind": "국내"
-  },
-  {
    "title": "[신년사] 오태석 우주항공청장 \"누리호 6차 발사, 발사체 다양화하겠다\"",
    "source": "아이뉴스24",
    "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9jUk1PcVBhdVIwU21xNFBoakQxR1d3aDJaNnVUdEdFUkhubmxvNkd5YXZ2dWZfNlBtSTAtY3p2SVRZemNHQ3YtSjI5N1c?oc=5",
@@ -7750,15 +7885,6 @@
    "kind": "국내"
   },
   {
-   "title": "[신년사] 오태석 우주항공청장 \"대체불가 우주항공 강국 도약에 역량 집중\"",
-   "source": "디지털투데이",
-   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9ieTVwMU9LUUlQRGpmVC1uXy15SklLbG5FTFNsZFM3NlRBSDVtZUM2LTFyWGRZaEJKRHI2RVdUSlQyUEpPNlVSSUFJcEJSdEkwSnBMeGVPb2hVLVF5Qy1laEVnYTBtV0FTbVN5Mm9fdElrN2M?oc=5",
-   "time": "2027-01-01 00:00",
-   "lang": "ko",
-   "theme": "해외 우주항공",
-   "kind": "국내"
-  },
-  {
    "title": "[더페어 돋보기] 빅테크 설비투자 1.46조 달러 시대…K-메모리 수출·실적 연동 구조 본격화",
    "source": "더페어",
    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5tTEJ5dWFtOXpaeW5vd3dUei1IV090NENoVjJNZTVyWDRMUldHRWpBQUVZV3hiN0JTTUZ3REhhSXZwS2ZldGxtYzlZaDRpTWtrTUhLaWRlTEhhOHVIb01pV2NMdkFkYndwbUtJLTcyV0TSAXRBVV95cUxNTXRxVlAwRFRocUtDeTdOOWtVOE1LY0VLZVhoR0pMMTQ3Um0xeW5rbWFzVFp6U3RpYXBNbU1RWU5QTE5TZk1VLWVDWVpRYVgwdkEyeWpqV2hJT0tHWjZSYjBjODNRZU1fUmZmd2RaUXdsOHFSWg?oc=5",
@@ -7792,6 +7918,24 @@
    "time": "2027-01-01 00:00",
    "lang": "ko",
    "theme": "해외 AI·빅테크",
+   "kind": "국내"
+  },
+  {
+   "title": "30억 로또 '디에이치 반포124' 분양 시작...1월에 전국 1.2만 아파트 분양",
+   "source": "더구루",
+   "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1kd1dlUF9ULTROUHZMSXV5XzZTTG9wbzV4V3JjUTZYLVdiakVjZHRCRXFrc2VkbEZOcmJtcHZFbXlQMWhWRmJ1SExucWxBMDNfUHluTm9EYkp0NFl0cEpGUF9lUQ?oc=5",
+   "time": "2027-01-01 00:00",
+   "lang": "ko",
+   "theme": "방산",
+   "kind": "국내"
+  },
+  {
+   "title": "[신년사] 오태석 우주항공청장 \"대체불가 우주항공 강국 도약에 역량 집중\"",
+   "source": "디지털투데이",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9ieTVwMU9LUUlQRGpmVC1uXy15SklLbG5FTFNsZFM3NlRBSDVtZUM2LTFyWGRZaEJKRHI2RVdUSlQyUEpPNlVSSUFJcEJSdEkwSnBMeGVPb2hVLVF5Qy1laEVnYTBtV0FTbVN5Mm9fdElrN2M?oc=5",
+   "time": "2027-01-01 00:00",
+   "lang": "ko",
+   "theme": "해외 우주항공",
    "kind": "국내"
   },
   {
@@ -8218,6 +8362,15 @@
    "kind": "국내"
   },
   {
+   "title": "“바람과 햇빛, 곡성의 미래를 켠다”… 곡성군, 재생에너지 3자 협약",
+   "source": "무등뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9ReUhBUWhyc1VpblN3S1UzUUxEOWVSS0xEYl9fNVFROWppQ3NSQjRtNkEyVDhNVkJNUmQzeThKbEhmT3BPMWNNNzNVRTFTX0N5NWQtQXdnZXhIUnhPaXloeVgxRUxjYVE?oc=5",
+   "time": "2026-12-31 21:50",
+   "lang": "ko",
+   "theme": "친환경·수소",
+   "kind": "국내"
+  },
+  {
    "title": "오늘 오후(12월 31일) 금 가격: 국내외 금 가격이 상승하고 있습니다.",
    "source": "Vietnam.vn",
    "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPMUNpS1NOMnV1Y05UWGU4a1Z4N1lqd05wSlk1WVlPQU9XNDI5Wmp1eWU2clFrM192ZENPY1hiSzJCbmh3NVBuWDZPeXZfX2tQRklRRGNnUUpGRzYyQ0ZhMGJDWlBNaUI5UnRqTVhaenZYRGVjN0dhek1zRGlQWGxyUk1mMkpsT1FKalRGdnlVY3g?oc=5",
@@ -8548,6 +8701,15 @@
    "time": "2026-12-31 20:20",
    "lang": "ko",
    "theme": "해외 우주항공",
+   "kind": "국내"
+  },
+  {
+   "title": "현대건설, 송파 마천동 일대 ‘디에이치 타운’ 조성 가속",
+   "source": "데일리한국",
+   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1DTi1ZUGhYSVJuRUNOeU9qTkpPN1JBcmt5dWRCc2dKUVpIVWYxWEpPZDhlSnRoV2t0bUl4Wkg0OERFTk1TRDU0T0RtMFJLQ0FHdndtd3JEM2h3c2lWejFPcGxzOHYzVmlwd1JNbHd6UdIBc0FVX3lxTE4xZ1p6RnlzdHl2cy1lcEZPNExzY2JVdXA3VGd0UnowbFV0YVZTUkZmT0F0cVBsMURENzExSjlXS29EQTdybzBiRGY1Q21UV2dDM043XzAwOGY1N19QME1Ob0JCeHZMMDdpendkWHBhX0hFZ1k?oc=5",
+   "time": "2026-12-31 20:18",
+   "lang": "ko",
+   "theme": "건설·산업재",
    "kind": "국내"
   },
   {
@@ -8884,15 +9046,6 @@
    "kind": "국내"
   },
   {
-   "title": "\"바람과 햇빛, 곡성의 미래를 켠다\"…곡성군, 재생에너지 3자 협약",
-   "source": "국제일보",
-   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9rcEE5Wms3RVBFX1lNQzJwaktoMG5NZDhJdXNvRHB5NGc5cmhQamRSUmtVcE5Lbk04VUtib1NHV3NsNEJ1MVNXQ1NNaURuM1Jla0xVb2M2bEwyZVFLMXJuUURNZFlmY1E?oc=5",
-   "time": "2026-12-31 19:13",
-   "lang": "ko",
-   "theme": "친환경·수소",
-   "kind": "국내"
-  },
-  {
    "title": "대우건설 빠진 체코 두코바니 원전…한수원, 2027년 새 시공사 계약",
    "source": "센머니",
    "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE93TUhJMnlzdmF0WkhBbUpVYklXUHpzOE9YTW9DaC1hUGR3XzZhZmxnUDMxem5vd1ZINzhtcDJSR2VxUVY5MjBLaHhfSkdrOHM?oc=5",
@@ -9217,6 +9370,15 @@
    "kind": "국내"
   },
   {
+   "title": "오늘의 프리미엄9 콘텐츠 다이제스트(12월 31일)-증권플러스",
+   "source": "증권플러스",
+   "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9WSDQtQnJ6VjJFc0NOWlRhd3pZLXVSNVR0QWZfcmtZbmFuV0lJMHBEZmlBdjdiMHh3WVgwZThsbWFwNmpVN05YTE5oR192TWtieVVKZFFyNA?oc=5",
+   "time": "2026-12-31 18:17",
+   "lang": "ko",
+   "theme": "2차전지·전기차",
+   "kind": "국내"
+  },
+  {
    "title": "수출 넘어 설계·현지화로…HD현대重, K-해양방산 확장 승부수",
    "source": "투데이신문",
    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5CX0NEdEJrc1hYc2J5RHVaTTN5ZUpyd1lULU9raGc2bGN2YnhXRVcwSGZMYUcxcXhfYjhoaHcyZXl3dlgtZldRNU9SSDBzM2lhcXpZMHpELUZRTXNyOVZkdHVaWFFiTmJpMDA00gFvQVVfeXFMTjJBM1pxc0JSSkQwUkw1QzBGNk9WQkdLaVdGbnpEM09zWElkQjg3cDgwazZTblM4cW1ER1Y4cENVMkJrQnVMM21PMWtUc0VlVURtTzhCSm50aUc2RldLN0VEbHV5WE81NXNuYmJXMWtN?oc=5",
@@ -9478,6 +9640,15 @@
    "kind": "국내"
   },
   {
+   "title": "광명·분당으로… 재건축 수주전 무대 바뀐다",
+   "source": "파이낸셜뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBTSF9XMl9OeTVJdkhXbDlGZk5kNkMzaTA5eUxTUHVPNlVWaG1XNnBYVFZCVmF5eDBQUkdzMk5mZG5PV2EtMmg4dTJJclA3bm15M0RXSkdPR2lsQQ?oc=5",
+   "time": "2026-12-31 17:42",
+   "lang": "ko",
+   "theme": "건설·산업재",
+   "kind": "국내"
+  },
+  {
    "title": "[심층 분석] 정기선 HD현대 회장, 2027년 경영 키워드 ‘시장·AI·안전’ 제시…조선업 경쟁력 넘어 미래 산업 주도권 확보 나선다",
    "source": "뉴스밸류",
    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9kZk11c2g4OEx5RUhxQTR1NUtyLU9jU1c2WnNnczlKZzUtcnZDeEthZVdyM3lzVGZKSTktSEhqVmo0aEZQdGxtTWNOT1hJWTlHcnFRZS1EYXFkSWZ2X2xkM2FYOHZ5VDFrWkE?oc=5",
@@ -9721,21 +9892,21 @@
    "kind": "국내"
   },
   {
-   "title": "[2027 증시 대전망④] 삼성전자·SK하이닉스 다음은?…2027년 증시에서 증권가가 주목하는 업종",
-   "source": "데일리25",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE04YWhKRlktYUxtS0pCc2pGbkVxampuNGFQZENteDNBSnFraTBGb1RuSDR6M2gzNWNzNHh5MVdUTzZNNjk4SHgxOHF3SzMxckxfWHRhMW5CZGdZNmt4S3pKSVo5dUN1SHhwSEJxQ2Z3?oc=5",
-   "time": "2026-12-31 17:10",
-   "lang": "ko",
-   "theme": "해외 AI전력인프라",
-   "kind": "국내"
-  },
-  {
    "title": "맨해튼 하늘에 ‘우주 해파리’…로켓이 만들었다고? [현장영상]",
    "source": "KBS 뉴스",
    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB0TWNFNzUyYnVYM1hxN1RNclMxMGI4UGZJR0hUME1RU2gxX3lQSS1aZEpGOGhBU3g5UnlCWFEyay1VZVdDTjNPWUwwUm9PdzNCcmZTLU5XeTVjOWE0TjZxNEV5TGd0OHRT?oc=5",
    "time": "2026-12-31 17:10",
    "lang": "ko",
    "theme": "해외 우주항공",
+   "kind": "국내"
+  },
+  {
+   "title": "[2027 증시 대전망④] 삼성전자·SK하이닉스 다음은?…2027년 증시에서 증권가가 주목하는 업종",
+   "source": "데일리25",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE04YWhKRlktYUxtS0pCc2pGbkVxampuNGFQZENteDNBSnFraTBGb1RuSDR6M2gzNWNzNHh5MVdUTzZNNjk4SHgxOHF3SzMxckxfWHRhMW5CZGdZNmt4S3pKSVo5dUN1SHhwSEJxQ2Z3?oc=5",
+   "time": "2026-12-31 17:10",
+   "lang": "ko",
+   "theme": "해외 AI전력인프라",
    "kind": "국내"
   },
   {
@@ -208634,6 +208805,15 @@
    "title_ko": "트럼프, 주방 캐비닛을 두 배로 늘리고 세면대 관세를 50%로 인상"
   },
   {
+   "title": "Nvidia CEO Huang Resigns: 1 Interim, 0 China Proof",
+   "source": "shattered.io",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNT0g0UTQ3WUlLdE9LVDFFdFgxTzB0T1Z3NE00VHNxRi14dlpxUFpqRUlvcS1MeXVPUDc5MnRlYld6c0lrbjQ5X3kySlhzN3JDMFJFM1lWcDlxZGhjNXBMTVdJLWVSampkTjZYNzA0Ymp6YkF0VjlDaXJYd0ZYc3VadE1LSlJYOWpyLWZuamI3M28zRmZ0OXlxYU5WbWVoYTRjRFIyZjZRQQ?oc=5",
+   "time": "2027-01-01 13:54",
+   "lang": "en",
+   "person": "젠슨 황",
+   "title_ko": "엔비디아 CEO 황 사임: 임시 1명, 중국 증명 0명"
+  },
+  {
    "title": "Huang Resigns: Kress Interim, China Plan Has 0 Proof",
    "source": "shattered.io",
    "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNT0g0UTQ3WUlLdE9LVDFFdFgxTzB0T1Z3NE00VHNxRi14dlpxUFpqRUlvcS1MeXVPUDc5MnRlYld6c0lrbjQ5X3kySlhzN3JDMFJFM1lWcDlxZGhjNXBMTVdJLWVSampkTjZYNzA0Ymp6YkF0VjlDaXJYd0ZYc3VadE1LSlJYOWpyLWZuamI3M28zRmZ0OXlxYU5WbWVoYTRjRFIyZjZRQQ?oc=5",
@@ -209213,6 +209393,14 @@
    "time": "2027-01-01 09:30",
    "lang": "ko",
    "person": "젠슨 황"
+  },
+  {
+   "title": "메타 AI 수장 비하 발언 사과…불법녹음 주장 논란",
+   "source": "재경일보",
+   "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1SeFlHWEtXZzJPa3pWTkZwMTlaMW0tQmcyODI3SlluQTBYNTViT3RFNzJ6RS1BbWxneGpMMWFZWkc5bndEZVRwZUhhMA?oc=5",
+   "time": "2027-01-01 09:26",
+   "lang": "ko",
+   "person": "트럼프"
   },
   {
    "title": "Canadian Auto Industry, Battered by Trump Tariffs, Prepares for New Ones",
@@ -211151,8 +211339,8 @@
   },
   {
    "title": "Jim Cramer Has a 4-Word Investing Rule That Helped Nvidia Investors Capture an 800% Rally",
-   "source": "24/7 Wall St.",
-   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOYWh6Wkt0WDYzTTg5MGxLbWM5TS00WmVEY1RIU0tzMHJRcE1UbWNDZ0lMb3laRWowQU91OXZCOC1NLXJxNWNfOHE2UTRaRWhUbVF6LUFraXo5Ty1qYjVXalNRQkctd2tYOGNYd3BzSHVlemJDal9aeG90RkpENjhIc3oyRV9LM1lVSm1xcV9mdlpqeEkwUkNFeDJjdHJOaFZCMmNiMUJOc2JidkQ2OTZ2X0tlcHdJazhULW5ObmhteUtsMXcyQmd3X3BhTTA?oc=5",
+   "source": "AOL.co.uk",
+   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5kQjB5VVVSZFJJRTNZNFRVSmNOSllSVEI1U2p0WDJ0NjgtUG91aXotT3Q0NnVJZ0JfVjFwajBRTy1MUTFzalNoRGU3dW5fcnRKSzhMN3RvVGVaNWkxbXJCczlHN1dvQWU5akZ3NEkySjkzbEUwaFFnLWFGNFM0UQ?oc=5",
    "time": "2026-12-31 20:17",
    "lang": "en",
    "person": "젠슨 황",
@@ -211211,6 +211399,15 @@
    "lang": "en",
    "person": "워시",
    "title_ko": "일자리 데이터는 2027년 초 미국 주식에 충격을 줄 수 있습니다"
+  },
+  {
+   "title": "Elon Musk takes aim at the 'extremely pretentious' part about AI companies",
+   "source": "Business Insider",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNTmFaSW16V0M2Qms3SzMzVFpqcm8tNTl1c2RUS2pxNXBFTlVISEFCZ0JOVG9zMVZ6ZGtDQTlvR3NuUzg3MXBCQzdMYUpqMGpDc3BLckxyczFsUlNBYnA4Y3k2Yk5RajNEd2hEdWFqVXZLLVFWUUs0THYycUFscWNkYk8tODgzcE03SmFIN2h2TG94Si1zU1JHRVh4U2FXZw?oc=5",
+   "time": "2026-12-31 20:00",
+   "lang": "en",
+   "person": "머스크",
+   "title_ko": "엘론 머스크, AI 기업의 '지극히 허식적인' 부분 겨냥"
   },
   {
    "title": "Musk's SpaceX Shares for Trump Accounts Now Top 14 Million",
