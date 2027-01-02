@@ -1,12 +1,39 @@
 {
  "themes": [
   {
+   "title": "이재용, 새해 첫 주말 사장단 소집…AI·로봇 등 미래 사업 논의한 듯",
+   "source": "이투데이",
+   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5GTDdzelRkZTlDZC1IdlFNUkZId0Jzc3E2Zk5CNXVJazExVUFCREh1ZjlhWDhlaVpodkVWbW5RMnM2amRxQktTY0YyOTh1QW55eUNnVw?oc=5",
+   "time": "2027-01-02 23:32",
+   "lang": "ko",
+   "theme": "해외 AI·빅테크",
+   "kind": "국내"
+  },
+  {
    "title": "이재용 회장,사장단 만찬 삼성 경영진 한자리에…AI·휴머노이드 로봇 미래 청사진은?",
    "source": "CBC뉴스",
    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE4wNXM3eks5Q1dIWVVTMEptUDBJMjNncjBDempqZjhKb29VUnZ5VDFpNGJwQmdGTFZSZ3ZKTXFQTi0wN3B1VmYwVUhucHlaeUpMTHpLejRCZ2pJVG1QU1Jjd2ZpVXhzY1FJ?oc=5",
    "time": "2027-01-02 23:17",
    "lang": "ko",
    "theme": "로봇·휴머노이드",
+   "kind": "국내"
+  },
+  {
+   "title": "BYD 해외 판매 76.5% 늘고 중국 내 22.5% 감소",
+   "source": "이포커스",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE52S3QxYlUyYUdlZ19kWnJGTTRVMWo3dnVHeEZoODltNDVxZ1FaNkJrVjNvWGliWE1ZcFRwcmlKS2Y5YzU3dDJ2TDVaQncxcG9yNlU2RVNmWHZWekwzU1BqQzNKTjE4REhXTkpONzFB?oc=5",
+   "time": "2027-01-02 22:54",
+   "lang": "ko",
+   "theme": "2차전지·전기차",
+   "kind": "국내"
+  },
+  {
+   "title": "전기차 세제 혜택 최대 193만 원 줄고 하이브리드 감면 0원, 1월부터",
+   "source": "이뉴스코리아",
+   "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9YajBOYXlxRlV5b1U1WGZhcTNMWTM5eTNpMUVmMkZtVklwVndQZmJ4Ym1CMVZXb211NTZlRnR1b2ZheWdJN201LWpRZS1fQk0?oc=5",
+   "time": "2027-01-02 22:49",
+   "lang": "ko",
+   "theme": "2차전지·전기차",
    "kind": "국내"
   },
   {
@@ -100,6 +127,15 @@
    "kind": "국내"
   },
   {
+   "title": "트럼프, 美 공장 신·증설 땐 자동차 관세 10%…캐나다산 35%, 현대차·기아 조건은",
+   "source": "이뉴스코리아",
+   "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFB4TlFPMlprSlhBcDVUZmhfNWZ4M2l1UTN3a0FWdmIwUkdUTmE2YlNqUnVyZE5JYXVLLVRWZnJFSXUtbnB6MEVlUWVhZVc3N2M?oc=5",
+   "time": "2027-01-02 21:05",
+   "lang": "ko",
+   "theme": "자동차",
+   "kind": "국내"
+  },
+  {
    "title": "[서학개미 레이더] 스페이스X 주가, 공모가 밑에서 13% 되살아났다",
    "source": "코인리더스",
    "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9CNlRsR0pkQUwwWEdiMzBWRlZLMjk4blphNDlrUmtJXzFhMW1pMjRhU1U2WkFkZ0pfaW0xMlI3ejcwWXFpSXY0VGhn?oc=5",
@@ -190,21 +226,21 @@
    "kind": "국내"
   },
   {
-   "title": "[인사이트 뉴스] 美 호르무즈 안전 지원 중단·이란 유조선 공격 경고…국제유가 다시 100달러 위협",
-   "source": "https://www.moneystorm.kr/",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9FSXRjaWYyYVFGV1dpQzl2MHc3NUhXOGhQcWtqNFpTNDVMSkZ5bTlWazVNb3lMRzRDUWlxbmlpaGJMX3JfRzFUa1hVdGkzZDhRdU5oMkNoaHJQVDgxODdMNE13ZEp1a3ZuaGlz?oc=5",
-   "time": "2027-01-02 20:24",
-   "lang": "ko",
-   "theme": "조선·해운",
-   "kind": "국내"
-  },
-  {
    "title": "코스피 9300선 열리나.. 삼성전자·SK하이닉스 실적 기대 확산 > 뉴스",
    "source": "지데일리",
    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5BYjYwamZsUFhxWVpJXzZnYmVMNXBrcGZfX0pWczRYTWpmYllxUDkzVWJhWmhsNU1TRlNXTlp3R2tzaDB6SURvM25tQ1JXMzAtZWw5ZG81WFhRV1BraldGei03dDloREJkT2wxcw?oc=5",
    "time": "2027-01-02 20:24",
    "lang": "ko",
    "theme": "해외 AI·빅테크",
+   "kind": "국내"
+  },
+  {
+   "title": "[인사이트 뉴스] 美 호르무즈 안전 지원 중단·이란 유조선 공격 경고…국제유가 다시 100달러 위협",
+   "source": "https://www.moneystorm.kr/",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9FSXRjaWYyYVFGV1dpQzl2MHc3NUhXOGhQcWtqNFpTNDVMSkZ5bTlWazVNb3lMRzRDUWlxbmlpaGJMX3JfRzFUa1hVdGkzZDhRdU5oMkNoaHJQVDgxODdMNE13ZEp1a3ZuaGlz?oc=5",
+   "time": "2027-01-02 20:24",
+   "lang": "ko",
+   "theme": "조선·해운",
    "kind": "국내"
   },
   {
@@ -516,7 +552,7 @@
   {
    "title": "새해 첫 주 IPO 수요예측에 제이앤티지·태석광학·이나인페이 3곳 도전",
    "source": "CBC뉴스",
-   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAteHdaN2trRXRINHQtbl9qUjZiUHZ3aXUwcTU1UUVGeUY1bWRWOFI2U0VLdEszYkxXSWdfeno3R0M2ZFJSUWVrQzlhS0lmSGtCN2FzSmJQaUdWVmx2czJ0Y053VTBKeTMy?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA2cl9LZjNCQVBGdDk2c29CbXJob1FTNVNvUGVWZE5QSE84Zll6M3FQalZJRGIxMXZmNXNqRHFZM3V3UGtJcFh5OGZLUTN2WHRRY0s3cVV5YmRTbmZKQWFYazJHRE55aUE?oc=5",
    "time": "2027-01-02 17:50",
    "lang": "ko",
    "theme": "금",
@@ -709,6 +745,15 @@
    "time": "2027-01-02 16:42",
    "lang": "ko",
    "theme": "해외 사이버보안",
+   "kind": "국내"
+  },
+  {
+   "title": "산업부·노동부, ‘휴머노이드 로봇 안전 가이드’ 배포",
+   "source": "보안뉴스",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9IcnZKSWVMemFtc2hUckZjdHJTTUZ2M0Q2eXQyZmhSR2Rod0pWeTdpUUZrOTlpWjRudDI5U3czX3ZWM0Z4QWtqWG80SU9ma2hCMUdIdjBHNG9NQWNETnhGeGZrU1UwYlZOVjlZ?oc=5",
+   "time": "2027-01-02 16:37",
+   "lang": "ko",
+   "theme": "로봇·휴머노이드",
    "kind": "국내"
   },
   {
@@ -1865,8 +1910,8 @@
   },
   {
    "title": "美 반도체 35% 세액공제 착공 시한 끝…301조와 맞물린 삼성·SK",
-   "source": "프리진뉴스",
-   "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFB1WmlNNUtLU21hRlRXSW53VkJLa3JDSGRSOTNKaEFMYjdjZmd2Y2ZSZkFyU0tlUzk3RUw2REtFYXp3RlU3RU9DQ3BMNVhnWjkyVm5xdF9TWl9kNUtRZ0ZwWnRvNWxyaXpWWnBNakFUNA?oc=5",
+   "source": "프리진경제",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1RVHpPazlZa1ZmeE85RThWQl9yV2dDUjZ6U0thbE5TQW9Qa2VIY0N6YURzQTZDUnFTYlVTbV9qZjdBVHhGVWdURW9TM0pSdW8tOGdPYUZBVXc5SDFPWVBVQ1VOd3ZTM29uYmFfTQ?oc=5",
    "time": "2027-01-02 14:00",
    "lang": "ko",
    "theme": "반도체",
@@ -2431,21 +2476,21 @@
    "kind": "국내"
   },
   {
-   "title": "1월 회사채 만기 12조, CJ제일제당 등 1조원 수요예측 돌입",
-   "source": "한국신용신문",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBSY05iRkhsUGpSeU1kN1hzZHJKMXRQSlA0bVlnVFlpaUY2UHpWMlZNRXlOanBaNnVyNzUwSmNOcy1qLUFDUnRZcl8tRkR2M0NsZ2lmbmhkckczbWt4Q1JrVjJpa25VX0NVOC1j?oc=5",
-   "time": "2027-01-02 12:17",
-   "lang": "ko",
-   "theme": "방산",
-   "kind": "국내"
-  },
-  {
    "title": "보스턴다이내믹스 아틀라스, 물류시장 정조준…기아와 CES서 로봇 사업 청사진",
    "source": "제민일보",
    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5jeGNuZ01BYzR2dE1mb3NkSHhvSXRUdHVvN0htdHROVi1lb1RPLVdkTmVtTks4cVpUMXdfcEROU3AtdDRoNWtYMHVscW50bzE4bFp3QUp4QTFNMUtzbk5COUFrMEhnTVU?oc=5",
    "time": "2027-01-02 12:17",
    "lang": "ko",
    "theme": "로봇·휴머노이드",
+   "kind": "국내"
+  },
+  {
+   "title": "1월 회사채 만기 12조, CJ제일제당 등 1조원 수요예측 돌입",
+   "source": "한국신용신문",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBSY05iRkhsUGpSeU1kN1hzZHJKMXRQSlA0bVlnVFlpaUY2UHpWMlZNRXlOanBaNnVyNzUwSmNOcy1qLUFDUnRZcl8tRkR2M0NsZ2lmbmhkckczbWt4Q1JrVjJpa25VX0NVOC1j?oc=5",
+   "time": "2027-01-02 12:17",
+   "lang": "ko",
+   "theme": "방산",
    "kind": "국내"
   },
   {
@@ -3351,7 +3396,7 @@
   {
    "title": "한미약품 2%대 상승·디앤디파마텍 오름세…비만치료제주 대체로 강세",
    "source": "CBC뉴스",
-   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1zakR2c05nNU9MaGczendtSVhob2JiLWJaZkdVOVNVSjAtMmxVVTZNdzQ3dDdIMWhsVTdRMnBxdGVlTHluRzhmNFR4dVIxWmRRQWhYZ3VPODVZT3duWWlaczhFdjQxSDA?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAxdDVJcTRqc2ZCaDVzbW1kaExnc1Bjd1NNUDU4b1lfYmNKQy05T2xSVU5oYkRuUmxldUpoOFpmcEdfWU5fZTJlYThJbmpJeV9yMTlQR280MGZrQUxrTkhxZEtBWVVDVnhl?oc=5",
    "time": "2027-01-02 10:15",
    "lang": "ko",
    "theme": "금",
@@ -4539,7 +4584,7 @@
   {
    "title": "미래에셋자산운용, \"2027년 ETF 투자 전략 'SEVEN' 제안\"",
    "source": "비즈월드",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1QdEFhUWo4ZHZmbF95QVJEV19DM2RvWE5CRmQzbFVjNnhUdDBuWGVCeHliZmpQMTd4UmVESlp1ZE9JRHpHLW9XZzJMMlU4M3FLSmd5WE5GR2hKYnpQVElWQ2RXZzZMal9Ic2ZV?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB1Z3dnOVpIVW02V2lnUEd3aG5NczRqRlcwUW83S3BuaE1fTUpqS19aUmNhNUcxSlJPbGI0ZmprbXlIX3N0QXJtVkltU1J2TVVsc2hCRHREWTdpMjlvV2FHZmFWTVJBQ3hmTkE?oc=5",
    "time": "2027-01-02 08:18",
    "lang": "ko",
    "theme": "로봇·휴머노이드",
@@ -5655,7 +5700,7 @@
   {
    "title": "라이콤 1%대 상승·케이엠더블유 2% 가까이 내려…광통신주 종목별 혼조",
    "source": "CBC뉴스",
-   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5jX3dPYS0xV01PR2tBQlQ3c2ZZdGhyNnpRdE5NelVpVnhnbDRrU0RLM01aYXRZSkNPLWlFSTM4NDJXYkVScXNfckdqaFhaanhEbTFkWC1wdkdTeVRIdTl4QXA5NVdkcVlv?oc=5",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBOV0ZScjhYVXE0SUc4Y18teVNPTVZyVTluVW1RY1F5VHlDZmNSQlNYZ2VXdk9GSTBmVmRFQ2l5NHF2aUNWOVNMbldxaF9NM3JiU1Z5aE95eWM4MGJtbF9xRHJoeENBQ00?oc=5",
    "time": "2027-01-02 06:35",
    "lang": "ko",
    "theme": "금",
@@ -7057,6 +7102,15 @@
    "kind": "국내"
   },
   {
+   "title": "베트남, 설 연휴 앞두고 수입물품 저가신고 단속 강화…韓 기업 통관 부담 커지나",
+   "source": "더구루",
+   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5zbF9QZXVfS2JpbVBsSlFzTVJkM3hkRS11djVEa0g3dXdsRVhOWEZ0YUlRTXdSemp0TlpPYlNsUFByTkVqUkdvOUVyTzRSUzh1b185MFU0aU1pVG16TkZDZlNzMDJtQQ?oc=5",
+   "time": "2027-01-02 00:00",
+   "lang": "ko",
+   "theme": "원전",
+   "kind": "국내"
+  },
+  {
    "title": "美데이터센터, 전력망 비용 부담 떠안는다...블루웨이브發 정책 현실화",
    "source": "더구루",
    "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBJNnFLU0xCVnlxWmM3OEg2N0RoT0s2WmlSbmw3dWh1X3FPYzBENHhyTGhQOG9LTHlMLXk0Y09lamF1NGZ3dHA4cWV1RTdUMi1wS0QyVnRxWkpROGt6dFB3VGYzWQ?oc=5",
@@ -7144,15 +7198,6 @@
    "time": "2027-01-02 00:00",
    "lang": "ko",
    "theme": "반도체",
-   "kind": "국내"
-  },
-  {
-   "title": "베트남, 설 연휴 앞두고 수입물품 저가신고 단속 강화…韓 기업 통관 부담 커지나",
-   "source": "더구루",
-   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5zbF9QZXVfS2JpbVBsSlFzTVJkM3hkRS11djVEa0g3dXdsRVhOWEZ0YUlRTXdSemp0TlpPYlNsUFByTkVqUkdvOUVyTzRSUzh1b185MFU0aU1pVG16TkZDZlNzMDJtQQ?oc=5",
-   "time": "2027-01-02 00:00",
-   "lang": "ko",
-   "theme": "원전",
    "kind": "국내"
   },
   {
@@ -10789,15 +10834,6 @@
    "time": "2027-01-01 14:45",
    "lang": "ko",
    "theme": "해외 로봇·AI",
-   "kind": "국내"
-  },
-  {
-   "title": "산업부·노동부, ‘휴머노이드 로봇 안전 가이드’ 배포",
-   "source": "보안뉴스",
-   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9IcnZKSWVMemFtc2hUckZjdHJTTUZ2M0Q2eXQyZmhSR2Rod0pWeTdpUUZrOTlpWjRudDI5U3czX3ZWM0Z4QWtqWG80SU9ma2hCMUdIdjBHNG9NQWNETnhGeGZrU1UwYlZOVjlZ?oc=5",
-   "time": "2027-01-01 14:44",
-   "lang": "ko",
-   "theme": "로봇·휴머노이드",
    "kind": "국내"
   },
   {
@@ -187528,9 +187564,9 @@
  "market": [
   {
    "title": "President Donald Trump Just Called the Federal Reserve \"Our Country's Most Dangerous Enemy\" -- but He's Completely Missed the Mark on Inflation",
-   "source": "The Motley Fool",
-   "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOUTdxbkhlMEkwdlJSd3Zxc1lOdGxnTkYxeHJra3MzN2NreWduVmVXY0tMS2F2dFd1TFlqRTBueS1rSk9JdHdhel9lLWZSckZSZWZEcXhSbk9uVzB6OHVNM21RTHpCSkxBMmkzSGFqbzZIRmRXQnJJRXlXLWtDSHVnTDAwZE1zald6VWhqc0liMFhyaVhEY2xrbmlhVWVIVzBqUnRMSE5IVGJuNi1GbEFXZXBYTjU4MWNqa3FKOTdFWXNqX3FMdWh1R2ZISmU2T2VkWjVta2JjSDhRQVZjUEp6LXp3?oc=5",
-   "time": "2027-01-02 23:06",
+   "source": "The Globe and Mail",
+   "link": "https://news.google.com/rss/articles/CBMiyAJBVV95cUxPMGhwdUFXYXJwZzdiaW5uU25WRzU3UXRTZEl2VmF4eVF3UFlMNTlvYjc0VzZLczAyNUVwZUxScDcwVlVlQjJPR3pNSlZVTGwwd3hOeXJ3c0xGR2YzZ2FhSTBKN3lNbGdqdmQtUk9KUGFKMU5KUkc4UDdpcGhCV2I3S2tJaXcxY2Z3ZkRHaFNYMXctbWpiWE0zRllEMG9PWVpUMjF3RTN2eVgyRzhEcVluNGxmUE9vWF9IWk5tdkVEZmloN2xLRDItRU9pa0toX3FtS0xXaWVjalVoSGdDWk1MRFhwVkwwMmx3cWZ5b2Z4TzNyX05Wdmoxb0dmQUp2MFhpQTZYelRlMGh5Rl9JbDhoWWR4Tm1GbElPaGpwZXFwcEpDQ29NNThNT0tvNG5JUWdFZWhRZmt4cm1ZYjFROFZiTUFUM2Jvc1Nx?oc=5",
+   "time": "2027-01-02 23:27",
    "lang": "en",
    "label": "해외 증시",
    "kind": "해외",
@@ -187666,8 +187702,8 @@
   },
   {
    "title": "Is It Still Safe to Invest in the Stock Market in 2027? Here's My Honest Opinion.",
-   "source": "Yahoo Finance",
-   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQREdQWXNmTTYtRmRXVC1BT3lad2R5WnNaSUEtWjRia0Y1TFlUdnJZS1pzYlRLM3NUZjFCS1hQSmxHTWlaSWZrNnlrSHVwRjNOM0llRnFKdFhpeFloYTB6ZmpDbVNhNXlZWUN4SG9qS3lwVEl3a0g0YlJVQXY0M01xeThGejJweHdoajZuMVR4SjhPazdaTm9zZGhhTQ?oc=5",
+   "source": "AOL.com",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1LSmlkeGpGdU9fQlRTTnpZLUU4WlRCRW9DejJDcGZ2ekpNRldrUUFOeEkyMXZnWGVramdBWXZNUllEbm9pNTJXT2JnTUlZOS1QRDQ5UXNDeHBLbE5BMEY1RW1ST3dDblFiQUhSRTFYMVFzVmpoV1RmYlFzcDYyOXc?oc=5",
    "time": "2027-01-02 19:04",
    "lang": "en",
    "label": "해외 증시",
@@ -201413,6 +201449,15 @@
  ],
  "people": [
   {
+   "title": "S&P 500 and Dow Jones Forecast: Trump’s Tariffs May Limit Gains in 2027",
+   "source": "FXEmpire",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPYVFtQkNzdll0UHo2Qmtyam5PblA3VlJybVM3aUsyOUJ2MDR2RkFDYUM1S3ptNm5zT0lFR05EQVdDZkM3Mi1uS1Y0ZkxTZndfaDFPczlTQ2M0V19OTG1YR08zNFRHbklOU2NVYTdFekE5dU5zVjM5OF9MQjdHNkVreXA4bmpfckpKNXZFZ0p0Y0gydFRZRTdvRFI0Z0wtVE5uSFhpRnZNbkpzQk9CYVB0RThuaTJsOGM4N2E0?oc=5",
+   "time": "2027-01-02 23:20",
+   "lang": "en",
+   "person": "트럼프",
+   "title_ko": "S&P 500 및 다우존스 예측: 트럼프의 관세로 인해 2027년 이익이 제한될 수 있음"
+  },
+  {
    "title": "Tesla Optimus Reaction Time: How Fast Is It Next to You?",
    "source": "Tesla North",
    "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPNkRSaFYzaVNFV3FnbkFCQzRVQTJCalloeENjdkdLWGk3UkVCekFhMm5OTnlXZ0hiR2ozcDBRdTdGQ0FjeE9CbHYtOGNtc1B3cmxOVTI1WWhldFVQTHY5aWd5dVJVZktkbDFCb3ZqWWo1MkdzVFBwUzB2aEVzRWh0cEQ4RzIyM2VNMWc?oc=5",
@@ -201420,15 +201465,6 @@
    "lang": "en",
    "person": "머스크",
    "title_ko": "Tesla Optimus 반응 시간: 당신 옆에는 얼마나 빠른가요?"
-  },
-  {
-   "title": "S&P 500 and Dow Jones Forecast: Trump’s Tariffs May Limit Gains in 2027",
-   "source": "FXEmpire",
-   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPYVFtQkNzdll0UHo2Qmtyam5PblA3VlJybVM3aUsyOUJ2MDR2RkFDYUM1S3ptNm5zT0lFR05EQVdDZkM3Mi1uS1Y0ZkxTZndfaDFPczlTQ2M0V19OTG1YR08zNFRHbklOU2NVYTdFekE5dU5zVjM5OF9MQjdHNkVreXA4bmpfckpKNXZFZ0p0Y0gydFRZRTdvRFI0Z0wtVE5uSFhpRnZNbkpzQk9CYVB0RThuaTJsOGM4N2E0?oc=5",
-   "time": "2027-01-02 23:19",
-   "lang": "en",
-   "person": "트럼프",
-   "title_ko": "S&P 500 및 다우존스 예측: 트럼프의 관세로 인해 2027년 이익이 제한될 수 있음"
   },
   {
    "title": "휴머노이드와 디지털 트윈, 이제 질문은 ‘가능한가’가 아니라 ‘ROI’다",
@@ -201919,6 +201955,15 @@
    "person": "젠슨 황"
   },
   {
+   "title": "A Motley Fool columnist predicts Jensen Huang w...",
+   "source": "Pluang",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPZHJKdEVHNlhucGthLUpXYkx0anNCNlo5bWthY0otYi1sc21NUS1Ca0Nyeng3SDZwSGtGX0x6M3lpci1tb09NWUo5RFluc0oxTXMzVUdpQm80dUxXQjhSV1dDSmJXRzltUmpWUHJ6ejJ5UDhqV1NSdWo3ZVo3cU5rdEQ1aWdiNkFteW5HOUlHWkFISmR1c2FkbHZyaw?oc=5",
+   "time": "2027-01-02 14:25",
+   "lang": "en",
+   "person": "젠슨 황",
+   "title_ko": "Motley Fool 칼럼니스트는 Jensen Huang이 ..."
+  },
+  {
    "title": "캐나다 | 트럼프 관세에 맞손… 캐나다·브라질·멕시코 뭉쳤다",
    "source": "밴쿠버 중앙일보",
    "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPMmV2aG9MOFpvdHBNMUV0NW5mQWszS3piYi1Ud043WXpBdHBwZHpLd2gxZGF0RG8xRlh1VXk4d2tvcE5xcHZtTm9BUENBVG5MNGo1azhJWGRjdGlCNnEzbGlTTk50Ukl6NF9kN1VCcElUa3hjS1FwdkszMVFZMHdveg?oc=5",
@@ -202280,6 +202325,14 @@
    "person": "젠슨 황"
   },
   {
+   "title": "19명 살해하고 ‘씨익~’ 웃었던 악마…10년 만에 사형 집행",
+   "source": "JTBC",
+   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5SZlo1NGRXZWxxVktPLUZpNll0RUhrcGxYUWlBVXlfdWY4Q20wdFVsQXJabDdOQ0ZsNmRPY2pGZmNkaktpMnpCRVlEQVdqeGttMlcyWg?oc=5",
+   "time": "2027-01-02 09:00",
+   "lang": "ko",
+   "person": "젠슨 황"
+  },
+  {
    "title": "[이슈] 머스크 재산 9432억달러…젠슨 황은 16위 추락",
    "source": "자본시장뉴스",
    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE81TUVsdUNSVUF6TWhXSlRSX25NMm1kdk92cU9aRWM4aE1rbjhVV2hjeUgxMEVIeS0xeGVsSnlxR2VSMjRFSnhZWkxjTndMdDZBMm5aQ29zTWpuaW5FNVA2M05naGcweDNi?oc=5",
@@ -202392,6 +202445,14 @@
    "person": "젠슨 황"
   },
   {
+   "title": "이재용 세계 부자 순위 95위, 한국인 유일 100위권…머스크 1위",
+   "source": "미디어파인",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE42TnlXMlk5eUJ6WUxJdGx6dVZxWjg4Q29UaU1aRG95MDhOVjJWM3k1bGh0dHdVdl9SMTlYNWZiOWNPY3lLT0E5VUV2Ulh5OEZ1Rk1UdXpMS05weFczSlpMYV9hTEpfQnBBTmVCTHl3?oc=5",
+   "time": "2027-01-02 08:12",
+   "lang": "ko",
+   "person": "머스크"
+  },
+  {
    "title": "Prediction: Nvidia Will Cut Forward Guidance Within the First Few Months of 2027",
    "source": "The Globe and Mail",
    "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPVThqUFd6N2pRdU4xWXNfRGVnMWJwXzhtZksyZkFyZVVLVXVRbnM3aG1UelQ3dXFDM1NZN3BEQkVBallMYm5lR0psV283ODBDUGFSNWFaUWVhYkluakxlRlFyZXlYdk15ZFl6NVhHTGh3WnhPd2pGaEFUWXJ2ajJXYnByeVV1LVZVcHJmeWE3TWliNDV3VjRwdDl3dzRXZ0pwYkZOT19XWkRwcXgtcDBXWE45eHdsdUdrdmNtSUtTNDdKNE81S0xTNU84V3ZlN2QxQS1lY1ZHV1QtTHR4cDlxNkxrUl9CYUtHTHQwUll2WQ?oc=5",
@@ -202399,14 +202460,6 @@
    "lang": "en",
    "person": "젠슨 황",
    "title_ko": "예측: Nvidia는 2027년 처음 몇 달 내에 향후 지침을 삭감할 예정입니다."
-  },
-  {
-   "title": "이재용 세계 부자 순위 95위, 한국인 유일 100위권…머스크 1위",
-   "source": "미디어파인",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE42TnlXMlk5eUJ6WUxJdGx6dVZxWjg4Q29UaU1aRG95MDhOVjJWM3k1bGh0dHdVdl9SMTlYNWZiOWNPY3lLT0E5VUV2Ulh5OEZ1Rk1UdXpMS05weFczSlpMYV9hTEpfQnBBTmVCTHl3?oc=5",
-   "time": "2027-01-02 08:12",
-   "lang": "ko",
-   "person": "머스크"
   },
   {
    "title": "이재용 회장 세계 부자 95위…1위는 머스크",
